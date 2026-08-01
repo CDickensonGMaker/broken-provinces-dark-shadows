@@ -118,15 +118,6 @@ func _play_ranged_attack_animation(regiment: Regiment) -> void:
 				regiment.sprite_overlay.play_animation_all("idle")
 		)
 
-	# Play attack animation on 3D formation
-	if regiment.formation and regiment.formation.has_method("play_animation_staggered"):
-		regiment.formation.play_animation_staggered("Attack", 0.02)
-		# Return to idle after a short delay
-		get_tree().create_timer(0.6).timeout.connect(func():
-			if is_instance_valid(regiment) and regiment.formation:
-				regiment.formation.play_animation_all("Idle")
-		)
-
 	# Play fire animation with recoil on 3D artillery pieces
 	if regiment.artillery_formation:
 		regiment.artillery_formation.play_fire_animation()
@@ -558,10 +549,10 @@ func _apply_dramatic_knockback(regiment: Node, charge_result: Dictionary) -> voi
 	else:
 		regiment.global_position = new_pos
 
-	# Apply scatter to formation if available
-	if regiment.formation and regiment.formation.has_method("apply_dramatic_scatter"):
+	# Apply scatter to the sprite soldiers if available
+	if regiment.sprite_overlay and regiment.sprite_overlay.has_method("apply_dramatic_scatter"):
 		var scatter_amount: float = distance * ChargeSystemScript.KNOCKBACK_SCATTER_MULTIPLIER
-		regiment.formation.apply_dramatic_scatter(direction, scatter_amount, charge_result.is_monster_impact)
+		regiment.sprite_overlay.apply_dramatic_scatter(direction, scatter_amount, charge_result.is_monster_impact)
 
 	# Morale damage from being thrown around
 	var morale_damage: float = charge_result.impact_casualties * 3.0

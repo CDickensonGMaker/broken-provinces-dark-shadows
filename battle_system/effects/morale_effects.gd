@@ -19,8 +19,6 @@ const ELITE_LEVEL: int = 3  # VeterancySystem.Level.ELITE
 # Effect durations
 const ROUTING_PARTICLE_DURATION: float = 3.0
 const RALLY_GLOW_DURATION: float = 2.5
-const JITTER_AMPLITUDE: float = 0.05
-const JITTER_FREQUENCY: float = 15.0
 
 # Colors
 const COLOR_RALLY_GLOW: Color = Color(1.0, 0.85, 0.3, 0.8)  # Golden
@@ -283,47 +281,9 @@ func _update_wavering_effects(delta: float) -> void:
 		# Update timer
 		_wavering_regiments[regiment]["timer"] += delta
 
-		# Apply jitter to formation
-		_apply_formation_jitter(regiment, _wavering_regiments[regiment]["timer"])
-
 	# Cleanup invalid entries
 	for regiment in to_remove:
 		_wavering_regiments.erase(regiment)
-
-
-func _apply_formation_jitter(regiment: Regiment, time: float) -> void:
-	## Apply subtle jitter to the regiment's soldiers.
-	if not regiment.formation:
-		return
-
-	# Access the formation's soldiers if available
-	var formation = regiment.formation
-	if not formation.has_method("get_soldier_count"):
-		# Apply jitter to the whole formation node instead
-		var offset_x := sin(time * JITTER_FREQUENCY) * JITTER_AMPLITUDE
-		var offset_z := cos(time * JITTER_FREQUENCY * 1.3) * JITTER_AMPLITUDE * 0.7
-		formation.position.x = offset_x
-		formation.position.z = offset_z
-		return
-
-	# If we have individual soldiers, jitter each with slight phase offset
-	if formation.has("soldiers"):
-		var soldiers: Array = formation.soldiers
-		for i in soldiers.size():
-			var soldier = soldiers[i]
-			if not is_instance_valid(soldier) or not soldier.visible:
-				continue
-
-			var phase := float(i) * 0.5
-			var offset_x := sin((time + phase) * JITTER_FREQUENCY) * JITTER_AMPLITUDE
-			var offset_z := cos((time + phase) * JITTER_FREQUENCY * 1.3) * JITTER_AMPLITUDE * 0.7
-
-			# Store original position if not stored
-			if not soldier.has_meta("original_local_pos"):
-				soldier.set_meta("original_local_pos", soldier.position)
-
-			var original: Vector3 = soldier.get_meta("original_local_pos")
-			soldier.position = original + Vector3(offset_x, 0, offset_z)
 
 
 # =============================================================================

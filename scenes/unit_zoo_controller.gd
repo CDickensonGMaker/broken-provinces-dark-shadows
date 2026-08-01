@@ -1239,7 +1239,6 @@ func _spawn_player_unit(unit_id: String) -> void:
 	player_regiment.data = data.duplicate()
 	player_regiment.is_player_controlled = true
 	# Use sprites only (no 3D soldiers) to match battle scene
-	player_regiment.use_3d_soldiers = false
 	player_regiment.use_sprite_soldiers = true
 	# Override scene's default atlas with the unit's actual atlas
 	player_regiment.sprite_atlas = data.sprite_atlas
@@ -1290,7 +1289,6 @@ func _add_player_unit(unit_id: String, spawn_offset: Vector3) -> void:
 	new_regiment.name = "PlayerRegiment_%d" % player_regiments.size()
 	new_regiment.data = data.duplicate()
 	new_regiment.is_player_controlled = true
-	new_regiment.use_3d_soldiers = false
 	new_regiment.use_sprite_soldiers = true
 	new_regiment.sprite_atlas = data.sprite_atlas
 	unit_container.add_child(new_regiment)
@@ -1344,7 +1342,6 @@ func _spawn_enemy_unit(unit_id: String) -> void:
 	enemy_regiment.data = data.duplicate()
 	enemy_regiment.is_player_controlled = false
 	# Use sprites only (no 3D soldiers) to match battle scene
-	enemy_regiment.use_3d_soldiers = false
 	enemy_regiment.use_sprite_soldiers = true
 	# Override scene's default atlas with the unit's actual atlas
 	enemy_regiment.sprite_atlas = data.sprite_atlas
@@ -1443,7 +1440,6 @@ func _add_enemy_unit(unit_id: String, spawn_offset: Vector3) -> void:
 	new_regiment.name = "EnemyRegiment_%d" % enemy_regiments.size()
 	new_regiment.data = data.duplicate()
 	new_regiment.is_player_controlled = false
-	new_regiment.use_3d_soldiers = false
 	new_regiment.use_sprite_soldiers = true
 	new_regiment.sprite_atlas = data.sprite_atlas
 	unit_container.add_child(new_regiment)
@@ -2715,7 +2711,6 @@ func _spawn_stress_player_unit(unit_id: String, spawn_offset: Vector3) -> void:
 	new_regiment.name = "StressPlayer_%d" % player_regiments.size()
 	new_regiment.data = data.duplicate()
 	new_regiment.is_player_controlled = true  # Player side but AI will control via ai_assist
-	new_regiment.use_3d_soldiers = false
 	new_regiment.use_sprite_soldiers = not stress_test_headless  # Disable sprites for faster testing
 	new_regiment.sprite_atlas = data.sprite_atlas
 	unit_container.add_child(new_regiment)
@@ -2752,7 +2747,6 @@ func _spawn_stress_enemy_unit(unit_id: String, spawn_offset: Vector3) -> void:
 	new_regiment.name = "StressEnemy_%d" % enemy_regiments.size()
 	new_regiment.data = data.duplicate()
 	new_regiment.is_player_controlled = false
-	new_regiment.use_3d_soldiers = false
 	new_regiment.use_sprite_soldiers = not stress_test_headless  # Disable sprites for faster testing
 	new_regiment.sprite_atlas = data.sprite_atlas
 	unit_container.add_child(new_regiment)

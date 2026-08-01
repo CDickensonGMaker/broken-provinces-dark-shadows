@@ -107,11 +107,6 @@ func _play_animation(index: int):
 	print("Playing animation: ", anim_name)
 
 	for reg in _get_all_regiments():
-		# Play on 3D formation
-		if reg.formation:
-			var anim_3d = anim_name.capitalize()  # "idle" -> "Idle"
-			reg.formation.play_animation_all(anim_3d)
-		# Play on sprite overlay
 		if reg.sprite_overlay:
 			reg.sprite_overlay.play_animation_all(anim_name)
 

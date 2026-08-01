@@ -108,8 +108,6 @@ func _update_drag(screen_pos: Vector2):
 
 	dragging_regiment.global_position = new_pos
 	dragging_regiment.leader.global_position = new_pos
-	if dragging_regiment.formation:
-		dragging_regiment.formation.global_position = new_pos
 
 
 func _end_drag(_screen_pos: Vector2):

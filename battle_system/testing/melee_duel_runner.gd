@@ -547,13 +547,12 @@ func _pick_unit_data() -> RegimentData:
 func _spawn_regiment(data: RegimentData, pos: Vector3, is_player: bool = true) -> Node3D:
 	var reg: Node3D = RegimentScene.instantiate()
 	# Set ALL config BEFORE add_child(), because add_child() triggers _ready().
-	# Regiment._ready() reads use_3d_soldiers / use_sprite_soldiers and would
-	# spawn full visuals if we set these flags after.
+	# Regiment._ready() reads use_sprite_soldiers and would spawn full
+	# visuals if we set the flag after.
 	# FLANKING FIX: Also set is_player_controlled before _ready() so initial
 	# facing is set correctly (player faces EAST, enemy faces WEST).
 	reg.data = data
 	reg.is_player_controlled = is_player
-	reg.use_3d_soldiers = false
 	reg.use_sprite_soldiers = false
 	add_child(reg)
 	reg.global_position = pos

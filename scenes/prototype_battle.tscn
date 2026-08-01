@@ -52,7 +52,6 @@ spring_length = 35.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2, 15)
 script = ExtResource("3")
 data = ExtResource("5")
-use_3d_soldiers = null
 use_sprite_soldiers = null
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerSwordsmen" unique_id=1161121121]
@@ -72,7 +71,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 2, 25)
 script = ExtResource("3")
 data = ExtResource("6")
-use_3d_soldiers = null
 use_sprite_soldiers = null
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerArchers" unique_id=1424679275]
@@ -92,7 +90,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, -15)
 script = ExtResource("3")
 data = ExtResource("7")
-use_3d_soldiers = null
 use_sprite_soldiers = null
 
 [node name="Sprite3D" type="Sprite3D" parent="EnemyMilitia" unique_id=1647476015]
@@ -112,7 +109,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 2, -25)
 script = ExtResource("3")
 data = ExtResource("8")
-use_3d_soldiers = null
 use_sprite_soldiers = null
 
 [node name="Sprite3D" type="Sprite3D" parent="EnemyCavalry" unique_id=1462427238]

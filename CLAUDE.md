@@ -20,7 +20,7 @@ battle_system/
 ├── systems/         # Managers (SelectionManager, CombatManager, DeploymentManager)
 ├── ai/              # AI systems (CommanderAI, GeneralAI, behavior trees)
 ├── terrain/         # Procedural terrain (DaggerfallTerrain, BattleTerrain)
-├── units/           # Soldier visuals (SoldierFormation, SpriteFormation)
+├── units/           # Soldier visuals (SpriteFormation, ArtilleryFormation)
 ├── ui/              # HUD and overlays
 └── signals/         # BattleSignals autoload
 ```

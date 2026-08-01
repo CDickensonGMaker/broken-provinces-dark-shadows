@@ -1746,7 +1746,6 @@ func _create_dummy_attacker():
 	dummy_attacker_regiment.is_player_controlled = true
 	dummy_attacker_regiment.current_soldiers = 4
 	dummy_attacker_regiment.use_sprite_soldiers = false
-	dummy_attacker_regiment.use_3d_soldiers = false
 	dummy_attacker_regiment.name = "DummyAttacker"
 	add_child(dummy_attacker_regiment)
 
@@ -1827,7 +1826,6 @@ func _spawn_target_regiment(distance: int, regiment_path: String) -> Regiment:
 	regiment.is_player_controlled = false
 	regiment.current_soldiers = data.max_soldiers
 	regiment.use_sprite_soldiers = true
-	regiment.use_3d_soldiers = false
 	regiment.name = "Target_%d_%s" % [distance, data.regiment_name.replace(" ", "_")]
 	add_child(regiment)
 

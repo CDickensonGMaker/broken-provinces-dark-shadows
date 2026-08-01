@@ -514,8 +514,6 @@ func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 			regiment.global_position = target_pos
 			if regiment.leader:
 				regiment.leader.global_position = target_pos
-			if regiment.formation:
-				regiment.formation.global_position = target_pos
 			BattleSignals.unit_repositioned.emit(regiment, target_pos)
 		else:
 			# During combat, set movement group and issue move order
@@ -573,8 +571,6 @@ func _apply_formation(center: Vector3, facing: Vector3, width: float):
 			# During deployment, instantly reposition (no movement group needed)
 			regiment.global_position = target_pos
 			regiment.leader.global_position = target_pos
-			if regiment.formation:
-				regiment.formation.global_position = target_pos
 			_face_regiment(regiment, facing)
 			BattleSignals.unit_repositioned.emit(regiment, target_pos)
 		else:
@@ -763,9 +759,6 @@ func _face_regiment(regiment: Regiment, facing: Vector3):
 
 	if regiment.leader:
 		regiment.leader.rotation.y = angle
-
-	if regiment.formation:
-		regiment.formation.rotation.y = angle
 
 
 func _update_preview_line():

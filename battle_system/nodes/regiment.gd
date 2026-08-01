@@ -12,9 +12,7 @@ const FlockingBehaviorScript = preload("res://battle_system/ai/flocking_behavior
 var RegimentFiringScript = null
 
 @export var data: RegimentData
-@export var use_3d_soldiers: bool = true  ## Use 3D animated soldiers (placeholder blocks)
-@export var use_sprite_soldiers: bool = false  ## Add batched 2D billboard sprites ON TOP of 3D soldiers
-@export var soldier_scene: PackedScene    ## The soldier scene to instance
+@export var use_sprite_soldiers: bool = false  ## Render batched 2D billboard soldiers
 @export var sprite_atlas: SpriteUnitAtlas  ## Atlas for sprite soldiers
 
 # Runtime state (do not set these in the inspector)
@@ -128,10 +126,6 @@ func get_front_rank_offset() -> float:
 			# Special formations (wedge, square, schiltron) - estimate based on soldier count
 			ranks = maxi(2, ceili(sqrt(float(current_soldiers)) / 2.0))
 
-	# Get actual spacing from sprite formation if available
-	if formation and "spacing" in formation:
-		spacing = formation.spacing
-
 	# Front rank is at: -(ranks/2 - 0.5) * spacing from center (negative Z is forward)
 	# Simplified: (ranks - 1) / 2.0 * spacing
 	return (float(ranks - 1) / 2.0) * spacing
@@ -184,9 +178,7 @@ var _debug_separation_force: Vector3 = Vector3.ZERO
 @onready var leader: RegimentLeader = $RegimentLeader
 @onready var melee_area: Area3D = $MeleeArea
 
-# Soldier formation (SoldierFormation for 3D soldiers)
-var formation: Node3D = null
-# Sprite overlay (SpriteFormation rendered on top of 3D soldiers)
+# Soldier visuals (SpriteFormation MultiMesh billboards)
 var sprite_overlay: SpriteFormation = null
 # Artillery formation (3D models for cannons/mortars instead of sprites)
 # Type hint removed to avoid parse-order issues with class_name
@@ -262,17 +254,13 @@ func _ready():
 	flocking = FlockingBehaviorScript.new(self)
 
 	# Set up visuals based on mode
-	# 3D soldiers provide collision/selection, sprites render on top
-	if use_3d_soldiers:
-		_setup_3d_formation()
-		sprite.visible = false
-	elif data.sprite_texture:
+	if data.sprite_texture:
 		sprite.texture = data.sprite_texture
 		sprite.visible = true
 	else:
 		sprite.visible = false
 
-	# Add sprite overlay on top of 3D formation if enabled
+	# Add batched sprite soldiers if enabled
 	if use_sprite_soldiers:
 		_setup_sprite_overlay()
 
@@ -478,32 +466,8 @@ func _assign_general_spells():
 		abilities.setup_spells(spells_to_add)
 
 
-func _setup_3d_formation():
-	var soldier_formation := SoldierFormation.new()
-
-	# Use provided soldier scene or fallback to placeholder blocks
-	if soldier_scene:
-		soldier_formation.soldier_scene = soldier_scene
-	else:
-		soldier_formation.soldier_scene = load("res://battle_system/units/soldier_block.tscn")
-
-	soldier_formation.max_soldiers = data.max_soldiers
-	soldier_formation.rows = ceili(sqrt(float(data.max_soldiers)))
-	soldier_formation.spacing = 1.2
-	soldier_formation.faction_color = data.faction_color
-
-	# Set model front direction from regiment data
-	# This remaps which direction the 3D model's "front" actually faces
-	if data:
-		soldier_formation.model_front_direction = data.sprite_front_direction
-
-	add_child(soldier_formation)
-	formation = soldier_formation
-
-
 func _setup_sprite_overlay():
-	## Set up batched sprite overlay using MultiMesh for performance.
-	## Sprites render ON TOP of 3D soldiers for visual fidelity.
+	## Set up batched soldier sprites using MultiMesh for performance.
 	## For Artillery with 3D models, use ArtilleryFormation instead.
 
 	# Check if this is an artillery unit with a 3D model assigned
@@ -683,9 +647,7 @@ func _setup_hero_emblem():
 
 
 func _force_idle_animation():
-	## Force idle animation on both 3D formation and sprite overlay.
-	if formation:
-		formation.play_animation_all("Idle")
+	## Force idle animation on the sprite soldiers.
 	if sprite_overlay:
 		sprite_overlay.play_animation_all("idle")
 
@@ -733,8 +695,6 @@ func _snap_to_terrain():
 	global_position.y = terrain_height
 	if leader:
 		leader.global_position.y = terrain_height
-	if formation:
-		formation.global_position.y = terrain_height
 	if sprite_overlay:
 		sprite_overlay.global_position.y = terrain_height
 	# Sync MeleeArea to regiment position AFTER terrain snap
@@ -765,23 +725,6 @@ func _setup_unit_morale():
 	# All soldiers start at 100 morale (base_morale affects cap/recovery, not starting value)
 	if use_sprite_soldiers and current_soldiers > 0:
 		unit_morale.register_virtual_soldiers(current_soldiers, 100.0)
-	# Register soldiers if formation exists (3D soldier mode)
-	elif formation and is_instance_valid(formation):
-		# Check if formation is already ready (has soldiers)
-		if formation.soldiers.size() > 0:
-			unit_morale.register_soldiers(formation.soldiers, 100.0)
-		else:
-			# Wait for formation to be ready with timeout
-			var waited := 0.0
-			while formation.soldiers.is_empty() and waited < 2.0:
-				await get_tree().create_timer(0.1).timeout
-				waited += 0.1
-				# Safety check during wait
-				if not is_instance_valid(self) or not is_instance_valid(formation):
-					break
-			# Register if valid and has soldiers
-			if is_instance_valid(self) and is_instance_valid(formation) and formation.soldiers.size() > 0:
-				unit_morale.register_soldiers(formation.soldiers, 100.0)
 
 	# Safety check before connecting signals
 	if not is_instance_valid(self):
@@ -966,8 +909,6 @@ func _update_combat_facing(delta: float) -> void:
 			range_indicator.update_facing(sprite_dir)
 		if sprite_overlay:
 			sprite_overlay.set_facing_angle(_current_heading)
-		if formation and formation.has_method("set_facing_direction"):
-			formation.set_facing_direction(sprite_dir)
 		if artillery_formation:
 			artillery_formation.set_facing_direction(sprite_dir)
 
@@ -997,15 +938,7 @@ func set_state(new_state: State):
 	if DebugFlags and DebugFlags.battle_setup:
 		print("[REGIMENT] %s: %s -> %s" % [name, State.keys()[old_state], State.keys()[new_state]])
 
-	# Update 3D soldier animations
-	if formation and old_state != new_state:
-		var anim_name = STATE_ANIMATIONS.get(new_state, "Idle")
-		if new_state == State.ENGAGING:
-			formation.play_animation_staggered(anim_name, 0.03)
-		else:
-			formation.play_animation_all(anim_name)
-
-	# Update sprite overlay animations (uses lowercase names)
+	# Update sprite soldier animations (uses lowercase names)
 	if sprite_overlay and old_state != new_state:
 		var sprite_anim = STATE_ANIMATIONS.get(new_state, "Idle").to_lower()
 		if new_state == State.ENGAGING:
@@ -1161,8 +1094,6 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 				charge_start_position = global_position
 				charge_distance_traveled = 0.0
 				# Use run animation for charge
-				if formation:
-					formation.play_animation_all("Run")
 				if sprite_overlay:
 					sprite_overlay.play_animation_all("walk")  # Use walk, no "run" in sprite atlas
 		OrderType.Type.HOLD_POSITION:
@@ -1170,8 +1101,6 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 			leader.set_move_mode(RegimentLeader.MoveMode.WALK)  # Reset to walk
 			set_state(State.IDLE)
 			# Defensive stance with block animation
-			if formation:
-				formation.play_animation_all("Block")
 			if sprite_overlay:
 				sprite_overlay.play_animation_all("idle")
 
@@ -1256,8 +1185,6 @@ func take_casualties(amount: int):
 		firing.resync_after_casualty()
 
 	# Update visuals
-	if formation:
-		formation.kill_soldiers(amount)
 	if sprite_overlay:
 		sprite_overlay.kill_soldiers(amount)
 	# Kill artillery pieces proportionally when taking casualties
@@ -1311,26 +1238,6 @@ func get_monster_health_percent() -> float:
 
 func take_morale_damage(amount: float):
 	MoraleSystem.apply_morale_damage(self, amount)
-
-
-func play_hit_reaction():
-	"""Play hit reaction on random soldiers in the formation"""
-	if formation and formation.soldiers.size() > 0:
-		# Play hit react on a few random soldiers
-		var soldier_count: int = formation.soldiers.size()
-		var react_count: int = mini(5, mini(formation.alive_count, soldier_count))
-		if react_count <= 0:
-			return
-		var indices = range(soldier_count)
-		indices.shuffle()
-		for i in react_count:
-			if i >= indices.size():
-				break
-			var idx = indices[i]
-			if idx < soldier_count:
-				var soldier = formation.soldiers[idx]
-				if is_instance_valid(soldier) and soldier.visible:
-					soldier.play_animation("HitReact")
 
 
 # --- PRIVATE PROCESS FUNCTIONS ---
@@ -1432,7 +1339,7 @@ func _process_march(delta):
 	if current_order == OrderType.Type.CHARGE:
 		charge_distance_traveled = global_position.distance_to(charge_start_position)
 
-	# NOTE: formation, sprite_overlay, and melee_area are children of Regiment node
+	# NOTE: sprite_overlay and melee_area are children of Regiment node
 	# and inherit transforms automatically — no manual position writes needed.
 
 	# Update soldier facing direction based on ACTUAL movement velocity (not target direction)
@@ -1462,8 +1369,6 @@ func _process_march(delta):
 		_target_heading = _current_heading
 
 		# Update all visual components with same direction
-		if formation and formation.has_method("set_facing_direction"):
-			formation.set_facing_direction(_facing_direction)
 		if sprite_overlay:
 			sprite_overlay.set_facing_direction(_facing_direction)
 		if artillery_formation:
@@ -1945,8 +1850,6 @@ func set_formation(formation_type: FormationType.Type):
 	BattleSignals.formation_reform_started.emit(self, reform_timer)
 
 	# Direct calls to visuals with reform_timer duration so animations match gameplay penalty window
-	if formation and formation.has_method("transition_to_formation"):
-		formation.transition_to_formation(formation_type, reform_timer)
 	if sprite_overlay and sprite_overlay.has_method("set_formation_type"):
 		sprite_overlay.set_formation_type(formation_type, true, reform_timer)
 
@@ -2146,11 +2049,7 @@ func set_facing_direction(direction: Vector3) -> void:
 	_current_heading = WorldCompassScript.angle_from_direction(dir_index)
 	_target_heading = _current_heading
 
-	# Update formation sprite facing
-	if formation and formation.has_method("set_facing_direction"):
-		formation.set_facing_direction(_facing_direction)
-
-	# Update sprite overlay
+	# Update sprite soldier facing
 	if sprite_overlay:
 		sprite_overlay.set_facing_direction(_facing_direction)
 
@@ -2182,8 +2081,6 @@ func set_initial_facing(direction: Vector3) -> void:
 	_target_heading = _current_heading
 
 	# Update all visual components
-	if formation and formation.has_method("set_facing_direction"):
-		formation.set_facing_direction(_facing_direction)
 	if sprite_overlay:
 		sprite_overlay.set_facing_direction(_facing_direction)
 	if artillery_formation:
@@ -2294,8 +2191,6 @@ func _on_stamina_exhausted():
 	# Force slow movement
 	if state == State.MARCHING and current_order == OrderType.Type.CHARGE:
 		current_order = OrderType.Type.MOVE
-		if formation:
-			formation.play_animation_all("Walk")
 	_group_speed_dirty = true  # Mark for group speed recalc
 	BattleSignals.unit_exhausted.emit(self)
 
@@ -2436,8 +2331,6 @@ func sync_all_positions(pos: Vector3) -> void:
 		leader.current_velocity = Vector3.ZERO  # Clear velocity to prevent drift
 		if leader.nav_agent:
 			leader.nav_agent.target_position = pos
-	if formation:
-		formation.global_position = pos
 	if sprite_overlay:
 		sprite_overlay.global_position = pos
 	if melee_area:

@@ -74,7 +74,6 @@ bush_count = 40
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 10, 0)
 script = ExtResource("2")
 data = ExtResource("player_sword")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerSword1"]
@@ -99,7 +98,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 10, -20)
 script = ExtResource("2")
 data = ExtResource("player_sword")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerSword2"]
@@ -124,7 +122,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 10, 20)
 script = ExtResource("2")
 data = ExtResource("player_sword")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerSword3"]
@@ -149,7 +146,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 10, -12)
 script = ExtResource("2")
 data = ExtResource("player_archer")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerArcher1"]
@@ -174,7 +170,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 10, 12)
 script = ExtResource("2")
 data = ExtResource("player_archer")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerArcher2"]
@@ -199,7 +194,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65, 10, 40)
 script = ExtResource("2")
 data = ExtResource("player_cavalry")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 
 [node name="Sprite3D" type="Sprite3D" parent="PlayerCavalry"]
@@ -226,7 +220,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 10, 0)
 script = ExtResource("2")
 data = ExtResource("enemy_sword1")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 is_player_controlled = false
 
@@ -252,7 +245,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 10, -20)
 script = ExtResource("2")
 data = ExtResource("enemy_sword2")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 is_player_controlled = false
 
@@ -278,7 +270,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 10, 20)
 script = ExtResource("2")
 data = ExtResource("enemy_sword3")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 is_player_controlled = false
 
@@ -304,7 +295,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 10, -12)
 script = ExtResource("2")
 data = ExtResource("enemy_archer1")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 is_player_controlled = false
 
@@ -330,7 +320,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 10, 12)
 script = ExtResource("2")
 data = ExtResource("enemy_archer2")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 is_player_controlled = false
 
@@ -356,7 +345,6 @@ shape = SubResource("CapsuleShape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 10, -40)
 script = ExtResource("2")
 data = ExtResource("enemy_cavalry")
-use_3d_soldiers = false
 use_sprite_soldiers = true
 is_player_controlled = false
 

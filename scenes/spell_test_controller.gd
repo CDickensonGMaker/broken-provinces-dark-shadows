@@ -229,7 +229,6 @@ func _spawn_regiment_for_caster(caster_name: String, spawn_pos: Vector3) -> Regi
 	regiment.name = "Regiment_" + caster_name
 	regiment.data = regiment_data
 	regiment.use_sprite_soldiers = true
-	regiment.use_3d_soldiers = false
 	regiment.is_player_controlled = false  # Static display, no AI
 	add_child(regiment)
 

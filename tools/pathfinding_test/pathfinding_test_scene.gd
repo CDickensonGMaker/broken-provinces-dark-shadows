@@ -350,7 +350,6 @@ func _create_test_regiment(is_player: bool) -> Regiment:
 
 	unit.data = data
 	unit.is_player_controlled = is_player
-	unit.use_3d_soldiers = false
 	unit.use_sprite_soldiers = true
 
 	return unit

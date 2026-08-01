@@ -256,7 +256,6 @@ func _spawn_regiment_from_data(data: RegimentData, is_player: bool) -> Regiment:
 
 	# Force sprite-based soldiers only (no 3D models)
 	regiment.use_sprite_soldiers = true
-	regiment.use_3d_soldiers = false
 
 	# Add to scene and groups
 	add_child(regiment)

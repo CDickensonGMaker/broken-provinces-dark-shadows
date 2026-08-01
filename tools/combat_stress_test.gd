@@ -1,14 +1,12 @@
-@tool
 class_name CombatStressTest
-extends SceneTree
+extends RefCounted
 
 ## Combat Stress Test Tool
-## Runs automated 1v1 battles between all unit types to identify balance issues.
+## Runs automated 1v1 battles between all unit types to identify balance issues
+## and writes the full round-robin matchup matrix to stress_test_results.txt.
 ##
-## Run from Godot editor:
-##   godot --headless --script res://tools/combat_stress_test.gd
-##
-## Or run directly in editor via @tool annotation.
+## Run via the shared entry point:
+##   godot --headless --script res://tools/run_stress_test.gd -- --mode=balance
 
 # =============================================================================
 # CONFIGURATION
@@ -207,7 +205,8 @@ var output_lines: Array[String] = []
 # ENTRY POINT
 # =============================================================================
 
-func _init() -> void:
+func run() -> int:
+	## Runs the full round-robin and returns a process exit code.
 	print("=".repeat(60))
 	print("COMBAT STRESS TEST - Starting...")
 	print("=".repeat(60))
@@ -217,8 +216,7 @@ func _init() -> void:
 
 	if all_units.is_empty():
 		print("ERROR: No regiment data files found!")
-		quit(1)
-		return
+		return 1
 
 	print("Loaded %d unit types" % all_units.size())
 	print("")
@@ -233,7 +231,7 @@ func _init() -> void:
 	print("Results saved to: %s" % OUTPUT_FILE)
 	print("=".repeat(60))
 
-	quit(0)
+	return 0
 
 
 # =============================================================================

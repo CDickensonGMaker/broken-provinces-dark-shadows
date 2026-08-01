@@ -4,6 +4,8 @@ extends Node
 ## Tests GeneralAI tactics, actual combat resolution, morale system, etc.
 ## Catches overflows, null refs, unbalanced stats, missing data.
 
+signal finished()
+
 const TOTAL_BATTLES: int = 100
 const UNITS_PER_SIDE: int = 40
 const BATTLE_TIMEOUT: float = 60.0  # 1 min max
@@ -86,6 +88,7 @@ func _run_battle_suite() -> void:
 			break
 
 	_finish_stress_test()
+	finished.emit()
 
 
 func _run_single_battle() -> void:

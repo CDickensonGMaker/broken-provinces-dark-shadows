@@ -136,20 +136,31 @@ func _play_ranged_attack_animation(regiment: Regiment) -> void:
 # Each entry: { attacker: Regiment, defender: Regiment, charge_applied: bool, charge_timer: float, charge_time: float }
 var active_melees: Array[Dictionary] = []
 
-# Combat timing - ADJUSTED FOR BETTER PACING
-# BUG #5 FIX: Reduced from 0.5s to 0.2s for smoother damage distribution.
-# This spreads the same total DPS across more ticks, preventing "chunky" casualties.
-const MELEE_TICK_RATE: float = 0.2  # resolve combat every 0.2 seconds for smooth damage
-const MELEE_DAMAGE_SCALE: float = 0.4  # Scale factor: 0.2/0.5 = 0.4 to maintain same DPS
+# Combat timing - TOTAL WAR STYLE PACING
+# Based on research: Total War uses ~3.8s attack intervals
+# Our tick represents the full attack cycle (wind-up + strike + recovery)
+const MELEE_TICK_RATE: float = 3.5  # Total War style: ~3.5s per attack cycle
+const MELEE_DAMAGE_SCALE: float = 7.0  # Compensate for slower ticks (3.5/0.5 = 7.0)
 const COMBAT_DAMAGE_MULTIPLIER: float = 0.50  # 50% of base damage (was 36%)
 const FRIENDLY_FIRE_CHANCE: float = 0.15  # 15% chance to hit friendly when shooting into melee
+
+# Attack Animation Phases (within each tick)
+# Wind-up: Soldiers preparing to strike (vulnerable, no damage dealt)
+# Strike: Damage is dealt
+# Recovery: Soldiers resetting stance (vulnerable, cannot attack)
+const ATTACK_WIND_UP_TIME: float = 1.2  # Time before damage resolves (wind-up animation)
+const ATTACK_RECOVERY_TIME: float = 1.5  # Time after attack before next can begin
+const ATTACK_STRIKE_WINDOW: float = 0.8  # Duration of actual damage dealing (TICK - WIND_UP - RECOVERY)
 
 # Charge impact constants
 const CHARGE_AP_RATIO: float = 0.7  # 70% of charge impact is armor-piercing
 const CHARGE_MORALE_RATIO: float = 0.5  # Morale damage from charge impact
+const CHARGE_DECAY_TIME: float = 15.0  # Total War: charge bonus decays over 15 seconds
 
-# Melee morale constants
-const MELEE_MORALE_PER_CASUALTY: float = 0.5  # Base morale damage per casualty
+# Melee morale constants - Per-tick system for dramatic combat (reduced for longer battles)
+const MELEE_MORALE_PER_CASUALTY: float = 0.5  # Morale damage per casualty (was 0.8)
+const MELEE_MORALE_PER_TICK: float = 1.0  # Base morale pressure per tick (was 1.5)
+const MELEE_MORALE_LOSING_PENALTY: float = 1.0  # Extra morale damage when losing (was 2.0)
 
 # Ranged combat constants
 const RANGED_HIGH_GROUND_BONUS: float = 1.15  # +15% damage from high ground
@@ -415,15 +426,20 @@ func _config_for_weapon_class_with_round(weapon_class: int, round_type: int) -> 
 
 func _visual_type_to_enum(visual_type: String) -> int:
 	## Maps weapon visual_type strings to Projectile.ProjectileType enum values.
+	var result: int
 	match visual_type:
-		"arrow": return 0    # ARROW
-		"bolt": return 1     # CROSSBOW
-		"magic": return 2    # MAGIC
-		"shell", "bullet": return 3  # SHELL
-		"flame": return 4    # FLAME
-		"pellet": return 5   # PELLET (grapeshot)
-		"chain": return 6    # CHAIN (chain shot)
-		_: return 0
+		"arrow": result = 0         # ARROW
+		"bolt": result = 1          # CROSSBOW
+		"magic": result = 2         # MAGIC
+		"shell", "bullet": result = 3  # SHELL (legacy procedural)
+		"flame": result = 4         # FLAME
+		"pellet": result = 5        # PELLET (grapeshot)
+		"chain": result = 6         # CHAIN (chain shot)
+		"cannonball": result = 7    # CANNONBALL (3D model)
+		"catapult_stone": result = 8  # CATAPULT_STONE (3D model)
+		_: result = 0
+	print("[COMBAT] visual_type '%s' -> ProjectileType %d" % [visual_type, result])  # DEBUG
+	return result
 
 ## Start a melee combat between two regiments
 func begin_melee(attacker: Regiment, defender: Regiment) -> void:
@@ -502,6 +518,10 @@ func begin_melee(attacker: Regiment, defender: Regiment) -> void:
 		"attacker_damage_acc": 0.0,
 		"defender_damage_acc": 0.0
 	})
+
+	# Apply Fear/Terror psychology effects on engagement (Warhammer-style)
+	_apply_psychology_on_engagement(attacker, defender)
+	_apply_psychology_on_engagement(defender, attacker)
 
 	# DEBUG: Confirm melee added
 	print("[MELEE BEGIN] %s vs %s added to active_melees (total: %d)" % [
@@ -693,6 +713,7 @@ func _resolve_all_melees() -> void:
 				regiment.reset_charge_state()
 
 ## Resolve one melee tick - delegates math to MeleeResolver, side effects to CasualtyProcessor.
+## Now includes attack phases: wind-up -> strike -> recovery for Total War-style pacing.
 func _resolve_melee_tick(melee: Dictionary) -> void:
 	var att: Regiment = melee["attacker"]
 	var def: Regiment = melee["defender"]
@@ -704,7 +725,28 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 		melee["charge_applied"] = true    # Mark that charge was used
 		return
 
-	# Update charge time for decay calculation
+	# === ATTACK PHASE TRACKING ===
+	# Initialize phase timers if not present
+	if not melee.has("att_phase_timer"):
+		melee["att_phase_timer"] = 0.0  # Attacker's attack phase progress
+		melee["def_phase_timer"] = 0.0  # Defender's attack phase progress
+		melee["att_in_recovery"] = false
+		melee["def_in_recovery"] = false
+
+	# Update phase timers
+	melee["att_phase_timer"] += MELEE_TICK_RATE
+	melee["def_phase_timer"] += MELEE_TICK_RATE
+
+	# Check wind-up phase - damage only resolves after wind-up completes
+	var att_can_strike: bool = melee["att_phase_timer"] >= ATTACK_WIND_UP_TIME and not melee["att_in_recovery"]
+	var def_can_strike: bool = melee["def_phase_timer"] >= ATTACK_WIND_UP_TIME and not melee["def_in_recovery"]
+
+	# === PER-TICK MORALE PRESSURE ===
+	# Being in prolonged melee combat is psychologically draining
+	MoraleSystem.apply_morale_damage(att, MELEE_MORALE_PER_TICK, "melee_pressure")
+	MoraleSystem.apply_morale_damage(def, MELEE_MORALE_PER_TICK, "melee_pressure")
+
+	# Update charge time for decay calculation (Total War: 15 second decay)
 	melee["charge_time"] += MELEE_TICK_RATE
 
 	# Determine charge modifiers
@@ -716,7 +758,9 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 
 	if att.data.charge_bonus > 0 and not charge_negated:
 		if (att.current_order == OrderType.Type.CHARGE or melee.get("charge_applied", false)) and had_valid_charge:
-			weather_charge_mod = WeatherSystem.get_charge_bonus_modifier()
+			# Apply charge decay over CHARGE_DECAY_TIME (15 seconds Total War style)
+			var charge_decay: float = clampf(1.0 - (melee["charge_time"] / CHARGE_DECAY_TIME), 0.0, 1.0)
+			weather_charge_mod = WeatherSystem.get_charge_bonus_modifier() * charge_decay
 			formation_charge_mod = att.get_charge_modifier()
 			# Apply battle tide modifier to charge
 			if BattleTide:
@@ -738,18 +782,24 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 	)
 
 	# DEBUG: Trace melee tick results
-	print("[MELEE TICK] %s vs %s: att_hit=%s att_cas=%d def_hit=%s def_cas=%d" % [
+	print("[MELEE TICK] %s vs %s: att_hit=%s att_cas=%d def_hit=%s def_cas=%d (att_strike=%s def_strike=%s)" % [
 		att.data.regiment_name if att.data else att.name,
 		def.data.regiment_name if def.data else def.name,
 		result.attacker.hit, result.attacker.casualties,
-		result.defender_counter.hit, result.defender_counter.casualties
+		result.defender_counter.hit, result.defender_counter.casualties,
+		att_can_strike, def_can_strike
 	])
 
 	# Apply high ground morale modifier
 	casualty_processor.apply_height_morale_modifier(att, def, melee_resolver.HEIGHT_ADVANTAGE_THRESHOLD)
 
+	# Track casualties this tick for "losing" morale penalty
+	var att_casualties_dealt: int = 0
+	var def_casualties_dealt: int = 0
+
 	# === ATTACKER'S ATTACK ===
-	if result.attacker.hit:
+	# Only deal damage if past wind-up phase and not in recovery
+	if result.attacker.hit and att_can_strike:
 		# BUG #5 FIX: Use damage accumulator to handle fractional damage properly.
 		# Scaled damage is accumulated, and only the integer part is applied as casualties.
 		var raw_casualties: float = float(result.attacker.casualties) * MELEE_DAMAGE_SCALE
@@ -822,14 +872,28 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 		if att.veterancy and final_casualties > 0:
 			for i in final_casualties:
 				att.veterancy.add_kill()
+
+		# Track casualties and enter recovery phase
+		att_casualties_dealt = final_casualties
+		melee["att_in_recovery"] = true
+		melee["att_phase_timer"] = 0.0  # Reset for recovery countdown
+	elif not att_can_strike:
+		# Still in wind-up or recovery - check if recovery is complete
+		if melee["att_in_recovery"] and melee["att_phase_timer"] >= ATTACK_RECOVERY_TIME:
+			melee["att_in_recovery"] = false
+			melee["att_phase_timer"] = 0.0  # Reset for next wind-up
 	else:
 		if debug_combat:
 			print("[COMBAT] %s MISSED %s (%.0f%% hit chance)" % [
 				att.name, def.name, result.debug_info.attacker.hit_chance * 100.0
 			])
+		# Missed attack still triggers recovery
+		melee["att_in_recovery"] = true
+		melee["att_phase_timer"] = 0.0
 
 	# === DEFENDER'S COUNTER-ATTACK ===
-	if result.defender_counter.hit and def.state != Regiment.State.ROUTING and def.current_soldiers > 0:
+	# Only deal damage if past wind-up phase and not in recovery
+	if result.defender_counter.hit and def_can_strike and def.state != Regiment.State.ROUTING and def.current_soldiers > 0:
 		# BUG #5 FIX: Use damage accumulator for defender's counter-attack
 		var raw_counter: float = float(result.defender_counter.casualties) * MELEE_DAMAGE_SCALE
 		melee["defender_damage_acc"] = melee.get("defender_damage_acc", 0.0) + raw_counter
@@ -891,6 +955,29 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 		if def.veterancy and counter_casualties > 0:
 			for i in counter_casualties:
 				def.veterancy.add_kill()
+
+		# Track casualties and enter recovery phase
+		def_casualties_dealt = counter_casualties
+		melee["def_in_recovery"] = true
+		melee["def_phase_timer"] = 0.0  # Reset for recovery countdown
+	elif not def_can_strike:
+		# Still in wind-up or recovery - check if recovery is complete
+		if melee["def_in_recovery"] and melee["def_phase_timer"] >= ATTACK_RECOVERY_TIME:
+			melee["def_in_recovery"] = false
+			melee["def_phase_timer"] = 0.0  # Reset for next wind-up
+
+	# === "LOSING" MORALE PENALTY ===
+	# Units taking more casualties than they're dealing suffer extra morale pressure
+	# This creates momentum swings and makes tactical advantages matter more
+	if att_casualties_dealt > 0 or def_casualties_dealt > 0:
+		if def_casualties_dealt > att_casualties_dealt:
+			# Attacker is winning - defender takes extra morale damage
+			var losing_penalty: float = MELEE_MORALE_LOSING_PENALTY * float(def_casualties_dealt - att_casualties_dealt)
+			MoraleSystem.apply_morale_damage(def, losing_penalty, "losing_melee")
+		elif att_casualties_dealt > def_casualties_dealt:
+			# Defender is winning - attacker takes extra morale damage
+			var losing_penalty: float = MELEE_MORALE_LOSING_PENALTY * float(att_casualties_dealt - def_casualties_dealt)
+			MoraleSystem.apply_morale_damage(att, losing_penalty, "losing_melee")
 
 	melee["charge_applied"] = true
 
@@ -1109,6 +1196,70 @@ func fire_ranged_multi(attacker: Regiment, target: Regiment, shot_count: int) ->
 			attacker.global_position
 		)
 		actual_target.unit_morale.apply_event_to_all(ff_event)
+
+
+## Fire artillery projectile at AI-calculated position (not homing to regiment).
+## Used by ArtilleryTargeting system for realistic scatter and lead prediction.
+## Unlike fire_ranged which targets regiment center, this fires at a POSITION.
+func fire_artillery_at_position(
+	attacker: Regiment,
+	aim_point: Vector3,
+	config: Dictionary
+) -> void:
+	if not _projectile_pool:
+		push_error("CombatManager: ProjectilePool not initialized")
+		return
+
+	if not is_instance_valid(attacker):
+		return
+
+	if attacker.current_ammo <= 0:
+		return
+
+	# Consume ammo
+	attacker.current_ammo -= 1
+
+	# Spawn position (above weapon, slightly forward based on facing)
+	var facing: Vector3 = attacker.get_facing_direction() if attacker.has_method("get_facing_direction") else Vector3.FORWARD
+	var spawn_pos: Vector3 = attacker.global_position + Vector3(0, 2.5, 0) + facing * 1.5
+
+	# Get projectile from pool
+	var projectile = _projectile_pool.get_projectile()
+	if not projectile:
+		push_warning("CombatManager: Projectile pool exhausted")
+		return
+
+	# Configure projectile
+	projectile.origin = attacker
+	projectile.projectile_type = config.get("projectile_type", 7)  # Default CANNONBALL
+	projectile.speed = config.get("speed", 50.0)
+	projectile.arc_height = config.get("arc_height", 10.0)
+	projectile.aoe_radius = config.get("aoe_radius", 4.0)
+
+	# Key difference: target is a POSITION, not homing to regiment
+	projectile.target = null  # No homing
+	projectile._start_position = spawn_pos
+	projectile._target_position = aim_point
+	projectile._total_distance = spawn_pos.distance_to(aim_point)
+	projectile.direction = (aim_point - spawn_pos).normalized()
+
+	projectile.global_position = spawn_pos
+	projectile.activate()
+
+	# Play weapon-appropriate ranged fire audio
+	_play_ranged_fire_audio(attacker)
+
+	# Play shooting animation
+	_play_ranged_attack_animation(attacker)
+
+	# Emit signal (target is null since we're firing at a position)
+	BattleSignals.projectile_fired.emit(attacker, null)
+
+	if debug_combat:
+		print("[CombatManager] fire_artillery_at_position: %s -> (%.1f, %.1f, %.1f)" % [
+			attacker.data.regiment_name if attacker.data else "?",
+			aim_point.x, aim_point.y, aim_point.z
+		])
 
 
 ## Spawn projectile with position offset (for multi-shot volleys).
@@ -1978,6 +2129,36 @@ func _apply_flank_morale_events(flanked: Regiment, flanker: Regiment, is_rear: b
 
 	# Emit signal for UI/debug
 	BattleSignals.unit_flanked.emit(flanked, flanker, is_rear)
+
+
+## Apply Fear/Terror psychology effects when units engage (Warhammer-style)
+func _apply_psychology_on_engagement(source: Regiment, target: Regiment) -> void:
+	if not is_instance_valid(source) or not is_instance_valid(target):
+		return
+	if not source.data or not target.data:
+		return
+	if not target.unit_morale:
+		return
+
+	# Check if target is immune to psychology (Undead, Daemons, Frenzied units)
+	if target.data.immune_to_psychology or target.data.is_frenzied:
+		return
+
+	# Terror overrides Fear (apply the stronger effect)
+	if source.data.causes_terror:
+		var terror_event: MoraleEvent = MoraleEvent.terror(source.global_position)
+		target.unit_morale.apply_event_to_all(terror_event)
+		if DebugFlags and DebugFlags.morale:
+			print("[PSYCHOLOGY] %s causes TERROR to %s (-%.1f morale)" % [
+				source.data.regiment_name, target.data.regiment_name, MoraleConstants.EVENT_TERROR
+			])
+	elif source.data.causes_fear:
+		var fear_event: MoraleEvent = MoraleEvent.fear(source.global_position)
+		target.unit_morale.apply_event_to_all(fear_event)
+		if DebugFlags and DebugFlags.morale:
+			print("[PSYCHOLOGY] %s causes FEAR to %s (-%.1f morale)" % [
+				source.data.regiment_name, target.data.regiment_name, MoraleConstants.EVENT_FEAR
+			])
 
 
 ## Get cover damage reduction for a defender position.

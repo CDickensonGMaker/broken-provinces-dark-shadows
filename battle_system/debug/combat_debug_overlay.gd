@@ -434,10 +434,20 @@ func _draw_soldier_count(regiment: Regiment, screen_pos: Vector2) -> void:
 func _draw_facing_arrow(regiment: Regiment, screen_pos: Vector2) -> void:
 	## Draw an arrow showing the regiment's facing direction.
 	## FLANKING FIX: Arrow flashes red when unit is being flanked.
+	## Uses camera projection for correct screen-space direction.
 	var facing_3d: Vector3 = regiment.get_facing_direction()
 
-	# Convert 3D facing to 2D direction (ignore Y, invert Z for screen coordinates)
-	var facing_2d: Vector2 = Vector2(facing_3d.x, -facing_3d.z).normalized()
+	# Project facing direction to screen space using camera
+	# This naturally handles all camera angles and rotations
+	var facing_2d: Vector2
+	if camera and is_instance_valid(camera):
+		var unit_pos: Vector3 = regiment.global_position
+		var facing_point: Vector3 = unit_pos + facing_3d * 10.0  # Point 10 units ahead
+		var screen_facing: Vector2 = camera.unproject_position(facing_point)
+		facing_2d = (screen_facing - screen_pos).normalized()
+	else:
+		# Fallback: simple conversion (assumes top-down view)
+		facing_2d = Vector2(facing_3d.x, -facing_3d.z).normalized()
 
 	# Arrow start point (slightly below the unit position)
 	var arrow_start: Vector2 = screen_pos + Vector2(0, 5)

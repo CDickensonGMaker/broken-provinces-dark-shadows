@@ -122,11 +122,18 @@ func _tick_volley(delta: float) -> int:
 	## All soldiers fire together when shared timer reaches reload_time.
 	var reload_time: float = _get_reload_time()
 
+	# Note: _shooting_timer is decremented in update_ui_timers() called from Regiment._process()
+	# Don't decrement here to avoid double-decrement
+
 	_shared_timer += delta
 	if _shared_timer >= reload_time:
 		_shared_timer = 0.0
 		# Fire one shot per living soldier
 		var shots: int = _get_soldier_count()
+
+		# Start shooting phase
+		_shooting_timer = SHOOTING_DURATION
+		_has_fired_first_shot = true
 
 		# For breath weapons, start cooldown after firing
 		if weapon_def.has_cooldown:
@@ -143,14 +150,27 @@ func _tick_stagger(delta: float) -> int:
 	## Each soldier fires independently when their personal timer expires.
 	## Returns number of shots ready this frame.
 	var shots: int = 0
-	var soldier_count: int = mini(_soldier_timers.size(), _get_soldier_count())
 	var reload_time: float = _get_reload_time()
+
+	# Lazy init: ensure soldier timers exist
+	if _soldier_timers.is_empty() and _get_soldier_count() > 0:
+		_initialize_timers()
+
+	var soldier_count: int = mini(_soldier_timers.size(), _get_soldier_count())
+
+	# Note: _shooting_timer is decremented in update_ui_timers() called from Regiment._process()
+	# Don't decrement here to avoid double-decrement
 
 	for i in soldier_count:
 		_soldier_timers[i] += delta
 		if _soldier_timers[i] >= reload_time:
 			_soldier_timers[i] = 0.0
 			shots += 1
+
+	# If any shots fired, we're in shooting phase
+	if shots > 0:
+		_shooting_timer = SHOOTING_DURATION
+		_has_fired_first_shot = true
 
 	_shots_fired_this_cycle = shots
 	return shots
@@ -164,9 +184,16 @@ func _tick_single(delta: float) -> int:
 
 	var reload_time: float = _get_reload_time()
 
+	# Note: _shooting_timer is decremented in update_ui_timers() called from Regiment._process()
+	# Don't decrement here to avoid double-decrement
+
 	_shared_timer += delta
 	if _shared_timer >= reload_time:
 		_shared_timer = 0.0
+
+		# Start shooting phase
+		_shooting_timer = SHOOTING_DURATION
+		_has_fired_first_shot = true
 
 		# For breath weapons, start cooldown after firing
 		if weapon_def.has_cooldown:
@@ -192,6 +219,8 @@ func reset() -> void:
 	_shared_timer = 0.0
 	_breath_on_cooldown = false
 	_breath_cooldown_timer = 0.0
+	_shooting_timer = 0.0
+	_has_fired_first_shot = false
 	_initialize_timers()
 
 
@@ -248,47 +277,82 @@ func get_fire_pattern_name() -> String:
 	return "UNKNOWN"
 
 
-## Firing state for artillery units (AIMING when ready to fire, RELOADING after shot)
-enum FiringState { IDLE, AIMING, RELOADING }
+## Firing state for all ranged units
+## AIMING = raising weapon, acquiring target (2 seconds before fire)
+## SHOOTING = actively firing (2 seconds during volley)
+## RELOADING = reloading weapon after firing
+enum FiringState { IDLE, AIMING, SHOOTING, RELOADING }
+
+const AIMING_DURATION: float = 2.0   # Seconds of aiming before fire
+const SHOOTING_DURATION: float = 2.0  # Seconds of active shooting
 
 var _has_fired_first_shot: bool = false
+var _shooting_timer: float = 0.0  # Tracks time in SHOOTING state
 
 func get_firing_state() -> FiringState:
-	## Returns current firing state for artillery display.
-	## AIMING = ready to fire, waiting for target or final aim
-	## RELOADING = weapon discharged, loading next round
+	## Returns current firing state for all ranged units.
+	## SHOOTING = actively firing volley (2 seconds after shot)
+	## AIMING = raising weapon, acquiring target (2 seconds before fire)
+	## RELOADING = reloading weapon after firing
 	if not weapon_def:
-		return FiringState.IDLE
-
-	# Only applies to SINGLE pattern (artillery)
-	if weapon_def.fire_pattern != WeaponClassDataScript.FirePattern.SINGLE:
+		# Debug: Log missing weapon_def
+		if regiment and regiment.data and Engine.get_process_frames() % 120 == 0:
+			print("[FIRING STATE] %s: weapon_def is NULL, weapon_class=%d" % [
+				regiment.data.regiment_name if regiment.data else "?",
+				weapon_class
+			])
 		return FiringState.IDLE
 
 	var reload_time: float = _get_reload_time()
-	var progress: float = _shared_timer / reload_time if reload_time > 0 else 0.0
+	if reload_time <= 0:
+		return FiringState.IDLE
 
+	# If currently shooting, that takes priority
+	if _shooting_timer > 0:
+		return FiringState.SHOOTING
+
+	# Calculate time remaining until next shot
+	var time_remaining: float = 0.0
+
+	match weapon_def.fire_pattern:
+		WeaponClassDataScript.FirePattern.VOLLEY, WeaponClassDataScript.FirePattern.SINGLE:
+			time_remaining = reload_time - _shared_timer
+		WeaponClassDataScript.FirePattern.STAGGER:
+			# For stagger, use average time remaining
+			# Re-init timers if empty but soldiers exist (lazy init)
+			if _soldier_timers.is_empty() and _get_soldier_count() > 0:
+				_initialize_timers()
+			if not _soldier_timers.is_empty():
+				var total: float = 0.0
+				for t in _soldier_timers:
+					total += (reload_time - t)
+				time_remaining = total / _soldier_timers.size()
+			else:
+				return FiringState.IDLE
+
+	# State logic:
+	# - If within AIMING_DURATION of firing -> AIMING
+	# - Otherwise -> RELOADING (or AIMING if hasn't fired yet)
 	var result: FiringState
-	# Before first shot: timer is at 80%+ so we're AIMING
-	# After firing: timer resets to 0 and counts up = RELOADING until ~80%
-	if progress >= 0.8:
+	if time_remaining <= AIMING_DURATION:
 		result = FiringState.AIMING
 	else:
-		# After first shot, we're reloading
+		# After first shot, we're reloading; before first shot, we're aiming
 		if _has_fired_first_shot:
 			result = FiringState.RELOADING
 		else:
-			# Still pre-battle loading
 			result = FiringState.AIMING
 
-	# DEBUG: Log state for artillery debugging
+	# Debug: Log state for ranged units (every 2 seconds)
 	if regiment and regiment.data and Engine.get_process_frames() % 120 == 0:
-		print("[FIRING STATE] %s: state=%s, progress=%.2f, fired_first=%s, timer=%.2f/%.2f" % [
-			regiment.data.regiment_name if regiment.data else "?",
-			["IDLE", "AIMING", "RELOADING"][result],
-			progress,
+		var state_names = ["IDLE", "AIMING", "SHOOTING", "RELOADING"]
+		print("[FIRING STATE] %s: state=%s, time_remain=%.1f, shooting_timer=%.1f, fired=%s, pattern=%d" % [
+			regiment.data.regiment_name,
+			state_names[result],
+			time_remaining,
+			_shooting_timer,
 			str(_has_fired_first_shot),
-			_shared_timer,
-			reload_time
+			weapon_def.fire_pattern
 		])
 
 	return result
@@ -299,6 +363,8 @@ func get_firing_state_name() -> String:
 	match get_firing_state():
 		FiringState.AIMING:
 			return "AIMING"
+		FiringState.SHOOTING:
+			return "SHOOTING"
 		FiringState.RELOADING:
 			return "RELOADING"
 		_:
@@ -308,3 +374,12 @@ func get_firing_state_name() -> String:
 func mark_shot_fired() -> void:
 	## Called when a shot is actually fired - tracks that we've fired at least once.
 	_has_fired_first_shot = true
+
+
+func update_ui_timers(delta: float) -> void:
+	## Update timers for UI display purposes (called from Regiment._process).
+	## This ensures the shooting state decays even when not actively firing.
+	if _shooting_timer > 0:
+		_shooting_timer -= delta
+		if _shooting_timer < 0:
+			_shooting_timer = 0.0

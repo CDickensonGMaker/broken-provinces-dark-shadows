@@ -5,8 +5,11 @@ extends BTNode
 ## Uses RegimentFiring component for per-soldier firing (24 archers = 24 arrows).
 ## Each soldier reloads independently (STAGGER) or together (VOLLEY) based on weapon.
 ## Includes kiting behavior - retreats when enemies approach.
+## Artillery uses ArtilleryTargeting for AI-calculated aim points with scatter/lead.
 
 const WeaponClassDataScript = preload("res://battle_system/data/weapon_class_data.gd")
+const ArtilleryTargetingScript = preload("res://battle_system/systems/artillery_targeting.gd")
+const AmmoSelectorScript = preload("res://battle_system/ai/commander/ammo_selector.gd")
 
 var commander: CommanderAI
 
@@ -218,18 +221,80 @@ func _get_legacy_reload_time(regiment: Node) -> float:
 
 func _fire_volley(target: Node, shot_count: int) -> void:
 	## Fire projectiles at the target.
-	## Uses fire_ranged_multi for per-soldier firing.
+	## Artillery uses AI-calculated aim points with scatter/lead.
+	## Other ranged units use fire_ranged_multi for per-soldier firing.
 	if not is_instance_valid(target) or not is_instance_valid(commander.regiment):
 		return
 
 	var regiment = commander.regiment
 
-	# Use multi-shot function for per-soldier firing
-	CombatManager.fire_ranged_multi(regiment, target, shot_count)
+	# Check if this is artillery - uses AI targeting system
+	var is_artillery: bool = regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY
+	if is_artillery:
+		_execute_artillery_fire(regiment, target, shot_count)
+	else:
+		# Standard ranged units - use multi-shot function for per-soldier firing
+		CombatManager.fire_ranged_multi(regiment, target, shot_count)
 
 	# Mark that we've fired (for AIMING/RELOADING state tracking)
 	if regiment.firing and regiment.firing.has_method("mark_shot_fired"):
 		regiment.firing.mark_shot_fired()
+
+
+func _execute_artillery_fire(regiment: Regiment, target: Regiment, shot_count: int) -> void:
+	## Artillery uses AI-calculated aim point instead of exact target position.
+	## Includes lead prediction, scatter based on accuracy, and smart ammo selection.
+	var weapon_config: Dictionary = _get_weapon_config(regiment)
+
+	# Smart ammo selection - AI picks optimal round type
+	var optimal_round: int = AmmoSelectorScript.select_round_type(regiment, target)
+	if optimal_round != regiment.current_round_type:
+		regiment.current_round_type = optimal_round
+		print("[ARTILLERY AI] %s: Switching to %s for target %s" % [
+			regiment.data.regiment_name if regiment.data else "?",
+			WeaponClassDataScript.RoundType.keys()[optimal_round] if optimal_round < WeaponClassDataScript.RoundType.size() else "?",
+			target.data.regiment_name if target.data else "?"
+		])
+
+	# Update weapon config with current round type
+	weapon_config["round_type"] = regiment.current_round_type
+
+	# Fire each shot with individual AI-calculated aim points
+	for i in shot_count:
+		# Calculate realistic aim point with lead, scatter, accuracy
+		var aim_point: Vector3 = ArtilleryTargetingScript.calculate_aim_point(
+			regiment, target, weapon_config
+		)
+
+		# Fire at calculated point (not target center)
+		CombatManager.fire_artillery_at_position(regiment, aim_point, weapon_config)
+
+		print("[ARTILLERY AI] %s: Shot %d/%d aimed at (%.1f, %.1f, %.1f)" % [
+			regiment.data.regiment_name if regiment.data else "?",
+			i + 1, shot_count,
+			aim_point.x, aim_point.y, aim_point.z
+		])
+
+
+func _get_weapon_config(regiment: Regiment) -> Dictionary:
+	## Get projectile configuration for this artillery regiment.
+	if not regiment.data:
+		return {"speed": 50.0, "arc_height": 10.0, "aoe_radius": 4.0}
+
+	var weapon_class: int = regiment.data.weapon_class
+
+	# Get base config from WeaponClassData
+	var config: Dictionary = WeaponClassDataScript.get_projectile_config(weapon_class)
+	if config.is_empty():
+		# Fallback defaults for artillery
+		config = {
+			"speed": 50.0,
+			"arc_height": 10.0,
+			"aoe_radius": 4.0,
+			"projectile_type": 7,  # CANNONBALL
+		}
+
+	return config
 
 
 func reset() -> void:

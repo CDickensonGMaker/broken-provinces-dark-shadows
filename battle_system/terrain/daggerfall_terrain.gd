@@ -133,6 +133,7 @@ func _setup_collision(mesh: ArrayMesh):
 	static_body = StaticBody3D.new()
 	static_body.collision_layer = 1
 	static_body.collision_mask = 0
+	static_body.add_to_group("navigation_geometry")  # Include terrain in nav mesh baking
 	add_child(static_body)
 
 	collision_shape = CollisionShape3D.new()
@@ -146,17 +147,22 @@ func _setup_navigation():
 	add_child(nav_region)
 
 	var nav_mesh = NavigationMesh.new()
+	# Parse all static colliders on terrain layer for nav mesh generation
 	nav_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
-	# Cell size affects bake precision and performance - 1.0 is good for large maps
-	nav_mesh.cell_size = 1.0
-	nav_mesh.cell_height = 0.5
-	# Agent parameters for regiment-sized units
+	nav_mesh.geometry_collision_mask = 1  # Only parse terrain layer colliders
+	# Cell size affects bake precision - smaller = more accurate but slower
+	nav_mesh.cell_size = 0.5  # Reduced for better building avoidance
+	nav_mesh.cell_height = 0.25
+	# Agent parameters - MUST MATCH NavigationAgent3D settings in regiment_leader.gd
 	nav_mesh.agent_height = 3.0
-	nav_mesh.agent_radius = 5.0  # Match regiment avoidance radius + margin
-	nav_mesh.agent_max_climb = 2.0
-	nav_mesh.agent_max_slope = 45.0
+	nav_mesh.agent_radius = 3.0  # Match NavigationAgent3D.radius exactly
+	nav_mesh.agent_max_climb = 1.5
+	nav_mesh.agent_max_slope = 40.0
 	# Set filter bounds for 1200x1200 map (larger than default)
 	nav_mesh.filter_baking_aabb = AABB(Vector3(-650, -50, -650), Vector3(1300, 100, 1300))
+	# Source geometry mode - parse from groups for building obstacles
+	nav_mesh.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN
+	nav_mesh.geometry_source_group_name = "navigation_geometry"
 
 	nav_region.navigation_mesh = nav_mesh
 	# Bake after a frame to ensure collision is ready

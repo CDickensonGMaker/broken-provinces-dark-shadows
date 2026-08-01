@@ -40,12 +40,17 @@ func _on_draw():
 	if not SelectionManager.is_dragging:
 		return
 
-	var start = SelectionManager.drag_start
-	# Use viewport mouse position for screen-space drawing
-	var end = get_viewport().get_mouse_position()
+	# SelectionManager stores drag points in main-window coordinates.
+	# Convert to battle viewport coordinates (SubViewport in Unit Zoo) before drawing.
+	var start: Vector2 = SelectionManager.drag_start
+	var end_main: Vector2 = get_tree().root.get_mouse_position()
+	var end: Vector2 = end_main
+	if SelectionManager.has_method("_convert_to_battle_viewport_pos"):
+		start = SelectionManager._convert_to_battle_viewport_pos(start)
+		end = SelectionManager._convert_to_battle_viewport_pos(end_main)
 
 	# Calculate rectangle
-	var rect = Rect2(start, end - start).abs()
+	var rect: Rect2 = Rect2(start, end - start).abs()
 
 	# Draw filled rectangle
 	draw_control.draw_rect(rect, box_color, true)

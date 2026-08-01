@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dkm3q80oo1234"]
+
+[ext_resource type="PackedScene" uid="uid://652wlya7c2go" path="res://assets/models/3d units/catapult.glb" id="1_catapult"]
+[ext_resource type="Script" uid="uid://pbctc1jvspd1" path="res://scenes/artillery_test_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" uid="uid://mx58ns8l3o4p" path="res://assets/models/3d units/medieval_mortar.glb" id="3_mortar"]
+[ext_resource type="PackedScene" uid="uid://ckuqjiwfpane5" path="res://assets/models/3d units/great_cannon.glb" id="4_cannon"]
+[ext_resource type="PackedScene" uid="uid://dioumrkmnpbnl" path="res://assets/models/3d units/volley_gun_wagon.glb" id="5_volley"]
+[ext_resource type="PackedScene" uid="uid://b7xdc5ya3bvnf" path="res://assets/models/3d units/great_cannon_war_wagon.glb" id="6_wagon"]
+[ext_resource type="Script" uid="uid://bvpv65alxk3gy" path="res://camera/battle_camera.gd" id="7_battlecam"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.4, 0.5, 0.7, 1)
+sky_horizon_color = Color(0.6, 0.65, 0.7, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.2, 1)
+ground_horizon_color = Color(0.4, 0.4, 0.4, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.8, 0.85, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="ground_mat"]
+albedo_color = Color(0.25, 0.35, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="firing_line_mat"]
+albedo_color = Color(0.9, 0.1, 0.1, 1)
+
+[node name="3DModelZoo" type="Node3D" unique_id=1602982544]
+script = ExtResource("1_controller")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1111327654]
+environment = SubResource("env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=259847665]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 10, 20, 10)
+shadow_enabled = true
+
+[node name="BattleCamera" type="Camera3D" parent="." unique_id=1437297119]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 40, 55)
+script = ExtResource("7_battlecam")
+max_zoom = 120.0
+map_bounds_min = Vector3(-50, 0, -180)
+map_bounds_max = Vector3(50, 100, 40)
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=628547870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -75)
+size = Vector3(100, 1, 200)
+material = SubResource("ground_mat")
+
+[node name="FiringLine" type="CSGBox3D" parent="." unique_id=1819041065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 5)
+size = Vector3(60, 0.1, 0.5)
+material = SubResource("firing_line_mat")
+
+[node name="FiringLineLabel" type="Label3D" parent="." unique_id=1123127578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8)
+modulate = Color(1, 0.2, 0.2, 1)
+text = "FIRING LINE"
+font_size = 48
+
+[node name="Catapult" parent="." unique_id=1108962758 instance=ExtResource("1_catapult")]
+transform = Transform3D(-0.7, 0, 0, 0, 0.7, 0, 0, 0, -0.7, -20, 0, 0)
+
+[node name="Label_Catapult" type="Label3D" parent="." unique_id=1839000539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 5, 0)
+text = "1: Catapult
+Range: 80"
+font_size = 40
+outline_size = 4
+
+[node name="MedievalMortar" parent="." unique_id=1933679376 instance=ExtResource("3_mortar")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -10, 0, 0)
+
+[node name="Label_Mortar" type="Label3D" parent="." unique_id=734944639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5, 0)
+text = "2: Mortar
+Range: 100"
+font_size = 40
+outline_size = 4
+
+[node name="GreatCannon" parent="." unique_id=1652934120 instance=ExtResource("4_cannon")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Label_Cannon" type="Label3D" parent="." unique_id=1835004598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+text = "3: Great Cannon
+Range: 150"
+font_size = 40
+outline_size = 4
+
+[node name="VolleyGunWagon" parent="." unique_id=366139129 instance=ExtResource("5_volley")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10, 0, 0)
+
+[node name="Label_Volley" type="Label3D" parent="." unique_id=287869028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+text = "4: Volley Gun
+Range: 80"
+font_size = 40
+outline_size = 4
+
+[node name="WarWagon" parent="." unique_id=1707880518 instance=ExtResource("6_wagon")]
+transform = Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 20, 0, 0)
+
+[node name="Label_WarWagon" type="Label3D" parent="." unique_id=2019071939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, 0)
+text = "5: War Wagon
+Range: 120"
+font_size = 40
+outline_size = 4
+
+[node name="RangeTargets" type="Node3D" parent="." unique_id=1932974274]
+
+[node name="HitStats" type="Label3D" parent="." unique_id=84415055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 10, 0)
+text = "Target: 25 units
+Hits: 0 | Shots: 0
+Accuracy: 0.0%"
+font_size = 48
+outline_size = 6
+horizontal_alignment = 0

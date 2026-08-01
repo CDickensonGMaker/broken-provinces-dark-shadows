@@ -298,3 +298,27 @@ func get_debug_info() -> Dictionary:
 		"cell_count": _cells.size(),
 		"cell_size": cell_size,
 	}
+
+
+func get_cell_data() -> Array[Dictionary]:
+	## Returns cell data for debug visualization.
+	## Each entry: { min: Vector3, max: Vector3, count: int }
+	var result: Array[Dictionary] = []
+
+	for cell_key: Vector2i in _cells.keys():
+		var cell: Array = _cells[cell_key]
+		var count: int = 0
+		for data: EntityData in cell:
+			if is_instance_valid(data.entity):
+				count += 1
+
+		if count > 0:
+			var min_pos := Vector3(cell_key.x * cell_size, 0, cell_key.y * cell_size)
+			var max_pos := Vector3((cell_key.x + 1) * cell_size, 0, (cell_key.y + 1) * cell_size)
+			result.append({
+				"min": min_pos,
+				"max": max_pos,
+				"count": count
+			})
+
+	return result

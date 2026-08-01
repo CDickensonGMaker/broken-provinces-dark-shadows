@@ -1,0 +1,16 @@
+{
+	"scales": {
+		"Catapult": 2.0,
+		"GreatCannon": 0.95,
+		"MedievalMortar": 1.05,
+		"VolleyGunWagon": 0.6,
+		"WarWagon": 0.7
+	},
+	"y_offsets": {
+		"Catapult": -0.05,
+		"GreatCannon": 0.0,
+		"MedievalMortar": 0.1,
+		"VolleyGunWagon": 0.0,
+		"WarWagon": 0.0
+	}
+}

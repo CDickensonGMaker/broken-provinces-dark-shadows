@@ -58,6 +58,13 @@ var _soldier_time_offsets: PackedFloat32Array  # Animation stagger
 var _terrain_update_timer: float = 0.0
 const TERRAIN_UPDATE_INTERVAL: float = 0.1  # Update terrain positions 10x/sec
 
+# Smooth terrain height interpolation (prevents jittering)
+var _soldier_target_heights: PackedFloat32Array  # Target Y positions from terrain
+var _soldier_current_heights: PackedFloat32Array  # Current interpolated Y positions
+var _heights_initialized: bool = false
+const SOLDIER_HEIGHT_LERP_SPEED: float = 15.0  # Higher = snappier, lower = smoother
+const SOLDIER_HEIGHT_SNAP_THRESHOLD: float = 2.0  # Instant snap if difference > this
+
 # Phase 11: LOD optimization - reduce update frequency for distant formations
 var _lod_level: int = 0  # 0 = full quality, 1 = medium, 2 = low
 const LOD_DISTANCE_MEDIUM: float = 80.0  # Beyond this, use medium LOD
@@ -379,6 +386,11 @@ func spawn_formation(count: int):
 	_corpse_world_positions.resize(max_soldiers)
 	_is_corpse.resize(max_soldiers)
 	_soldier_slot_deviation.resize(max_soldiers)  # Cohesion tracking
+	_soldier_target_heights.resize(max_soldiers)  # Smooth terrain height
+	_soldier_current_heights.resize(max_soldiers)  # Smooth terrain height
+	_soldier_target_heights.fill(0.0)
+	_soldier_current_heights.fill(0.0)
+	_heights_initialized = false
 
 	var cols := ceili(float(count) / float(rows))
 
@@ -997,10 +1009,10 @@ func _consolidate_formation() -> void:
 		_soldier_start_delays[soldier_idx] = randf_range(0.0, 0.3)  # Slight stagger
 		_soldier_speed_jitter[soldier_idx] = randf_range(0.9, 1.1)
 
-	# Start smooth consolidation transition (shorter than full formation change)
+	# Start smooth consolidation transition (slower than full formation change for realism)
 	_is_transitioning = true
 	_transition_time = 0.0
-	_transition_duration = 0.8  # Quick consolidation
+	_transition_duration = 2.5  # Realistic consolidation - soldiers don't teleport
 
 
 # === FRONT-RANK SLOT REASSIGNMENT (Combat) ===
@@ -1315,11 +1327,13 @@ func _update_instance_custom_data(index: int):
 
 
 func _update_soldier_terrain_positions():
-	"""Update soldier Y positions based on terrain height. (Phase 6.4: use helper)
+	"""Update soldier Y positions based on terrain height with smooth interpolation.
 	Note: Corpses are now handled by CorpseField in world space, not here."""
 	var terrain := TerrainHelperScript.get_terrain(get_tree())
 	if not terrain:
 		return
+
+	var delta: float = get_process_delta_time()
 
 	for i in max_soldiers:
 		# Only update LIVING soldiers - corpses are in CorpseField now
@@ -1327,13 +1341,35 @@ func _update_soldier_terrain_positions():
 			var world_pos: Vector3 = global_position + _soldier_positions[i]
 			var terrain_height: float = terrain.get_height_at(world_pos)
 			# Include height_offset so sprites properly float above terrain slopes
-			var local_y := terrain_height - global_position.y + sprite_scale.y * 0.5 + height_offset
+			var target_y: float = terrain_height - global_position.y + sprite_scale.y * 0.5 + height_offset
 
-			if absf(_soldier_positions[i].y - local_y) > 0.01:
-				_soldier_positions[i].y = local_y
+			_soldier_target_heights[i] = target_y
+
+			# First time or uninitialized - snap immediately
+			if not _heights_initialized:
+				_soldier_current_heights[i] = target_y
+			else:
+				# Smooth interpolation
+				var height_diff: float = absf(_soldier_current_heights[i] - target_y)
+				if height_diff > SOLDIER_HEIGHT_SNAP_THRESHOLD:
+					# Large difference - snap immediately
+					_soldier_current_heights[i] = target_y
+				else:
+					# Smooth lerp toward target
+					_soldier_current_heights[i] = lerpf(
+						_soldier_current_heights[i],
+						target_y,
+						SOLDIER_HEIGHT_LERP_SPEED * delta
+					)
+
+			# Apply the smoothed height
+			if absf(_soldier_positions[i].y - _soldier_current_heights[i]) > 0.005:
+				_soldier_positions[i].y = _soldier_current_heights[i]
 				var xform := Transform3D()
 				xform.origin = _soldier_positions[i]
 				_multimesh.set_instance_transform(i, xform)
+
+	_heights_initialized = true
 
 
 # === ARTILLERY CREW POSITIONING ===
@@ -1375,7 +1411,8 @@ func _recalculate_artillery_crew_positions() -> void:
 
 func _calculate_artillery_crew_position(crew_index: int, pieces_count: int) -> Vector3:
 	"""Position crew scattered around each cannon (sides and behind, not front).
-	Creates a more organic, busy look around the artillery pieces."""
+	Creates a more organic, busy look around the artillery pieces.
+	Terrain-aware: Y position based on terrain height at crew location."""
 	var crew_per_piece := ceili(float(alive_count) / float(pieces_count))
 	var piece_index := mini(crew_index / crew_per_piece, pieces_count - 1)
 	var local_index := crew_index % crew_per_piece
@@ -1406,10 +1443,20 @@ func _calculate_artillery_crew_position(crew_index: int, pieces_count: int) -> V
 
 	var offset := Vector3(sin(angle), 0, cos(angle)) * radius
 
-	# Keep same Y as sprite scale
-	var y_pos := sprite_scale.y * 0.5 + height_offset
+	# Calculate XZ position
+	var local_x := piece_pos.x + offset.x
+	var local_z := piece_pos.z + offset.z
 
-	return Vector3(piece_pos.x + offset.x, y_pos, piece_pos.z + offset.z)
+	# Query terrain height for crew position (terrain-aware positioning)
+	var y_pos := sprite_scale.y * 0.5 + height_offset  # Default fallback
+	var terrain := TerrainHelperScript.get_terrain(get_tree())
+	if terrain:
+		var world_pos := Vector3(global_position.x + local_x, 0, global_position.z + local_z)
+		var terrain_height: float = terrain.get_height_at(world_pos)
+		# Convert terrain height to local space Y with sprite offset
+		y_pos = terrain_height - global_position.y + sprite_scale.y * 0.5 + height_offset
+
+	return Vector3(local_x, y_pos, local_z)
 
 
 func update_artillery_piece_positions(piece_positions: Array[Vector3]) -> void:

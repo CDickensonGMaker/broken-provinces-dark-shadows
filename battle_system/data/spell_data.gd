@@ -145,8 +145,11 @@ enum EffectType {
 ## Cooldown in seconds
 @export var cooldown: float = 30.0
 
-## Stamina cost to cast
-@export var stamina_cost: float = 20.0
+## Mana cost to cast (for wizard spells)
+@export var mana_cost: float = 0.0
+
+## Stamina cost to cast (for physical abilities like Cavalry Charge Aura)
+@export var stamina_cost: float = 0.0
 
 ## Ammo cost (for artillery-style spells)
 @export var ammo_cost: int = 0

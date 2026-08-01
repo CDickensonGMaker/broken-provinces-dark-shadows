@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "death_ray"
+display_name = "Death Ray"
+description = "Channels dark necromantic energy at the target, draining their life force. The beam pulses with sickly green light."
+target_type = 4
+damage_type = 4
+effect_type = 0
+base_damage = 90
+edge_damage_mult = 1.0
+morale_damage_mult = 0.6
+range_distance = 45.0
+aoe_radius = 0.0
+cone_angle = 45.0
+cone_length = 20.0
+beam_width = 1.8
+beam_distance = 45.0
+projectile_speed = 30.0
+is_homing = false
+homing_turn_rate = 180.0
+projectile_arc = 5.0
+projectile_scale = 1.0
+creates_hazard = false
+hazard_duration = 10.0
+hazard_tick_damage = 5
+hazard_tick_interval = 0.5
+hazard_radius = 0.0
+effect_duration = 2.0
+attack_modifier = 1.0
+defense_modifier = 1.0
+speed_modifier = 1.0
+morale_per_second = 0.0
+cooldown = 20.0
+mana_cost = 35.0
+stamina_cost = 0.0
+ammo_cost = 0
+effect_color = Color(0.2, 0.9, 0.3, 1)
+secondary_color = Color(0.1, 0.5, 0.2, 0.8)
+cast_sound = "spell_dark"
+impact_sound = "spell_dark"
+allowed_unit_types = []
+min_veterancy_level = 0

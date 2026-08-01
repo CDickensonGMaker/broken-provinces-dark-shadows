@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/catapult_projectile.glb" id="1_model"]
+
+[node name="Catapult Projectile" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.600000, 0, 0, 0, 0.600000, 0, 0, 0, 0.600000, 0, 0, 0)

@@ -1,0 +1,406 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://tools/pathfinding_test/pathfinding_test_scene.gd" id="1_scene"]
+[ext_resource type="Script" path="res://tools/pathfinding_test/pathfinding_debug_overlay.gd" id="2_overlay"]
+[ext_resource type="Script" path="res://tools/pathfinding_test/pathfinding_debug_3d.gd" id="3_debug3d"]
+[ext_resource type="Script" path="res://tools/pathfinding_test/pathfinding_metrics.gd" id="4_metrics"]
+[ext_resource type="Script" path="res://tools/pathfinding_test/test_ui.gd" id="5_ui"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/house_small.glb" id="6_house_small"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/warehouse.glb" id="7_warehouse"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/guard_tower.glb" id="8_tower"]
+[ext_resource type="PackedScene" path="res://assets/models/buildings/wall_medium.glb" id="9_wall"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_1"]
+sample_partition_type = 1
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 3
+geometry_source_geometry_mode = 0
+cell_size = 0.5
+cell_height = 0.25
+agent_height = 2.0
+agent_radius = 2.5
+agent_max_climb = 0.5
+agent_max_slope = 45.0
+region_min_size = 2.0
+edge_max_length = 12.0
+edge_max_error = 1.3
+vertices_per_polygon = 6.0
+filter_low_hanging_obstacles = true
+filter_ledge_spans = true
+filter_walkable_low_height_spans = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.3, 0.35, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(200, 1, 200)
+
+[node name="PathfindingTestScene" type="Node3D"]
+script = ExtResource("1_scene")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = null
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 50, 80, 50)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_1")
+
+[node name="TestTerrain" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="NavigationRegion3D/TestTerrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ground")
+surface_material_override/0 = SubResource("Material_ground")
+
+[node name="GroundCollision" type="StaticBody3D" parent="NavigationRegion3D/TestTerrain/Ground"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/TestTerrain/Ground/GroundCollision"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Obstacles" type="Node3D" parent="NavigationRegion3D/TestTerrain"]
+
+[node name="HouseSmall1" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("6_house_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -20)
+
+[node name="HouseSmall2" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("6_house_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -25)
+
+[node name="Warehouse1" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("7_warehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 10)
+
+[node name="GuardTower1" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("8_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 25)
+
+[node name="WallTop" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, -5)
+
+[node name="WallBottom" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, 5)
+
+[node name="WallLeft" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 40)
+
+[node name="WallRight" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 40)
+
+[node name="HouseSmall3" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("6_house_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -35)
+
+[node name="HouseSmall4" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("6_house_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 55)
+
+[node name="HouseSmall5" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("6_house_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="Warehouse2" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("7_warehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 0, -40)
+
+[node name="Warehouse3" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("7_warehouse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 45)
+
+[node name="GuardTower2" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("8_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -55)
+
+[node name="GuardTower3" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("8_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -50)
+
+[node name="WallCenter1" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="WallCenter2" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -35)
+
+[node name="WallCorner1" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -60, 0, 30)
+
+[node name="WallCorner2" parent="NavigationRegion3D/TestTerrain/Obstacles" instance=ExtResource("9_wall")]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 60, 0, -30)
+
+[node name="UnitsContainer" type="Node3D" parent="."]
+
+[node name="TestCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 70, 70)
+current = true
+fov = 60.0
+far = 500.0
+
+[node name="PathfindingDebugOverlay" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="DebugControl" type="Control" parent="PathfindingDebugOverlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_overlay")
+
+[node name="PathfindingDebug3D" type="Node3D" parent="."]
+script = ExtResource("3_debug3d")
+
+[node name="PathfindingMetrics" type="Node" parent="."]
+script = ExtResource("4_metrics")
+
+[node name="TestUI" type="CanvasLayer" parent="."]
+layer = 50
+script = ExtResource("5_ui")
+
+[node name="PanelContainer" type="PanelContainer" parent="TestUI"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 250.0
+offset_bottom = 500.0
+
+[node name="MarginContainer" type="MarginContainer" parent="TestUI/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TestUI/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Pathfinding Test"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="SpawnLabel" type="Label" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "== SPAWN =="
+horizontal_alignment = 1
+
+[node name="SpawnPanel" type="VBoxContainer" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="SpawnCountLabel" type="Label" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel"]
+layout_mode = 2
+text = "20"
+horizontal_alignment = 1
+
+[node name="SpawnCountSlider" type="HSlider" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel"]
+layout_mode = 2
+min_value = 1.0
+max_value = 100.0
+value = 20.0
+
+[node name="SpawnModeOption" type="OptionButton" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel"]
+layout_mode = 2
+
+[node name="FactionPlayer" type="CheckBox" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel"]
+layout_mode = 2
+button_pressed = true
+text = "Player (Blue)"
+
+[node name="FactionEnemy" type="CheckBox" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel"]
+layout_mode = 2
+text = "Enemy (Red)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel"]
+layout_mode = 2
+
+[node name="SpawnButton" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Spawn"
+
+[node name="ClearButton" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="HSeparator2" type="HSeparator" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TestLabel" type="Label" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "== TEST CASES =="
+horizontal_alignment = 1
+
+[node name="TestPanel" type="VBoxContainer" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TestSingleObstacle" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "1. Single Obstacle"
+
+[node name="TestHeadOn" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "2. Head-On"
+
+[node name="TestNarrowPassage" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "3. Narrow Passage"
+
+[node name="TestFormationCorner" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "4. Formation Corner"
+
+[node name="TestConvergence" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "5. Convergence"
+
+[node name="TestCrissCross" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "6. Criss-Cross"
+
+[node name="TestStress" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "7. Stress Test (100)"
+
+[node name="TestBuildingMaze" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+text = "8. Building Maze"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel"]
+layout_mode = 2
+
+[node name="RunAllButton" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Run All"
+
+[node name="StopButton" type="Button" parent="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Stop"
+
+[node name="MetricsPanel" type="PanelContainer" parent="TestUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 170.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="TestUI/MetricsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TestUI/MetricsPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="MetricsLabel" type="Label" parent="TestUI/MetricsPanel/MarginContainer"]
+layout_mode = 2
+text = "Pathfinding Metrics:
+  FPS: 60.0
+  Stuck Units: 0
+  Collision/sec: 0.0
+  Cohesion: 100.0%"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TestUI/MetricsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ExportButton" type="Button" parent="TestUI/MetricsPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Export"
+
+[node name="ResetButton" type="Button" parent="TestUI/MetricsPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset"
+
+[node name="SpeedPanel" type="PanelContainer" parent="TestUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 180.0
+offset_right = -10.0
+offset_bottom = 280.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="TestUI/SpeedPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TestUI/SpeedPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="TestUI/SpeedPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Speed: 1.0x"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TestUI/SpeedPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SpeedDownButton" type="Button" parent="TestUI/SpeedPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "- Slow"
+
+[node name="SpeedResetButton" type="Button" parent="TestUI/SpeedPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1x"
+
+[node name="SpeedUpButton" type="Button" parent="TestUI/SpeedPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Fast"
+
+[node name="HotkeyLabel" type="Label" parent="TestUI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Debug Toggles: F7=Avoidance F8=Separation F9=Waypoints
+F10=Stuck F11=SpatialHash F12=NavMesh
+WASD=Pan Q/E=Rotate Scroll=Zoom Right-Click=Move +/-=Speed"
+horizontal_alignment = 1
+
+[connection signal="value_changed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/SpawnCountSlider" to="TestUI" method="_on_spawn_count_slider_value_changed"]
+[connection signal="item_selected" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/SpawnModeOption" to="TestUI" method="_on_spawn_mode_option_item_selected"]
+[connection signal="toggled" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/FactionPlayer" to="TestUI" method="_on_faction_player_toggled"]
+[connection signal="toggled" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/FactionEnemy" to="TestUI" method="_on_faction_enemy_toggled"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/HBoxContainer/SpawnButton" to="TestUI" method="_on_spawn_button_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/SpawnPanel/HBoxContainer/ClearButton" to="TestUI" method="_on_clear_button_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestSingleObstacle" to="TestUI" method="_on_test_single_obstacle_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestHeadOn" to="TestUI" method="_on_test_head_on_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestNarrowPassage" to="TestUI" method="_on_test_narrow_passage_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestFormationCorner" to="TestUI" method="_on_test_formation_corner_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestConvergence" to="TestUI" method="_on_test_convergence_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestCrissCross" to="TestUI" method="_on_test_criss_cross_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestStress" to="TestUI" method="_on_test_stress_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/HBoxContainer2/RunAllButton" to="TestUI" method="_on_run_all_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/HBoxContainer2/StopButton" to="TestUI" method="_on_stop_test_pressed"]
+[connection signal="pressed" from="TestUI/PanelContainer/MarginContainer/VBoxContainer/TestPanel/TestBuildingMaze" to="TestUI" method="_on_test_building_maze_pressed"]
+[connection signal="pressed" from="TestUI/MetricsPanel/MarginContainer/VBoxContainer/HBoxContainer/ExportButton" to="TestUI" method="_on_export_results_pressed"]
+[connection signal="pressed" from="TestUI/MetricsPanel/MarginContainer/VBoxContainer/HBoxContainer/ResetButton" to="TestUI" method="_on_reset_metrics_pressed"]
+[connection signal="pressed" from="TestUI/SpeedPanel/MarginContainer/VBoxContainer/HBoxContainer/SpeedDownButton" to="TestUI" method="_on_speed_down_pressed"]
+[connection signal="pressed" from="TestUI/SpeedPanel/MarginContainer/VBoxContainer/HBoxContainer/SpeedResetButton" to="TestUI" method="_on_speed_reset_pressed"]
+[connection signal="pressed" from="TestUI/SpeedPanel/MarginContainer/VBoxContainer/HBoxContainer/SpeedUpButton" to="TestUI" method="_on_speed_up_pressed"]

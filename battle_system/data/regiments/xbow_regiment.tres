@@ -28,4 +28,5 @@ max_ammo = 96
 current_ammo = 96
 range_distance = 90.0
 faction_color = Color(0.2, 0.4, 0.8, 1)
+sprite_front_direction = 4
 sprite_atlas = ExtResource("2")

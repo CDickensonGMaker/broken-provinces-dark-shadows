@@ -75,8 +75,9 @@ const COLOR_STATUS_INSPIRED = Color(0.85, 0.7, 0.4, 1.0)  # Gold
 const COLOR_STATUS_HOLD_FIRE = Color(0.8, 0.3, 0.3, 1.0)  # Red
 const COLOR_STATUS_RUNNING = Color(0.3, 0.9, 0.5, 1.0)  # Green - running mode
 const COLOR_STATUS_SHAKEN = Color(0.7, 0.5, 0.9, 1.0)   # Purple - hasn't fully recovered
-const COLOR_STATUS_AIMING = Color(0.95, 0.6, 0.2, 1.0)  # Orange - artillery aiming
-const COLOR_STATUS_RELOADING = Color(0.6, 0.6, 0.6, 1.0)  # Gray - artillery reloading
+const COLOR_STATUS_AIMING = Color(0.95, 0.6, 0.2, 1.0)  # Orange - aiming
+const COLOR_STATUS_SHOOTING = Color(1.0, 0.4, 0.2, 1.0)  # Red-orange - actively firing
+const COLOR_STATUS_RELOADING = Color(0.6, 0.6, 0.6, 1.0)  # Gray - reloading
 
 # === MORALE THRESHOLDS (Task 4) ===
 const MORALE_STEADY_THRESHOLD: float = 70.0
@@ -114,6 +115,10 @@ var artillery_reload_container: VBoxContainer
 var artillery_reload_bar: ProgressBar
 var artillery_state_label: Label
 var _cached_reload_style: StyleBoxFlat = null
+
+# Regiment state label (shows IDLE, MARCHING, AIMING, etc.)
+var regiment_state_label: Label
+var _last_regiment_state_text: String = ""
 
 # Ammo warning state
 var _ammo_warning_active: bool = false
@@ -231,6 +236,15 @@ func _setup_ui():
 	name_label.clip_text = true  # Clip if too long
 	name_label.custom_minimum_size.x = 76
 	vbox.add_child(name_label)
+
+	# === REGIMENT STATE LABEL - shows current action ===
+	regiment_state_label = Label.new()
+	regiment_state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	regiment_state_label.add_theme_font_size_override("font_size", 7)
+	regiment_state_label.add_theme_color_override("font_color", Color(0.7, 0.8, 0.7, 1.0))
+	regiment_state_label.text = "IDLE"
+	regiment_state_label.custom_minimum_size.x = 76
+	vbox.add_child(regiment_state_label)
 
 	# === STATUS ICONS (Task 3) - compact row ===
 	status_container = HBoxContainer.new()
@@ -484,6 +498,7 @@ func _process(delta: float):
 		_update_morale_display_throttled()
 		_update_ability_cooldowns_throttled()
 		_update_artillery_reload_throttled()
+		_update_regiment_state_label()
 		_update_state_background_color()
 
 
@@ -719,13 +734,15 @@ func _update_status_icons_throttled():
 	if regiment.unit_morale and regiment.unit_morale.get_morale_cap() < 99.5:
 		status_hash |= 32
 
-	# Artillery firing state: bits 64 = AIMING, 128 = RELOADING
-	if regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY and regiment.firing:
+	# Ranged unit firing state: bits 64 = AIMING, 128 = RELOADING, 256 = SHOOTING
+	if regiment.data and regiment.data.max_ammo > 0 and regiment.firing:
 		# Access the FiringState enum from RegimentFiring class
 		var RegimentFiringClass = load("res://battle_system/ai/commander/regiment_firing.gd")
 		if RegimentFiringClass and regiment.firing.has_method("get_firing_state"):
 			var firing_state = regiment.firing.get_firing_state()
-			if firing_state == RegimentFiringClass.FiringState.AIMING:
+			if firing_state == RegimentFiringClass.FiringState.SHOOTING:
+				status_hash |= 256
+			elif firing_state == RegimentFiringClass.FiringState.AIMING:
 				status_hash |= 64
 			elif firing_state == RegimentFiringClass.FiringState.RELOADING:
 				status_hash |= 128
@@ -759,7 +776,10 @@ func _update_status_icons_throttled():
 		var cap: float = regiment.unit_morale.get_morale_cap() if regiment.unit_morale else 100.0
 		_add_status_icon("~", COLOR_STATUS_SHAKEN, "Shaken (cap: %.0f%% - hasn't fully recovered)" % cap)
 
-	# Artillery firing states
+	# Ranged unit firing states
+	if status_hash & 256:
+		_add_status_icon("!", COLOR_STATUS_SHOOTING, "SHOOTING - Firing volley")
+
 	if status_hash & 64:
 		_add_status_icon("A", COLOR_STATUS_AIMING, "AIMING - Ready to fire")
 
@@ -899,7 +919,13 @@ func _update_artillery_reload_throttled():
 	artillery_reload_bar.value = reload_progress
 
 	# Update label and colors based on state
-	if firing_state == RegimentFiringClass.FiringState.AIMING:
+	if firing_state == RegimentFiringClass.FiringState.SHOOTING:
+		artillery_state_label.text = "⚔ FIRE!"
+		artillery_state_label.add_theme_color_override("font_color", COLOR_STATUS_SHOOTING)  # Red-orange
+		if _cached_reload_style:
+			_cached_reload_style.bg_color = COLOR_STATUS_SHOOTING  # Red-orange fill
+			artillery_reload_bar.add_theme_stylebox_override("fill", _cached_reload_style)
+	elif firing_state == RegimentFiringClass.FiringState.AIMING:
 		artillery_state_label.text = "⚡ READY"
 		artillery_state_label.add_theme_color_override("font_color", Color(0.2, 0.9, 0.2))  # Green
 		if _cached_reload_style:
@@ -931,6 +957,78 @@ func _update_state_background_color():
 		return
 	# Use constant neutral background
 	_cached_panel_style.bg_color = COLOR_BG_NEUTRAL
+
+
+# === REGIMENT STATE LABEL UPDATE ===
+func _update_regiment_state_label():
+	if not regiment or not regiment_state_label:
+		return
+
+	var state_text: String = ""
+	var state_color: Color = Color(0.6, 0.6, 0.6)  # Default gray
+
+	# Get base regiment state
+	match regiment.state:
+		Regiment.State.IDLE:
+			state_text = "IDLE"
+			state_color = Color(0.5, 0.6, 0.5)
+		Regiment.State.MARCHING:
+			state_text = "MARCHING"
+			state_color = Color(0.4, 0.7, 0.9)
+		Regiment.State.ENGAGING:
+			state_text = "ENGAGING"
+			state_color = Color(0.9, 0.4, 0.3)
+		Regiment.State.ROUTING:
+			state_text = "ROUTING"
+			state_color = Color(0.9, 0.2, 0.2)
+		Regiment.State.RALLYING:
+			state_text = "RALLYING"
+			state_color = Color(0.9, 0.7, 0.2)
+		Regiment.State.DEAD:
+			state_text = "DEAD"
+			state_color = Color(0.3, 0.3, 0.3)
+
+	# Override with firing state for ranged/artillery units
+	if regiment.firing and regiment.firing.has_method("get_firing_state"):
+		var RegimentFiringClass = load("res://battle_system/ai/commander/regiment_firing.gd")
+		if RegimentFiringClass:
+			var firing_state = regiment.firing.get_firing_state()
+			match firing_state:
+				RegimentFiringClass.FiringState.SHOOTING:
+					state_text = "SHOOTING"
+					state_color = Color(1.0, 0.4, 0.2)  # Bright red-orange
+				RegimentFiringClass.FiringState.AIMING:
+					state_text = "AIMING"
+					state_color = Color(0.95, 0.6, 0.2)  # Orange
+				RegimentFiringClass.FiringState.RELOADING:
+					state_text = "RELOADING"
+					state_color = Color(0.7, 0.7, 0.3)  # Yellow-gray
+				_:
+					# Keep base state if IDLE firing state
+					if regiment.state == Regiment.State.IDLE and regiment.data.max_ammo > 0:
+						state_text = "READY"
+						state_color = Color(0.3, 0.8, 0.3)  # Green
+
+	# Check if in melee combat (ENGAGING state)
+	if regiment.state == Regiment.State.ENGAGING:
+		state_text = "IN MELEE"
+		state_color = Color(0.9, 0.3, 0.3)
+
+	# Check if charging (has_charged + marching toward enemy)
+	if regiment.has_charged and regiment.state == Regiment.State.MARCHING:
+		state_text = "CHARGING"
+		state_color = Color(0.95, 0.7, 0.2)
+
+	# Check if braced
+	if regiment.is_braced:
+		state_text = "BRACED"
+		state_color = Color(0.4, 0.6, 0.9)
+
+	# Only update if changed (dirty check)
+	if state_text != _last_regiment_state_text:
+		_last_regiment_state_text = state_text
+		regiment_state_label.text = state_text
+		regiment_state_label.add_theme_color_override("font_color", state_color)
 
 
 # === ABILITY COOLDOWNS (Task 5) ===

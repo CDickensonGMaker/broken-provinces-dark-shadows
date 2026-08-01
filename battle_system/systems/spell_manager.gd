@@ -97,7 +97,16 @@ func can_cast_spell(spell: SpellData, target_pos: Vector3 = Vector3.ZERO) -> boo
 	if not spell.can_unit_use(regiment):
 		return false
 
-	# Check stamina cost
+	# Check mana cost (for wizard spells)
+	if spell.mana_cost > 0.0:
+		if regiment.mana:
+			if not regiment.mana.can_cast(spell.mana_cost):
+				return false
+		else:
+			# Unit has no mana pool but spell requires mana - cannot cast
+			return false
+
+	# Check stamina cost (for physical abilities like Cavalry Charge Aura)
 	if spell.stamina_cost > 0.0 and regiment.stamina:
 		if regiment.stamina.current_stamina < spell.stamina_cost:
 			return false
@@ -129,6 +138,12 @@ func cast_spell(spell: SpellData, target_pos: Vector3 = Vector3.ZERO) -> bool:
 	var success: bool = spell_caster.cast_spell(spell, regiment, target_pos)
 
 	if success:
+		# Consume resources
+		if spell.mana_cost > 0.0 and regiment.mana:
+			regiment.mana.consume_mana(spell.mana_cost)
+		if spell.stamina_cost > 0.0 and regiment.stamina:
+			regiment.stamina.consume_stamina(spell.stamina_cost)
+
 		# Start cooldown
 		cooldowns[spell.id] = spell.cooldown
 		spell_cast.emit(spell)

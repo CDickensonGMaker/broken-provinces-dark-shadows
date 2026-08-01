@@ -32,8 +32,8 @@ var _charge_distance_used: float = 0.0
 # Stuck detection (spring1944-inspired)
 var _last_position: Vector3 = Vector3.ZERO
 var _stuck_time: float = 0.0
-const STUCK_THRESHOLD: float = 1.5  # Reduced from 3.0 - detect stuck faster for large battles
-const STUCK_MOVE_THRESHOLD: float = 0.5  # Must move more than this to not be stuck
+const STUCK_THRESHOLD: float = 3.0  # Allow more time before declaring stuck (was 1.5 - too aggressive)
+const STUCK_MOVE_THRESHOLD: float = 0.3  # Must move more than this to not be stuck (reduced tolerance)
 
 # === VELOCITY-BASED MOVEMENT (Fix for rubberbanding) ===
 # Leader computes velocity, Regiment applies it. This breaks the feedback loop
@@ -43,6 +43,27 @@ var current_velocity: Vector3 = Vector3.ZERO  # Published for Regiment to read
 # Avoidance system - stores safe velocity from NavigationAgent3D callback
 var _safe_velocity: Vector3 = Vector3.ZERO
 var _avoidance_velocity_computed: bool = false
+
+# Debug data for pathfinding visualization (exposed for debug overlay)
+var _debug_desired_velocity: Vector3 = Vector3.ZERO
+var _debug_safe_velocity: Vector3 = Vector3.ZERO
+
+# Smooth terrain height tracking (prevents jittering on terrain changes)
+var _target_height: float = 0.0
+var _current_height: float = 0.0
+var _height_initialized: bool = false
+const HEIGHT_LERP_SPEED: float = 12.0  # Higher = snappier, lower = smoother
+const HEIGHT_SNAP_THRESHOLD: float = 3.0  # Instant snap if difference > this
+
+
+## Get debug desired velocity (before avoidance) for visualization
+func get_debug_desired_velocity() -> Vector3:
+	return _debug_desired_velocity
+
+
+## Get debug safe velocity (after avoidance) for visualization
+func get_debug_safe_velocity() -> Vector3:
+	return _debug_safe_velocity
 
 
 ## Get the effective movement speed based on mode and charge distance
@@ -93,13 +114,40 @@ func _ready():
 		nav_agent.target_position = global_position
 		# Enable avoidance so units steer around each other
 		nav_agent.avoidance_enabled = true
-		nav_agent.neighbor_distance = 25.0   # How far to look for other agents
-		nav_agent.max_neighbors = 10         # Max agents to consider
-		nav_agent.time_horizon_agents = 1.0  # Lookahead time for agent avoidance
-		nav_agent.time_horizon_obstacles = 0.5  # Lookahead for static obstacles
-		nav_agent.radius = 4.0               # Avoidance radius (unit size)
+		# Tuned RVO parameters - must work WITH flocking, not against it
+		nav_agent.neighbor_distance = 15.0   # Reduced - let flocking handle wider coordination
+		nav_agent.max_neighbors = 8          # Reduced to avoid over-steering
+		nav_agent.time_horizon_agents = 0.8  # Shorter prediction - flocking handles longer-term
+		nav_agent.time_horizon_obstacles = 1.2  # Increased for better building avoidance
+		nav_agent.radius = 3.0               # Must match nav_mesh.agent_radius exactly
+		nav_agent.avoidance_priority = 0.5   # Default priority (adjusted per unit type)
+		nav_agent.path_desired_distance = 2.0  # How close before moving to next waypoint
+		nav_agent.target_desired_distance = 1.5  # How close to target = arrived
 		# Connect to velocity_computed signal for proper avoidance
 		nav_agent.velocity_computed.connect(_on_velocity_computed)
+
+
+## Set avoidance priority based on unit type.
+## Lower priority value = yields to others less (pushes through more).
+## Higher priority = yields to others more (moves out of the way).
+func set_avoidance_priority_from_type(unit_type: int) -> void:
+	if not nav_agent:
+		return
+	match unit_type:
+		UnitType.Type.GENERAL:
+			nav_agent.avoidance_priority = 0.2  # Generals push through - important units
+		UnitType.Type.CAVALRY:
+			nav_agent.avoidance_priority = 0.3  # Fast units yield little
+		UnitType.Type.MONSTER:
+			nav_agent.avoidance_priority = 0.35  # Big units push through
+		UnitType.Type.INFANTRY:
+			nav_agent.avoidance_priority = 0.5  # Standard priority
+		UnitType.Type.RANGED:
+			nav_agent.avoidance_priority = 0.55  # Ranged yields slightly more
+		UnitType.Type.ARTILLERY:
+			nav_agent.avoidance_priority = 0.8  # Artillery stationary, yields most
+		_:
+			nav_agent.avoidance_priority = 0.5  # Default
 
 
 func _get_terrain() -> DaggerfallTerrain:
@@ -150,6 +198,18 @@ func _physics_process(delta):
 		current_velocity = Vector3.ZERO
 		nav_agent.set_velocity(Vector3.ZERO)
 		return
+
+	# DISABLED: Synchronized arrival was causing units to stop prematurely in congested areas
+	# The flocking separation forces now handle spacing better without forced stopping
+	# var regiment_node = get_parent()
+	# if regiment_node and regiment_node.has_method("get") and regiment_node.get("flocking"):
+	# 	var flocking = regiment_node.get("flocking")
+	# 	if flocking and flocking.should_synchronized_stop(global_position, target_position):
+	# 		current_velocity = current_velocity * 0.8
+	# 		if current_velocity.length_squared() < 0.1:
+	# 			current_velocity = Vector3.ZERO
+	# 			nav_agent.set_velocity(Vector3.ZERO)
+	# 			return
 
 	# Stuck detection (spring1944-inspired)
 	_check_stuck(delta)
@@ -209,6 +269,9 @@ func _physics_process(delta):
 	# Compute desired velocity
 	var desired_velocity: Vector3 = direction * effective_speed
 
+	# Store for debug visualization
+	_debug_desired_velocity = desired_velocity
+
 	# Pass through NavigationAgent3D avoidance system
 	# The velocity_computed callback will update current_velocity with the safe velocity
 	if nav_agent.avoidance_enabled:
@@ -217,6 +280,7 @@ func _physics_process(delta):
 	else:
 		# No avoidance - use desired velocity directly
 		current_velocity = desired_velocity
+		_debug_safe_velocity = desired_velocity
 
 	# Update facing based on velocity direction (rotation is fine to set here)
 	if direction.length() > 0.01:
@@ -228,14 +292,38 @@ func _physics_process(delta):
 ## Receives the computed safe velocity that avoids other agents
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	current_velocity = safe_velocity
+	_debug_safe_velocity = safe_velocity  # Store for debug visualization
 
 
 func _apply_terrain_height():
-	## Snap to terrain height (Phase 6.4: use helper)
+	## Smooth terrain height following (prevents jittering on terrain changes)
 	var terrain := _get_terrain()
-	if terrain:
-		var terrain_height = terrain.get_height_at(global_position)
-		global_position.y = terrain_height
+	if not terrain:
+		return
+
+	var terrain_height: float = terrain.get_height_at(global_position)
+	_target_height = terrain_height
+
+	# First time initialization - snap immediately
+	if not _height_initialized:
+		_current_height = terrain_height
+		_height_initialized = true
+		global_position.y = _current_height
+		return
+
+	# Snap instantly if very far off (teleport, spawn, large jump)
+	var height_diff: float = absf(_current_height - _target_height)
+	if height_diff > HEIGHT_SNAP_THRESHOLD:
+		_current_height = _target_height
+	else:
+		# Smooth lerp toward target height
+		# Faster movement = faster height adjustment
+		var speed: float = current_velocity.length()
+		var speed_factor: float = clampf(speed / 5.0, 0.5, 2.0)
+		var delta: float = get_process_delta_time()
+		_current_height = lerpf(_current_height, _target_height, HEIGHT_LERP_SPEED * speed_factor * delta)
+
+	global_position.y = _current_height
 
 
 func _enforce_arena_bounds() -> void:
@@ -287,17 +375,16 @@ func _check_stuck(delta: float) -> void:
 
 
 func _attempt_unstuck() -> void:
-	## Try to find a valid nearby position and walk there (spring1944-inspired).
-	## Uses tight radius search (max 6 units) to avoid large visible jumps.
-	## Walks to recovery point via nav mesh rather than teleporting.
+	## Try to find a valid nearby position and nudge there.
+	## Keep original destination so unstuck recovery doesn't cancel the user's order.
 
 	var map_bound: float = 90.0
 	if AIAutoload:
 		map_bound = AIAutoload.get_map_bounds()
 	var safe_bound: float = map_bound - ARENA_MARGIN
 
-	# Tight search radii - never jump more than 6 units (Phase 9.1)
-	var search_radii := [2.0, 4.0, 6.0]
+	# Expanded search radii for better unstuck recovery (Phase 9.1 + steering improvements)
+	var search_radii := [3.0, 6.0, 10.0, 15.0]
 	var angles := [0.0, PI/4, PI/2, 3*PI/4, PI, 5*PI/4, 3*PI/2, 7*PI/4]
 
 	var best_pos: Vector3 = Vector3.INF
@@ -324,8 +411,12 @@ func _attempt_unstuck() -> void:
 	if best_pos == Vector3.INF:
 		return  # No valid recovery - retry in 3 seconds
 
-	# Walk to recovery point via nav mesh, don't teleport
-	nav_agent.target_position = best_pos
+	# Nudge to nearby valid position and continue toward existing target.
+	global_position = best_pos
+	var terrain := _get_terrain()
+	if terrain:
+		global_position.y = terrain.get_height_at(global_position)
+	nav_agent.target_position = target_position
 	_last_position = global_position  # Prevent immediate re-stuck detection
 
 

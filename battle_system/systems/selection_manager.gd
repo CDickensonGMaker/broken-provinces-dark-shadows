@@ -1,5 +1,7 @@
 extends Node
 
+const TerrainHelperScript = preload("res://battle_system/terrain/terrain_helper.gd")
+
 
 var selected_regiments: Array[Regiment] = []
 var saved_groups: Dictionary = {}   # int -> Array[Regiment]
@@ -267,7 +269,7 @@ func _raycast_regiment(screen_pos: Vector2) -> Regiment:
 	# First try to detect areas (units)
 	var query = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
 	query.collide_with_areas = true  # Enable Area3D detection (MeleeArea)
-	query.collide_with_bodies = false  # Don't hit terrain/bodies
+	query.collide_with_bodies = true
 	query.collision_mask = 2  # Only check layer 2 (units)
 	var result = space.intersect_ray(query)
 
@@ -283,10 +285,12 @@ func _raycast_regiment(screen_pos: Vector2) -> Regiment:
 	# FALLBACK: Screen-space distance check (more reliable for RTS selection)
 	# If raycast failed, check if click is near any regiment's screen position
 	var closest_regiment: Regiment = null
-	var closest_dist: float = 30.0  # Max screen pixels to count as a hit (tighter selection)
+	var closest_dist: float = 18.0  # Keep fallback strict to avoid "off" picks
 
 	for regiment in get_tree().get_nodes_in_group("all_regiments"):
 		if regiment is Regiment:
+			if camera.is_position_behind(regiment.global_position):
+				continue
 			var regiment_screen_pos = camera.unproject_position(regiment.global_position)
 			var dist = vp_pos.distance_to(regiment_screen_pos)
 			if dist < closest_dist:
@@ -367,11 +371,13 @@ func _raycast_ground(screen_pos: Vector2) -> Vector3:
 	if result:
 		return result.position
 
-	# Fallback: intersect with y=0 plane
+	# Fallback: intersect ray with y=0 and then snap to actual terrain height.
 	if ray_dir.y != 0:
 		var t: float = -ray_origin.y / ray_dir.y
 		if t > 0:
-			return ray_origin + ray_dir * t
+			var fallback_pos: Vector3 = ray_origin + ray_dir * t
+			fallback_pos.y = TerrainHelperScript.get_height_at(get_tree(), fallback_pos)
+			return fallback_pos
 
 	return Vector3.INF
 

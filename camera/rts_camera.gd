@@ -20,6 +20,7 @@ var zoom_target: float = 20.0
 var is_rotating: bool = false
 var last_mouse_pos: Vector2
 var current_tilt: float = -45.0  # Starting pitch angle
+var current_yaw: float = 0.0  # Track camera rotation
 
 # Camera shake variables
 var _shake_intensity: float = 0.0
@@ -29,10 +30,27 @@ var _shake_frequency: float = 25.0  # Hz - impact feel
 var _base_position: Vector3 = Vector3.ZERO
 var _is_shaking: bool = false
 
+# Camera angle presets: [tilt, zoom, yaw, name]
+const CAMERA_PRESETS: Array = [
+	[-45.0, 40.0, 0.0, "Standard"],      # F1: Default RTS view
+	[-80.0, 60.0, 0.0, "Overview"],      # F2: Top-down tactical
+	[-20.0, 15.0, 0.0, "Action"],        # F3: Low action camera
+	[-35.0, 30.0, 45.0, "Diagonal"],     # F4: Angled view
+	[-15.0, 25.0, 90.0, "Side"],         # F5: Side view (watch arcs)
+]
+var current_preset: int = 0
+
+# Smooth transition
+var _target_tilt: float = -45.0
+var _target_yaw: float = 0.0
+var _transition_speed: float = 5.0
+
 
 func _ready():
 	# Apply initial tilt to spring arm
 	spring_arm.rotation_degrees.x = current_tilt
+	_target_tilt = current_tilt
+	_target_yaw = current_yaw
 	_base_position = position
 	_connect_battle_signals()
 
@@ -52,18 +70,67 @@ func _input(event):
 	if event is InputEventMouseMotion and is_rotating:
 		var delta = event.position - last_mouse_pos
 		# Horizontal rotation (yaw) - rotate the whole camera rig
-		rotate_y(-delta.x * rotate_speed * 0.005)
+		var yaw_delta = -delta.x * rotate_speed * 0.005
+		rotate_y(yaw_delta)
+		current_yaw = rotation_degrees.y
+		_target_yaw = current_yaw
 		# Vertical rotation (pitch) - tilt the spring arm up/down
 		current_tilt += delta.y * tilt_speed * 0.005
 		current_tilt = clamp(current_tilt, min_tilt, max_tilt)
+		_target_tilt = current_tilt
 		spring_arm.rotation_degrees.x = current_tilt
 		last_mouse_pos = event.position
+
+	# Camera preset hotkeys
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_F1: _apply_preset(0)
+			KEY_F2: _apply_preset(1)
+			KEY_F3: _apply_preset(2)
+			KEY_F4: _apply_preset(3)
+			KEY_F5: _apply_preset(4)
+			KEY_TAB:
+				# Cycle through presets
+				current_preset = (current_preset + 1) % CAMERA_PRESETS.size()
+				_apply_preset(current_preset)
+			KEY_HOME:
+				# Reset to default view
+				_apply_preset(0)
+				rotation_degrees.y = 0
+				current_yaw = 0
+				_target_yaw = 0
 
 
 func _process(delta):
 	spring_arm.spring_length = lerp(spring_arm.spring_length, zoom_target, delta * 8.0)
+
+	# Smooth tilt transition
+	if abs(current_tilt - _target_tilt) > 0.1:
+		current_tilt = lerp(current_tilt, _target_tilt, delta * _transition_speed)
+		spring_arm.rotation_degrees.x = current_tilt
+
+	# Smooth yaw transition
+	if abs(current_yaw - _target_yaw) > 0.1:
+		current_yaw = lerp(current_yaw, _target_yaw, delta * _transition_speed)
+		rotation_degrees.y = current_yaw
+
 	_handle_pan(delta)
 	_handle_shake(delta)
+
+
+func _apply_preset(index: int) -> void:
+	if index < 0 or index >= CAMERA_PRESETS.size():
+		return
+
+	var preset = CAMERA_PRESETS[index]
+	_target_tilt = preset[0]
+	zoom_target = clamp(preset[1], zoom_min, zoom_max)
+	_target_yaw = preset[2]
+	current_preset = index
+
+	print("[Camera] Preset: %s (Tilt: %.0f, Zoom: %.0f, Yaw: %.0f)" % [
+		preset[3], preset[0], preset[1], preset[2]
+	])
 
 
 func _handle_pan(delta):

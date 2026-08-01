@@ -5,6 +5,8 @@ extends Node3D
 const TerrainHelperScript = preload("res://battle_system/terrain/terrain_helper.gd")
 const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
 const ArtilleryFormationScript = preload("res://battle_system/units/artillery_formation.gd")
+const ManaSystemScript = preload("res://battle_system/systems/mana_system.gd")
+const FlockingBehaviorScript = preload("res://battle_system/ai/flocking_behavior.gd")
 # TODO: Investigate parsing issue
 #const RegimentFiringScript = preload("res://battle_system/ai/commander/regiment_firing.gd")
 var RegimentFiringScript = null
@@ -49,8 +51,9 @@ var is_reforming: bool = false      # Currently changing formation
 var reform_timer: float = 0.0       # Time remaining in transition
 var reform_target: FormationType.Type = FormationType.Type.LINE  # Target formation
 
-# Stamina, Veterancy, Abilities, Firing
+# Stamina, Mana, Veterancy, Abilities, Firing
 var stamina: StaminaSystem = null
+var mana = null  # ManaSystem - only initialized for caster units (wizards, dragons)
 var veterancy: VeterancySystem = null
 var abilities: AbilityManager = null
 var firing: RefCounted = null  # RegimentFiring - tracks per-soldier reload timers
@@ -105,6 +108,11 @@ static func get_attack_approach_position(attacker_pos: Vector3, target_pos: Vect
 		return target_pos  # Already on top of them
 	var approach_dir: Vector3 = to_target.normalized()
 	return target_pos - approach_dir * APPROACH_OFFSET
+
+
+## Get debug separation force for pathfinding visualization
+func get_debug_separation_force() -> Vector3:
+	return _debug_separation_force
 
 
 ## Calculate front rank offset from formation center.
@@ -167,6 +175,9 @@ const HEADING_THRESHOLD: float = 0.05  # ~3 degrees - prevents micro-adjustments
 const COMBAT_FACING_LOCK: float = 0.26  # ~15 degrees - stop rotating once aligned (Bug E fix)
 const COMBAT_FACING_UNLOCK: float = 0.44  # ~25 degrees - resume rotating if enemy moves (Bug E fix)
 
+# Debug data for pathfinding visualization
+var _debug_separation_force: Vector3 = Vector3.ZERO
+
 # Internal refs
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var nav_agent: NavigationAgent3D = $RegimentLeader/NavigationAgent3D
@@ -192,6 +203,9 @@ var ai_controller: CommanderAI = null
 var unit_morale: UnitMorale = null
 var casualty_tracker: CasualtyTracker = null
 var _casualty_sample_acc: float = 0.0
+
+# Flocking behavior for group movement (SC2/Spring1944-style)
+var flocking = null  # FlockingBehaviorScript instance
 
 enum State { IDLE, MARCHING, ENGAGING, ROUTING, RALLYING, DEAD }
 var state: State = State.IDLE
@@ -234,12 +248,18 @@ func _ready():
 		leader.run_speed = data.run_speed
 		leader.charge_speed = data.charge_speed
 		leader.charge_speed_distance = data.charge_speed_distance
+		# Set avoidance priority based on unit type (generals push through, artillery yields)
+		leader.set_avoidance_priority_from_type(data.unit_type)
 
 	# Initialize new systems
 	_setup_stamina()
+	_setup_mana()  # Only for caster units (wizards, dragons)
 	_setup_veterancy()
 	_setup_abilities()
 	_setup_firing()
+
+	# Initialize flocking behavior for group movement (SC2/Spring1944-style)
+	flocking = FlockingBehaviorScript.new(self)
 
 	# Set up visuals based on mode
 	# 3D soldiers provide collision/selection, sprites render on top
@@ -327,6 +347,40 @@ func _setup_stamina():
 	# Apply armor weight fatigue penalty (Stainless Steel pattern)
 	if data:
 		stamina.setup_from_regiment_data(data)
+
+
+func _setup_mana():
+	## Initialize mana system for caster units only.
+	## Casters: Wizards (GENERAL with MAGIC_MISSILE), Dragons/Wyverns (breath weapons)
+	if not _is_caster_unit():
+		return
+	mana = ManaSystemScript.new()
+	mana.mana_depleted.connect(_on_mana_depleted)
+	mana.mana_recovered.connect(_on_mana_recovered)
+
+
+func _is_caster_unit() -> bool:
+	## Returns true if this unit uses mana (wizards, dragons, etc.)
+	if not data:
+		return false
+	# GENERAL units with MAGIC_MISSILE weapon class are wizards
+	if data.unit_type == UnitType.Type.GENERAL and data.weapon_class == RegimentData.WeaponClass.MAGIC_MISSILE:
+		return true
+	# Units with breath weapons (dragons, wyverns)
+	if data.weapon_class in [RegimentData.WeaponClass.BREATH_FIRE, RegimentData.WeaponClass.BREATH_POISON]:
+		return true
+	return false
+
+
+func _on_mana_depleted():
+	## Called when mana drops below LOW_MANA_THRESHOLD
+	# Could show UI warning here
+	pass
+
+
+func _on_mana_recovered():
+	## Called when mana recovers above LOW_MANA_THRESHOLD
+	pass
 
 
 func _setup_veterancy():
@@ -766,6 +820,10 @@ func _process(delta):
 	if _disengage_cooldown > 0:
 		_disengage_cooldown = maxf(_disengage_cooldown - delta, 0.0)
 
+	# Update firing component timers for UI display (ranged units)
+	if firing and firing.has_method("update_ui_timers"):
+		firing.update_ui_timers(delta)
+
 	# Update per-soldier morale system
 	if unit_morale:
 		unit_morale.update(delta)
@@ -790,6 +848,9 @@ func _process(delta):
 
 	# Update stamina system
 	if stamina:
+		# Set combat state for wear accumulation
+		stamina.is_in_combat = (state == State.ENGAGING)
+
 		# Set movement mode based on state
 		match state:
 			State.IDLE, State.RALLYING:
@@ -813,6 +874,11 @@ func _process(delta):
 		# Update leader's speed modifier with fatigue + formation penalties (DEI-inspired)
 		if leader:
 			leader.speed_modifier = get_speed_modifier()
+
+	# Update mana system (for caster units only)
+	if mana:
+		mana.set_combat_state(state == State.ENGAGING)
+		mana.update(delta)
 
 	# Update abilities (cooldowns)
 	if abilities:
@@ -1025,10 +1091,13 @@ func attempt_disengage() -> bool:
 
 
 # --- ORDER HANDLING ---
-func give_order(order: OrderType.Type, target: Variant = null, append: bool = false):
+func give_order(order: OrderType.Type, target: Variant = null, append: bool = false, run: bool = false):
+	## Issue an order to this regiment.
+	## run: If true, unit will run (double-click). If false, unit will walk (single-click).
+
 	# QOL Phase 4: If append is true, queue the order instead of executing immediately
 	if append:
-		queue_order(order, target)
+		queue_order(order, target, run)
 		return
 
 	# Clear queue when receiving a fresh order (not queued)
@@ -1076,11 +1145,11 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 		OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE:
 			if target is Vector3:
 				leader.move_to(target)
-				# Use current move mode (walk or run based on toggle)
-				if leader.move_mode == RegimentLeader.MoveMode.WALK:
-					leader.set_move_mode(RegimentLeader.MoveMode.WALK)
-				else:
+				# Double-click = run, single-click = walk
+				if run:
 					leader.set_move_mode(RegimentLeader.MoveMode.RUN)
+				else:
+					leader.set_move_mode(RegimentLeader.MoveMode.WALK)
 				set_state(State.MARCHING)
 		OrderType.Type.CHARGE:
 			if target is Vector3:
@@ -1108,11 +1177,11 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 
 
 # --- ORDER QUEUE (QOL Phase 4) ---
-func queue_order(order: OrderType.Type, target: Variant) -> void:
+func queue_order(order: OrderType.Type, target: Variant, run: bool = false) -> void:
 	"""Append an order to the queue. Shift+click uses this."""
 	if order_queue.size() >= MAX_QUEUE_SIZE:
 		order_queue.pop_front()  # Drop oldest if queue full
-	order_queue.append({ "order": order, "target": target })
+	order_queue.append({ "order": order, "target": target, "run": run })
 
 
 func clear_order_queue() -> void:
@@ -1125,7 +1194,8 @@ func _try_advance_to_next_queued_order() -> bool:
 	if order_queue.is_empty():
 		return false
 	var next: Dictionary = order_queue.pop_front()
-	give_order(next.order, next.target)
+	var should_run: bool = next.get("run", false)
+	give_order(next.order, next.target, false, should_run)
 	return true
 
 
@@ -1270,9 +1340,11 @@ func _apply_separation_steering(velocity: Vector3) -> Vector3:
 	# Phase 5A: Skip separation during ENGAGING state - let units overlap in melee!
 	# This allows regiments to get close enough to fight instead of pushing apart.
 	if state == State.ENGAGING:
+		_debug_separation_force = Vector3.ZERO
 		return velocity
 
 	if not AIAutoload or not AIAutoload.spatial_hash:
+		_debug_separation_force = Vector3.ZERO
 		return velocity
 
 	var separation := Vector3.ZERO
@@ -1300,6 +1372,9 @@ func _apply_separation_steering(velocity: Vector3) -> Vector3:
 			# Inverse distance weighting - closer = stronger push
 			separation += diff.normalized() * (15.0 - dist) / 15.0
 
+	# Store for debug visualization before normalizing
+	_debug_separation_force = separation
+
 	# Apply separation force (scaled down to not overwhelm navigation)
 	if separation.length_squared() > 0.01:
 		velocity += separation.normalized() * 1.5
@@ -1321,8 +1396,12 @@ func _process_march(delta):
 
 	var velocity: Vector3 = leader.current_velocity
 
-	# Apply separation steering to avoid overlapping with other units
-	velocity = _apply_separation_steering(velocity)
+	# Apply flocking forces for group movement (SC2/Spring1944-style)
+	# Flocking adds separation, alignment, cohesion to keep groups moving together
+	# NOTE: Separation steering removed - was causing double-avoidance with RVO+flocking
+	# NavigationAgent3D RVO handles close-range avoidance, flocking handles group coordination
+	if flocking and velocity.length_squared() > 0.01:
+		velocity = flocking.calculate_flocking_velocity(velocity, delta)
 
 	if velocity.length_squared() > 0.0001:
 		# Apply velocity to regiment position
@@ -1332,11 +1411,11 @@ func _process_march(delta):
 		# Sync leader position back to regiment (child follows parent)
 		leader.global_position = global_position
 
-		# Apply terrain height
-		if leader.has_method("get_terrain_height"):
-			var terrain_height = leader.get_terrain_height(global_position)
-			global_position.y = terrain_height
-			leader.global_position.y = terrain_height
+		# Apply smooth terrain height interpolation (prevents jittering)
+		# The leader has smooth height tracking that lerps instead of snapping
+		if leader.has_method("_apply_terrain_height"):
+			leader._apply_terrain_height()
+			global_position.y = leader.global_position.y
 
 		# Apply arena bounds (fallback 590 for 1200x1200 map if AIAutoload unavailable)
 		var map_bound: float = 590.0

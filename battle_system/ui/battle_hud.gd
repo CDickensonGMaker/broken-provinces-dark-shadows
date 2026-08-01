@@ -12,6 +12,7 @@ const BattleCompassScript = preload("res://battle_system/ui/battle_compass.gd")
 var unit_card_container: HBoxContainer
 var battle_timer_label: Label
 var speed_label: Label
+var speed_panel: Panel
 var minimap: BattleMinimap
 var compass: Control  # BattleCompass
 var control_group_bar: ControlGroupBar
@@ -26,6 +27,7 @@ var selected_unit_stats: VBoxContainer
 var ability_container: HBoxContainer
 var stance_container: HBoxContainer
 var formation_container: HBoxContainer
+var run_toggle_btn: Button
 
 # Deployment Phase UI (unified clickable box)
 var deployment_panel: Button  # Single clickable button styled as panel
@@ -178,6 +180,9 @@ func _setup_ui():
 
 	# === TOP LEFT - Deployment Panel (visible during deployment phase) ===
 	_create_deployment_panel()
+
+	# === TOP LEFT - Speed Controls (visible after deployment) ===
+	_create_speed_panel_top_left()
 
 	# === BOTTOM LEFT - Selected Unit Panel ===
 	_create_selected_unit_panel()
@@ -485,7 +490,7 @@ func _create_bottom_hud():
 	bottom_hud.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom_hud.offset_left = 10
 	bottom_hud.offset_right = -10
-	bottom_hud.offset_top = -180  # Taller for command bar
+	bottom_hud.offset_top = -160  # Keep HUD inside smaller screens
 	bottom_hud.offset_bottom = -10
 	bottom_hud.add_theme_constant_override("separation", 8)
 	add_child(bottom_hud)
@@ -534,61 +539,24 @@ func _create_bottom_hud():
 	unit_card_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	scroll.add_child(unit_card_container)
 
-	# === RIGHT: Speed Controls (fixed width) ===
-	var speed_panel = Panel.new()
-	speed_panel.custom_minimum_size = Vector2(140, 0)  # Slimmer
-
-	var speed_style = StyleBoxFlat.new()
-	speed_style.bg_color = COLOR_PANEL_BG
-	speed_style.border_color = COLOR_PANEL_BORDER
-	speed_style.set_border_width_all(2)
-	speed_style.set_corner_radius_all(4)
-	speed_panel.add_theme_stylebox_override("panel", speed_style)
-	bottom_hud.add_child(speed_panel)
-
-	# Speed panel content
-	var speed_vbox = VBoxContainer.new()
-	speed_vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	speed_vbox.offset_left = 8
-	speed_vbox.offset_right = -8
-	speed_vbox.offset_top = 8
-	speed_vbox.offset_bottom = -8
-	speed_vbox.add_theme_constant_override("separation", 8)
-	speed_panel.add_child(speed_vbox)
-
-	# Speed label
-	speed_label = Label.new()
-	speed_label.text = "1.0x"
-	speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	speed_label.add_theme_font_size_override("font_size", 18)
-	speed_label.add_theme_color_override("font_color", COLOR_GOLD)
-	speed_vbox.add_child(speed_label)
-
-	# Speed buttons
-	var button_container = HBoxContainer.new()
-	button_container.add_theme_constant_override("separation", 4)
-	button_container.alignment = BoxContainer.ALIGNMENT_CENTER
-	speed_vbox.add_child(button_container)
-
-	var slow_btn = _create_speed_button("<<", 0.5)
-	var pause_btn = _create_speed_button("||", 0.0)
-	var normal_btn = _create_speed_button(">", 1.0)
-	var fast_btn = _create_speed_button(">>", 2.0)
-
-	button_container.add_child(slow_btn)
-	button_container.add_child(pause_btn)
-	button_container.add_child(normal_btn)
-	button_container.add_child(fast_btn)
+	# Right-side speed panel removed; speed now lives in top-left dedicated panel.
 
 
 # Phase 2: Command bar with unified controls
 var command_bar: HBoxContainer
 
 func _create_command_bar(parent: Control):
+	var command_scroll = ScrollContainer.new()
+	command_scroll.custom_minimum_size = Vector2(0, 40)
+	command_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	command_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	command_scroll.follow_focus = true
+	parent.add_child(command_scroll)
+
 	command_bar = HBoxContainer.new()
 	command_bar.custom_minimum_size = Vector2(0, 40)
 	command_bar.add_theme_constant_override("separation", 8)
-	parent.add_child(command_bar)
+	command_scroll.add_child(command_bar)
 
 	# === ORDERS SECTION ===
 	var orders_section = HBoxContainer.new()
@@ -600,8 +568,9 @@ func _create_command_bar(parent: Control):
 	orders_section.add_child(halt_btn)
 
 	# Run toggle button
-	var run_btn = _create_command_button("R", "Run/Walk [R]", func(): _toggle_run_command())
-	orders_section.add_child(run_btn)
+	run_toggle_btn = _create_command_button("RUN", "Run/Walk [R]", func(): _toggle_run_command())
+	run_toggle_btn.custom_minimum_size = Vector2(58, 32)
+	orders_section.add_child(run_toggle_btn)
 
 	# Divider
 	command_bar.add_child(_create_divider())
@@ -615,14 +584,8 @@ func _create_command_bar(parent: Control):
 	# Divider
 	command_bar.add_child(_create_divider())
 
-	# === FORMATION SECTION ===
-	formation_container = HBoxContainer.new()
-	formation_container.add_theme_constant_override("separation", 3)
-	command_bar.add_child(formation_container)
-	_create_formation_buttons()
-
-	# Divider
-	command_bar.add_child(_create_divider())
+	# Formation buttons intentionally omitted to reduce clutter.
+	# Drag-formation remains the primary formation workflow.
 
 	# === ABILITIES SECTION ===
 	ability_container = HBoxContainer.new()
@@ -673,11 +636,82 @@ func _toggle_run_command():
 		if is_instance_valid(regiment) and regiment.leader:
 			if regiment.leader.move_mode != RegimentLeader.MoveMode.CHARGE:
 				regiment.leader.set_move_mode(new_mode)
+	BattleSignals.move_mode_changed.emit(new_mode)
+	_update_run_button_state()
+
+
+func _update_run_button_state():
+	if not run_toggle_btn:
+		return
+	if SelectionManager.selected_regiments.is_empty():
+		run_toggle_btn.text = "RUN"
+		return
+
+	var any_running: bool = false
+	for regiment in SelectionManager.selected_regiments:
+		if is_instance_valid(regiment) and regiment.leader:
+			if regiment.leader.move_mode == RegimentLeader.MoveMode.RUN:
+				any_running = true
+				break
+	run_toggle_btn.text = "RUN*" if any_running else "RUN"
 
 
 func _create_speed_controls():
 	# Phase 1: Content moved to _create_bottom_hud()
 	pass
+
+
+func _create_speed_panel_top_left():
+	speed_panel = Panel.new()
+	speed_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	speed_panel.offset_left = 10
+	speed_panel.offset_right = 170
+	speed_panel.offset_top = 75
+	speed_panel.offset_bottom = 135
+	speed_panel.visible = false  # Hidden during deployment, shown when battle starts
+
+	var speed_style = StyleBoxFlat.new()
+	speed_style.bg_color = COLOR_PANEL_BG
+	speed_style.border_color = COLOR_PANEL_BORDER
+	speed_style.set_border_width_all(2)
+	speed_style.set_corner_radius_all(4)
+	speed_panel.add_theme_stylebox_override("panel", speed_style)
+	add_child(speed_panel)
+
+	var speed_vbox = VBoxContainer.new()
+	speed_vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	speed_vbox.offset_left = 8
+	speed_vbox.offset_right = -8
+	speed_vbox.offset_top = 6
+	speed_vbox.offset_bottom = -6
+	speed_vbox.add_theme_constant_override("separation", 6)
+	speed_panel.add_child(speed_vbox)
+
+	speed_label = Label.new()
+	speed_label.text = "1.0x"
+	speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	speed_label.add_theme_font_size_override("font_size", 16)
+	speed_label.add_theme_color_override("font_color", COLOR_GOLD)
+	speed_vbox.add_child(speed_label)
+
+	var button_container = HBoxContainer.new()
+	button_container.add_theme_constant_override("separation", 4)
+	button_container.alignment = BoxContainer.ALIGNMENT_CENTER
+	speed_vbox.add_child(button_container)
+
+	var slow_btn = _create_speed_button("<<", 0.5)
+	var pause_btn = _create_speed_button("||", 0.0)
+	var normal_btn = _create_speed_button(">", 1.0)
+	var fast_btn = _create_speed_button(">>", 2.0)
+	slow_btn.custom_minimum_size = Vector2(32, 28)
+	pause_btn.custom_minimum_size = Vector2(32, 28)
+	normal_btn.custom_minimum_size = Vector2(32, 28)
+	fast_btn.custom_minimum_size = Vector2(32, 28)
+
+	button_container.add_child(slow_btn)
+	button_container.add_child(pause_btn)
+	button_container.add_child(normal_btn)
+	button_container.add_child(fast_btn)
 
 
 func _create_speed_button(text: String, speed: float) -> Button:
@@ -1099,10 +1133,18 @@ func _connect_signals():
 		# Phase 3: Re-bucket cards when control groups change
 		if not BattleSignals.group_saved.is_connected(_on_group_saved):
 			BattleSignals.group_saved.connect(_on_group_saved)
+		if not BattleSignals.move_mode_changed.is_connected(_on_move_mode_changed):
+			BattleSignals.move_mode_changed.connect(_on_move_mode_changed)
+
+
+func _on_move_mode_changed(_new_mode: int) -> void:
+	_update_run_button_state()
 
 
 func _on_deployment_ended():
 	deployment_panel.visible = false
+	if speed_panel:
+		speed_panel.visible = true
 	# Repopulate cards in case any were missed during initial load
 	_populate_unit_cards()
 
@@ -1114,6 +1156,8 @@ func _on_group_saved(_group_id: int, _regiments: Array):
 
 func _on_battle_started():
 	deployment_panel.visible = false
+	if speed_panel:
+		speed_panel.visible = true
 	battle_timer_label.text = "00:00"
 
 
@@ -1290,8 +1334,8 @@ func _on_regiment_selected(regiment: Regiment):
 
 	# Phase 2: Update command bar for current selection
 	_update_stance_buttons()
-	_update_formation_buttons()
 	_update_command_bar_abilities()
+	_update_run_button_state()
 
 	for reg in unit_cards:
 		unit_cards[reg].set_selected(reg == regiment)

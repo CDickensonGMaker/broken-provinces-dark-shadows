@@ -6,6 +6,7 @@
 extends Node
 
 const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
+const TerrainHelperScript = preload("res://battle_system/terrain/terrain_helper.gd")
 
 
 # Drag state
@@ -13,6 +14,12 @@ var is_dragging: bool = false
 var drag_start_world: Vector3 = Vector3.ZERO
 var drag_end_world: Vector3 = Vector3.ZERO
 var drag_start_screen: Vector2 = Vector2.ZERO
+
+# Double-click detection for run vs walk
+var _last_right_click_time: float = 0.0
+var _last_right_click_pos: Vector2 = Vector2.ZERO
+const DOUBLE_CLICK_TIME: float = 0.35  # Max time between clicks for double-click
+const DOUBLE_CLICK_DISTANCE: float = 20.0  # Max pixel distance between clicks
 
 # Preview visualization
 var preview_line: MeshInstance3D = null
@@ -32,6 +39,8 @@ const GHOST_MARKER_RADIUS: float = 1.5  # Base size reference
 const MAX_GHOST_MARKERS: int = 20  # Max markers to pool
 const SOLDIER_SPACING: float = 1.5  # Units between soldiers in formation
 const MIN_FILES_PER_REGIMENT: int = 2  # Allow narrow formations (columns) - was 8
+const MAX_FILES_PER_REGIMENT: int = 20  # Cap for very wide formations
+const FORMATION_SCALE_MULTIPLIER: float = 2.5  # How aggressively drag affects width
 
 
 func _ready():
@@ -147,6 +156,21 @@ func _create_pip_mesh() -> Mesh:
 	return immediate
 
 
+func _calculate_files_per_regiment(width_per_regiment: float, soldier_count: int) -> int:
+	## Calculate file count using scaled formula for more responsive drag spreading.
+	## Uses sqrt curve so short drags feel less narrow, long drags spread more.
+	## Returns clamped file count based on soldier count (at least 2 ranks deep).
+	var raw_files: float = width_per_regiment / SOLDIER_SPACING
+	# Apply sqrt scaling curve to make formation respond more dramatically to drag
+	# Short drag (< 5 units) = column (2-4 files)
+	# Medium drag (10-20 units) = balanced (5-10 files)
+	# Long drag (30+ units) = line formation (11+ files)
+	var scaled_files: float = sqrt(maxf(raw_files, 0.0)) * FORMATION_SCALE_MULTIPLIER
+	# Cap max files based on soldier count (can't have more files than soldiers / 2 to maintain 2 ranks)
+	var max_files_for_count: int = clampi(soldier_count / 2, MIN_FILES_PER_REGIMENT, MAX_FILES_PER_REGIMENT)
+	return clampi(roundi(scaled_files), MIN_FILES_PER_REGIMENT, max_files_for_count)
+
+
 func _update_ghost_markers():
 	## Update ghost markers to show where each unit will go.
 	## Phase 10.2: Uses rectangular footprints sized to actual formation layout.
@@ -172,10 +196,8 @@ func _update_ghost_markers():
 
 	var num_regiments := regiments.size()
 
-	# Phase 10.1: Calculate per-regiment dimensions
-	# Use MIN_FILES_PER_REGIMENT to prevent squished formations when drag is narrow
+	# Phase 10.1: Calculate per-regiment dimensions with responsive scaling
 	var width_per_regiment: float = total_width / maxf(float(num_regiments), 1.0)
-	var files_per_regiment: int = clampi(roundi(width_per_regiment / SOLDIER_SPACING), MIN_FILES_PER_REGIMENT, 40)
 
 	# Calculate target positions
 	var target_positions: Array[Vector3] = []
@@ -209,6 +231,8 @@ func _update_ghost_markers():
 
 		# Calculate formation footprint size based on regiment soldiers
 		var soldier_count: int = regiment.current_soldiers if regiment else 20
+		# Use responsive scaling formula for files calculation
+		var files_per_regiment: int = _calculate_files_per_regiment(width_per_regiment, soldier_count)
 		var ranks: int = ceili(float(soldier_count) / float(files_per_regiment))
 		var footprint_width: float = files_per_regiment * SOLDIER_SPACING
 		var footprint_depth: float = ranks * SOLDIER_SPACING
@@ -217,9 +241,11 @@ func _update_ghost_markers():
 		ghost_markers[marker_idx].mesh = _create_rect_mesh(footprint_width, footprint_depth)
 		ghost_markers[marker_idx].global_position = target_pos
 
-		# Phase 10.3: Determine color based on validity
+		# Phase 10.3: Determine color based on validity - thresholds relative to soldier count
 		var is_outside_bounds: bool = absf(target_pos.x) > safe_bound or absf(target_pos.z) > safe_bound
-		var is_stretched: bool = files_per_regiment > 12 or files_per_regiment < 3  # Abnormally wide/thin
+		var min_comfortable_files: int = 3
+		var max_comfortable_files: int = mini(soldier_count / 3, 15)
+		var is_stretched: bool = files_per_regiment > max_comfortable_files or files_per_regiment < min_comfortable_files
 
 		if is_outside_bounds:
 			ghost_markers[marker_idx].material_override = ghost_material_invalid
@@ -342,6 +368,13 @@ func _input(event):
 	if event is InputEventMouseButton or event is InputEventMouseMotion:
 		if not _is_mouse_in_battle_viewport():
 			return
+		# Do not start/maintain drag while interacting with HUD controls.
+		var hovered_ui := get_viewport().gui_get_hovered_control()
+		if hovered_ui and hovered_ui.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+				return
+			if event is InputEventMouseMotion and is_dragging:
+				return
 
 	# Right-click press - start drag
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
@@ -406,8 +439,22 @@ func _end_drag(screen_pos: Vector2):
 
 	# Check if this was a simple click (not a drag)
 	if screen_pos.distance_to(drag_start_screen) < min_drag_distance:
-		# Simple right-click - issue move order normally
-		_issue_simple_move(screen_pos)
+		# Detect double-click for run vs walk
+		var current_time: float = Time.get_ticks_msec() / 1000.0
+		var time_since_last: float = current_time - _last_right_click_time
+		var dist_from_last: float = screen_pos.distance_to(_last_right_click_pos)
+
+		var is_double_click: bool = (
+			time_since_last < DOUBLE_CLICK_TIME and
+			dist_from_last < DOUBLE_CLICK_DISTANCE
+		)
+
+		# Update tracking for next click
+		_last_right_click_time = current_time
+		_last_right_click_pos = screen_pos
+
+		# Simple right-click - issue move order (run if double-click)
+		_issue_simple_move(screen_pos, is_double_click)
 		return
 
 	# Calculate formation parameters
@@ -427,7 +474,7 @@ func _end_drag(screen_pos: Vector2):
 	_apply_formation(midpoint, facing_direction, formation_width)
 
 
-func _issue_simple_move(screen_pos: Vector2):
+func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 	# First, check if we clicked on an enemy unit
 	var enemy_target: Regiment = _raycast_enemy(screen_pos)
 
@@ -457,6 +504,7 @@ func _issue_simple_move(screen_pos: Vector2):
 
 	# Issue orders with spread positions and set movement group
 	# QOL Phase 4: Shift+click queues orders instead of replacing
+	# Double-click = run, single-click = walk
 	var append: bool = Input.is_key_pressed(KEY_SHIFT)
 	for regiment in move_group:
 		var target_pos: Vector3 = spread_positions.get(regiment, ground_pos)
@@ -471,8 +519,9 @@ func _issue_simple_move(screen_pos: Vector2):
 			BattleSignals.unit_repositioned.emit(regiment, target_pos)
 		else:
 			# During combat, set movement group and issue move order
+			# Double-click = run, single-click = walk
 			regiment.set_movement_group(move_group)
-			regiment.give_order(OrderType.Type.MOVE, target_pos, append)
+			regiment.give_order(OrderType.Type.MOVE, target_pos, append, run)
 
 
 func _apply_formation(center: Vector3, facing: Vector3, width: float):
@@ -503,12 +552,8 @@ func _apply_formation(center: Vector3, facing: Vector3, width: float):
 		if is_instance_valid(regiment):
 			move_group.append(regiment)
 
-	# Phase 10.1: Calculate per-regiment width from total drag width
-	# Each regiment gets a portion of the formation line
-	# Use MIN_FILES_PER_REGIMENT to prevent squished formations when drag is narrow
+	# Phase 10.1: Calculate per-regiment width from total drag width with responsive scaling
 	var width_per_regiment: float = width / maxf(float(num_regiments), 1.0)
-	# Convert world width to file count (soldiers per row)
-	var files_per_regiment: int = clampi(roundi(width_per_regiment / SOLDIER_SPACING), MIN_FILES_PER_REGIMENT, 40)
 
 	# Apply assignments
 	for regiment: Regiment in assignments.keys():
@@ -518,6 +563,9 @@ func _apply_formation(center: Vector3, facing: Vector3, width: float):
 		var target_pos: Vector3 = assignments[regiment]
 
 		# Phase 10.1: Apply formation deformation based on drag width
+		# Use responsive scaling formula - sqrt curve makes short drags less column-y
+		var soldier_count: int = regiment.current_soldiers if regiment else 20
+		var files_per_regiment: int = _calculate_files_per_regiment(width_per_regiment, soldier_count)
 		if regiment.has_method("set_formation_dimensions"):
 			regiment.set_formation_dimensions(files_per_regiment, true)
 
@@ -802,11 +850,13 @@ func _raycast_ground(screen_pos: Vector2) -> Vector3:
 	if result:
 		return result.position
 
-	# Fallback: intersect with y=0 plane (terrain is usually near y=0)
+	# Fallback: intersect with y=0 plane and then snap to actual terrain height.
 	if ray_dir.y != 0:
-		var t = (0.0 - ray_origin.y) / ray_dir.y  # Use y=0 as fallback
+		var t: float = (0.0 - ray_origin.y) / ray_dir.y  # Use y=0 as fallback
 		if t > 0:
-			return ray_origin + ray_dir * t
+			var fallback_pos: Vector3 = ray_origin + ray_dir * t
+			fallback_pos.y = TerrainHelperScript.get_height_at(get_tree(), fallback_pos)
+			return fallback_pos
 
 	return Vector3.INF
 

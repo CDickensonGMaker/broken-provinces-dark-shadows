@@ -33,9 +33,16 @@ var current_state: MoraleEvent.State = MoraleEvent.State.STEADY
 # Continuous modifiers: Source -> per-second value
 var _continuous_modifiers: Dictionary = {}
 
+# Event cooldowns: Source -> last_application_time (prevents stacking from multiple attackers)
+var _event_cooldowns: Dictionary = {}
+const EVENT_COOLDOWN_DURATION: float = 2.0  # Same event type can only apply every 2 seconds
+
 # Safety tracking for rally
 var _time_since_last_hit: float = 0.0
 var _is_rallying: bool = false
+
+# Time tracking for cooldowns
+var _current_time: float = 0.0
 
 # State tracking
 var _previous_state: MoraleEvent.State = MoraleEvent.State.STEADY
@@ -67,8 +74,19 @@ func setup(p_owner: Node, p_base_morale: float, p_faction: int) -> void:
 
 func apply_event(event: MoraleEvent) -> void:
 	## Apply a one-time morale event.
+	## Uses cooldown system to prevent stacking from multiple attackers.
 	if not _is_alive:
 		return
+
+	# Check event cooldown for negative events (prevents multi-charge stacking)
+	if event.is_negative():
+		var source_key: int = event.source
+		if _event_cooldowns.has(source_key):
+			if _current_time - _event_cooldowns[source_key] < EVENT_COOLDOWN_DURATION:
+				# Skip this event - same source type applied too recently
+				return
+		# Record this application
+		_event_cooldowns[source_key] = _current_time
 
 	var _old_morale: float = current_morale  # Reserved for delta tracking
 	current_morale = clampf(current_morale + event.magnitude, 0.0, 100.0)
@@ -156,6 +174,9 @@ func tick(delta: float) -> void:
 	## Called by UnitMorale at 4 Hz. Applies continuous modifiers and updates state.
 	if not _is_alive:
 		return
+
+	# Update time tracking for event cooldowns
+	_current_time += delta
 
 	# Update safety timer
 	_time_since_last_hit += delta
@@ -298,6 +319,8 @@ func revive(starting_morale: float = 50.0) -> void:
 	current_morale = starting_morale
 	_time_since_last_hit = 0.0
 	_is_rallying = false
+	_current_time = 0.0
+	_event_cooldowns.clear()
 	clear_all_continuous_modifiers()
 	_update_state()
 
@@ -319,4 +342,5 @@ func get_debug_info() -> Dictionary:
 		"is_rallying": _is_rallying,
 		"time_safe": _time_since_last_hit,
 		"continuous_modifiers": _continuous_modifiers.duplicate(),
+		"event_cooldowns_active": _event_cooldowns.size(),
 	}

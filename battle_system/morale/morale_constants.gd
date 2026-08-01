@@ -30,11 +30,18 @@ const EVENT_FRIEND_KILLED_CLOSE: float = -5.0     # Very close ally dies (<3m)
 const EVENT_OFFICER_KILLED: float = -15.0         # Regiment leader dies
 const EVENT_GENERAL_KILLED: float = -25.0         # Army general dies
 
-# Charge/shock events
-const EVENT_CAVALRY_CHARGE: float = -12.0         # Charged by cavalry
-const EVENT_INFANTRY_CHARGE: float = -6.0         # Charged by infantry
-const EVENT_FLANK_ATTACK: float = -8.0            # Hit from flank
-const EVENT_REAR_ATTACK: float = -15.0            # Hit from behind
+# Charge/shock events (reduced to prevent multi-charge stacking instant-breaks)
+const EVENT_CAVALRY_CHARGE: float = -8.0          # Charged by cavalry (was -12)
+const EVENT_INFANTRY_CHARGE: float = -4.0         # Charged by infantry (was -6)
+const EVENT_FLANK_ATTACK: float = -5.0            # Hit from flank (was -8)
+const EVENT_REAR_ATTACK: float = -10.0            # Hit from behind (was -15)
+
+# Psychology events (Warhammer-style Fear/Terror)
+const EVENT_FEAR: float = -8.0                    # Fear-causing unit engages
+const EVENT_TERROR: float = -20.0                 # Terror-causing unit engages (may instant-rout)
+const EVENT_FRIENDLY_ROUTED: float = -10.0        # Nearby friendly unit routs (panic cascade)
+const PANIC_CASCADE_RADIUS: float = 20.0          # Range for panic cascade check
+const PANIC_TEST_THRESHOLD: float = 50.0          # Units below this morale must test
 
 # Positive events
 const EVENT_KILL_ENEMY: float = 2.0               # Personally killed an enemy
@@ -47,18 +54,18 @@ const EVENT_REINFORCEMENTS: float = 10.0          # Friendly reinforcements arri
 # =============================================================================
 ## Applied every tick while condition is active.
 
-# Negative continuous
-const CONTINUOUS_FLANKED: float = -1.5            # Being flanked
-const CONTINUOUS_SURROUNDED: float = -2.5         # Enemies on multiple sides
-const CONTINUOUS_OUTNUMBERED: float = -0.8        # Significantly outnumbered locally
-const CONTINUOUS_UNDER_FIRE: float = -0.5         # Taking ranged fire
+# Negative continuous (reduced ~50% to prevent instant breaks)
+const CONTINUOUS_FLANKED: float = -0.75           # Being flanked (was -1.5)
+const CONTINUOUS_SURROUNDED: float = -1.25        # Enemies on multiple sides (was -2.5)
+const CONTINUOUS_OUTNUMBERED: float = -0.4        # Significantly outnumbered locally (was -0.8)
+const CONTINUOUS_UNDER_FIRE: float = -0.3         # Taking ranged fire (was -0.5)
 
-# Positive continuous
-const CONTINUOUS_GENERAL_AURA: float = 0.4        # Near friendly general
-const CONTINUOUS_OFFICER_AURA: float = 0.2        # Near regiment leader
-const CONTINUOUS_WINNING: float = 0.3             # Winning the current engagement
-const CONTINUOUS_HIGH_GROUND: float = 0.15        # On elevated terrain
-const CONTINUOUS_NEARBY_ALLIES: float = 0.3       # +0.3/sec per nearby ally (up to 3)
+# Positive continuous (boosted to make general presence and winning matter more)
+const CONTINUOUS_GENERAL_AURA: float = 0.8        # Near friendly general (was 0.4)
+const CONTINUOUS_OFFICER_AURA: float = 0.4        # Near regiment leader (was 0.2)
+const CONTINUOUS_WINNING: float = 0.6             # Winning the current engagement (was 0.3)
+const CONTINUOUS_HIGH_GROUND: float = 0.3         # On elevated terrain (was 0.15)
+const CONTINUOUS_NEARBY_ALLIES: float = 0.5       # +0.5/sec per nearby ally (was 0.3)
 const NEARBY_ALLIES_RADIUS: float = 15.0          # Check radius for nearby allies
 const NEARBY_ALLIES_MAX_BONUS: int = 3            # Max allies that provide bonus
 
@@ -72,9 +79,9 @@ const UNIT_TYPE_RANGED_MELEE_PENALTY: float = -0.15 # -15% morale when ranged in
 const UNIT_TYPE_CAVALRY_MORALE_BONUS: float = 0.1  # +10% morale for cavalry (mobile, can flee)
 const UNIT_TYPE_ARTILLERY_VULNERABLE: float = -0.2 # -20% morale when artillery in melee
 
-# Recovery
-const CONTINUOUS_NATURAL_RECOVERY: float = 0.5    # Base recovery when safe
-const CONTINUOUS_RALLY_RECOVERY: float = 1.5      # Recovery during active rally
+# Recovery (doubled to allow units to stabilize if given breathing room)
+const CONTINUOUS_NATURAL_RECOVERY: float = 1.0    # Base recovery when safe (was 0.5)
+const CONTINUOUS_RALLY_RECOVERY: float = 2.5      # Recovery during active rally (was 1.5)
 
 # =============================================================================
 # RALLY CONDITIONS

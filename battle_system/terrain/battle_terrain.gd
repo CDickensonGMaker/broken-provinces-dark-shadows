@@ -148,44 +148,98 @@ func _spawn_trees():
 
 func _spawn_buildings():
 	var building_positions: Array[Vector3] = []
-	var min_building_distance = 25.0
+	var min_building_distance = 20.0
+	var cluster_radius = 40.0  # Buildings within a cluster spawn within this radius
+	var min_cluster_distance = 120.0  # Minimum distance between cluster centers
 
-	for i in range(building_count):
+	# Calculate number of clusters (3-6 buildings per cluster)
+	var buildings_per_cluster = randi_range(3, 6)
+	var num_clusters = max(1, building_count / buildings_per_cluster)
+	var cluster_centers: Array[Vector3] = []
+
+	# First, find valid cluster center positions
+	for c in range(num_clusters):
 		var attempts = 0
-		var pos = Vector3.ZERO
+		var center_pos = Vector3.ZERO
 		var valid = false
 
 		while not valid and attempts < 50:
-			pos = _get_random_terrain_position()
+			center_pos = _get_random_terrain_position()
 			valid = true
 
-			# Check distance from other buildings
-			for other_pos in building_positions:
-				if pos.distance_to(other_pos) < min_building_distance:
+			# Check distance from other cluster centers
+			for other_center in cluster_centers:
+				if center_pos.distance_to(other_center) < min_cluster_distance:
 					valid = false
 					break
 
-			# Avoid unit spawn zones - don't place buildings on top of units
+			# Avoid unit spawn zones
 			if valid:
 				for exclusion_pos in unit_exclusion_zones:
-					var flat_pos = Vector3(pos.x, 0, pos.z)
+					var flat_pos = Vector3(center_pos.x, 0, center_pos.z)
 					var flat_exclusion = Vector3(exclusion_pos.x, 0, exclusion_pos.z)
-					if flat_pos.distance_to(flat_exclusion) < UNIT_EXCLUSION_RADIUS:
+					if flat_pos.distance_to(flat_exclusion) < UNIT_EXCLUSION_RADIUS + cluster_radius:
 						valid = false
 						break
 
 			# Avoid steep slopes
 			if valid and terrain:
-				var slope = _get_terrain_slope(pos)
-				if slope > 0.3:
+				var slope = _get_terrain_slope(center_pos)
+				if slope > 0.25:
 					valid = false
 
 			attempts += 1
 
 		if valid:
-			building_positions.append(pos)
-			var model_path = ASSETS_PATH + BUILDING_MODELS[randi() % BUILDING_MODELS.size()]
-			_spawn_model(model_path, pos, randf_range(0.8, 1.2), true)
+			cluster_centers.append(center_pos)
+
+	# Now spawn buildings around each cluster center
+	var buildings_spawned = 0
+	for cluster_idx in range(cluster_centers.size()):
+		var center = cluster_centers[cluster_idx]
+		var cluster_building_count = buildings_per_cluster
+
+		# Last cluster gets remaining buildings
+		if cluster_idx == cluster_centers.size() - 1:
+			cluster_building_count = building_count - buildings_spawned
+
+		for i in range(cluster_building_count):
+			var attempts = 0
+			var pos = Vector3.ZERO
+			var valid = false
+
+			while not valid and attempts < 30:
+				# Spawn within cluster radius of center
+				var offset_angle = randf() * TAU
+				var offset_dist = randf_range(8.0, cluster_radius)
+				var offset_x = cos(offset_angle) * offset_dist
+				var offset_z = sin(offset_angle) * offset_dist
+
+				pos = Vector3(center.x + offset_x, 0, center.z + offset_z)
+				if terrain:
+					pos.y = terrain.get_height_at(pos)
+
+				valid = true
+
+				# Check distance from other buildings
+				for other_pos in building_positions:
+					if pos.distance_to(other_pos) < min_building_distance:
+						valid = false
+						break
+
+				# Avoid steep slopes
+				if valid and terrain:
+					var slope = _get_terrain_slope(pos)
+					if slope > 0.3:
+						valid = false
+
+				attempts += 1
+
+			if valid:
+				building_positions.append(pos)
+				var model_path = ASSETS_PATH + BUILDING_MODELS[randi() % BUILDING_MODELS.size()]
+				_spawn_model(model_path, pos, randf_range(0.8, 1.2), true)
+				buildings_spawned += 1
 
 
 func _spawn_props():
@@ -245,12 +299,14 @@ func _spawn_model(path: String, pos: Vector3, scale_factor: float = 1.0, is_buil
 	scene.scale = Vector3.ONE * scale_factor
 	scene.rotation.y = randf() * TAU  # Random rotation
 
-	# Configure collision shapes (keep for nav mesh but configure layers)
-	_hide_collision_shapes(scene)
-
-	# Add buildings to navigation group so NavMesh includes them as obstacles
+	# Configure collision shapes for pathfinding
 	if is_building:
-		_add_to_navigation_group(scene)
+		# Replace complex GLB collisions with simple axis-aligned box collision
+		# This makes pathfinding around buildings predictable and smooth
+		BuildingCollisionHelper.replace_with_box_collision(scene)
+	else:
+		# Non-buildings: configure existing shapes for terrain layer
+		_hide_collision_shapes(scene)
 
 	# Add to tree temporarily to calculate AABB
 	add_child(scene)

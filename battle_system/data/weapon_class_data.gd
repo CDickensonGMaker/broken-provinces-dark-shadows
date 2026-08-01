@@ -291,25 +291,26 @@ static func _init_definitions() -> void:
 	# === CANNON ===
 	# Historical: ~60-90 seconds per shot. Game compression ~6x for 7-25 min battles.
 	# First shot fires fast (80% pre-loaded in RegimentFiring) = ~3s first shot.
+	# Gunpowder-propelled = fast projectile speed (70), tight accuracy (2.5°)
 	var cannon := WeaponDef.new()
 	cannon.fire_pattern = FirePattern.SINGLE
 	cannon.trajectory = Trajectory.FLAT
-	cannon.reload_time = 15.0  # Subsequent shots: 15 seconds
+	cannon.reload_time = 2.0  # DEBUG: Was 15.0 - Testing 3D projectile visuals
 	cannon.soldiers_per_shot = 2  # 2-crew minimum; 0 crew = can't fire
 	cannon.requires_los = true
-	cannon.projectile_speed = 70.0
+	cannon.projectile_speed = 70.0  # Fast - gunpowder propulsion
 	cannon.arc_height = 4.0  # Slight arc, mostly direct
 	cannon.lifetime = 4.0
 	cannon.aoe_radius = 4.0  # Cannonball explosion - hits nearby soldiers
 	cannon.aoe_damage_falloff = true
 	cannon.max_pierces = 2  # Punches through 2 ranks before exploding
 	cannon.pierce_falloff = 0.20
-	cannon.visual_type = "shell"  # Dark sphere
+	cannon.visual_type = "cannonball"  # 3D cannonball model
 	cannon.trail_color = Color(0.2, 0.2, 0.2, 0.9)  # Dark smoke
 	cannon.trail_particles = 30
 	cannon.trail_lifetime = 0.5
 	cannon.impact_effect = "explosion"
-	cannon.scatter_angle = 2.5  # Artillery scatter increased for realism
+	cannon.scatter_angle = 2.5  # Accurate - rifled/aimed barrel
 	DEFINITIONS[RegimentData.WeaponClass.CANNON] = cannon
 
 	# === MORTAR ===
@@ -335,20 +336,26 @@ static func _init_definitions() -> void:
 	mortar.scatter_angle = 6.0  # High arc = more scatter
 	DEFINITIONS[RegimentData.WeaponClass.MORTAR] = mortar
 
-	# === WAR_MACHINE ===
+	# === WAR_MACHINE (Catapults, Trebuchets, Rock Lobbers) ===
+	# Momentum-based projectile - slower than gunpowder, higher arc, less accurate
+	# Pure mechanical energy (counterweight/tension) vs chemical propulsion
 	var war_machine := WeaponDef.new()
 	war_machine.fire_pattern = FirePattern.SINGLE
-	war_machine.trajectory = Trajectory.FLAT  # Default; overridden per-unit
-	war_machine.reload_time = 8.0
+	war_machine.trajectory = Trajectory.HIGH_ARC  # Lobs projectiles in high arc
+	war_machine.reload_time = 12.0  # Slower reload - winding/loading heavy stone
 	war_machine.soldiers_per_shot = 2
-	war_machine.requires_los = true
-	war_machine.projectile_speed = 40.0
-	war_machine.arc_height = 5.0
-	war_machine.lifetime = 4.0
-	war_machine.aoe_radius = 3.0
-	war_machine.visual_type = "magic"  # Will be overridden per-unit
-	war_machine.trail_color = Color(0.2, 0.8, 0.2, 0.8)  # Green warpstone
+	war_machine.requires_los = false  # High arc can fire over obstacles
+	war_machine.projectile_speed = 28.0  # Slow - momentum only, no gunpowder
+	war_machine.arc_height = 18.0  # High lob trajectory
+	war_machine.lifetime = 5.0  # Longer flight time due to slow speed
+	war_machine.aoe_radius = 5.0  # Heavy stone = bigger impact zone
+	war_machine.aoe_damage_falloff = true
+	war_machine.visual_type = "catapult_stone"  # 3D catapult stone model
+	war_machine.trail_color = Color(0.5, 0.45, 0.4, 0.7)  # Dust trail
+	war_machine.trail_particles = 15
+	war_machine.trail_lifetime = 0.4
 	war_machine.impact_effect = "explosion"
+	war_machine.scatter_angle = 5.0  # Less accurate than cannons - harder to aim
 	DEFINITIONS[RegimentData.WeaponClass.WAR_MACHINE] = war_machine
 
 	# === BREATH_FIRE ===

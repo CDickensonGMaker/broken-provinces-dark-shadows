@@ -237,9 +237,10 @@ func _update_environment_modifiers() -> void:
 		clear_continuous_modifier_all(MoraleEvent.Source.OFFICER_AURA)
 
 	# --- SURROUNDED MODIFIER ---
-	# Check if enemies on 3+ sides
+	# Check if enemies on 3+ sides (Stubborn units are immune)
+	var is_stubborn: bool = owner_regiment.data and owner_regiment.data.is_stubborn
 	var is_surrounded: bool = _check_surrounded(position)
-	if is_surrounded:
+	if is_surrounded and not is_stubborn:
 		set_continuous_modifier_all(MoraleEvent.Source.SURROUNDED, MoraleConstants.CONTINUOUS_SURROUNDED)
 	else:
 		clear_continuous_modifier_all(MoraleEvent.Source.SURROUNDED)
@@ -507,10 +508,21 @@ func apply_event_to_nearby(event: MoraleEvent, center: Vector3, radius: float) -
 func _apply_morale_resistance(event: MoraleEvent) -> MoraleEvent:
 	## Apply personality-based morale resistance to negative events.
 	## Disciplined units take 25% less morale damage.
+	## Stubborn units ignore flanking morale penalties.
 	if event.magnitude >= 0:
 		return event  # Only modify negative (damaging) events
 
 	if owner_regiment and owner_regiment.data:
+		# Stubborn: ignore flanking/surrounded morale damage
+		if owner_regiment.data.is_stubborn:
+			if event.source in [MoraleEvent.Source.FLANKED, MoraleEvent.Source.SURROUNDED,
+								MoraleEvent.Source.FLANK_ATTACK, MoraleEvent.Source.REAR_ATTACK]:
+				# Return empty event (no effect)
+				var empty: MoraleEvent = MoraleEvent.new()
+				empty.source = event.source
+				empty.magnitude = 0.0
+				return empty
+
 		var resistance: float = owner_regiment.data.get_morale_resistance_modifier()
 		if resistance != 1.0:
 			# Create modified event with reduced damage

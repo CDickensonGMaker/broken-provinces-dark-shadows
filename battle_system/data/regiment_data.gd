@@ -104,8 +104,8 @@ enum WeaponClass {
 
 # Sprite direction mapping - which sprite row (0-7) represents the unit's "front"
 # When unit faces formation front, this sprite direction will be displayed
-# Default 0 = North sprite row is the front. Set to 4 if South sprite is the front, etc.
-@export var sprite_front_direction: int = 0
+# Default 4 = South sprite row is the front (standard SotHR convention).
+@export var sprite_front_direction: int = 4
 
 # Batched sprite soldiers (for use_sprite_soldiers mode)
 @export var sprite_atlas: SpriteUnitAtlas
@@ -126,6 +126,15 @@ enum WeaponClass {
 
 # Hero trait (for GENERAL units - defines weakness)
 @export var hero_trait: HeroTrait = HeroTrait.NONE
+
+# Psychology rules (Warhammer-style)
+@export_group("Psychology")
+@export var causes_fear: bool = false       ## Enemies take -8 morale on engagement
+@export var causes_terror: bool = false     ## Enemies take -20 morale, may instant-rout
+@export var immune_to_psychology: bool = false  ## Ignores Fear/Terror (Undead, Daemons)
+@export var is_stubborn: bool = false       ## Ignores flanking morale penalties
+@export var is_frenzied: bool = false       ## +1 attack while winning, must charge, can't disengage
+@export var hates_faction: String = ""      ## Re-roll failed hits vs this faction (e.g., "greenskin")
 
 # --- HERO TRAIT WEAKNESS CONSTANTS ---
 # NOTE: FEARLESS maps to MONSTER (value 5) - requires MONSTER to be added to UnitType.Type

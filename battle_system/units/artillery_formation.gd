@@ -23,7 +23,7 @@ signal pieces_updated(count: int)
 ## Whether to add collision shapes
 @export var enable_collision: bool = true
 ## Height offset from terrain
-@export var height_offset: float = 0.0
+@export var height_offset: float = 0.35  # Lift cannon above terrain
 
 ## Recoil settings
 @export var recoil_distance: float = 0.8  ## How far the piece kicks back (in local units)

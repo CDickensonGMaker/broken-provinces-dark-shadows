@@ -56,6 +56,7 @@ const BUILDING_MODELS: Array[String] = [
 @onready var unit_container: Node3D = $ZooDebugUI/MainLayout/ViewportContainer/BattleViewport/BattleWorld/Units
 @onready var battle_camera: Camera3D = $ZooDebugUI/MainLayout/ViewportContainer/BattleViewport/BattleWorld/BattleCamera
 @onready var camera_lock_toggle: CheckButton = $ZooDebugUI/MainLayout/LeftSide/ControlsPanel/ScrollContainer/VBox/CameraLockToggle
+@onready var manual_controls_toggle: CheckButton = $ZooDebugUI/MainLayout/LeftSide/ControlsPanel/ScrollContainer/VBox/ManualControlsToggle
 @onready var selection_overlay: CanvasLayer = $ZooDebugUI/MainLayout/ViewportContainer/BattleViewport/SelectionBoxOverlay
 @onready var viewport_container: SubViewportContainer = $ZooDebugUI/MainLayout/ViewportContainer
 @onready var battle_hud: BattleHUD = $ZooDebugUI/MainLayout/ViewportContainer/BattleViewport/BattleHUD
@@ -98,8 +99,11 @@ var _stress_test_counter_label: Label = null
 @export var auto_start_test: bool = false
 
 # Auto-start combat phase when units spawn (skip deployment phase)
-# Enabled by default for faster testing - disable to manually position units first
-@export var auto_start_combat: bool = true
+# Disabled by default so Unit Zoo mirrors regular battle flow.
+@export var auto_start_combat: bool = false
+
+# Prioritize manual battle controls over auto-AI behavior in Unit Zoo.
+@export var manual_battle_controls: bool = true
 
 # Auto-start battle stress test on load (for automated testing while away)
 @export var auto_start_battle_stress: bool = false
@@ -454,6 +458,8 @@ func _connect_signals() -> void:
 
 	# Camera lock toggle
 	camera_lock_toggle.toggled.connect(_on_camera_lock_toggled)
+	if manual_controls_toggle:
+		manual_controls_toggle.toggled.connect(_on_manual_controls_toggled)
 
 	# Start battle button
 	if start_battle_button:
@@ -947,21 +953,21 @@ func _input(event: InputEvent) -> void:
 				start_melee_duel_test()
 			else:
 				stop_melee_duel_test()
-		# Weather hotkey (G to cycle - "Ground conditions")
-		elif event.keycode == KEY_G:
+		# Weather hotkey (Alt+G, to avoid clashing with battle guard command)
+		elif event.keycode == KEY_G and event.alt_pressed:
 			_cycle_weather()
 		# Debug toggle (D)
 		elif event.keycode == KEY_D:
 			if CombatManager:
 				CombatManager.debug_combat = not CombatManager.debug_combat
 				print("[UnitZoo] Combat debug %s" % ("ENABLED" if CombatManager.debug_combat else "DISABLED"))
-		# Projectile debug toggle (P)
-		elif event.keycode == KEY_P:
+		# Projectile debug toggle (Ctrl+P, to avoid clashing with battle pause key)
+		elif event.keycode == KEY_P and event.ctrl_pressed:
 			if _projectile_debug_label:
 				_projectile_debug_label.visible = not _projectile_debug_label.visible
 				print("[UnitZoo] Projectile debug %s" % ("shown" if _projectile_debug_label.visible else "hidden"))
-		# Cycle round type for artillery (R)
-		elif event.keycode == KEY_R:
+		# Cycle round type for artillery (Alt+R, to keep R for run/walk)
+		elif event.keycode == KEY_R and event.alt_pressed:
 			_cycle_round_type()
 		# Stance hotkeys (Z/X/C)
 		elif event.keycode == KEY_Z:
@@ -1068,9 +1074,37 @@ func _on_camera_lock_toggled(pressed: bool) -> void:
 		print("[UnitZoo] Camera %s" % ("locked" if pressed else "unlocked"))
 
 
+func _on_manual_controls_toggled(pressed: bool) -> void:
+	manual_battle_controls = pressed
+	_apply_manual_controls_mode()
+	print("[UnitZoo] Manual battle controls %s" % ("ENABLED" if pressed else "DISABLED"))
+
+
+func _apply_manual_controls_mode() -> void:
+	# Player regiments: manual mode keeps direct orders authoritative.
+	for reg in player_regiments:
+		if is_instance_valid(reg):
+			reg.enable_ai_assist(not manual_battle_controls)
+
+	# Enemy regiments: manual mode keeps them passive unless user commands.
+	for reg in enemy_regiments:
+		if not is_instance_valid(reg):
+			continue
+		if lock_enemy_toggle and lock_enemy_toggle.button_pressed:
+			reg.is_position_locked = true
+			call_deferred("_set_enemy_defensive_locked", reg)
+		elif manual_battle_controls:
+			call_deferred("_set_enemy_defensive_locked", reg)
+		else:
+			call_deferred("_set_enemy_aggressive", reg)
+
+
 func _spawn_initial_units() -> void:
 	_spawn_player_unit(DEFAULT_PLAYER_UNIT)
 	_spawn_enemy_unit(DEFAULT_ENEMY_UNIT)
+	if manual_controls_toggle:
+		manual_controls_toggle.button_pressed = manual_battle_controls
+	_apply_manual_controls_mode()
 
 	# Auto-target player ranged units at the enemy (for artillery/ranged testing)
 	call_deferred("_setup_player_ranged_targeting")
@@ -1220,8 +1254,8 @@ func _spawn_player_unit(unit_id: String) -> void:
 
 	# Note: AIAutoload registration happens in Regiment._ready(), no need to duplicate
 
-	# Enable AI assist so stance changes work in Unit Zoo
-	player_regiment.enable_ai_assist(true)
+	# Match battle-scene feel: player units should obey direct orders first.
+	player_regiment.enable_ai_assist(not manual_battle_controls)
 
 	# Add to group for selection manager
 	player_regiment.add_to_group("player_regiments")
@@ -1266,7 +1300,7 @@ func _add_player_unit(unit_id: String, spawn_offset: Vector3) -> void:
 	new_regiment.sync_all_positions(base_pos)
 	new_regiment.set_initial_facing(Vector3(1, 0, 0))  # Face east toward enemy
 
-	new_regiment.enable_ai_assist(true)
+	new_regiment.enable_ai_assist(not manual_battle_controls)
 	new_regiment.add_to_group("player_regiments")
 
 	player_regiments.append(new_regiment)
@@ -1334,8 +1368,11 @@ func _spawn_enemy_unit(unit_id: String) -> void:
 		# Locked enemies stay defensive and don't attack - useful for testing ranged
 		call_deferred("_set_enemy_defensive_locked", enemy_regiment)
 	else:
-		# Set enemy to aggressive stance so they auto-engage (40 unit radius vs 15 for defensive)
-		call_deferred("_set_enemy_aggressive", enemy_regiment)
+		# In manual-controls mode, keep enemies passive until user issues actions.
+		if manual_battle_controls:
+			call_deferred("_set_enemy_defensive_locked", enemy_regiment)
+		else:
+			call_deferred("_set_enemy_aggressive", enemy_regiment)
 
 	# Track in array
 	enemy_regiments.append(enemy_regiment)
@@ -1421,6 +1458,11 @@ func _add_enemy_unit(unit_id: String, spawn_offset: Vector3) -> void:
 	# Apply lock state if toggle is on
 	if lock_enemy_toggle and lock_enemy_toggle.button_pressed:
 		new_regiment.is_position_locked = true
+		call_deferred("_set_enemy_defensive_locked", new_regiment)
+	elif manual_battle_controls:
+		call_deferred("_set_enemy_defensive_locked", new_regiment)
+	else:
+		call_deferred("_set_enemy_aggressive", new_regiment)
 
 	enemy_regiments.append(new_regiment)
 

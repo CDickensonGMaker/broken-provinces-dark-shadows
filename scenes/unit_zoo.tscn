@@ -355,6 +355,11 @@ layout_mode = 2
 layout_mode = 2
 text = "Lock Camera (L)"
 
+[node name="ManualControlsToggle" type="CheckButton" parent="ZooDebugUI/MainLayout/LeftSide/ControlsPanel/ScrollContainer/VBox" unique_id=1416492281]
+layout_mode = 2
+button_pressed = true
+text = "Manual Battle Controls Mode"
+
 [node name="ActionsHeader" type="Label" parent="ZooDebugUI/MainLayout/LeftSide/ControlsPanel/ScrollContainer/VBox" unique_id=1393391966]
 layout_mode = 2
 text = "== ACTIONS =="
@@ -475,7 +480,7 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = -10.0
-text = "Controls: Arrow/WASD - Pan | Scroll - Zoom | MMB - Rotate | G - Cycle Weather | T - Auto-test | F3 - Debug"
+text = "Controls: Arrow/WASD - Pan | Scroll - Zoom | MMB - Rotate | Alt+G - Weather | Alt+R - Ammo Type | Ctrl+P - Projectile Debug"
 
 [node name="ViewportContainer" type="SubViewportContainer" parent="ZooDebugUI/MainLayout" unique_id=1534439106]
 layout_mode = 2

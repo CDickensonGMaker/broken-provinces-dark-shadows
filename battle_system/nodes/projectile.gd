@@ -19,9 +19,13 @@ extends Node3D
 ## DEBUG: Show big red box instead of arrow model for visibility testing
 @export var debug_arrow_placeholder: bool = false
 
-# 3D arrow model reference
+# 3D model references
 var _arrow_3d_scene: PackedScene = null
 var _arrow_3d_instance: Node3D = null
+var _cannonball_3d_scene: PackedScene = null
+var _cannonball_3d_instance: Node3D = null
+var _catapult_stone_3d_scene: PackedScene = null
+var _catapult_stone_3d_instance: Node3D = null
 
 # === Signals ===
 signal returned_to_pool(projectile: Node)
@@ -53,7 +57,7 @@ signal aoe_triggered(position: Vector3, radius: float)
 @export_flags_3d_physics var collision_mask: int = 2  # Default: Units layer
 
 # === Projectile Type for Visual Color ===
-enum ProjectileType { ARROW, CROSSBOW, MAGIC, SHELL, FLAME, PELLET, CHAIN }
+enum ProjectileType { ARROW, CROSSBOW, MAGIC, SHELL, FLAME, PELLET, CHAIN, CANNONBALL, CATAPULT_STONE }
 @export var projectile_type: ProjectileType = ProjectileType.ARROW
 
 # === Arrow Visual Colors by Type ===
@@ -61,10 +65,12 @@ const ARROW_COLORS: Dictionary = {
 	ProjectileType.ARROW: Color(0.4, 0.25, 0.1),     # Brown arrow
 	ProjectileType.CROSSBOW: Color(0.3, 0.3, 0.35),  # Gray crossbow bolt
 	ProjectileType.MAGIC: Color(0.3, 0.5, 1.0),      # Blue magic projectile
-	ProjectileType.SHELL: Color(0.15, 0.15, 0.15),   # Dark cannonball
+	ProjectileType.SHELL: Color(0.15, 0.15, 0.15),   # Dark cannonball (legacy)
 	ProjectileType.FLAME: Color(1.0, 0.5, 0.1),      # Orange fire
 	ProjectileType.PELLET: Color(0.2, 0.2, 0.2),     # Dark grapeshot pellet
 	ProjectileType.CHAIN: Color(0.25, 0.25, 0.25),   # Dark chain shot
+	ProjectileType.CANNONBALL: Color(0.1, 0.1, 0.1), # Dark iron cannonball
+	ProjectileType.CATAPULT_STONE: Color(0.5, 0.45, 0.4),  # Gray-brown stone
 }
 
 # === Trail Color Override (from config) ===
@@ -131,9 +137,16 @@ var _sprite_direction: int = 0
 
 
 func _ready() -> void:
-	# Load 3D arrow scene for model-based rendering
+	# Load 3D projectile scenes for model-based rendering
 	if use_3d_arrows:
 		_arrow_3d_scene = load("res://battle_system/nodes/arrow_3d.tscn")
+		_cannonball_3d_scene = load("res://battle_system/nodes/cannon_ball_3d.tscn")
+		_catapult_stone_3d_scene = load("res://battle_system/nodes/catapult_projectile_3d.tscn")
+		# DEBUG: Log cannonball scene loading
+		if _cannonball_3d_scene:
+			print("[PROJECTILE] Cannonball 3D scene loaded successfully")
+		else:
+			push_warning("[PROJECTILE] Failed to load cannonball 3D scene!")
 
 	# Setup procedural arrow mesh (hidden if using 3D or sprites)
 	_setup_arrow_mesh()
@@ -463,11 +476,27 @@ func _update_trail_for_type() -> void:
 	# Type-specific trail adjustments
 	match projectile_type:
 		ProjectileType.SHELL:
-			# Smoke trail for cannonballs
+			# Smoke trail for legacy shell (procedural)
 			_trail_material.spread = 15.0
 			_trail_material.scale_min = 0.3
 			_trail_material.scale_max = 0.5
 			_trail_material.gravity = Vector3(0, 0.5, 0)  # Smoke rises slightly
+		ProjectileType.CANNONBALL:
+			# Heavy smoke trail for fast cannonball - gunpowder propulsion
+			_trail_material.spread = 12.0
+			_trail_material.scale_min = 0.35
+			_trail_material.scale_max = 0.6
+			_trail_material.initial_velocity_min = 3.0
+			_trail_material.initial_velocity_max = 5.0
+			_trail_material.gravity = Vector3(0, 0.8, 0)  # Hot smoke rises
+		ProjectileType.CATAPULT_STONE:
+			# Light dust trail for slow catapult stone - momentum only
+			_trail_material.spread = 8.0
+			_trail_material.scale_min = 0.2
+			_trail_material.scale_max = 0.35
+			_trail_material.initial_velocity_min = 1.0
+			_trail_material.initial_velocity_max = 2.0
+			_trail_material.gravity = Vector3(0, -0.5, 0)  # Dust falls slightly
 		ProjectileType.FLAME:
 			# Fire trail for breath weapons
 			_trail_material.spread = 25.0
@@ -504,12 +533,55 @@ func _update_trail_for_type() -> void:
 
 ## Update arrow color based on projectile type
 func set_projectile_type(type: ProjectileType) -> void:
+	var old_type := projectile_type
 	projectile_type = type
 	if _arrow_material:
 		_arrow_material.albedo_color = ARROW_COLORS.get(type, ARROW_COLORS[ProjectileType.ARROW])
 	if _immediate_mesh:
 		_draw_arrow()  # Redraw shape for new type
 	_update_trail_for_type()
+
+	# If type changed and projectile is active, update which visual is shown
+	# This is critical for spells - activate() runs before type is set via config
+	if is_active and old_type != type:
+		_update_visual_mode()
+
+
+## Updates which visual representation is shown based on projectile_type.
+## Called after set_projectile_type() to handle runtime type changes (e.g., spell projectiles).
+func _update_visual_mode() -> void:
+	var is_arrow_type: bool = projectile_type in [ProjectileType.ARROW, ProjectileType.CROSSBOW]
+	var is_cannonball_type: bool = projectile_type == ProjectileType.CANNONBALL
+	var is_catapult_type: bool = projectile_type == ProjectileType.CATAPULT_STONE
+
+	# Hide all existing visuals first
+	_hide_all_3d_models()
+	_hide_sprite_arrow()
+
+	# Show appropriate visual based on new type
+	if use_3d_arrows and is_arrow_type:
+		_spawn_3d_arrow()
+		if _mesh_instance:
+			_mesh_instance.visible = false
+	elif use_3d_arrows and is_cannonball_type:
+		_spawn_3d_cannonball()
+		if _mesh_instance:
+			_mesh_instance.visible = false
+	elif use_3d_arrows and is_catapult_type:
+		_spawn_3d_catapult_stone()
+		if _mesh_instance:
+			_mesh_instance.visible = false
+	elif use_sprite_arrows and is_arrow_type:
+		_spawn_sprite_arrow()
+		if _mesh_instance:
+			_mesh_instance.visible = false
+	else:
+		# Use procedural mesh for special projectile types (shells, magic, flame, etc.)
+		if _mesh_instance:
+			_mesh_instance.visible = true
+			# Ensure material color is correct
+			if _arrow_material:
+				_arrow_material.albedo_color = ARROW_COLORS.get(projectile_type, ARROW_COLORS[ProjectileType.ARROW])
 
 
 ## Apply configuration from WeaponClassData or SpellData
@@ -586,11 +658,26 @@ func activate() -> void:
 
 	# Determine which visual mode to use
 	var is_arrow_type: bool = projectile_type in [ProjectileType.ARROW, ProjectileType.CROSSBOW]
+	var is_cannonball_type: bool = projectile_type == ProjectileType.CANNONBALL
+	var is_catapult_type: bool = projectile_type == ProjectileType.CATAPULT_STONE
+
+	# Hide all 3D models initially
+	_hide_all_3d_models()
 
 	# Use 3D arrow model for arrows and crossbow bolts
 	if use_3d_arrows and is_arrow_type:
-		print("[PROJECTILE] activate() - type=", projectile_type, " use_3d=", use_3d_arrows, " debug=", debug_arrow_placeholder)
 		_spawn_3d_arrow()
+		if _mesh_instance:
+			_mesh_instance.visible = false
+	# Use 3D cannonball model
+	elif use_3d_arrows and is_cannonball_type:
+		print("[PROJECTILE] Activating CANNONBALL projectile")  # DEBUG
+		_spawn_3d_cannonball()
+		if _mesh_instance:
+			_mesh_instance.visible = false
+	# Use 3D catapult stone model
+	elif use_3d_arrows and is_catapult_type:
+		_spawn_3d_catapult_stone()
 		if _mesh_instance:
 			_mesh_instance.visible = false
 	# Use sprite arrows if 3D disabled but sprites enabled
@@ -599,15 +686,18 @@ func activate() -> void:
 		if _mesh_instance:
 			_mesh_instance.visible = false
 	else:
-		# Use procedural mesh for special projectile types (shells, magic, flame, etc.)
-		if _mesh_instance:
-			_mesh_instance.visible = true
-			# Update mesh material color for projectile type
-			if _arrow_material:
-				_arrow_material.albedo_color = ARROW_COLORS.get(projectile_type, ARROW_COLORS[ProjectileType.ARROW])
-		# Hide 3D arrow if it exists
-		if _arrow_3d_instance:
-			_arrow_3d_instance.visible = false
+		# DEBUG MODE: Spawn big red box for shells and other procedural types
+		if debug_arrow_placeholder:
+			_spawn_debug_placeholder()
+			if _mesh_instance:
+				_mesh_instance.visible = false
+		else:
+			# Use procedural mesh for special projectile types (shells, magic, flame, etc.)
+			if _mesh_instance:
+				_mesh_instance.visible = true
+				# Update mesh material color for projectile type
+				if _arrow_material:
+					_arrow_material.albedo_color = ARROW_COLORS.get(projectile_type, ARROW_COLORS[ProjectileType.ARROW])
 
 
 ## Deactivate projectile for pooling (called by pool)
@@ -684,8 +774,8 @@ func deactivate() -> void:
 	if _trail_particles:
 		_trail_particles.emitting = false
 
-	# Clean up 3D arrow
-	_hide_3d_arrow()
+	# Clean up all 3D models
+	_hide_all_3d_models()
 
 	# Clean up sprite arrow
 	_hide_sprite_arrow()
@@ -1123,6 +1213,60 @@ func _apply_tint_recursive(node: Node, tint: Color) -> void:
 func _hide_3d_arrow() -> void:
 	if _arrow_3d_instance and is_instance_valid(_arrow_3d_instance):
 		_arrow_3d_instance.visible = false
+
+
+## Hide all 3D model instances
+func _hide_all_3d_models() -> void:
+	_hide_3d_arrow()
+	if _cannonball_3d_instance and is_instance_valid(_cannonball_3d_instance):
+		_cannonball_3d_instance.visible = false
+	if _catapult_stone_3d_instance and is_instance_valid(_catapult_stone_3d_instance):
+		_catapult_stone_3d_instance.visible = false
+
+
+## Spawn 3D cannonball model instance
+func _spawn_3d_cannonball() -> void:
+	print("[PROJECTILE] Spawning 3D cannonball at ", global_position)  # DEBUG
+
+	# DEBUG MODE: Spawn big red box instead
+	if debug_arrow_placeholder:
+		_spawn_debug_placeholder()
+		return
+
+	if not _cannonball_3d_scene:
+		# Fallback to procedural shell
+		push_warning("[PROJECTILE] _spawn_3d_cannonball called but scene not loaded!")
+		return
+
+	# Reuse existing instance if available
+	if _cannonball_3d_instance and is_instance_valid(_cannonball_3d_instance):
+		_cannonball_3d_instance.visible = true
+		return
+
+	# Create new instance
+	_cannonball_3d_instance = _cannonball_3d_scene.instantiate()
+	add_child(_cannonball_3d_instance)
+
+
+## Spawn 3D catapult stone model instance
+func _spawn_3d_catapult_stone() -> void:
+	# DEBUG MODE: Spawn big red box instead
+	if debug_arrow_placeholder:
+		_spawn_debug_placeholder()
+		return
+
+	if not _catapult_stone_3d_scene:
+		# Fallback to procedural shell
+		return
+
+	# Reuse existing instance if available
+	if _catapult_stone_3d_instance and is_instance_valid(_catapult_stone_3d_instance):
+		_catapult_stone_3d_instance.visible = true
+		return
+
+	# Create new instance
+	_catapult_stone_3d_instance = _catapult_stone_3d_scene.instantiate()
+	add_child(_catapult_stone_3d_instance)
 
 
 # =============================================================================

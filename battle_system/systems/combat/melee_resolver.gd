@@ -314,6 +314,14 @@ func resolve_bidirectional_melee(
 	var att_attacks: int = calculate_effective_attacks(attacker)
 	var def_attacks: int = calculate_effective_attacks(defender)
 
+	# Frenzy grants +50% attacks (simulates +1 attack per model in Warhammer)
+	var attacker_is_frenzied: bool = attacker.data and attacker.data.is_frenzied
+	var defender_is_frenzied: bool = defender.data and defender.data.is_frenzied
+	if attacker_is_frenzied:
+		att_attacks = int(float(att_attacks) * 1.5)
+	if defender_is_frenzied:
+		def_attacks = int(float(def_attacks) * 1.5)
+
 	# === ATTACKER'S ATTACKS ===
 	var att_total_casualties: int = 0
 	var att_any_hit: bool = false
@@ -375,9 +383,15 @@ func resolve_bidirectional_melee(
 	# Charge bonus affects hit/wound chances, not damage scaling.
 	var att_damage_per_wound: int = maxi(1, att_base_strength / 3)
 
+	# Check for Hatred (Warhammer-style re-roll failed hits)
+	var attacker_has_hatred: bool = _check_hatred(attacker, defender)
+
 	for i in att_attacks:
-		# To Hit
-		if randf() > to_hit_chance:
+		# To Hit (with Hatred re-roll)
+		var hit: bool = randf() <= to_hit_chance
+		if not hit and attacker_has_hatred:
+			hit = randf() <= to_hit_chance  # Re-roll failed hit
+		if not hit:
 			continue
 		att_any_hit = true
 
@@ -468,9 +482,15 @@ func resolve_bidirectional_melee(
 	# Damage per wound based on defender strength
 	var def_damage_per_wound: int = maxi(1, def_strength / 3)
 
+	# Check for Hatred (Warhammer-style re-roll failed hits)
+	var defender_has_hatred: bool = _check_hatred(defender, attacker)
+
 	for i in def_attacks:
-		# To Hit
-		if randf() > counter_hit_chance:
+		# To Hit (with Hatred re-roll)
+		var hit: bool = randf() <= counter_hit_chance
+		if not hit and defender_has_hatred:
+			hit = randf() <= counter_hit_chance  # Re-roll failed hit
+		if not hit:
 			continue
 		def_any_hit = true
 
@@ -527,3 +547,17 @@ func _empty_combat_result() -> Dictionary:
 		"is_flank": false,
 		"is_rear": false
 	}
+
+
+## Check if attacker has Hatred against defender (Warhammer-style re-roll).
+## Hatred is faction-based: e.g., Dwarfs hate "greenskin", Elves hate "chaos".
+func _check_hatred(attacker: Regiment, defender: Regiment) -> bool:
+	if not attacker.data or not defender.data:
+		return false
+
+	var hated_faction: String = attacker.data.hates_faction
+	if hated_faction.is_empty():
+		return false
+
+	# Case-insensitive faction match
+	return defender.data.faction.to_lower() == hated_faction.to_lower()

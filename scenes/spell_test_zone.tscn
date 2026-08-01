@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/spell_test_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://camera/battle_camera.gd" id="2_camera"]
+
+[sub_resource type="StandardMaterial3D" id="ground_mat"]
+albedo_color = Color(0.15, 0.2, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="firing_line_mat"]
+albedo_color = Color(0.3, 0.1, 0.8, 1)
+emission_enabled = true
+emission = Color(0.2, 0.05, 0.5, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.15, 0.1, 0.3, 1)
+sky_horizon_color = Color(0.3, 0.2, 0.4, 1)
+ground_bottom_color = Color(0.1, 0.1, 0.15, 1)
+ground_horizon_color = Color(0.2, 0.15, 0.25, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.5, 0.7, 1)
+ambient_light_energy = 0.7
+
+[node name="SpellTestZone" type="Node3D"]
+script = ExtResource("1_controller")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 10, 20, 10)
+light_color = Color(0.9, 0.85, 1, 1)
+shadow_enabled = true
+
+[node name="BattleCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 50, 70)
+script = ExtResource("2_camera")
+min_zoom = 15.0
+max_zoom = 150.0
+map_bounds_min = Vector3(-60, 0, -180)
+map_bounds_max = Vector3(60, 100, 40)
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -75)
+size = Vector3(120, 1, 220)
+material = SubResource("ground_mat")
+
+[node name="FiringLine" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 5)
+size = Vector3(80, 0.1, 0.5)
+material = SubResource("firing_line_mat")
+
+[node name="FiringLineLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8)
+text = "SPELL FIRING LINE"
+font_size = 48
+modulate = Color(0.6, 0.3, 1, 1)
+
+[node name="AmberWizard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="AmberWizard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_AmberWizard" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 5, 5)
+text = "1: Amber Wizard
+Range: 40"
+font_size = 32
+outline_size = 4
+
+[node name="BrightWizard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="BrightWizard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_BrightWizard" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 5, 5)
+text = "2: Bright Wizard
+Range: 40"
+font_size = 32
+outline_size = 4
+
+[node name="CelestialWizard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="CelestialWizard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_CelestialWizard" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 5, 5)
+text = "3: Celestial Wizard
+Range: 40"
+font_size = 32
+outline_size = 4
+
+[node name="Dragon" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="Dragon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+radius = 2.0
+height = 4.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_Dragon" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, 5)
+text = "4: Dragon
+Range: 25"
+font_size = 32
+outline_size = 4
+
+[node name="Wyvern" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="Wyvern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+radius = 2.0
+height = 4.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_Wyvern" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 5)
+text = "5: Wyvern
+Range: 18"
+font_size = 32
+outline_size = 4
+
+[node name="EmpireGeneral" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="EmpireGeneral"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_EmpireGeneral" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5, 5)
+text = "6: Empire General
+Melee"
+font_size = 32
+outline_size = 4
+modulate = Color(1, 0.5, 0.5, 1)
+
+[node name="DwarfGeneral" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="DwarfGeneral"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_DwarfGeneral" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 5, 5)
+text = "7: Dwarf General
+Melee"
+font_size = 32
+outline_size = 4
+modulate = Color(1, 0.5, 0.5, 1)
+
+[node name="OrcGeneral" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="OrcGeneral"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_OrcGeneral" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 5, 5)
+text = "8: Orc General
+Melee"
+font_size = 32
+outline_size = 4
+modulate = Color(1, 0.5, 0.5, 1)
+
+[node name="UndeadGeneral" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 5)
+
+[node name="Marker" type="CSGCylinder3D" parent="UndeadGeneral"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 3.0
+material = SubResource("firing_line_mat")
+
+[node name="Label_UndeadGeneral" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 5, 5)
+text = "9: Undead General
+Melee"
+font_size = 32
+outline_size = 4
+modulate = Color(1, 0.5, 0.5, 1)
+
+[node name="RangeTargets" type="Node3D" parent="."]
+
+[node name="HitStats" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 10, 0)
+text = "Target: 25 units
+Hits: 0 | Shots: 0
+Accuracy: 0.0%"
+font_size = 48
+outline_size = 6
+horizontal_alignment = 0

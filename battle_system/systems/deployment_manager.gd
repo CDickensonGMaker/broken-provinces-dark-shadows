@@ -20,6 +20,9 @@ var map_bounds: Rect2 = Rect2(-75, -75, 150, 150)  # Default, updated from terra
 # Drag state for repositioning units during deployment
 var dragging_regiment: Regiment = null
 var drag_offset: Vector3 = Vector3.ZERO
+var pending_drag_regiment: Regiment = null
+var pending_drag_start_screen: Vector2 = Vector2.ZERO
+const DRAG_START_THRESHOLD_PX: float = 6.0
 
 
 func _ready():
@@ -55,8 +58,11 @@ func _input(event):
 		else:
 			_end_drag(event.position)
 
-	if event is InputEventMouseMotion and dragging_regiment:
-		_update_drag(event.position)
+	if event is InputEventMouseMotion:
+		if pending_drag_regiment and not dragging_regiment:
+			_try_promote_pending_drag(event.position)
+		if dragging_regiment:
+			_update_drag(event.position)
 
 
 func _try_start_drag(screen_pos: Vector2):
@@ -64,13 +70,27 @@ func _try_start_drag(screen_pos: Vector2):
 	var regiment = _raycast_regiment(screen_pos)
 	if regiment:
 		if regiment.is_player_controlled:
-			dragging_regiment = regiment
-			var ground_pos = _raycast_ground(screen_pos)
-			if ground_pos != Vector3.INF:
-				drag_offset = regiment.global_position - ground_pos
-				print("[Deployment] Started dragging: %s" % (regiment.data.regiment_name if regiment.data else regiment.name))
+			# Defer drag activation until mouse moves past threshold.
+			# This lets simple clicks still pass through to SelectionManager.
+			pending_drag_regiment = regiment
+			pending_drag_start_screen = screen_pos
+			drag_offset = Vector3.ZERO
 		else:
 			print("[Deployment] Clicked enemy unit (can't drag): %s" % (regiment.data.regiment_name if regiment.data else regiment.name))
+
+
+func _try_promote_pending_drag(screen_pos: Vector2):
+	if not pending_drag_regiment:
+		return
+	if screen_pos.distance_to(pending_drag_start_screen) < DRAG_START_THRESHOLD_PX:
+		return
+
+	dragging_regiment = pending_drag_regiment
+	pending_drag_regiment = null
+	var ground_pos = _raycast_ground(screen_pos)
+	if ground_pos != Vector3.INF:
+		drag_offset = dragging_regiment.global_position - ground_pos
+	print("[Deployment] Started dragging: %s" % (dragging_regiment.data.regiment_name if dragging_regiment.data else dragging_regiment.name))
 
 
 func _update_drag(screen_pos: Vector2):
@@ -93,6 +113,10 @@ func _update_drag(screen_pos: Vector2):
 
 
 func _end_drag(_screen_pos: Vector2):
+	# Clear pending drag if this was a click (not an actual drag).
+	pending_drag_regiment = null
+	pending_drag_start_screen = Vector2.ZERO
+
 	if dragging_regiment:
 		print("[Deployment] Dropped unit: %s at %s" % [
 			dragging_regiment.data.regiment_name if dragging_regiment.data else dragging_regiment.name,
@@ -237,7 +261,7 @@ func _raycast_regiment(screen_pos: Vector2) -> Regiment:
 	var space = world_3d.direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
 	query.collide_with_areas = true  # Detect MeleeArea (Area3D)
-	query.collide_with_bodies = false  # Don't hit terrain
+	query.collide_with_bodies = true
 	query.collision_mask = 2  # Only check layer 2 (units)
 	var result = space.intersect_ray(query)
 	if result:
@@ -276,10 +300,12 @@ func _raycast_ground(screen_pos: Vector2) -> Vector3:
 	if result:
 		return result.position
 
-	# Fallback: intersect with y=0 plane
+	# Fallback: intersect with y=0 and then snap to terrain height.
 	if ray_dir.y != 0:
-		var t = -ray_origin.y / ray_dir.y
+		var t: float = -ray_origin.y / ray_dir.y
 		if t > 0:
-			return ray_origin + ray_dir * t
+			var fallback_pos: Vector3 = ray_origin + ray_dir * t
+			fallback_pos.y = TerrainHelperScript.get_height_at(get_tree(), fallback_pos)
+			return fallback_pos
 
 	return Vector3.INF

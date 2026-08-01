@@ -22,6 +22,11 @@ enum Source {
 	FLANK_ATTACK,
 	REAR_ATTACK,
 
+	# Psychology (Warhammer-style)
+	FEAR,           # Caused by Fear-causing units on engagement
+	TERROR,         # Caused by Terror-causing units on engagement
+	FRIENDLY_ROUTED,  # Nearby friendly unit routed (panic cascade)
+
 	# Positive combat events
 	KILL_ENEMY,
 	ENEMY_ROUTED,
@@ -142,6 +147,21 @@ static func general_killed(general_position: Vector3) -> MoraleEvent:
 	## Factory for army general death.
 	return create(Source.GENERAL_KILLED, MoraleConstants.EVENT_GENERAL_KILLED, general_position)
 
+
+static func fear(monster_position: Vector3) -> MoraleEvent:
+	## Factory for Fear-causing unit engagement.
+	return create(Source.FEAR, MoraleConstants.EVENT_FEAR, monster_position)
+
+
+static func terror(monster_position: Vector3) -> MoraleEvent:
+	## Factory for Terror-causing unit engagement.
+	return create(Source.TERROR, MoraleConstants.EVENT_TERROR, monster_position)
+
+
+static func friendly_routed(routed_unit_position: Vector3) -> MoraleEvent:
+	## Factory for nearby friendly unit routing (panic cascade).
+	return create(Source.FRIENDLY_ROUTED, MoraleConstants.EVENT_FRIENDLY_ROUTED, routed_unit_position)
+
 # =============================================================================
 # UTILITY
 # =============================================================================
@@ -167,6 +187,9 @@ static func get_source_name(src: Source) -> String:
 		Source.INFANTRY_CHARGE: return "Infantry Charge"
 		Source.FLANK_ATTACK: return "Flanked"
 		Source.REAR_ATTACK: return "Rear Attack"
+		Source.FEAR: return "Fear"
+		Source.TERROR: return "Terror"
+		Source.FRIENDLY_ROUTED: return "Ally Routed"
 		Source.KILL_ENEMY: return "Killed Enemy"
 		Source.ENEMY_ROUTED: return "Enemy Routed"
 		Source.VICTORY_CHEER: return "Victory Cheer"

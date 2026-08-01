@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RegimentData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/models/3d units/artillery_mortar.tscn" id="2_model"]
@@ -27,7 +27,7 @@ charge_bonus = 0
 weapon_class = 6
 max_ammo = 48
 current_ammo = 48
-range_distance = 120.0
+range_distance = 165.0
 faction_color = Color(0.2, 0.4, 0.8, 1)
 sprite_front_direction = 4
 sprite_atlas = ExtResource("3_atlas")

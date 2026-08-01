@@ -6,6 +6,9 @@ const BattleObjectiveClass = preload("res://battle_system/ai/data/battle_objecti
 var battle_start_time: float = 0.0
 var is_battle_active: bool = false
 
+# Regiments currently in the scene tree (drives battle_scope_changed)
+var _live_regiment_count: int = 0
+
 # Reference to CombatManager for signal connections
 var combat_manager: Node = null
 
@@ -120,6 +123,27 @@ var battle_stats: BattleStats = null
 func _ready() -> void:
 	# Find CombatManager in the scene tree
 	call_deferred("_find_combat_manager")
+
+	BattleSignals.regiment_spawned.connect(_on_regiment_spawned)
+	BattleSignals.regiment_removed.connect(_on_regiment_removed)
+
+
+func is_battle_scope_active() -> bool:
+	## True while at least one regiment exists, i.e. a battle scene is loaded.
+	## Battle-only autoloads gate their per-frame work on this.
+	return _live_regiment_count > 0
+
+
+func _on_regiment_spawned(_regiment: Regiment) -> void:
+	_live_regiment_count += 1
+	if _live_regiment_count == 1:
+		BattleSignals.battle_scope_changed.emit(true)
+
+
+func _on_regiment_removed(_regiment: Regiment) -> void:
+	_live_regiment_count = maxi(_live_regiment_count - 1, 0)
+	if _live_regiment_count == 0:
+		BattleSignals.battle_scope_changed.emit(false)
 
 
 func _find_combat_manager() -> void:

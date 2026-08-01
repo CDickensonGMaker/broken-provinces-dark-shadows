@@ -203,6 +203,9 @@ var _casualty_sample_acc: float = 0.0
 # Flocking behavior for group movement (SC2/Spring1944-style)
 var flocking = null  # FlockingBehaviorScript instance
 
+# True once this regiment has been counted toward the battle scope
+var _scope_registered: bool = false
+
 enum State { IDLE, MARCHING, ENGAGING, ROUTING, RALLYING, DEAD }
 var state: State = State.IDLE
 
@@ -330,6 +333,9 @@ func _ready():
 
 	# Snap to terrain height after terrain is ready, then initialize AI
 	call_deferred("_snap_to_terrain_then_init_ai")
+
+	_scope_registered = true
+	BattleSignals.regiment_spawned.emit(self)
 
 
 func _setup_stamina():
@@ -2385,6 +2391,10 @@ func _exit_tree():
 		ai_controller.destroy()
 	if AIAutoload:
 		AIAutoload.unregister_entity(self)
+
+	if _scope_registered:
+		_scope_registered = false
+		BattleSignals.regiment_removed.emit(self)
 
 
 # === SELECTION VISUAL (QOL Phase 3) ===

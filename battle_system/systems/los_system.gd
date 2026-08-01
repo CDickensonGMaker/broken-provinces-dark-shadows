@@ -43,6 +43,14 @@ func _ready() -> void:
 	# Cache weather system reference
 	_weather_system = get_node_or_null("/root/WeatherSystem")
 
+	# Only tick while a battle scene is loaded
+	set_process(false)
+	BattleSignals.battle_scope_changed.connect(_on_battle_scope_changed)
+
+
+func _on_battle_scope_changed(active: bool) -> void:
+	set_process(active)
+
 
 func _process(delta: float) -> void:
 	# Don't process during deployment phase

@@ -34,6 +34,11 @@ signal combat_state_changed(regiment: Regiment, flag: int, value: bool)
 # Battle
 signal battle_started()
 signal battle_ended(result: Dictionary)
+signal regiment_spawned(regiment: Regiment)
+signal regiment_removed(regiment: Regiment)
+## True while at least one regiment is in the scene. Battle-only autoloads
+## use this to stop ticking on the menu and campaign map.
+signal battle_scope_changed(active: bool)
 	# result = { "winner": String, "casualties": Dictionary, "duration": float }
 
 # Deployment Phase

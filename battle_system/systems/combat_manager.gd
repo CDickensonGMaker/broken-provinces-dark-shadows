@@ -231,6 +231,14 @@ func _ready() -> void:
 		if not BattleSignals.regiment_dead.is_connected(_on_regiment_dead):
 			BattleSignals.regiment_dead.connect(_on_regiment_dead)
 
+	# Only tick while a battle scene is loaded
+	set_process(false)
+	BattleSignals.battle_scope_changed.connect(_on_battle_scope_changed)
+
+
+func _on_battle_scope_changed(active: bool) -> void:
+	set_process(active)
+
 
 ## Initialize battle statistics at start
 func _init_battle_stats() -> void:

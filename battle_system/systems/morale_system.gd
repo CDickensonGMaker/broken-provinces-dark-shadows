@@ -67,6 +67,14 @@ func _ready() -> void:
 		BattleSignals.unit_withdrawing.connect(_on_unit_withdrawing)
 		BattleSignals.regiment_routing.connect(_on_regiment_routing)
 
+	# Only tick while a battle scene is loaded
+	set_process(false)
+	BattleSignals.battle_scope_changed.connect(_on_battle_scope_changed)
+
+
+func _on_battle_scope_changed(active: bool) -> void:
+	set_process(active)
+
 
 ## Get weather routing morale modifier (storms increase fear).
 func _get_weather_routing_modifier() -> float:

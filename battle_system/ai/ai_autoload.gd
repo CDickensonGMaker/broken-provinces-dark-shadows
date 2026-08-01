@@ -62,6 +62,14 @@ func _ready() -> void:
 	# Connect to battle signals for entity tracking
 	BattleSignals.regiment_dead.connect(_on_regiment_dead)
 
+	# Only tick while a battle scene is loaded
+	set_process(false)
+	BattleSignals.battle_scope_changed.connect(_on_battle_scope_changed)
+
+
+func _on_battle_scope_changed(active: bool) -> void:
+	set_process(active)
+
 
 func _process(delta: float) -> void:
 	if not is_ai_enabled:

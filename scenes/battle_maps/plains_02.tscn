@@ -9,6 +9,7 @@ script = ExtResource("1_main")
 
 [node name="BattleTerrain" type="Node3D" parent="."]
 script = ExtResource("2_terrain")
+biome = "grasslands"
 terrain_size = Vector2(220, 180)
 terrain_resolution = 64
 height_scale = 4.0

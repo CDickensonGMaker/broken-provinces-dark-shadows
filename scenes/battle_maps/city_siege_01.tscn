@@ -35,6 +35,7 @@ map_bounds_max = Vector3(180, 100, 180)
 
 [node name="BattleTerrain" type="Node3D" parent="."]
 script = ExtResource("2_terrain")
+biome = "grasslands"
 terrain_size = Vector2(350, 320)
 terrain_resolution = 96
 height_scale = 6.0

@@ -34,6 +34,28 @@ var battle_result: Dictionary = {}
 var campaign_scene_path: String = "res://campaign_system/scenes/campaign_map.tscn"
 var default_battle_scene: String = "res://scenes/battle_scene.tscn"
 
+## Every campaign terrain type draws from a POOL of maps rather than one fixed scene, so
+## repeat battles in the same region are not the same battlefield. The maps carry their own
+## biome, so the pool is also what puts winter, woodland and desert fields into a campaign.
+const TERRAIN_MAP_POOLS: Dictionary = {
+	"plains": ["plains_01", "plains_02", "plains_rolling_hills", "farmland_01", "farmland_02"],
+	"grass": ["plains_01", "plains_02", "plains_rolling_hills", "farmland_01"],
+	"forest": ["forest_clearing", "forest_dense_01", "forest_dense_02", "forest_hills"],
+	"hills": ["plains_rolling_hills", "forest_hills", "swamp_hills_01", "swamp_hills_02"],
+	"mountains": ["mountain_pass_01", "mountain_pass_02", "cliff_edge"],
+	"desert": ["badlands_01", "badlands_02"],
+	"swamp": ["swamp_foggy", "swamp_hills_01", "swamp_hills_02"],
+	"coast": ["coastal_01", "coastal_02", "coastal_cliffs"],
+	"coastal": ["coastal_01", "coastal_02", "coastal_cliffs"],
+	"river": ["river_crossing"],
+	"city": ["city_siege_01"],
+	"village": ["village_01", "village_02", "village_03", "village_04", "village_05"],
+	"siege": ["siege_large_01", "siege_large_02", "siege_large_03"],
+	"winter": ["winter_plains", "mountain_pass_02", "village_03"],
+}
+
+const BATTLE_MAP_DIR: String = "res://scenes/battle_maps/"
+
 # Track if we came from campaign
 var from_campaign: bool = false
 
@@ -206,27 +228,30 @@ func start_contract_battle(player_battalion, contract) -> void:
 	_transition_to_battle()
 
 
+## Returns a map scene path for a campaign terrain type, or "" to fall back to the default
+## battle scene. Only maps that actually exist are eligible.
+func _pick_battle_map(terrain_type: String) -> String:
+	if not TERRAIN_MAP_POOLS.has(terrain_type):
+		return ""
+	var available: Array[String] = []
+	for map_name: String in TERRAIN_MAP_POOLS[terrain_type]:
+		var path: String = BATTLE_MAP_DIR + map_name + ".tscn"
+		if ResourceLoader.exists(path):
+			available.append(path)
+	if available.is_empty():
+		push_warning("No battle maps found for terrain '%s', using default" % terrain_type)
+		return ""
+	return available.pick_random()
+
+
 func _transition_to_battle() -> void:
 	# Select battle scene based on terrain
 	var battle_scene := default_battle_scene
 	var terrain_type: String = battle_data.get("terrain_type", "plains")
 
-	# Map terrain types to specific scenes if they exist
-	var scene_map := {
-		"city": "res://scenes/battle_maps/city_siege_01.tscn",
-		"village": "res://scenes/battle_maps/village_01.tscn",
-		"siege": "res://scenes/battle_maps/siege_large_01.tscn",
-		"swamp": "res://scenes/battle_maps/swamp_hills_01.tscn",
-		"coastal": "res://scenes/battle_maps/coastal_01.tscn",
-		"mountains": "res://scenes/battle_maps/mountain_pass_01.tscn",
-	}
-
-	if terrain_type in scene_map:
-		var scene_path: String = scene_map[terrain_type]
-		if ResourceLoader.exists(scene_path):
-			battle_scene = scene_path
-		else:
-			push_warning("Battle scene not found: %s, using default" % scene_path)
+	var picked: String = _pick_battle_map(terrain_type)
+	if not picked.is_empty():
+		battle_scene = picked
 
 	# Verify the scene exists before transitioning
 	if not ResourceLoader.exists(battle_scene):

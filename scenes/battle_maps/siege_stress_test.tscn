@@ -15,6 +15,7 @@ siege_defense_mode = true
 
 [node name="BattleTerrain" type="Node3D" parent="."]
 script = ExtResource("2_terrain")
+biome = "grasslands"
 terrain_size = Vector2(300, 300)
 terrain_resolution = 96
 height_scale = 6.0

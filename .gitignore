@@ -36,6 +36,9 @@ Thumbs.db
 *.env
 tools/agent/.env
 
+# Archive snapshots
+*.zip
+
 # Sprites and textures (kept locally, not shared)
 assets/sprites/
 sothr_sprites_labeled/

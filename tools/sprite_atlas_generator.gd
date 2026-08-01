@@ -13,7 +13,7 @@ extends EditorScript
 ## Output: assets/sprites/<unit_name>_atlas.png + <unit_name>_atlas.tres
 
 ## Configuration
-const SPRITES_INPUT_DIR := "res://sothr_sprites_labeled/"
+const SPRITES_INPUT_DIR := "C:/Users/caleb/_reference/BP_RTS/sothr_sprites_labeled/"
 const SPRITES_OUTPUT_DIR := "res://assets/sprites/"
 
 ## Directions constant - Dark Omen uses 8 directions

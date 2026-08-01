@@ -3,7 +3,7 @@ extends SceneTree
 ## Run the sprite atlas generator from command line.
 ## Usage: godot --headless --path <project> -s tools/run_atlas_generator.gd
 
-const SPRITES_INPUT_DIR := "res://sothr_sprites_labeled/"
+const SPRITES_INPUT_DIR := "C:/Users/caleb/_reference/BP_RTS/sothr_sprites_labeled/"
 const SPRITES_OUTPUT_DIR := "res://assets/sprites/"
 const DIRECTIONS := 8
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 # Configuration
-INPUT_DIR = Path(r"C:\Users\caleb\BP_RTS_Dark_Shadows\sothr_sprites_labeled\SPELLS")
+INPUT_DIR = Path(r"C:\Users\caleb\_reference\BP_RTS\sothr_sprites_labeled\SPELLS")
 OUTPUT_DIR = Path(r"C:\Users\caleb\BP_RTS_Dark_Shadows\assets\sprites\effects")
 FRAME_SIZE = 80
 

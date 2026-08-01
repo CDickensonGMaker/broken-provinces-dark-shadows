@@ -18,7 +18,7 @@ from pathlib import Path
 from PIL import Image
 
 # Configuration
-SPRITES_INPUT_DIR = Path(__file__).parent.parent / "sothr_sprites_labeled"
+SPRITES_INPUT_DIR = Path(r"C:\Users\caleb\_reference\BP_RTS\sothr_sprites_labeled")
 SPRITES_OUTPUT_DIR = Path(__file__).parent.parent / "assets" / "sprites" / "units"
 FRAME_SIZE = 80  # 80x80 pixels per frame (larger for better visibility)
 ROWS = 8         # 8 directions

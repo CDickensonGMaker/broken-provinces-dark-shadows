@@ -1,6 +1,6 @@
 ## TerrainHelper - Centralized terrain access (Phase 6.4 deduplication)
 ## Provides static methods for finding and querying terrain.
-## Used by Regiment, RegimentLeader, SpriteFormation, SoldierFormation, etc.
+## Used by Regiment, RegimentLeader, SpriteFormation, ArtilleryFormation, etc.
 ## Works with any terrain that has get_height_at() method (DaggerfallTerrain, BlenderMapTerrain, etc.)
 
 class_name TerrainHelper

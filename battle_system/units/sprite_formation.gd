@@ -7,7 +7,7 @@ const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
 const FormationTypeScript = preload("res://battle_system/data/formation_type.gd")
 
 ## MultiMesh-based formation manager for efficient sprite soldier rendering.
-## Replaces SoldierFormation when use_sprite_soldiers is enabled.
+## Renders a regiment's soldiers when use_sprite_soldiers is enabled.
 ## Uses 1 draw call for all soldiers instead of 1 per soldier.
 
 signal formation_ready
@@ -1469,7 +1469,7 @@ func update_artillery_piece_positions(piece_positions: Array[Vector3]) -> void:
 
 
 # --- COMPATIBILITY METHODS ---
-# These provide interface compatibility with SoldierFormation
+# Legacy interface shims kept for callers that duck-type the formation
 
 ## Dummy property for interface compatibility
 var soldiers: Array[Node3D]:

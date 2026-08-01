@@ -272,3 +272,42 @@ Sources:
 - [The Road To War | The AI of Total War (Part 1)](https://www.gamedeveloper.com/programming/the-road-to-war-the-ai-of-total-war-part-1-)
 - [Revolutionary Warfare | The AI of Total War (Part 3)](https://www.gamedeveloper.com/design/revolutionary-warfare-the-ai-of-total-war-part-3-)
 - [TWR2 Campaign AI: MCTS Algorithm](https://www.twcenter.net/threads/twr2-campaign-ai-mcts-algorythm.662751/)
+
+---
+
+## Changelog — 2026-08-01 refactor day
+
+Structural pass; no gameplay features added or removed.
+
+- **Duplicate soldier visuals resolved.** `SpriteFormation` is now the only
+  soldier renderer. The 3D-block path (`SoldierFormation`, `Soldier`,
+  `SoldierBlock`) was already dead — every scene ran with
+  `use_3d_soldiers = false` — so `Regiment.formation`, the `use_3d_soldiers`
+  and `soldier_scene` exports and all their branches are gone, and the files
+  moved to `archive/units/`. Rows above that cite `soldier_formation.gd` now
+  describe `battle_system/units/sprite_formation.gd`.
+- **Knockback scatter reconnected.** `apply_dramatic_scatter` was only ever
+  called on the null 3D formation; it now runs on the sprite soldiers, so
+  charge knockback visibly scatters ranks for the first time.
+- **Deployment markers are found by group.** Battle maps tag their markers
+  `player_deployment` / `enemy_deployment`; the old
+  `find_child("PlayerDeployment", …)` walk is gone. New maps made with the
+  battle scene editor emit the groups automatically.
+- **Battle autoloads sleep outside battles.** Regiments announce themselves
+  via `BattleSignals.regiment_spawned` / `regiment_removed`; BattleManager
+  emits `battle_scope_changed`, and CombatManager, AIAutoload, MoraleSystem,
+  BattleTide, LOSSystem and AmbientBattlefield `set_process(false)` on the
+  menu and campaign map.
+- **One stress-test entry point.** `tools/run_stress_test.gd --mode=`
+  `balance` / `battles` / `duel`. The round-robin balance matrix and
+  `tools/stress_test_results.txt` are unchanged. Four redundant harnesses
+  moved to `archive/testing/`.
+- **Hot-path debug print removed** (`[MELEE STATUS]`). The `[PERF_WARN]`
+  instrumentation stays.
+- **Repo hygiene.** `sothr_sprites_labeled/` and `coc_chars/` moved to
+  `C:\Users\caleb\_reference\BP_RTS\`; `battle_system.zip` deleted.
+
+Not done: splitting the `Regiment.State` machine into `regiment_state.gd`.
+The enum is referenced by 46 files as `Regiment.State`, and no Godot 4.6
+binary was available to verify a move, so it was left intact rather than
+half-split.

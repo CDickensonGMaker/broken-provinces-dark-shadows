@@ -28,8 +28,10 @@ const AGENT_MAX_CLIMB: float = 1.5
 const NAV_CELL_SIZE: float = 0.5
 const NAV_CELL_HEIGHT: float = 0.25
 
-## Vertical margin added above and below the terrain when deriving the bake AABB.
-const NAV_AABB_MARGIN: float = 50.0
+## Vertical margin above and below the terrain in the bake AABB. Tall enough to contain
+## props standing on the highest ground; every extra metre is another Recast voxel layer
+## across the whole map, so this is deliberately tight.
+const NAV_AABB_MARGIN: float = 12.0
 
 enum Preset {
 	COASTAL_HILLS,

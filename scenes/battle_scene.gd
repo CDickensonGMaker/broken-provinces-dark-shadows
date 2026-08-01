@@ -75,6 +75,16 @@ const STRESS_TEST_ENEMY_REGIMENTS: Array[String] = [
 ]
 
 
+## Units may only be placed once the ground and its props exist and navigation is baked.
+## Falls back to a short timer only for maps whose terrain node predates the signal.
+func _await_terrain() -> void:
+	for node in get_children():
+		if node is BattleTerrain:
+			await (node as BattleTerrain).terrain_dressed
+			return
+	await get_tree().create_timer(0.6).timeout
+
+
 func _ready():
 	# Enable combat debug for stress testing
 	if CombatManager:
@@ -98,8 +108,7 @@ func _ready():
 		add_child(overlay)
 		print("[BattleScene] Formation debug overlay available (F5 to toggle)")
 
-	# Wait for terrain to generate
-	await get_tree().create_timer(0.6).timeout
+	await _await_terrain()
 
 	# Safety check - scene might be freed during await
 	if not is_instance_valid(self):

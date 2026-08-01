@@ -2019,12 +2019,6 @@ func _process(delta: float) -> void:
 	if DeploymentManager and DeploymentManager.is_deployment_phase():
 		return
 
-	# DEBUG: Periodic status print for active melees (every 2 seconds)
-	if Engine.get_process_frames() % 120 == 0 and active_melees.size() > 0:
-		print("[MELEE STATUS] active_melees=%d, melee_timer=%.3f, bucket=%d/%d" % [
-			active_melees.size(), melee_timer, _update_bucket, BUCKET_COUNT
-		])
-
 	# Refresh cover object cache periodically (performance optimization)
 	_cover_cache_timer += delta
 	if _cover_cache_timer >= COVER_CACHE_INTERVAL:

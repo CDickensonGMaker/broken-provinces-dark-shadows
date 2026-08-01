@@ -656,7 +656,7 @@ func _generate_tscn_content() -> String:
 	lines.append('')
 
 	# Deployment markers
-	lines.append('[node name="PlayerDeployment" type="Marker3D" parent="."]')
+	lines.append('[node name="PlayerDeployment" type="Marker3D" parent="." groups=["player_deployment"]]')
 	var player_pos := Vector3(
 		map_state.player_deployment.position.x * map_state.tile_size,
 		0,
@@ -665,7 +665,7 @@ func _generate_tscn_content() -> String:
 	lines.append('transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %f, 0, %f)' % [player_pos.x, player_pos.z])
 	lines.append('')
 
-	lines.append('[node name="EnemyDeployment" type="Marker3D" parent="."]')
+	lines.append('[node name="EnemyDeployment" type="Marker3D" parent="." groups=["enemy_deployment"]]')
 	var enemy_pos := Vector3(
 		map_state.enemy_deployment.position.x * map_state.tile_size,
 		0,

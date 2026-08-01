@@ -95,6 +95,10 @@ const ENGAGEMENT_DECEL_RATE: float = 8.0            # Units/sec of corrective mo
 const APPROACH_OFFSET: float = 6.0                  # Attack approach point offset (accounts for formation depth)
 const FORMATION_SPACING: float = 1.2                # Default soldier spacing in formation
 
+# Scene contract: battle maps tag their deployment markers with these groups
+const GROUP_PLAYER_DEPLOYMENT: StringName = &"player_deployment"
+const GROUP_ENEMY_DEPLOYMENT: StringName = &"enemy_deployment"
+
 
 ## Static helper: Get approach position for attacking a target.
 ## Aims for a point just outside the target's engagement distance to prevent nav agent
@@ -1197,7 +1201,7 @@ func take_casualties(amount: int):
 		# Kill pieces until we reach target count
 		while artillery_formation.alive_count > target_pieces:
 			artillery_formation.kill_random_piece()
-	if not formation and not sprite_overlay and not artillery_formation:
+	if not sprite_overlay and not artillery_formation:
 		# Fallback to sprite alpha fade
 		var health_ratio = float(current_soldiers) / float(data.max_soldiers)
 		sprite.modulate.a = clamp(health_ratio + 0.3, 0.3, 1.0)
@@ -2020,8 +2024,6 @@ func _update_tolerance_mode_for_state() -> void:
 func set_formation_dimensions(file_count: int, animate: bool = true) -> void:
 	## Reshape the regiment's internal layout to a target width (in soldier files).
 	## Called by formation drag to make units wider/narrower based on drag width.
-	if formation and formation.has_method("set_formation_width"):
-		formation.set_formation_width(file_count, animate)
 	if sprite_overlay and sprite_overlay.has_method("set_formation_width"):
 		sprite_overlay.set_formation_width(file_count, animate)
 
@@ -2094,23 +2096,20 @@ func set_initial_facing(direction: Vector3) -> void:
 
 
 func _compute_initial_facing_from_deployment() -> Vector3:
-	## Look up PlayerDeployment / EnemyDeployment markers in the scene and
-	## compute the initial facing as the direction toward the opposing side.
+	## Look up the deployment markers via their groups and compute the initial
+	## facing as the direction toward the opposing side.
 	## Falls back to an east-west assumption if markers aren't found.
-	var scene_root: Node = get_tree().current_scene
-	if scene_root:
-		var player_marker: Node = scene_root.find_child("PlayerDeployment", true, false)
-		var enemy_marker: Node = scene_root.find_child("EnemyDeployment", true, false)
-		if player_marker and enemy_marker and \
-		   player_marker is Node3D and enemy_marker is Node3D:
-			var dir: Vector3
-			if is_player_controlled:
-				dir = enemy_marker.global_position - player_marker.global_position
-			else:
-				dir = player_marker.global_position - enemy_marker.global_position
-			dir.y = 0.0
-			if dir.length_squared() > 0.001:
-				return dir.normalized()
+	var player_marker := get_tree().get_first_node_in_group(GROUP_PLAYER_DEPLOYMENT) as Node3D
+	var enemy_marker := get_tree().get_first_node_in_group(GROUP_ENEMY_DEPLOYMENT) as Node3D
+	if player_marker and enemy_marker:
+		var dir: Vector3
+		if is_player_controlled:
+			dir = enemy_marker.global_position - player_marker.global_position
+		else:
+			dir = player_marker.global_position - enemy_marker.global_position
+		dir.y = 0.0
+		if dir.length_squared() > 0.001:
+			return dir.normalized()
 	# Fallback: previous east-west hardcoded behavior.
 	return Vector3(1, 0, 0) if is_player_controlled else Vector3(-1, 0, 0)
 

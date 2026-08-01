@@ -8,10 +8,10 @@
 
 [node name="Terrain" type="Node3D" parent="."]
 
-[node name="PlayerDeployment" type="Marker3D" parent="."]
+[node name="PlayerDeployment" type="Marker3D" parent="." groups=["player_deployment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000000, 0, 20.000000)
 
-[node name="EnemyDeployment" type="Marker3D" parent="."]
+[node name="EnemyDeployment" type="Marker3D" parent="." groups=["enemy_deployment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.000000, 0, 240.000000)
 
 [node name="Objects" type="Node3D" parent="."]

@@ -1,7 +1,7 @@
 ## TerrainHelper - Centralized terrain access (Phase 6.4 deduplication)
 ## Provides static methods for finding and querying terrain.
 ## Used by Regiment, RegimentLeader, SpriteFormation, ArtilleryFormation, etc.
-## Works with any terrain that has get_height_at() method (DaggerfallTerrain, BlenderMapTerrain, etc.)
+## Works with any terrain that has get_height_at() method (BiomeTerrain, BlenderMapTerrain, etc.)
 
 class_name TerrainHelper
 extends RefCounted
@@ -33,7 +33,7 @@ static func get_terrain(tree: SceneTree) -> Node3D:
 				_cache_frame = current_frame
 				return _cached_terrain
 
-	# Fallback: search through regiment parents for DaggerfallTerrain
+	# Fallback: search through regiment parents for a terrain node
 	for node in tree.get_nodes_in_group("all_regiments"):
 		var parent = node.get_parent()
 		while parent:

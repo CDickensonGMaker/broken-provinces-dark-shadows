@@ -3,7 +3,10 @@
 class_name BattleTerrain
 extends Node3D
 
-const DaggerfallTerrainScript = preload("res://battle_system/terrain/daggerfall_terrain.gd")
+## Emitted once the ground exists AND its props are placed and baked into navigation.
+## Anything that spawns units must wait for this - a timer only guesses when the map
+## is walkable, and guesses wrong on a big map or a slow machine.
+signal terrain_dressed
 
 @export var terrain_size: Vector2 = Vector2(200, 200)
 @export var terrain_resolution: int = 64
@@ -14,17 +17,20 @@ const DaggerfallTerrainScript = preload("res://battle_system/terrain/daggerfall_
 @export var rock_count: int = 15
 @export var bush_count: int = 25
 @export var spawn_seed: int = -1  # -1 for random
+## Key into BiomeProfiles.PROFILES: drives terrain shape, ground palette and how much of
+## each dressing class this map gets. Per-map counts below are the map's own budget; the
+## biome multiplier scales them so a desert does not sprout a forest's worth of trees.
+@export var biome: String = BiomeProfiles.DEFAULT_BIOME
 
-var terrain: Node3D  # DaggerfallTerrain instance
+var terrain: BiomeTerrain
 var spawned_objects: Array[Node3D] = []
 var cover_objects: Array[Node3D] = []  # Tracked for cover system
 
-# Unit spawn exclusion zones - buildings won't spawn here
-var unit_exclusion_zones: Array[Vector3] = [
-	Vector3(-15, 0, 10),   # Player spawn area
-	Vector3(15, 0, -10),   # Enemy spawn area
-]
-const UNIT_EXCLUSION_RADIUS: float = 20.0  # Keep buildings away from unit spawns
+## Buildings stay out of the deployment strips. Derived from terrain_size rather than
+## fixed points, which drifted: two hardcoded coordinates 15 m from the centre guarded
+## nothing on a 320 m siege map and blocked the middle of a 160 m village.
+const UNIT_EXCLUSION_X_FRACTION: float = 0.30
+const UNIT_EXCLUSION_RADIUS: float = 20.0
 
 # Asset paths (local to project)
 const ASSETS_PATH = "res://assets/models/"
@@ -69,17 +75,22 @@ func _ready():
 	if AIAutoload:
 		AIAutoload.set_map_bounds(terrain_size, 10.0)  # 10 unit margin from edge
 
-	# Wait for terrain to generate before spawning objects
-	await get_tree().create_timer(0.5).timeout
+	if not terrain.is_terrain_ready():
+		await terrain.terrain_ready
+	if not is_instance_valid(self):
+		return
 	_spawn_objects()
+	terrain_dressed.emit()
 
 
 func _create_terrain():
-	var terrain_node = Node3D.new()
-	terrain_node.set_script(DaggerfallTerrainScript)
+	var terrain_node := BiomeTerrain.new()
+	terrain_node.name = "BiomeTerrain"
 	terrain_node.terrain_size = terrain_size
 	terrain_node.terrain_resolution = terrain_resolution
 	terrain_node.height_scale = height_scale
+	terrain_node.biome = biome
+	terrain_node.terrain_seed = spawn_seed
 	add_child(terrain_node)
 	terrain = terrain_node
 
@@ -136,10 +147,31 @@ func _spawn_objects():
 		terrain.rebake_navigation()
 
 
+## How many of a dressing class this map actually gets: the stub's authored count scaled
+## by the biome's multiplier, so a desert stub with 20 trees ends up with three cacti.
+func _biome_count(base_count: int, multiplier_key: String) -> int:
+	var profile: Dictionary = BiomeProfiles.get_profile(biome)
+	return int(round(float(base_count) * float(profile.get(multiplier_key, 1.0))))
+
+
+## A random position that prefers ground the biome says should carry this dressing class.
+## Falls back to any position rather than spawning nothing when the zone is scarce.
+func _get_zoned_terrain_position(preferred_zones: Array[int], tries: int = 8) -> Vector3:
+	var fallback := _get_random_terrain_position()
+	if not terrain:
+		return fallback
+	for i in range(tries):
+		var pos := _get_random_terrain_position()
+		if terrain.get_zone_at(pos) in preferred_zones:
+			return pos
+	return fallback
+
+
 func _spawn_trees():
-	for i in range(tree_count):
-		var model_path = ASSETS_PATH + TREE_MODELS[randi() % TREE_MODELS.size()]
-		var pos = _get_random_terrain_position()
+	var paths: Array[String] = BiomeProfiles.tree_paths(biome)
+	for i in range(_biome_count(tree_count, "tree_mult")):
+		var model_path: String = paths[randi() % paths.size()]
+		var pos := _get_zoned_terrain_position([TerrainZoning.WOODS, TerrainZoning.SCRUB])
 		var tree = _spawn_model(model_path, pos, randf_range(0.8, 1.5))
 		if tree:
 			# Add cover component to tree
@@ -152,9 +184,13 @@ func _spawn_buildings():
 	var cluster_radius = 40.0  # Buildings within a cluster spawn within this radius
 	var min_cluster_distance = 120.0  # Minimum distance between cluster centers
 
+	var wanted_buildings := _biome_count(building_count, "building_mult")
+	if wanted_buildings <= 0:
+		return
+
 	# Calculate number of clusters (3-6 buildings per cluster)
 	var buildings_per_cluster = randi_range(3, 6)
-	var num_clusters = max(1, building_count / buildings_per_cluster)
+	var num_clusters = max(1, wanted_buildings / buildings_per_cluster)
 	var cluster_centers: Array[Vector3] = []
 
 	# First, find valid cluster center positions
@@ -164,7 +200,7 @@ func _spawn_buildings():
 		var valid = false
 
 		while not valid and attempts < 50:
-			center_pos = _get_random_terrain_position()
+			center_pos = _get_zoned_terrain_position([TerrainZoning.LOWLAND, TerrainZoning.OPEN])
 			valid = true
 
 			# Check distance from other cluster centers
@@ -173,14 +209,9 @@ func _spawn_buildings():
 					valid = false
 					break
 
-			# Avoid unit spawn zones
-			if valid:
-				for exclusion_pos in unit_exclusion_zones:
-					var flat_pos = Vector3(center_pos.x, 0, center_pos.z)
-					var flat_exclusion = Vector3(exclusion_pos.x, 0, exclusion_pos.z)
-					if flat_pos.distance_to(flat_exclusion) < UNIT_EXCLUSION_RADIUS + cluster_radius:
-						valid = false
-						break
+			# Avoid the deployment strips at each end of the X axis
+			if valid and absf(center_pos.x) > _deployment_edge() - cluster_radius:
+				valid = false
 
 			# Avoid steep slopes
 			if valid and terrain:
@@ -201,7 +232,7 @@ func _spawn_buildings():
 
 		# Last cluster gets remaining buildings
 		if cluster_idx == cluster_centers.size() - 1:
-			cluster_building_count = building_count - buildings_spawned
+			cluster_building_count = wanted_buildings - buildings_spawned
 
 		for i in range(cluster_building_count):
 			var attempts = 0
@@ -245,8 +276,14 @@ func _spawn_buildings():
 func _spawn_props():
 	for i in range(prop_count):
 		var model_path = ASSETS_PATH + PROP_MODELS[randi() % PROP_MODELS.size()]
-		var pos = _get_random_terrain_position()
+		var pos = _get_zoned_terrain_position([TerrainZoning.LOWLAND, TerrainZoning.OPEN])
 		_spawn_model(model_path, pos, randf_range(0.7, 1.3))
+
+
+## Distance from the centre line at which the deployment strips begin.
+func _deployment_edge() -> float:
+	var strip_width: float = terrain_size.x * UNIT_EXCLUSION_X_FRACTION * 0.5
+	return terrain_size.x * 0.5 - strip_width - UNIT_EXCLUSION_RADIUS
 
 
 func _get_random_terrain_position() -> Vector3:
@@ -396,8 +433,8 @@ func _hide_collision_shapes(node: Node):
 
 
 func _spawn_rocks():
-	for i in range(rock_count):
-		var pos = _get_random_terrain_position()
+	for i in range(_biome_count(rock_count, "rock_mult")):
+		var pos := _get_zoned_terrain_position([TerrainZoning.ROCKY, TerrainZoning.OPEN])
 		var size = randf_range(1.0, 3.0)
 		var rock = CoverObject.spawn_rock(self, pos, size)
 		cover_objects.append(rock)
@@ -405,8 +442,8 @@ func _spawn_rocks():
 
 
 func _spawn_bushes():
-	for i in range(bush_count):
-		var pos = _get_random_terrain_position()
+	for i in range(_biome_count(bush_count, "bush_mult")):
+		var pos := _get_zoned_terrain_position([TerrainZoning.SCRUB, TerrainZoning.WOODS])
 		var bush = CoverObject.spawn_bush(self, pos)
 		cover_objects.append(bush)
 		spawned_objects.append(bush)
@@ -427,7 +464,8 @@ func regenerate():
 	# Regenerate terrain
 	if terrain:
 		terrain.regenerate()
+		if not terrain.is_terrain_ready():
+			await terrain.terrain_ready
 
-	# Wait then respawn objects
-	await get_tree().create_timer(0.5).timeout
 	_spawn_objects()
+	terrain_dressed.emit()

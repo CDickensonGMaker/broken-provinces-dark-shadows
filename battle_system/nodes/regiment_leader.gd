@@ -150,7 +150,7 @@ func set_avoidance_priority_from_type(unit_type: int) -> void:
 			nav_agent.avoidance_priority = 0.5  # Default
 
 
-func _get_terrain() -> DaggerfallTerrain:
+func _get_terrain() -> Node3D:
 	## Get terrain via centralized helper (Phase 6.4 deduplication)
 	return TerrainHelperScript.get_terrain(get_tree())
 
@@ -434,7 +434,7 @@ func _is_valid_position(pos: Vector3) -> bool:
 	# Fallback: just check terrain height is reasonable (Phase 6.4: use helper)
 	var terrain := _get_terrain()
 	if terrain:
-		var height := terrain.get_height_at(pos)
+		var height: float = terrain.get_height_at(pos)
 		return height > -100.0  # Not below water/void
 
 	return true  # Assume valid if no checks possible

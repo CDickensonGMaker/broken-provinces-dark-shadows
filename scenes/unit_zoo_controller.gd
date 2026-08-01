@@ -2672,16 +2672,9 @@ func _rebake_navigation_mesh() -> void:
 	Buildings with StaticBody3D colliders will be carved out of the nav mesh
 	so units pathfind around them instead of walking through.
 	"""
-	# Find terrain (uses "terrain" group as defined in DaggerfallTerrain)
-	var terrain = get_tree().get_first_node_in_group("terrain")
-	if not terrain:
+	var terrain: Node = get_tree().get_first_node_in_group("terrain")
+	if not terrain or not terrain.has_method("rebake_navigation"):
 		push_warning("[BattleStress] No terrain found for nav mesh rebake")
-		return
-
-	# DaggerfallTerrain has nav_region as a member variable
-	var nav_region: NavigationRegion3D = terrain.get("nav_region")
-	if not nav_region:
-		push_warning("[BattleStress] Terrain has no nav_region for rebaking")
 		return
 
 	print("[BattleStress] Rebaking navigation mesh with %d buildings..." % _stress_buildings.size())
@@ -2689,8 +2682,7 @@ func _rebake_navigation_mesh() -> void:
 	# Wait a frame to ensure all StaticBody3D colliders are registered
 	await get_tree().process_frame
 
-	# Rebake the navigation mesh (synchronous in Godot 4)
-	nav_region.bake_navigation_mesh()
+	terrain.rebake_navigation()
 
 	# Wait a frame for the rebake to be fully applied
 	await get_tree().process_frame

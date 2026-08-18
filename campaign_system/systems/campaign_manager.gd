@@ -459,17 +459,37 @@ func record_general_battle(won: bool, kills: int) -> void:
 	if not player_general_profile:
 		return
 
+	var rank_before: int = player_general_profile.commander_rank
 	player_general_profile.record_battle(won, kills)
 
-	# Check for newly unlockable traits
+	if player_general_profile.commander_rank != rank_before:
+		CampaignSignals.general_rank_advanced.emit(
+			player_general_profile.commander_rank,
+			player_general_profile.get_rank_name())
+
+	# Actually GRANT the traits the general has earned.
+	#
+	# This used to compute the eligible list and only print() it. Everything
+	# below it worked — thresholds, conflict checks, unlocked_traits,
+	# save/load — but nothing ever called unlock_trait(), so unlocked_traits
+	# stayed empty for an entire campaign and the three unlockable traits
+	# (Reserves Master, Siege Master, Tactical Genius) could not be obtained by
+	# playing. The general's record was kept faithfully and then announced to a
+	# console nobody reads.
 	if trait_manager:
-		var unlockable = trait_manager.get_unlockable_traits(player_general_profile)
-		if unlockable.size() > 0:
-			print("[CampaignManager] General can unlock %d new traits!" % unlockable.size())
-			for t in unlockable:
-				print("  - %s (requires %d battles, %d kills)" % [
-					t.trait_name, t.unlock_battles, t.unlock_kills
-				])
+		for t in trait_manager.get_unlockable_traits(player_general_profile):
+			if not trait_manager.unlock_trait(player_general_profile, t.trait_id):
+				continue
+			# INTERIM until a trait-selection screen exists: an earned trait is
+			# equipped straight away when the general has a free slot. Total War
+			# lets the player CHOOSE which earned trait to take, and the pool
+			# (unlocked_traits) plus the signal below are already the right shape
+			# for that screen — when it lands, drop this auto-equip and let the
+			# player pick. Without it the trait would sit in a pool nothing can
+			# reach and the progression would still be invisible.
+			if player_general_profile.can_add_trait(t):
+				player_general_profile.add_trait(t)
+			CampaignSignals.general_trait_unlocked.emit(t)
 
 
 ## Add a trait to the player general.

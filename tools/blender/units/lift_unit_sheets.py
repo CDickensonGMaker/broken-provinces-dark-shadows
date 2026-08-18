@@ -22,19 +22,26 @@ Curve:  n' = lift + (1 - lift) * n ** gamma        (n = sRGB 0..1)
     so the bone/metal reads that already work are preserved.
 Alpha is passed through untouched.
 
-Re-runnable: it reads from the pristine master and writes the unit copy, so running it
-twice does not double-lift.
+Re-runnable / idempotent: the input is always `<sheet>.orig`, never the live sheet, so
+running this twice does not double-lift.
+
+TRAP PAID FOR 2026-08-18: the first version of this script used the Asset COllector MASTER
+as the pristine input because the file sizes matched.  They are NOT the same image - the unit
+copies were re-composited (cells moved), so restoring the master shifted every cell and the
+orc and skeleton rendered with sheet LEGEND TEXT ("41280", "SI") painted across their chests.
+A unit sheet's provenance is its own `.orig`, never the master.  The originals were recovered
+bit-identically (maxdiff 0) from the packed images inside REVIEW_LINEUP.blend, which is the
+only reason this was cheap: a packed image in an untouched blend is a real backup.
 """
 from PIL import Image
 import numpy as np, os, shutil
 
-UNITS  = r"D:\Projects\BP_RTS_Dark_Shadows\assets\textures\units"
-MASTER = r"D:\Projects\Asset COllector"
+UNITS = r"D:\Projects\BP_RTS_Dark_Shadows\assets\textures\units"
 
-# unit sheet -> (master it was cut from, lift, gamma)
+# unit sheet -> (lift, gamma)
 JOBS = {
-    "ud_units_sheet.png": ("undead specific.png",     0.10, 0.70),
-    "hd_units_sheet.png": ("other armies textures.png", 0.06, 0.78),
+    "ud_units_sheet.png": (0.10, 0.70),
+    "hd_units_sheet.png": (0.06, 0.78),
 }
 
 
@@ -43,23 +50,13 @@ def stats(a):
     return L.mean(), L.std(), float((L < 40).mean())
 
 
-for name, (masterfile, lift, gamma) in JOBS.items():
+for name, (lift, gamma) in JOBS.items():
     dst = os.path.join(UNITS, name)
-    src_master = os.path.join(MASTER, masterfile)
-    # Prefer the pristine master as the input so repeated runs are idempotent.  If the
-    # master is not the same size as the shipped unit copy the copy was cut/pasted, so we
-    # must lift the copy itself - and then we keep a one-time .orig beside it.
-    im_dst = Image.open(dst).convert("RGBA")
-    src = dst
-    if os.path.exists(src_master):
-        im_m = Image.open(src_master).convert("RGBA")
-        if im_m.size == im_dst.size:
-            src = src_master
-    if src == dst:
-        orig = dst + ".orig"
-        if not os.path.exists(orig):
-            shutil.copy2(dst, orig)
-        src = orig
+    src = dst + ".orig"
+    assert os.path.exists(src), (
+        f"{src} missing.  The pristine input for a unit sheet is its own .orig - NEVER the "
+        f"Asset COllector master (see the trap note above).  Recover it from the packed "
+        f"image inside REVIEW_LINEUP.blend if it was lost.")
     a = np.asarray(Image.open(src).convert("RGBA")).astype(np.float64)
     b0 = stats(a)
     n = np.clip(a[..., :3] / 255.0, 0, 1)

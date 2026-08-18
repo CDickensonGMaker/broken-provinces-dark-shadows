@@ -72,6 +72,13 @@ signal army_slots_changed(new_max: int)
 signal army_created(battalion: Resource)
 signal army_disbanded(battalion: Resource)
 
+# General progression (earned on the battlefield)
+## A trait's requirements were met and it is now in the general's unlocked
+## pool, ready to be taken. Carries the trait resource so UI can present it.
+signal general_trait_unlocked(general_trait: Resource)
+## Commander rank advanced (Untested -> Veteran -> Proven -> Bloodied).
+signal general_rank_advanced(new_rank: int, rank_name: String)
+
 # Pre-Battle
 signal pre_battle_opened(battalion: Node2D, enemy: Node2D)
 signal mercenary_hired(regiment: Resource, cost: int)

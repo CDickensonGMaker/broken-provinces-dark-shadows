@@ -8,14 +8,26 @@ extends Resource
 ## Ranks earned through battlefield experience. Stacks bonuses.
 enum CommanderRank {
 	UNTESTED,   # Starting rank - no bonuses
-	VETERAN,    # 5+ battles: +5% defense, +5 morale aura
-	PROVEN,     # 3+ victories: above + 10% rally, rout resistance
-	BLOODIED,   # 50+ kills: above + 10% attack, -5 enemy morale
+	VETERAN,    # survived enough fights: +5% defense, +5 morale aura
+	PROVEN,     # winning record: above + 10% rally, rout resistance
+	BLOODIED,   # long bloody career: above + 10% attack, -5 enemy morale
 }
 
-# Rank requirements
-const VETERAN_BATTLES: int = 5
-const PROVEN_VICTORIES: int = 3
+# Rank requirements.
+#
+# These are a LADDER and each rung must be reachable on its own. The previous
+# values gated every rank behind the same `battles_fought >= 5`, so the moment
+# a general reached his fifth battle he was usually already past the victory
+# and kill thresholds too and jumped straight from UNTESTED to BLOODIED —
+# Veteran and Proven could not be observed in a normal campaign (verified by
+# simulating a career: rank went Untested -> Bloodied at battle 5, skipping
+# both middle ranks). Requirements are now staggered so each rank is its own
+# milestone.
+const VETERAN_BATTLES: int = 3     # blooded by simply surviving a few fights
+const PROVEN_BATTLES: int = 6      # a career, not a lucky run
+const PROVEN_VICTORIES: int = 3    # ...with a winning record behind it
+const BLOODIED_BATTLES: int = 10   # a long campaign
+const BLOODIED_VICTORIES: int = 5
 const BLOODIED_KILLS: int = 50
 
 # === IDENTIFICATION ===
@@ -45,7 +57,11 @@ const BLOODIED_KILLS: int = 50
 @export var experience: int = 0
 @export var level: int = 1
 const XP_PER_LEVEL: int = 100
-const MAX_TRAITS: int = 2
+## 4, not 2. Generals are created with STARTING_TRAIT_COUNT (2) traits, so a
+## cap of 2 meant every general was born FULL and no trait earned on campaign
+## could ever be equipped — add_trait() rejected all of them. Leaving two free
+## slots is what makes battlefield-earned traits mean anything.
+const MAX_TRAITS: int = 4
 
 
 ## Add a trait to this general.
@@ -208,9 +224,10 @@ func _update_commander_rank() -> void:
 	var old_rank: CommanderRank = commander_rank
 
 	# Check ranks in order (highest first so we get the best applicable)
-	if total_kills >= BLOODIED_KILLS and victories >= PROVEN_VICTORIES and battles_fought >= VETERAN_BATTLES:
+	if battles_fought >= BLOODIED_BATTLES and victories >= BLOODIED_VICTORIES \
+			and total_kills >= BLOODIED_KILLS:
 		commander_rank = CommanderRank.BLOODIED
-	elif victories >= PROVEN_VICTORIES and battles_fought >= VETERAN_BATTLES:
+	elif battles_fought >= PROVEN_BATTLES and victories >= PROVEN_VICTORIES:
 		commander_rank = CommanderRank.PROVEN
 	elif battles_fought >= VETERAN_BATTLES:
 		commander_rank = CommanderRank.VETERAN

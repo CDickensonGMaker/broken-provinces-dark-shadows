@@ -66,6 +66,8 @@ func _ready() -> void:
 		CampaignSignals.movement_points_changed.connect(_on_movement_points_changed)
 	if not CampaignSignals.contract_selected.is_connected(_on_contract_selected):
 		CampaignSignals.contract_selected.connect(_on_contract_selected)
+	if not CampaignSignals.march_to_battle_requested.is_connected(_on_march_to_battle_requested):
+		CampaignSignals.march_to_battle_requested.connect(_on_march_to_battle_requested)
 
 	# Initialize path preview (legacy single line - hidden, we use segments now)
 	if path_preview:
@@ -310,6 +312,25 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_B:
 		if selected_battalion:
 			_start_test_battle()
+
+
+func _on_march_to_battle_requested(contract) -> void:
+	## Fight the active contract with the selected battalion (or the only one).
+	## Routes through the 614-line pre-battle screen — briefing, merc shop,
+	## refit, deployment order — which was finished-but-unreachable until now.
+	var battalion: Node2D = selected_battalion
+	if battalion == null and battalions_container.get_child_count() > 0:
+		battalion = battalions_container.get_child(0)
+	if battalion == null or not battalion.battalion_data:
+		push_warning("[CampaignMap] March requested but no battalion exists")
+		return
+
+	var enemy_data := {
+		"regiments": contract.enemy_regiments if "enemy_regiments" in contract else [],
+		"terrain": contract.terrain_type if "terrain_type" in contract else "plains",
+		"region_id": contract.target_region_id if "target_region_id" in contract else "",
+	}
+	BattleTransition.start_battle_with_pre_battle(battalion.battalion_data, enemy_data, contract)
 
 
 func _start_test_battle() -> void:

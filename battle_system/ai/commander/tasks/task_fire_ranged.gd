@@ -40,8 +40,9 @@ func tick(delta: float) -> Status:
 	var has_firing_component: bool = regiment.firing != null
 
 	# DEBUG: Extra verbose for crossbow units to diagnose firing issues
+	var debug_firing: bool = DebugFlags != null and DebugFlags.ai_firing
 	var is_crossbow: bool = regiment.data and regiment.data.weapon_class == RegimentData.WeaponClass.CROSSBOW
-	if is_crossbow and Engine.get_process_frames() % 30 == 0:
+	if debug_firing and is_crossbow and Engine.get_process_frames() % 30 == 0:
 		print("[CROSSBOW DEBUG] %s: tick() called, target=%s, ammo=%d, firing_comp=%s" % [
 			unit_name,
 			target.data.regiment_name if target and is_instance_valid(target) and target.data else "NONE",
@@ -51,7 +52,7 @@ func tick(delta: float) -> Status:
 
 	# Check preconditions
 	if not target or not is_instance_valid(target):
-		if is_crossbow:
+		if debug_firing and is_crossbow:
 			print("[CROSSBOW DEBUG] %s: FAILURE - no valid target" % unit_name)
 		return Status.FAILURE
 
@@ -60,11 +61,13 @@ func tick(delta: float) -> Status:
 		return Status.FAILURE
 
 	if regiment.current_ammo <= 0:
-		print("[RANGED DEBUG] %s: No ammo (current_ammo=%d)" % [unit_name, regiment.current_ammo])
+		if debug_firing:
+			print("[RANGED DEBUG] %s: No ammo (current_ammo=%d)" % [unit_name, regiment.current_ammo])
 		return Status.FAILURE
 
 	if regiment.data.ballistic_skill == 0:
-		print("[RANGED DEBUG] %s: No ballistic_skill" % unit_name)
+		if debug_firing:
+			print("[RANGED DEBUG] %s: No ballistic_skill" % unit_name)
 		return Status.FAILURE
 
 	# Update kite cooldown
@@ -74,7 +77,7 @@ func tick(delta: float) -> Status:
 	var is_artillery: bool = regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY
 
 	# DEBUG: Track artillery behavior
-	if is_artillery:
+	if debug_firing and is_artillery:
 		var state_name := str(regiment.state)
 		if regiment.state == Regiment.State.IDLE: state_name = "IDLE"
 		elif regiment.state == Regiment.State.MARCHING: state_name = "MARCHING"
@@ -89,7 +92,8 @@ func tick(delta: float) -> Status:
 
 	# ARTILLERY FIX: Artillery should NEVER move. If it's marching (e.g. from ATTACK_MOVE order), stop it immediately.
 	if is_artillery and regiment.state == Regiment.State.MARCHING:
-		print("[ARTILLERY DEBUG] %s: STOPPING - was marching, now idle" % (regiment.data.regiment_name if regiment.data else "?"))
+		if debug_firing:
+			print("[ARTILLERY DEBUG] %s: STOPPING - was marching, now idle" % (regiment.data.regiment_name if regiment.data else "?"))
 		regiment.leader.stop_movement()
 		regiment.set_state(Regiment.State.IDLE)
 
@@ -160,13 +164,14 @@ func tick(delta: float) -> Status:
 
 	if shots_ready > 0:
 		# DEBUG: Log ALL ranged units firing
-		print("[RANGED FIRE] %s: FIRING %d shots at %s (ammo=%d, firing_comp=%s)" % [
-			regiment.data.regiment_name if regiment.data else regiment.name,
-			shots_ready,
-			target.data.regiment_name if target and target.data else target.name,
-			regiment.current_ammo,
-			"yes" if regiment.firing else "LEGACY"
-		])
+		if debug_firing:
+			print("[RANGED FIRE] %s: FIRING %d shots at %s (ammo=%d, firing_comp=%s)" % [
+				regiment.data.regiment_name if regiment.data else regiment.name,
+				shots_ready,
+				target.data.regiment_name if target and target.data else target.name,
+				regiment.current_ammo,
+				"yes" if regiment.firing else "LEGACY"
+			])
 		_fire_volley(target, shots_ready)
 
 	# Success but keep attacking
@@ -177,12 +182,13 @@ func _tick_firing(regiment: Node, delta: float) -> int:
 	## Tick the firing component and return shots ready to fire.
 	## Falls back to legacy cooldown for regiments without firing component.
 	var unit_name: String = regiment.data.regiment_name if regiment.data else regiment.name
+	var debug_firing: bool = DebugFlags != null and DebugFlags.ai_firing
 
 	# Use RegimentFiring if available
 	if regiment.firing and regiment.firing.has_method("tick"):
 		var shots: int = regiment.firing.tick(delta)
 		# DEBUG: Track firing component state for ALL ranged units (every 60 frames to reduce spam)
-		if Engine.get_process_frames() % 60 == 0:
+		if debug_firing and Engine.get_process_frames() % 60 == 0:
 			var progress: float = regiment.firing.get_reload_progress() if regiment.firing.has_method("get_reload_progress") else -1.0
 			var pattern: String = regiment.firing.get_fire_pattern_name() if regiment.firing.has_method("get_fire_pattern_name") else "?"
 			print("[FIRING TICK] %s: pattern=%s, progress=%.2f, shots=%d" % [
@@ -192,7 +198,7 @@ func _tick_firing(regiment: Node, delta: float) -> int:
 
 	# Legacy fallback - single cooldown for entire regiment
 	# DEBUG: Log legacy fallback usage
-	if Engine.get_process_frames() % 120 == 0:
+	if debug_firing and Engine.get_process_frames() % 120 == 0:
 		print("[FIRING TICK] %s: LEGACY mode (no firing component), cooldown=%.2f" % [
 			unit_name, _legacy_fire_cooldown
 		])
@@ -201,7 +207,8 @@ func _tick_firing(regiment: Node, delta: float) -> int:
 	if _legacy_fire_cooldown <= 0:
 		_legacy_fire_cooldown = _get_legacy_reload_time(regiment)
 		# Legacy fires all soldiers at once
-		print("[FIRING TICK] %s: LEGACY volley ready, firing %d shots" % [unit_name, regiment.current_soldiers])
+		if debug_firing:
+			print("[FIRING TICK] %s: LEGACY volley ready, firing %d shots" % [unit_name, regiment.current_soldiers])
 		return regiment.current_soldiers
 
 	return 0
@@ -250,7 +257,8 @@ func _execute_artillery_fire(regiment: Regiment, target: Regiment, shot_count: i
 	var optimal_round: int = AmmoSelectorScript.select_round_type(regiment, target)
 	if optimal_round != regiment.current_round_type:
 		regiment.current_round_type = optimal_round
-		print("[ARTILLERY AI] %s: Switching to %s for target %s" % [
+		if DebugFlags and DebugFlags.ai_firing:
+			print("[ARTILLERY AI] %s: Switching to %s for target %s" % [
 			regiment.data.regiment_name if regiment.data else "?",
 			WeaponClassDataScript.RoundType.keys()[optimal_round] if optimal_round < WeaponClassDataScript.RoundType.size() else "?",
 			target.data.regiment_name if target.data else "?"
@@ -269,7 +277,8 @@ func _execute_artillery_fire(regiment: Regiment, target: Regiment, shot_count: i
 		# Fire at calculated point (not target center)
 		CombatManager.fire_artillery_at_position(regiment, aim_point, weapon_config)
 
-		print("[ARTILLERY AI] %s: Shot %d/%d aimed at (%.1f, %.1f, %.1f)" % [
+		if DebugFlags and DebugFlags.ai_firing:
+			print("[ARTILLERY AI] %s: Shot %d/%d aimed at (%.1f, %.1f, %.1f)" % [
 			regiment.data.regiment_name if regiment.data else "?",
 			i + 1, shot_count,
 			aim_point.x, aim_point.y, aim_point.z

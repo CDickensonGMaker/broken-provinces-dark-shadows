@@ -22,6 +22,10 @@ signal contract_accepted(contract: Resource)
 signal contract_declined(contract: Resource)
 signal contract_completed(contract: Resource, success: bool)
 signal contracts_refreshed(contracts: Array)
+## UI intent: fight the active contract now. Handled by the campaign map (it
+## owns battalion selection) — routes through the pre-battle screen. This wire
+## closes the campaign->battle loop (2026-08-18).
+signal march_to_battle_requested(contract: Resource)
 
 # Battle
 signal battle_requested(battalion: Node2D, enemy_army: Node2D)

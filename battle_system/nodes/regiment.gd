@@ -287,11 +287,7 @@ func _ready():
 	melee_area.area_entered.connect(_on_melee_area_contact)
 	melee_area.monitorable = true
 	melee_area.monitoring = true
-	# DEBUG: Verify melee area setup
 	var shape_node = melee_area.get_node_or_null("CollisionShape3D")
-	var shape_valid = shape_node and shape_node.shape != null and not shape_node.disabled
-	print("[MELEE SETUP] %s: MeleeArea connected, shape_valid=%s, layer=%d, mask=%d" % [
-		data.regiment_name if data else name, shape_valid, melee_area.collision_layer, melee_area.collision_mask])
 
 	# For artillery units, increase MeleeArea radius to cover crew spread
 	# Crew is positioned in a 270° arc with radius up to 3.5m around each cannon
@@ -300,15 +296,9 @@ func _ready():
 		var capsule: CapsuleShape3D = shape_node.shape as CapsuleShape3D
 		capsule.radius = 10.0  # Cover crew positioned around both cannons
 		capsule.height = 20.0
-		print("[MELEE SETUP] %s: Artillery MeleeArea enlarged - radius=%.1f, height=%.1f" % [
-			data.regiment_name if data else name, capsule.radius, capsule.height])
-
-	# Final melee configuration debug
-	print("[MELEE INIT] %s: layer=%d mask=%d monitoring=%s monitorable=%s pos=%s" % [
-		data.regiment_name if data else name,
-		melee_area.collision_layer, melee_area.collision_mask,
-		melee_area.monitoring, melee_area.monitorable,
-		melee_area.global_position])
+		if DebugFlags and DebugFlags.battle_setup:
+			print("[MELEE SETUP] %s: Artillery MeleeArea enlarged - radius=%.1f, height=%.1f" % [
+				data.regiment_name if data else name, capsule.radius, capsule.height])
 
 	# Add to groups for signal-based selection
 	add_to_group("all_regiments")
@@ -384,6 +374,13 @@ func _on_mana_recovered():
 func _setup_veterancy():
 	veterancy = VeterancySystem.new()
 	veterancy.level_up.connect(_on_level_up)
+	# Seed from campaign-earned veterancy (stored as meta on the RegimentData;
+	# duplicate() carries metadata) so a veteran regiment fights like one —
+	# the other half of the persistence loop (2026-08-18).
+	if data and data.has_meta("veterancy_xp"):
+		var carried_xp: int = int(data.get_meta("veterancy_xp", 0))
+		if carried_xp > 0:
+			veterancy.add_xp(carried_xp)
 
 
 func _setup_abilities():
@@ -399,16 +396,18 @@ func _setup_abilities():
 func _setup_firing():
 	## Initialize per-soldier firing state for ranged units.
 	if not data:
-		print("[FIRING SETUP] %s: No data, skipping firing setup" % name)
+		if DebugFlags and DebugFlags.ai_firing:
+			print("[FIRING SETUP] %s: No data, skipping firing setup" % name)
 		return
 
 	# DEBUG: Show weapon class and ballistic skill
-	print("[FIRING SETUP] %s: weapon_class=%d, ballistic_skill=%d, range=%.1f" % [
-		data.regiment_name if data.regiment_name else name,
-		data.weapon_class,
-		data.ballistic_skill,
-		data.range_distance
-	])
+	if DebugFlags and DebugFlags.ai_firing:
+		print("[FIRING SETUP] %s: weapon_class=%d, ballistic_skill=%d, range=%.1f" % [
+			data.regiment_name if data.regiment_name else name,
+			data.weapon_class,
+			data.ballistic_skill,
+			data.range_distance
+		])
 
 	# Only setup firing for units with a weapon class (ranged capability)
 	if RegimentFiringScript == null:
@@ -419,11 +418,12 @@ func _setup_firing():
 
 	if data.weapon_class != RegimentData.WeaponClass.NONE:
 		firing = RegimentFiringScript.new(self)
-		print("[FIRING SETUP] %s: Created firing component, weapon_def=%s" % [
-			data.regiment_name if data.regiment_name else name,
-			"OK" if firing and firing.weapon_def else "MISSING"
-		])
-	else:
+		if DebugFlags and DebugFlags.ai_firing:
+			print("[FIRING SETUP] %s: Created firing component, weapon_def=%s" % [
+				data.regiment_name if data.regiment_name else name,
+				"OK" if firing and firing.weapon_def else "MISSING"
+			])
+	elif DebugFlags and DebugFlags.ai_firing:
 		print("[FIRING SETUP] %s: No weapon class (melee only)" % (data.regiment_name if data.regiment_name else name))
 
 
@@ -1009,7 +1009,8 @@ func attempt_disengage() -> bool:
 
 	# Check cooldown
 	if _disengage_cooldown > 0:
-		print("[Combat] %s disengage on cooldown (%.1fs remaining)" % [name, _disengage_cooldown])
+		if DebugFlags and DebugFlags.combat:
+			print("[Combat] %s disengage on cooldown (%.1fs remaining)" % [name, _disengage_cooldown])
 		BattleSignals.unit_disengage_failed.emit(self)
 		return false
 
@@ -1025,9 +1026,10 @@ func attempt_disengage() -> bool:
 	var my_roll: int = my_discipline + randi_range(1, 10)
 	var enemy_roll: int = enemy_ws + randi_range(1, 10)
 
-	print("[Combat] %s disengage roll: %d (disc %d + d10) vs %d (ws %d + d10)" % [
-		name, my_roll, my_discipline, enemy_roll, enemy_ws
-	])
+	if DebugFlags and DebugFlags.combat:
+		print("[Combat] %s disengage roll: %d (disc %d + d10) vs %d (ws %d + d10)" % [
+			name, my_roll, my_discipline, enemy_roll, enemy_ws
+		])
 
 	if my_roll >= enemy_roll:
 		# Success - disengage
@@ -1036,13 +1038,15 @@ func attempt_disengage() -> bool:
 		if ai_controller:
 			ai_controller.set_stance(CommanderAI.Stance.WITHDRAWING)
 		BattleSignals.unit_disengage_success.emit(self)
-		print("[Combat] %s disengaged successfully!" % name)
+		if DebugFlags and DebugFlags.combat:
+			print("[Combat] %s disengaged successfully!" % name)
 		return true
 	else:
 		# Fail - cooldown
 		_disengage_cooldown = DISENGAGE_COOLDOWN_DURATION
 		BattleSignals.unit_disengage_failed.emit(self)
-		print("[Combat] %s failed to disengage, cooldown started" % name)
+		if DebugFlags and DebugFlags.combat:
+			print("[Combat] %s failed to disengage, cooldown started" % name)
 		return false
 
 
@@ -1214,7 +1218,7 @@ func take_casualties(amount: int):
 	# DEBUG: Log casualty application
 	var old_count: int = current_soldiers
 	current_soldiers = max(0, current_soldiers - amount)
-	if amount > 0:
+	if amount > 0 and DebugFlags and DebugFlags.casualty:
 		print("[CASUALTY] %s: -%d soldiers (%d -> %d)" % [
 			data.regiment_name if data else name, amount, old_count, current_soldiers
 		])
@@ -1477,7 +1481,8 @@ func _process_route(delta: float):
 	var dist_from_center: float = Vector2(global_position.x, global_position.z).length()
 	if dist_from_center > map_bound + 5.0:
 		# Unit has fled off the battlefield - mark as destroyed
-		print("[Regiment] %s fled the battlefield!" % data.regiment_name)
+		if DebugFlags and DebugFlags.combat:
+			print("[Regiment] %s fled the battlefield!" % data.regiment_name)
 		set_state(State.DEAD)
 		return
 
@@ -1817,8 +1822,9 @@ func _on_average_morale_changed(new_average: float):
 func _on_casualty_threshold_reached(threshold_name: String, loss_pct: float):
 	## Called when casualty tracker hits a loss threshold.
 	## This is a HARD trigger - heavy casualties force routing regardless of individual soldier morale.
-	print("[Regiment] %s: Casualty threshold '%s' reached (%.0f%% loss)" % [
-		data.regiment_name if data else name, threshold_name, loss_pct * 100.0])
+	if DebugFlags and DebugFlags.casualty:
+		print("[Regiment] %s: Casualty threshold '%s' reached (%.0f%% loss)" % [
+			data.regiment_name if data else name, threshold_name, loss_pct * 100.0])
 
 	match threshold_name:
 		"rout":

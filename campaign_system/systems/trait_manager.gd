@@ -183,7 +183,11 @@ func create_general(general_name: String):
 	var GeneralProfileScript = load("res://campaign_system/data/general_profile.gd")
 	var profile = GeneralProfileScript.new()
 	profile.general_name = general_name
-	profile.traits = generate_starting_traits()
+	# Append, don't assign: profile.traits is Array[GeneralTrait] and 4.7
+	# refuses an untyped-Array assignment at runtime (silently nulled every
+	# general; found by the campaign loop probe 2026-08-18).
+	for t in generate_starting_traits():
+		profile.traits.append(t)
 	return profile
 
 

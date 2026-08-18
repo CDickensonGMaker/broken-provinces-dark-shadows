@@ -192,7 +192,7 @@ func _create_has_target_condition() -> BTNode:
 		var target = blackboard.get("target")
 		var has_target: bool = target != null and is_instance_valid(target)
 		# DEBUG: Trace target check for artillery
-		if regiment and regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY:
+		if DebugFlags and DebugFlags.ai_commander and regiment and regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY:
 			print("[COMMANDER DEBUG] %s: HasTarget check - target=%s, result=%s" % [
 				regiment.data.regiment_name if regiment.data else "?",
 				target.data.regiment_name if target and is_instance_valid(target) and target.data else "none",
@@ -208,7 +208,7 @@ func _create_has_ammo_condition() -> BTNode:
 	cond.condition_func = func():
 		var has_ammo: bool = regiment and regiment.current_ammo > 0 and regiment.data.ballistic_skill > 0
 		# DEBUG: Trace ammo check for artillery
-		if regiment and regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY:
+		if DebugFlags and DebugFlags.ai_commander and regiment and regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY:
 			print("[COMMANDER DEBUG] %s: HasAmmo check - ammo=%d, bs=%d, result=%s" % [
 				regiment.data.regiment_name if regiment.data else "?",
 				regiment.current_ammo if regiment else -1,
@@ -297,7 +297,8 @@ func tick() -> void:
 
 	# DEBUG: Trace behavior tree for artillery
 	var is_artillery: bool = regiment.data and regiment.data.unit_type == UnitType.Type.ARTILLERY
-	if is_artillery:
+	var debug_commander: bool = DebugFlags != null and DebugFlags.ai_commander
+	if is_artillery and debug_commander:
 		print("[COMMANDER DEBUG] %s: tick() - target=%s, ammo=%d, bs=%d" % [
 			regiment.data.regiment_name if regiment.data else "?",
 			current_target.data.regiment_name if current_target and is_instance_valid(current_target) and current_target.data else "none",
@@ -308,7 +309,7 @@ func tick() -> void:
 	# Run behavior tree
 	if behavior_tree:
 		var _bt_result = behavior_tree.tick(tick_delta)
-		if is_artillery:
+		if is_artillery and debug_commander:
 			print("[COMMANDER DEBUG] %s: behavior_tree result=%s" % [
 				regiment.data.regiment_name if regiment.data else "?",
 				str(_bt_result)
@@ -394,14 +395,16 @@ func _check_casualty_thresholds() -> void:
 
 	if threshold == "rout":
 		# Force immediate rout
-		print("[AI] %s reached ROUT threshold (75%% casualties)" % regiment.name)
+		if DebugFlags and DebugFlags.ai_commander:
+			print("[AI] %s reached ROUT threshold (75%% casualties)" % regiment.name)
 		if regiment.unit_morale:
 			regiment.unit_morale.force_rout()
 		blackboard["is_routing"] = true
 
 	elif threshold == "withdraw":
 		# Begin fighting withdrawal
-		print("[AI] %s entered FIGHTING WITHDRAWAL (50%% casualties)" % regiment.name)
+		if DebugFlags and DebugFlags.ai_commander:
+			print("[AI] %s entered FIGHTING WITHDRAWAL (50%% casualties)" % regiment.name)
 		set_stance(Stance.WITHDRAWING)
 		BattleSignals.unit_withdrawing.emit(regiment)
 		# Move away from enemy
@@ -410,7 +413,8 @@ func _check_casualty_thresholds() -> void:
 
 	elif threshold == "caution":
 		# Drop to defensive stance
-		print("[AI] %s entered CAUTION mode (15%% casualties)" % regiment.name)
+		if DebugFlags and DebugFlags.ai_commander:
+			print("[AI] %s entered CAUTION mode (15%% casualties)" % regiment.name)
 		set_stance(Stance.DEFENSIVE)
 		BattleSignals.unit_entered_caution.emit(regiment)
 

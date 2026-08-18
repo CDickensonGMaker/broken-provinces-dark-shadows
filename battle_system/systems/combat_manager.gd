@@ -238,6 +238,15 @@ func _ready() -> void:
 
 func _on_battle_scope_changed(active: bool) -> void:
 	set_process(active)
+	if not active:
+		# Battle scene is gone — drop every battle-scoped accumulator so the
+		# NEXT battle starts clean instead of resuming mid-bucket with stale
+		# melee pairs (multi-battle sessions, campaign loop; 2026-08-18).
+		active_melees.clear()
+		melee_timer = 0.0
+		_update_bucket = 0
+		_cover_cache_timer = 0.0
+		_cached_cover_objects = []
 
 
 ## Initialize battle statistics at start

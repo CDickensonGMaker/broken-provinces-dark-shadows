@@ -50,8 +50,12 @@ const MAX_TRAITS: int = 2
 
 ## Add a trait to this general.
 ## Returns false if trait conflicts or max traits reached.
-func add_trait(trait: GeneralTrait, subchoice: int = -1) -> bool:
-	if not trait:
+# NOTE: the parameter is named new_trait because `trait` became a RESERVED
+# KEYWORD in Godot 4.7 — the old name made this whole script fail to parse,
+# which nulled every general (no traits, no battle modifiers) on 4.7. Found by
+# the campaign loop probe 2026-08-18.
+func add_trait(new_trait: GeneralTrait, subchoice: int = -1) -> bool:
+	if not new_trait:
 		return false
 
 	# Check max traits
@@ -60,20 +64,20 @@ func add_trait(trait: GeneralTrait, subchoice: int = -1) -> bool:
 		return false
 
 	# Check for conflicts
-	if not can_add_trait(trait):
-		push_warning("GeneralProfile: Cannot add trait %s, conflicts with existing trait" % trait.trait_id)
+	if not can_add_trait(new_trait):
+		push_warning("GeneralProfile: Cannot add trait %s, conflicts with existing trait" % new_trait.trait_id)
 		return false
 
 	# Check if already has this trait
-	if has_trait(trait.trait_id):
-		push_warning("GeneralProfile: Already has trait %s" % trait.trait_id)
+	if has_trait(new_trait.trait_id):
+		push_warning("GeneralProfile: Already has trait %s" % new_trait.trait_id)
 		return false
 
-	traits.append(trait)
+	traits.append(new_trait)
 
 	# Store sub-choice if applicable
-	if trait.has_subchoices and subchoice >= 0:
-		active_subchoices[trait.trait_id] = subchoice
+	if new_trait.has_subchoices and subchoice >= 0:
+		active_subchoices[new_trait.trait_id] = subchoice
 
 	return true
 

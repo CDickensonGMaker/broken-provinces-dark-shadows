@@ -154,6 +154,18 @@ func _on_regiment_spawned(_regiment: Regiment) -> void:
 func _on_regiment_removed(_regiment: Regiment) -> void:
 	_live_regiment_count = maxi(_live_regiment_count - 1, 0)
 	if _live_regiment_count == 0:
+		# Battle over (or scene freed mid-fight) — reset battle-scoped state so
+		# the next battle in this session can start. is_battle_active stuck
+		# true after an unfinished battle blocked every later start_battle()
+		# (found 2026-08-17, fixed 08-18).
+		is_battle_active = false
+		_any_combat_started = false
+		_victory_pending_timer = 0.0
+		if _enemy_general_ai and AIAutoload:
+			AIAutoload.unregister_general_ai(1)
+		_enemy_general_ai = null
+		player_rally = null
+		_player_general = null
 		BattleSignals.battle_scope_changed.emit(false)
 
 
@@ -536,12 +548,27 @@ func _gather_casualty_report() -> Dictionary:
 			var losses: int = starting - survived
 			var kills: int = battle_stats.damage_dealt.get(unit_name, 0) if battle_stats else 0
 
+			# Veterancy earned in-battle lives on the battle-side component and
+			# a duplicate() of the campaign resource — carry it home in the
+			# report or it evaporates after every battle (2026-08-18 loop fix).
+			var vet_level: int = 0
+			var vet_xp: int = 0
+			if "veterancy" in regiment and regiment.veterancy:
+				if regiment.veterancy.has_method("get_current_level"):
+					vet_level = regiment.veterancy.get_current_level()
+				elif regiment.veterancy.get("current_level") != null:
+					vet_level = regiment.veterancy.current_level
+				if regiment.veterancy.get("current_xp") != null:
+					vet_xp = regiment.veterancy.current_xp
+
 			report["player_unit_stats"][unit_name] = {
 				"display_name": unit_name,
 				"starting": starting,
 				"survived": survived,  # Campaign needs this to set current_soldiers
 				"losses": losses,
-				"kills": kills
+				"kills": kills,
+				"veterancy_level": vet_level,
+				"veterancy_xp": vet_xp
 			}
 
 	# Gather enemy regiment stats
@@ -647,28 +674,29 @@ func _apply_campaign_weather() -> void:
 		if "auto_weather_enabled" in weather_controller:
 			weather_controller.auto_weather_enabled = false
 
-		# Map weather type to visual preset name
-		var preset_name: String = _get_weather_preset_name(weather)
-		if weather_controller.has_method("set_weather"):
-			weather_controller.set_weather(preset_name, true)  # instant = true
+		# Map weather type to a visual preset RESOURCE — set_weather() takes a
+		# WeatherPreset object, never a name string. The old string call threw
+		# a type error on every campaign battle; nobody saw it because the
+		# campaign path had never actually run (found by the loop probe,
+		# 2026-08-18).
+		var preset = _load_weather_preset(weather)
+		if preset and weather_controller.has_method("set_weather"):
+			weather_controller.set_weather(preset, true)  # instant = true
 
 
-## Map weather type int to WeatherController preset name.
-func _get_weather_preset_name(weather_type: int) -> String:
+## Map weather type int to a WeatherController preset resource.
+func _load_weather_preset(weather_type: int):
+	var preset_name: String = "clear"
 	match weather_type:
-		0:  # CLEAR
-			return "clear"
-		1:  # RAIN
-			return "rain"
-		2:  # FOG
-			return "fog"
-		3:  # STORM
-			return "storm"
-		4:  # SNOW
-			return "snow"
-		5:  # BLIZZARD
-			return "blizzard"
-	return "clear"
+		1: preset_name = "rain"
+		2: preset_name = "fog"
+		3: preset_name = "storm"
+		4: preset_name = "snow"
+		5: preset_name = "blizzard"
+	var path: String = "res://addons/dynamic_weather/resources/weather_%s.tres" % preset_name
+	if ResourceLoader.exists(path):
+		return load(path)
+	return null
 
 
 ## Apply difficulty profile to CombatManager.

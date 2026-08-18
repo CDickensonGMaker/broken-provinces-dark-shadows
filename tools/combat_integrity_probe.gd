@@ -60,8 +60,12 @@ func _parse_args() -> void:
 			"time_scale":
 				_time_scale = maxf(1.0, float(parts[1]))
 			"debug":
-				# Turns on gated combat tracing ([CHARGE]/[MELEE ...]) for a run
-				DebugFlags.combat = parts[1] == "1"
+				# Turns on gated tracing for a run (combat + AI + movement)
+				var on: bool = parts[1] == "1"
+				DebugFlags.combat = on
+				DebugFlags.ai_general = on
+				DebugFlags.ai_commander = on
+				DebugFlags.movement = on
 
 
 func _say(line: String) -> void:
@@ -111,13 +115,23 @@ func _run_size(units_per_side: int) -> void:
 		await get_tree().create_timer(1.0).timeout  # scaled by Engine.time_scale
 		elapsed += 1.0
 		_tick_adjacency(scene)
+		if int(elapsed) == 20:
+			_diagnostic_snapshot(scene)
 
 	_check_movement(scene)
 	_report(units_per_side, scene)
 
 	_disconnect_bus()
 	scene.queue_free()
-	await get_tree().process_frame
+	# Wait until the old battle has FULLY torn down (regiment count hits zero →
+	# scope reset fires) before the next size spawns. Interleaving teardown
+	# with the next spawn makes the reset wipe the NEW battle's AI registries —
+	# a probe artifact real scene changes don't have (2026-08-18).
+	var waited := 0.0
+	while waited < 10.0 and get_tree().get_nodes_in_group("player_regiments").size() > 0:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	await get_tree().physics_frame
 	await get_tree().process_frame
 
 
@@ -237,6 +251,34 @@ func _tick_adjacency(scene: Node) -> void:
 				_idle_flagged[reg] = maxf(_idle_flagged.get(reg, 0.0), _idle_streak[reg])
 		else:
 			_idle_streak[reg] = 0.0
+
+
+## One mid-run snapshot of the AI plumbing, for diagnosing dead battles.
+func _diagnostic_snapshot(scene: Node) -> void:
+	_say("  [DIAG t=20] commanders=%d generals=%d ai_enabled=%s processing=%s" % [
+		AIAutoload._commander_ais.size(), AIAutoload._general_ais.size(),
+		AIAutoload.is_ai_enabled, AIAutoload.is_processing()])
+	var world_map: RID = get_tree().root.world_3d.navigation_map
+	_say("  [DIAG-MAP] rvo_agents=%d regions=%d" % [
+		NavigationServer3D.map_get_agents(world_map).size(),
+		NavigationServer3D.map_get_regions(world_map).size()])
+	var regs := _live_regiments(scene)
+	for i in mini(3, regs.size()):
+		var reg := regs[i]
+		var moved: float = reg.global_position.distance_to(_last_positions.get(reg, reg.global_position))
+		_say("  [DIAG] %s state=%s order=%d ai=%s moved=%.1fm" % [
+			_name_of(reg), _state_name(reg), reg.current_order,
+			"yes" if reg.ai_controller else "NO", moved])
+		var lead: Node = reg.leader
+		if lead and lead.nav_agent:
+			var map_rid: RID = lead.nav_agent.get_navigation_map()
+			_say("  [DIAG-NAV] iter=%d closest=%s tgt=%s fin=%s vel=%s avoid=%s" % [
+				NavigationServer3D.map_get_iteration_id(map_rid),
+				str(NavigationServer3D.map_get_closest_point(map_rid, reg.global_position).round()),
+				str(lead.nav_agent.target_position.round()),
+				str(lead.nav_agent.is_navigation_finished()),
+				str(lead.current_velocity.round()),
+				str(lead.nav_agent.avoidance_enabled)])
 
 
 func _check_movement(scene: Node) -> void:

@@ -18,6 +18,7 @@ const COLOR_HEADER := Color(0.9, 0.7, 0.2, 1.0)  # Gold header
 var _title_label: Label
 var _active_contract_box: VBoxContainer
 var _active_label: Label
+var _march_button: Button
 var _abandon_button: Button
 var _separator: HSeparator
 var _available_label: Label
@@ -95,6 +96,12 @@ func _build_ui() -> void:
 	_active_label.add_theme_color_override("font_color", COLOR_TEXT)
 	_active_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_active_contract_box.add_child(_active_label)
+
+	_march_button = Button.new()
+	_march_button.text = "March to Battle"
+	_march_button.add_theme_color_override("font_color", COLOR_GOLD)
+	_march_button.pressed.connect(_on_march_pressed)
+	_active_contract_box.add_child(_march_button)
 
 	_abandon_button = Button.new()
 	_abandon_button.text = "Abandon Contract"
@@ -205,6 +212,16 @@ func _on_card_selected(contract: ContractData) -> void:
 			card.set_active(card.contract == contract)
 	# Emit signal for map highlighting
 	CampaignSignals.contract_selected.emit(contract)
+
+
+func _on_march_pressed() -> void:
+	## The button that closes the loop: fight the active contract. The campaign
+	## map handles the signal (it owns battalion selection) and routes through
+	## the pre-battle screen.
+	var active := ContractManager.get_active_contract()
+	if active:
+		visible = false
+		CampaignSignals.march_to_battle_requested.emit(active)
 
 
 func _on_abandon_pressed() -> void:

@@ -142,10 +142,7 @@ func _ready() -> void:
 		_arrow_3d_scene = load("res://battle_system/nodes/arrow_3d.tscn")
 		_cannonball_3d_scene = load("res://battle_system/nodes/cannon_ball_3d.tscn")
 		_catapult_stone_3d_scene = load("res://battle_system/nodes/catapult_projectile_3d.tscn")
-		# DEBUG: Log cannonball scene loading
-		if _cannonball_3d_scene:
-			print("[PROJECTILE] Cannonball 3D scene loaded successfully")
-		else:
+		if not _cannonball_3d_scene:
 			push_warning("[PROJECTILE] Failed to load cannonball 3D scene!")
 
 	# Setup procedural arrow mesh (hidden if using 3D or sprites)
@@ -639,7 +636,6 @@ func apply_config(config: Dictionary) -> void:
 
 ## Activate projectile for use (called by pool)
 func activate() -> void:
-	print("[PROJECTILE ACTIVATE] Called! use_3d=", use_3d_arrows, " type=", projectile_type, " debug=", debug_arrow_placeholder)
 	is_active = true
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
@@ -671,7 +667,6 @@ func activate() -> void:
 			_mesh_instance.visible = false
 	# Use 3D cannonball model
 	elif use_3d_arrows and is_cannonball_type:
-		print("[PROJECTILE] Activating CANNONBALL projectile")  # DEBUG
 		_spawn_3d_cannonball()
 		if _mesh_instance:
 			_mesh_instance.visible = false
@@ -1139,13 +1134,11 @@ func _spawn_3d_arrow() -> void:
 	# Reuse existing instance if available
 	if _arrow_3d_instance and is_instance_valid(_arrow_3d_instance):
 		_arrow_3d_instance.visible = true
-		print("[ARROW] Reusing 3D arrow instance")
 		return
 
 	# Create new instance
 	_arrow_3d_instance = _arrow_3d_scene.instantiate()
 	add_child(_arrow_3d_instance)
-	print("[ARROW] Spawned new 3D arrow instance")
 
 	# Apply tint based on projectile type
 	_apply_3d_arrow_tint()
@@ -1226,8 +1219,6 @@ func _hide_all_3d_models() -> void:
 
 ## Spawn 3D cannonball model instance
 func _spawn_3d_cannonball() -> void:
-	print("[PROJECTILE] Spawning 3D cannonball at ", global_position)  # DEBUG
-
 	# DEBUG MODE: Spawn big red box instead
 	if debug_arrow_placeholder:
 		_spawn_debug_placeholder()

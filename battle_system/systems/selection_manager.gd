@@ -178,15 +178,6 @@ func _single_select(screen_pos: Vector2):
 	var regiment: Regiment = _raycast_regiment(screen_pos)
 	var current_time: float = Time.get_unix_time_from_system()
 
-	# Debug: Log selection attempt
-	if regiment:
-		print("[Selection] Clicked on: %s (player=%s)" % [
-			regiment.data.regiment_name if regiment.data else regiment.name,
-			regiment.is_player_controlled
-		])
-	else:
-		print("[Selection] Clicked on empty ground at %s" % screen_pos)
-
 	# Check for double-click on same unit
 	if regiment and regiment == last_clicked_regiment:
 		if current_time - last_click_time < DOUBLE_CLICK_TIME:
@@ -431,7 +422,8 @@ func _create_next_group():
 
 		if group_is_empty:
 			_save_group(i)
-			print("[SelectionManager] Created control group %d" % i)
+			if DebugFlags and DebugFlags.battle_setup:
+				print("[SelectionManager] Created control group %d" % i)
 			return
 
 	# All full - find oldest/smallest group to overwrite

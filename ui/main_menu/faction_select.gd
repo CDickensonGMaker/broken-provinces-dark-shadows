@@ -97,16 +97,17 @@ func _on_back_pressed() -> void:
 
 
 func _start_campaign_with_faction(faction: Dictionary) -> void:
-	# Configure CampaignManager with selected faction
+	# Full canonical init first, then override the faction-specific fields.
+	# The old copy of start_new_campaign's field list here omitted
+	# campaign_seed, the player general profile, and the turn_started emit —
+	# a faction-select New Game began with a null general (no traits, no
+	# battle modifiers) and an unseeded campaign (2026-08-18 loop fix).
+	CampaignManager.start_new_campaign()
 	CampaignManager.company_name = faction.name
 	CampaignManager.current_gold = faction.starting_gold
-	CampaignManager.turn_number = 1
-	CampaignManager.battalions.clear()
-	CampaignManager.completed_contracts.clear()
-	CampaignManager.active_contract = null
-	CampaignManager.is_campaign_active = true
 
-	# Create starting battalion based on faction
+	# Replace the default starting battalion with the faction's own
+	CampaignManager.battalions.clear()
 	var battalion = _create_faction_battalion(faction)
 	CampaignManager.battalions.append(battalion)
 

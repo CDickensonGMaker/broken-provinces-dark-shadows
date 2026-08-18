@@ -69,6 +69,20 @@ func _ready() -> void:
 
 func _on_battle_scope_changed(active: bool) -> void:
 	set_process(active)
+	if not active:
+		# Battle scene gone — flush AI registries and spatial state so the next
+		# battle starts clean (stale commanders from freed regiments otherwise
+		# survive into the next session's stagger groups; 2026-08-18).
+		_general_ais.clear()
+		_commander_ais.clear()
+		_commander_tick_index = 0
+		_general_tick_acc = 0.0
+		_commander_tick_acc = 0.0
+		_fast_tick_acc = 0.0
+		if spatial_hash:
+			spatial_hash = SpatialHash.new(SPATIAL_CELL_SIZE)
+		if threat_heatmap:
+			threat_heatmap = ThreatHeatmap.new()
 
 
 func _process(delta: float) -> void:

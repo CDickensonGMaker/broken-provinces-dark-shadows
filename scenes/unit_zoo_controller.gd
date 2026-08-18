@@ -80,7 +80,7 @@ const MAX_AGGRESSIVE_RETRIES: int = 10
 
 # Default starting units
 const DEFAULT_PLAYER_UNIT: String = "xbow"  # Crossbowmen for 3D arrow testing
-const DEFAULT_ENEMY_UNIT: String = "orcboyz"
+const DEFAULT_ENEMY_UNIT: String = "orc_reavers"
 
 # Auto-test state
 var _auto_test_running: bool = false
@@ -159,11 +159,10 @@ const TOWN_BUILDING_MODELS: Dictionary = {
 
 # Faction to general mapping for stress tests
 const FACTION_GENERALS: Dictionary = {
-	"Empire": "empire_general",
-	"Dwarfs": "dwarf_general",
-	"Orcs": "orc_general",
+	"Humans": "human_general",
 	"Undead": "undead_general",
-	"Skaven": "seer",  # Skaven use Grey Seer as general
+	"Horde": "horde_general",
+	"Lizardmen": "lizard_general",
 }
 
 # Melee duel torture test (isolated 1v1 fights with invariant checking)
@@ -173,67 +172,62 @@ const FACTION_GENERALS: Dictionary = {
 
 # Basic infantry unit IDs for focused combat loop testing (no ranged, artillery, monsters)
 const BASIC_INFANTRY_IDS: Array[String] = [
-	"mcsword", "grtsword", "hammers", "halberd", "spears", "swords",
-	"orcboyz", "blorc", "goblin", "clanrats", "stmverm",
-	"skeletons", "graveguard", "bandit"
+	"mcsword", "grtsword", "hammers", "empsword", "halberdiers", "peasant",
+	"orc_reavers", "ironback", "bruisers", "gloamgob",
+	"skelwar", "barrowward", "bandit",
+	"scaleguard", "sunscale", "dreadfen_spears"
 ]
 
 # Faction-based unit pools for more realistic battle compositions
 const FACTION_POOLS: Dictionary = {
-	"Empire": [
+	"Humans": [
 		# Melee Infantry
 		"grtsword", "mcsword", "empsword", "carlgrd", "bodygrd", "peasant", "avengers", "hammers",
 		# Spear/Halberd
-		"halb", "nlnhlb",
+		"halberdiers",
 		# Cavalry
-		"reik", "brdhrs", "keelers", "mtdrks",
+		"knights", "brdhrs", "keelers", "mtdrks",
 		# Ranged
 		"xbow", "mercxbow",
 		# Artillery
 		"mortar", "grtcanon", "voleygun", "impcanon",
 	],
-	"Dwarfs": [
-		# Melee Infantry
-		"dwwar", "iron", "ironbrks", "dwslay", "ragnar", "engrol",
-		# Ranged
-		"dwxbow",
-		# Artillery/Machines
-		"dwheel", "gyrocopt",
-	],
-	"Orcs": [
-		# Goblin Infantry
-		"gob1", "ntgoblin", "fanatic", "squigs",
-		# Orc Infantry
-		"orcboyz", "biguns", "blackorc",
-		# Cavalry
-		"wolfride", "boarboyz",
-		# Ranged
-		"gobarch", "arraboyz",
-		# Artillery
-		"rocklob",
-		# Monsters
-		"troll", "giant",
-	],
 	"Undead": [
 		# Melee Infantry
-		"vanheims", "graveguard",
+		"skelwar", "barrowward", "bandit",
 		# Cavalry
 		"graveknight",
 		# Ranged
 		"gravearch",
 	],
-	"Skaven": [
-		# Melee Infantry
-		"clanrats", "stmverm", "ratslave", "eshin", "plagmonk", "packmast",
-		# Artillery/Weapons Teams
-		"warpfire", "doomdivr",
+	"Horde": [
+		# Goblin Infantry
+		"gloamgob", "fanatic", "cavehop",
+		# Heavy Infantry
+		"orc_reavers", "bruisers", "ironback",
+		# Cavalry
+		"wolfride", "tusker",
+		# Ranged
+		"gobarch", "tuskbow",
+		# Artillery
+		"stonehurler",
 		# Monsters
-		"ratogre",
+		"troll", "giant",
+	],
+	"Lizardmen": [
+		# Melee Infantry
+		"scaleguard", "sunscale", "dreadfen_spears",
+		# Skirmishers/Ranged
+		"fenrunner", "misthunter",
+		# Cavalry
+		"raptor_rider",
+		# Monsters
+		"fen_behemoth",
 	],
 }
 
 # Factions list for random selection
-const FACTION_LIST: Array[String] = ["Empire", "Dwarfs", "Orcs", "Undead", "Skaven"]
+const FACTION_LIST: Array[String] = ["Humans", "Undead", "Horde", "Lizardmen"]
 
 # === PROJECTILE SYSTEM DEBUG ===
 
@@ -252,28 +246,28 @@ var _spell_buttons: Array[Button] = []
 
 # Ranged unit presets for quick testing
 const RANGED_PRESETS: Dictionary = {
-	"Archers": "gobarch",      # Goblin Archers (VOLLEY pattern)
+	"Archers": "gobarch",      # Gloam Archers (VOLLEY pattern)
 	"Crossbow": "xbow",        # Crossbowmen (STAGGER pattern)
-	"Handgun": "engr",         # Engineers/Handgunners
+	"Hunters": "misthunter",   # Mist Hunters (lizardman skirmishers)
 	"Cannon": "grtcanon",      # Great Cannon (SINGLE, artillery)
 	"Mortar": "mortar",        # Mortar (HIGH_ARC, indirect)
 }
 
 # Hero/wizard presets for spell testing
 const HERO_PRESETS: Dictionary = {
-	"Empire": "empire_general",   # Empire General (Hold the Line, Healing Light, Fireball)
-	"Dwarf": "dwarf_general",     # Dwarf Thane (Ancestral Might, Fireball)
-	"Orc": "orc_general",         # Orc Warboss (WAAAGH!, Fireball)
-	"Undead": "undead_general",   # Vampire Lord (Dread Aura, Fireball)
-	"Bright": "briwiz",           # Bright Wizard
-	"Celestial": "celwiz",        # Celestial Wizard
+	"Humans": "human_general",     # Human general (Hold the Line, Healing Light, Fireball)
+	"Undead": "undead_general",    # Undead general (Dread Aura, Fireball)
+	"Horde": "horde_general",      # Horde general (battle roar, Fireball)
+	"Lizardmen": "lizard_general", # Lizardman general
+	"Bright": "briwiz",            # Bright Wizard
+	"Celestial": "celwiz",         # Celestial Wizard
 }
 
 const ENEMY_RANGED_PRESETS: Dictionary = {
-	"Infantry": "orcboyz",     # Orc Boyz (melee target)
-	"Archers": "arraboyz",     # Arrer Boyz (ranged)
-	"Cavalry": "wolfride",     # Wolf Riders (fast target)
-	"Monster": "troll",        # Troll (large target)
+	"Infantry": "orc_reavers",  # Orc Reavers (melee target)
+	"Archers": "tuskbow",       # Tusker Bowmen (ranged)
+	"Cavalry": "wolfride",      # Wolf Riders (fast target)
+	"Monster": "troll",         # Troll (large target)
 }
 
 
@@ -1546,7 +1540,8 @@ func _process(_delta: float) -> void:
 	_update_weather_info()
 	_update_projectile_debug()
 	_update_compass_debug()
-	_debug_melee_positions(_delta)
+	if DebugFlags and DebugFlags.combat:
+		_debug_melee_positions(_delta)
 
 
 func _update_compass_debug() -> void:

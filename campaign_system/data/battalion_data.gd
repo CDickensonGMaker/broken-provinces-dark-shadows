@@ -73,6 +73,15 @@ func apply_battle_casualties(casualty_report: Dictionary) -> void:
 		# Use survived count directly - authoritative from battle
 		regiment.current_soldiers = stat.get("survived", regiment.current_soldiers)
 
+		# Veterancy carries home (never DOWN — replenishment dilution is the
+		# only thing that lowers it, in apply_replenishment)
+		var earned_level: int = int(stat.get("veterancy_level", 0))
+		var earned_xp: int = int(stat.get("veterancy_xp", 0))
+		if earned_level > int(regiment.get_meta("veterancy_level", 0)):
+			regiment.set_meta("veterancy_level", earned_level)
+		if earned_xp > int(regiment.get_meta("veterancy_xp", 0)):
+			regiment.set_meta("veterancy_xp", earned_xp)
+
 
 # Path queue methods for multi-turn movement
 func has_queued_path() -> bool:

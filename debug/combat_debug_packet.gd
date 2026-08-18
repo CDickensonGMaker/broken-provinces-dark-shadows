@@ -231,29 +231,27 @@ static func get_unit_type_stats(type_name: String) -> Dictionary:
 
 
 # =====================================
-# ALL UNITS REGISTRY (113 units)
+# ALL UNITS REGISTRY (67 units)
+# Mirrors battle_system/data/regiments/*.tres (id = filename minus "_regiment"),
+# grouped by each resource's `faction` field.
 # =====================================
 
 const FACTIONS: Dictionary = {
-	"dwarf": ["dwa2", "dwa3", "dwa4", "dwheel", "dwslay", "dwwar", "dwxbow",
-			  "engr", "engrol", "gyrocopt", "iron", "ironbrks", "king"],
-	"elf": ["ambwiz", "cele", "elf1", "treeman", "woodelf"],
-	"empire": ["avengers", "bodygrd", "grtcanon", "grtcwag", "grtsword", "halb",
-			   "hammers", "impcanon", "impcwag", "leit9th", "mccapt", "mcsword",
-			   "mercxbow", "mortar", "nlnhlb", "reik", "voleygun", "vollywag"],
-	"neutral": ["ambe", "arraboyz", "art1", "azgu", "beri", "bern", "brdhrs",
-				"briw", "briwiz", "caravan", "carl", "carlgrd", "caro", "celwiz",
-				"cer1", "cer2", "ceri", "ceridan", "comm", "ddcatplt", "dragon",
-				"genbatt", "ginf", "gotr", "gourard", "hamm", "holg", "ilmarin",
-				"keel", "keelers", "mer1", "mer2", "mrtwag", "mtdrks", "packpony",
-				"peasant", "plagmonk", "ragnar", "ramo", "scri", "sheep", "ugle",
-				"wagon", "wyvern", "xbow"],
-	"orc": ["biguns", "blackorc", "boarboyz", "fanatic", "giant", "gob1",
-			"gobarch", "gobsham", "ntgoblin", "orc2", "orcboyz", "rocklob",
-			"squigs", "troll", "wolfride"],
-	"skaven": ["clanrats", "doomdivr", "eshin", "packmast", "ratogre",
-			   "ratslave", "seer", "stmverm", "warpfire"],
-	"undead": ["bandit", "vanheims"],
+	"human": ["ambwiz", "avengers", "bodygrd", "bram", "brdhrs", "briwiz",
+			  "carlgrd", "celwiz", "dragon", "empsword", "grtcanon", "grtcnwag",
+			  "grtsword", "halberdiers", "hammers", "human_general", "impcanon",
+			  "impcwag", "keelers", "knights", "mccapt", "mcsword", "mercxbow",
+			  "mortar", "mrtwag", "mtdrks", "peasant", "vale9th", "veyran",
+			  "voleygun", "vollywag", "war_wagon", "xbow"],
+	"undead": ["bandit", "barrowward", "gravearch", "graveknight", "skelwar",
+			   "undead_general"],
+	"horde": ["ashgar", "bruisers", "cavehop", "fanatic", "giant", "gloamgob",
+			  "gobarch", "gobsham", "horde_general", "ironback", "orc_reavers",
+			  "stonehurler", "troll", "tuskbow", "tusker", "wolfride", "wyvern"],
+	"lizardman": ["dreadfen_spears", "fen_behemoth", "fenrunner",
+				  "lizard_general", "misthunter", "raptor_rider", "scaleguard",
+				  "sunscale"],
+	"neutral": ["caravan", "packpony", "sheep"],
 }
 
 

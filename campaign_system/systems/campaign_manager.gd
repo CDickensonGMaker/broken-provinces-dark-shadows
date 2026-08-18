@@ -175,27 +175,12 @@ func _on_battle_returning(result: Dictionary) -> void:
 	if battalion and result.has("casualties"):
 		battalion.apply_battle_casualties(result.casualties)
 
-	# Award gold for victory - use contract from result, not global active_contract
-	var contract = result.get("contract", null)
-	if not contract:
-		contract = active_contract  # Fallback
-
-	if result.get("winner") == "player" and contract:
-		var reward: int = 500
-		if "gold_reward" in contract:
-			reward = contract.gold_reward
-		add_gold(reward, "contract")
-
-		var contract_id := ""
-		if "contract_id" in contract:
-			contract_id = contract.contract_id
-		if contract_id and contract_id not in completed_contracts:
-			completed_contracts.append(contract_id)
-
-		# Clear active contract only if it matches
-		if active_contract and "contract_id" in active_contract:
-			if active_contract.contract_id == contract_id:
-				active_contract = null
+	# CONTRACT PAYOUT LIVES IN ContractManager ONLY. This handler used to also
+	# pay gold_reward and append completed_contracts — both listeners fired on
+	# battle_returning, so every contract victory PAID TWICE and logged twice
+	# (2026-08-18 loop fix). ContractManager._on_battle_returning is the sole
+	# completion owner (it pays, appends to completed_contracts here, and
+	# clears its own active_contract).
 
 
 func _find_battalion_by_id(id: String):
@@ -224,7 +209,23 @@ func get_save_data() -> Dictionary:
 	if player_general_profile:
 		general_data = player_general_profile.to_save_data()
 
+	# Contract state (save v2): the loop's income and active contract used to
+	# vanish on load. Contract tres templates keep their resource_path, so we
+	# save paths and reload the resources.
+	var contract_state := {}
+	if ContractManager:
+		var active = ContractManager.get_active_contract()
+		if active and active.resource_path != "":
+			contract_state["active_contract_path"] = active.resource_path
+		var occupied := {}
+		for settlement_id in ContractManager.occupied_settlements:
+			var c = ContractManager.occupied_settlements[settlement_id]
+			if c and c.resource_path != "":
+				occupied[str(settlement_id)] = c.resource_path
+		contract_state["occupied_settlements"] = occupied
+
 	return {
+		"save_version": 2,
 		"company_name": company_name,
 		"gold": current_gold,
 		"turn": turn_number,
@@ -232,6 +233,7 @@ func get_save_data() -> Dictionary:
 		"battalions": battalion_saves,
 		"completed_contracts": completed_contracts,
 		"general_profile": general_data,
+		"contract_state": contract_state,
 	}
 
 
@@ -258,18 +260,10 @@ func load_save_data(data: Dictionary) -> void:
 		battalion.movement_points = bat_data.get("movement", 100.0)
 		battalion.max_movement_points = 100.0
 
-		# Load regiment data if available
+		# Load regiment data (v2 generic field set; reads v1 saves via defaults)
 		var regiment_saves: Array = bat_data.get("regiments", [])
 		for reg_data in regiment_saves:
-			var regiment := RegimentData.new()
-			regiment.regiment_name = reg_data.get("name", "Unknown")
-			regiment.unit_type = reg_data.get("unit_type", UnitType.Type.INFANTRY)
-			regiment.max_soldiers = reg_data.get("max_soldiers", 30)
-			regiment.current_soldiers = reg_data.get("current_soldiers", 30)
-			regiment.attack = reg_data.get("attack", 10)
-			regiment.defense = reg_data.get("defense", 10)
-			regiment.base_morale = reg_data.get("base_morale", 75.0)  # Fix: use base_morale not morale
-			battalion.regiments.append(regiment)
+			battalion.regiments.append(_deserialize_regiment(reg_data))
 
 		# If no regiments saved, create defaults
 		if battalion.regiments.is_empty():
@@ -280,6 +274,19 @@ func load_save_data(data: Dictionary) -> void:
 	# If no battalions loaded, create starting one
 	if battalions.is_empty():
 		battalions.append(_create_starting_battalion())
+
+	# Restore contract state (save v2)
+	var contract_state: Dictionary = data.get("contract_state", {})
+	if ContractManager and contract_state.size() > 0:
+		var active_path: String = contract_state.get("active_contract_path", "")
+		if active_path != "" and ResourceLoader.exists(active_path):
+			ContractManager.active_contract = load(active_path)
+		var occupied: Dictionary = contract_state.get("occupied_settlements", {})
+		ContractManager.occupied_settlements.clear()
+		for settlement_id in occupied:
+			var c_path: String = occupied[settlement_id]
+			if ResourceLoader.exists(c_path):
+				ContractManager.occupied_settlements[settlement_id] = load(c_path)
 
 	# Load general profile
 	var general_data: Dictionary = data.get("general_profile", {})
@@ -299,6 +306,69 @@ func load_save_data(data: Dictionary) -> void:
 		player_general_profile = create_new_general("Commander")
 
 	is_campaign_active = true
+
+
+# Save v2: everything gameplay-relevant on a RegimentData, generically. The v1
+# hand-picked list dropped 14 of 15 probed fields — loaded armies came back as
+# bare-stat generic infantry with no weapons, no sprites, no faction.
+const REGIMENT_SAVE_FIELDS: Array[String] = [
+	"regiment_name", "unit_type", "faction", "race", "personality", "is_elite",
+	"discipline", "attack", "defense", "weapon_skill", "ballistic_skill",
+	"strength", "armor", "max_soldiers", "current_soldiers", "base_morale",
+	"morale_save", "walk_speed", "run_speed", "charge_speed",
+	"charge_speed_distance", "charge_bonus", "mass", "turn_rate",
+	"weapon_class", "max_ammo", "current_ammo", "range_distance",
+	"breath_cooldown", "default_round_type", "fire_pattern_override",
+	"reload_time_override", "scatter_override", "anti_cavalry", "is_large",
+	"causes_fear", "causes_terror", "immune_to_psychology", "is_stubborn",
+	"is_frenzied", "hates_faction", "sprite_front_direction", "has_aura",
+	"aura_radius", "aura_morale_bonus", "hero_trait",
+]
+const REGIMENT_SAVE_METAS: Array[String] = [
+	"upkeep_cost", "veterancy_level", "veterancy_xp",
+]
+
+
+func _serialize_regiment(regiment: RegimentData) -> Dictionary:
+	var out := {}
+	for field in REGIMENT_SAVE_FIELDS:
+		out[field] = regiment.get(field)
+	var metas := {}
+	for meta_key in REGIMENT_SAVE_METAS:
+		if regiment.has_meta(meta_key):
+			metas[meta_key] = regiment.get_meta(meta_key)
+	out["metas"] = metas
+	# Sub-resources restore by path (atlases/spells are shared, not duplicated,
+	# so their resource_path survives the campaign duplicate())
+	if regiment.sprite_atlas and regiment.sprite_atlas.resource_path != "":
+		out["sprite_atlas_path"] = regiment.sprite_atlas.resource_path
+	var spell_paths: Array = []
+	for spell in regiment.granted_spells:
+		if spell and spell.resource_path != "":
+			spell_paths.append(spell.resource_path)
+	if spell_paths.size() > 0:
+		out["granted_spell_paths"] = spell_paths
+	return out
+
+
+func _deserialize_regiment(reg_data: Dictionary) -> RegimentData:
+	var regiment := RegimentData.new()
+	# Legacy v1 key: "name" instead of "regiment_name"
+	if reg_data.has("name"):
+		regiment.regiment_name = reg_data["name"]
+	for field in REGIMENT_SAVE_FIELDS:
+		if reg_data.has(field):
+			regiment.set(field, reg_data[field])
+	var metas: Dictionary = reg_data.get("metas", {})
+	for meta_key in metas:
+		regiment.set_meta(meta_key, metas[meta_key])
+	var atlas_path: String = reg_data.get("sprite_atlas_path", "")
+	if atlas_path != "" and ResourceLoader.exists(atlas_path):
+		regiment.sprite_atlas = load(atlas_path)
+	for spell_path in reg_data.get("granted_spell_paths", []):
+		if ResourceLoader.exists(spell_path):
+			regiment.granted_spells.append(load(spell_path))
+	return regiment
 
 
 func _create_default_regiments() -> Array:
@@ -333,15 +403,7 @@ func save_campaign(save_name: String = "") -> bool:
 	for battalion in battalions:
 		var reg_saves: Array = []
 		for regiment in battalion.regiments:
-			reg_saves.append({
-				"name": regiment.regiment_name,
-				"unit_type": regiment.unit_type,
-				"max_soldiers": regiment.max_soldiers,
-				"current_soldiers": regiment.current_soldiers,
-				"attack": regiment.attack,
-				"defense": regiment.defense,
-				"base_morale": regiment.base_morale,  # Fix: use base_morale not morale
-			})
+			reg_saves.append(_serialize_regiment(regiment))
 
 		battalion_saves.append({
 			"id": battalion.battalion_id,

@@ -29,6 +29,19 @@ func _ready():
 	# Start in deployment phase
 	current_phase = Phase.DEPLOYMENT
 	call_deferred("_init_deployment")
+	# A new battle's first regiment re-arms the deployment phase. Without this
+	# the phase stayed COMBAT after battle one and start_battle() refused every
+	# later battle in the same session — the campaign loop's second battle
+	# could never begin (found 2026-08-17, fixed 08-18).
+	BattleSignals.battle_scope_changed.connect(_on_battle_scope_changed)
+
+
+func _on_battle_scope_changed(active: bool) -> void:
+	if active:
+		current_phase = Phase.DEPLOYMENT
+		dragging_regiment = null
+		pending_drag_regiment = null
+		call_deferred("_init_deployment")
 
 
 func _init_deployment():
@@ -76,7 +89,8 @@ func _try_start_drag(screen_pos: Vector2):
 			pending_drag_start_screen = screen_pos
 			drag_offset = Vector3.ZERO
 		else:
-			print("[Deployment] Clicked enemy unit (can't drag): %s" % (regiment.data.regiment_name if regiment.data else regiment.name))
+			if DebugFlags and DebugFlags.battle_setup:
+				print("[Deployment] Clicked enemy unit (can't drag): %s" % (regiment.data.regiment_name if regiment.data else regiment.name))
 
 
 func _try_promote_pending_drag(screen_pos: Vector2):
@@ -90,7 +104,8 @@ func _try_promote_pending_drag(screen_pos: Vector2):
 	var ground_pos = _raycast_ground(screen_pos)
 	if ground_pos != Vector3.INF:
 		drag_offset = dragging_regiment.global_position - ground_pos
-	print("[Deployment] Started dragging: %s" % (dragging_regiment.data.regiment_name if dragging_regiment.data else dragging_regiment.name))
+	if DebugFlags and DebugFlags.battle_setup:
+		print("[Deployment] Started dragging: %s" % (dragging_regiment.data.regiment_name if dragging_regiment.data else dragging_regiment.name))
 
 
 func _update_drag(screen_pos: Vector2):
@@ -116,10 +131,11 @@ func _end_drag(_screen_pos: Vector2):
 	pending_drag_start_screen = Vector2.ZERO
 
 	if dragging_regiment:
-		print("[Deployment] Dropped unit: %s at %s" % [
-			dragging_regiment.data.regiment_name if dragging_regiment.data else dragging_regiment.name,
-			dragging_regiment.global_position
-		])
+		if DebugFlags and DebugFlags.battle_setup:
+			print("[Deployment] Dropped unit: %s at %s" % [
+				dragging_regiment.data.regiment_name if dragging_regiment.data else dragging_regiment.name,
+				dragging_regiment.global_position
+			])
 		BattleSignals.unit_repositioned.emit(dragging_regiment, dragging_regiment.global_position)
 	dragging_regiment = null
 	drag_offset = Vector3.ZERO
@@ -149,11 +165,12 @@ func is_in_enemy_deployment_zone(pos: Vector3) -> bool:
 func start_battle():
 	"""Called when player clicks Start Battle button"""
 	if current_phase != Phase.DEPLOYMENT:
-		print("[Deployment] Already in combat phase")
+		if DebugFlags and DebugFlags.battle_setup:
+			print("[Deployment] Already in combat phase")
 		return
 
-	print("[Deployment] === STARTING COMBAT PHASE ===")
-	print("[Deployment] AI will now process, units can move and fight")
+	if DebugFlags and DebugFlags.battle_setup:
+		print("[Deployment] === STARTING COMBAT PHASE ===")
 	current_phase = Phase.COMBAT
 	dragging_regiment = null
 

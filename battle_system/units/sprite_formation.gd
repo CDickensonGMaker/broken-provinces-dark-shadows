@@ -310,7 +310,6 @@ func _setup_shader():
 	if atlas:
 		if atlas.texture:
 			_material.set_shader_parameter("sprite_atlas", atlas.texture)
-			print("SpriteFormation: Atlas texture loaded: ", atlas.texture.get_size())
 		else:
 			push_warning("SpriteFormation: Atlas has no texture!")
 		_material.set_shader_parameter("atlas_columns", atlas.columns)
@@ -328,7 +327,6 @@ func _setup_shader():
 			else:
 				dir_row_map[i] = mini(i, atlas.rows - 1)
 		_material.set_shader_parameter("direction_row_map", dir_row_map)
-		print("SpriteFormation: Direction row map: ", dir_row_map)
 
 		# Initialize direction-to-frame mapping (will be updated per animation)
 		var dir_frame_map: PackedInt32Array = PackedInt32Array()
@@ -342,7 +340,6 @@ func _setup_shader():
 		var death_frames := atlas.get_animation_frame_count("death")
 		_material.set_shader_parameter("death_anim_start", death_start)
 		_material.set_shader_parameter("death_anim_frames", death_frames)
-		print("SpriteFormation: Death anim params - start=", death_start, " frames=", death_frames)
 	else:
 		push_warning("SpriteFormation: No atlas assigned!")
 
@@ -1289,10 +1286,6 @@ func _set_animation_params(anim_name: String):
 		dir_frame_map[i] = atlas.get_animation_start_for_direction(anim_name, i)
 		# Get per-direction row (uses atlas helper which checks per_direction then direction_rows)
 		dir_row_map[i] = atlas.get_row_for_direction_and_anim(anim_name, i)
-
-	print("SpriteFormation: Setting anim '", anim_name, "' default_start=", default_start_frame, " frames=", default_frame_count)
-	print("  Per-dir frame map: ", dir_frame_map)
-	print("  Per-dir row map: ", dir_row_map)
 
 	_material.set_shader_parameter("current_anim_start", default_start_frame)
 	_material.set_shader_parameter("current_anim_frames", default_frame_count)

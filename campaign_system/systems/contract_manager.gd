@@ -345,9 +345,10 @@ func _reward_capture_territory(contract: ContractData) -> void:
 func _on_turn_started(turn: int) -> void:
 	## Process turn start - generate contracts and collect income
 
-	# Generate new contracts on turns after the first
-	if turn > 1:
-		generate_contracts()
+	# Generate contracts every turn INCLUDING the first — the old `turn > 1`
+	# guard meant a fresh campaign opened to an empty contract board and the
+	# player had nothing to do until End Turn (2026-08-18 loop fix).
+	generate_contracts()
 
 	# Collect income from occupied settlements
 	_collect_ongoing_income()

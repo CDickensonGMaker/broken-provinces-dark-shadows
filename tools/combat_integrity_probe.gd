@@ -370,15 +370,61 @@ func _report(units_per_side: int, scene: Node) -> void:
 	_say("  damage events: %d | projectiles: %d | charges: %d | median first-engagement: %.1fs" % [
 		_total_damage_events(), _projectiles, _charges, median])
 
+	# Split the adjacent-idle roll by state. A ROUTING regiment standing near an
+	# enemy and dealing no damage is CORRECT — it is fleeing, not fighting — and
+	# counting those buried the real signal in noise. A regiment sitting in
+	# ENGAGING with zero damage is the actual defect: it believes it is locked
+	# in melee and nothing is resolving.
 	if _idle_flagged.size() > 0:
-		_say("  [DEFECT] adjacent-idle regiments (enemy in %.0fm reach, >=%.0fs, zero damage): %d" % [
-			ENGAGE_RANGE, IDLE_FLAG_SECONDS, _idle_flagged.size()])
+		var engaged_idle: Array = []
+		var other_idle: Array = []
 		for reg in _idle_flagged:
-			if is_instance_valid(reg):
+			if not is_instance_valid(reg):
+				continue
+			if _state_name(reg) == "ROUTING":
+				continue  # fleeing by design, not a defect
+			if _state_name(reg) == "ENGAGING":
+				engaged_idle.append(reg)
+			else:
+				other_idle.append(reg)
+
+		if engaged_idle.size() > 0:
+			_say("  [DEFECT] ENGAGING but dealing zero damage (%d) — melee registered but not resolving:" % engaged_idle.size())
+			for reg in engaged_idle:
+				_say("    - %s  worst streak %.0fs" % [_name_of(reg), _idle_flagged[reg]])
+		if other_idle.size() > 0:
+			_say("  [INFO] closing/idle near enemy >=%.0fs (not yet engaged): %d" % [
+				IDLE_FLAG_SECONDS, other_idle.size()])
+			for reg in other_idle:
 				_say("    - %s  worst streak %.0fs  state=%s" % [
 					_name_of(reg), _idle_flagged[reg], _state_name(reg)])
+		if engaged_idle.is_empty() and other_idle.is_empty():
+			_say("  adjacent-idle regiments: 0 (routers excluded)")
 	else:
 		_say("  adjacent-idle regiments: 0")
+
+	# STATE/REGISTRY DESYNC: regiments that think they are ENGAGING while the
+	# CombatManager has no melee for them. This is the shape a "standing around
+	# doing nothing" unit actually takes, and it is invisible from the outside.
+	var desynced: Array = []
+	for reg in _live_regiments(scene):
+		if _state_name(reg) != "ENGAGING":
+			continue
+		var found := false
+		for m in CombatManager.active_melees:
+			if not (m is Dictionary) or m.is_empty():
+				continue
+			if m.get("attacker") == reg or m.get("defender") == reg:
+				found = true
+				break
+		if not found:
+			desynced.append(reg)
+	if desynced.size() > 0:
+		_say("  [DEFECT] ENGAGING with NO melee entry (%d) — state/registry desync:" % desynced.size())
+		for reg in desynced:
+			_say("    - %s" % _name_of(reg))
+	else:
+		_say("  engaging/melee-registry desync: 0")
 
 	if _never_moved.size() > 0:
 		_say("  [DEFECT] never moved AND never fought (%d): %s" % [

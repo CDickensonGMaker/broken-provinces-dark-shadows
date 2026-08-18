@@ -313,18 +313,60 @@ func start_battle():
 	# Set difficulty profile on CombatManager (BattleDebug agent calibration)
 	_apply_difficulty_profile()
 
-	# Setup enemy GeneralAI if strategic AI is enabled
-	# Delay to allow regiments time to initialize their AI controllers (after terrain snap)
-	if AIAutoload and AIAutoload.strategic_ai_enabled:
-		get_tree().create_timer(1.0).timeout.connect(_setup_enemy_general)
-
-	# Setup player rally ability (also delayed to wait for regiment init)
-	get_tree().create_timer(1.0).timeout.connect(_setup_player_rally)
+	# Wait for regiments to actually finish wiring their AI controllers, then
+	# stand up the command layer.
+	#
+	# This used to be two bare create_timer(1.0) calls — a WALL-CLOCK GUESS
+	# that regiments would be ready in a second. On a slow load (big map, cold
+	# shader cache, second battle in a session) they are not, and the generals
+	# were then built against half-initialized regiments or skipped outright,
+	# which is what an inert battle looks like from the outside. Waiting on the
+	# condition instead of the clock removes the whole race.
+	_setup_command_layer_when_ready()
 
 	BattleSignals.battle_started.emit()
 	# Only connect if not already connected (prevents duplicate connections across battles)
 	if not BattleSignals.regiment_dead.is_connected(_on_regiment_dead):
 		BattleSignals.regiment_dead.connect(_on_regiment_dead)
+
+
+## Poll until regiments have their AI controllers, then build the command
+## layer. Bounded so a genuinely broken battle still proceeds (degraded)
+## rather than hanging forever waiting for a condition that will never come.
+func _setup_command_layer_when_ready() -> void:
+	const READY_TIMEOUT_SEC: float = 8.0
+	var waited: float = 0.0
+	while waited < READY_TIMEOUT_SEC:
+		if _regiments_ready_for_command():
+			break
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+		# The scene can be torn down mid-wait (battle abandoned, probe exit).
+		if not is_inside_tree():
+			return
+
+	if waited >= READY_TIMEOUT_SEC:
+		push_warning("[BattleManager] Regiments never reported AI-ready in %.0fs; "
+			% READY_TIMEOUT_SEC + "standing up command layer anyway.")
+
+	if AIAutoload and AIAutoload.strategic_ai_enabled:
+		_setup_enemy_general()
+	_setup_player_rally()
+
+
+## True once every living regiment that should have an AI controller has one.
+func _regiments_ready_for_command() -> bool:
+	var regiments: Array = get_tree().get_nodes_in_group("all_regiments")
+	if regiments.is_empty():
+		return false
+	for reg in regiments:
+		if not is_instance_valid(reg):
+			continue
+		if reg.get("state") == Regiment.State.DEAD:
+			continue
+		if reg.get("ai_controller") == null:
+			return false
+	return true
 
 
 func _on_regiment_dead(_regiment: Regiment):

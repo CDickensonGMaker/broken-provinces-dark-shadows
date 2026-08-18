@@ -61,6 +61,43 @@ comparing mean RGB of the face cell's skin region against the body texels before
    on disk · render front/back/head — form is the verdict, numbers alone are not.
 8. Save compress=True, tag_redraw, leave the viewport framed.
 
+## 3a. THE HUNCH LAW — rest-pose rotation DOES NOT WORK (measured 8/18, orc gate)
+The war room's `orc_goblin_architect.md` §3 prescription is **WRONG and is hereby superseded.**
+Both variants were built and measured against the same 3 Mixamo clips on an unmodified human
+rig, sampling the EVALUATED MESH every frame (98 samples), not the bones:
+
+| method | walk | idle | attack |
+|---|---|---|---|
+| **A — rest-pose bone rotation only** (the §3 prescription) | +1.70° | +1.65° | +2.52° |
+| **B — pose → bake mesh → Apply Pose as Rest Pose** | **+16.29°** | **+16.41°** | **+14.56°** |
+
+(extra torso pitch vs the human, mean over clip)
+
+**Why A fails:** mesh deformation is `pose @ rest⁻¹`. Changing the rest pose *conjugates* the
+clip's rotation onto a re-oriented axis — it does not ADD to it. A controlled probe confirmed
+composition itself is fine (a 20° local rotation adds +20.19° on all three rigs); it is the REST
+that cannot contribute. A also drove gaze to −52.8°/−58.5°/−66.2° (staring at the ground) because
+the head BONE rotated while the skull GEOMETRY stayed put — 13.9° of bone/mesh divergence, which
+is the rig-smear class.
+
+**LAW: any race posture (orc hunch, goblin scuttle, lizard crouch) is authored by
+pose → bake the mesh → Apply Pose as Rest Pose.** Never by rotating rest bones alone.
+
+Gate results for B, all clean: gaze −0.05/−7.75/−22.07° vs human −5.52/−13.67/−24.14 (LEVELER
+than the human in walk and idle) · foot planting: stance-phase toe travel 507→532 mm = exactly
+the 1.05 armature scale, contact height 0.0169→0.0177 also exactly 1.05, **zero new slide** ·
+grip: two-handed span within −3.5%/+2.9%/+1.1% (absolute hand offset 122–150 mm is DESIGNED —
+shoulder +46 mm, arm +4.5%, scale 1.05 — not drift) · silhouette legible at RTS and flat side.
+**No clip needs fixing. Horde roster unblocked.**
+
+### Three silent no-ops that each cost a full invalid measurement pass
+1. Setting `pose_bone.rotation_mode = 'XYZ'` to author a hunch makes **every Mixamo quaternion
+   channel a no-op on exactly those bones.** Nothing errors; the spine simply never animates.
+2. `animation_data.action = None` does **NOT** clear the pose — a "rest baseline" taken that way
+   measured 32.5° of spine pitch on the human.
+3. Mixamo Hips translation is in the SOURCE rig's centimetres — rescale ×0.010022 or the root
+   moves ~100×.
+
 ## 4a. THE FINGERPRINT LAW — topology is shared, positions are per-race
 Proven 8/18 by the zombie survey: RECON's zombie body and BP's `he_spearman_body` are
 **bit-identical** — 263/263 verts, nearest-neighbour distance 0.00000, same 262 polys / 958

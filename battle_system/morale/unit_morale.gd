@@ -160,9 +160,23 @@ func get_component_for_soldier(soldier_node: Node) -> MoraleComponent:
 # UPDATE LOOP
 # =============================================================================
 
+## Seconds a freshly-rallied unit is immune to routing again.
+## Rout and rally already have ratio hysteresis (0.5 out, 0.25 back), but that
+## is not enough on its own: a rout fires EVENT_FRIENDLY_ROUTED at every
+## friendly within 20m, so the cascade from nearby routs is still washing over
+## a unit at the instant it rallies and immediately re-breaks it. Measured
+## result was 122 routs against only 16 deaths in a 20v20 - regiments
+## flickering in and out of rout roughly three times each instead of fighting.
+## A short grace window lets a rallied unit actually rejoin the line.
+const RALLY_GRACE_SECONDS: float = 8.0
+var _rally_grace_timer: float = 0.0
+
+
 func update(delta: float) -> void:
 	## Call each frame. Batches soldier ticks at 4 Hz (engaged) or 2 Hz (idle).
 	## Phase 11 optimization: slower tick rate for non-engaged units saves CPU.
+	if _rally_grace_timer > 0.0:
+		_rally_grace_timer = maxf(0.0, _rally_grace_timer - delta)
 	_tick_accumulator += delta
 
 	# Use faster tick rate when engaged in combat, slower when idle
@@ -443,9 +457,11 @@ func _check_unit_state() -> void:
 			unit_shattered.emit()
 		return
 
-	# Check for routing
+	# Check for routing. A unit inside its post-rally grace window holds the
+	# line instead of flickering straight back into a rout (see
+	# RALLY_GRACE_SECONDS) — shattering still overrides this above.
 	if broken_ratio >= MoraleConstants.UNIT_ROUT_BROKEN_RATIO:
-		if not _is_routing and can_unit_rout:
+		if not _is_routing and can_unit_rout and _rally_grace_timer <= 0.0:
 			_is_routing = true
 			unit_routed.emit()
 			BattleSignals.regiment_routing.emit(owner_regiment)
@@ -455,6 +471,7 @@ func _check_unit_state() -> void:
 	if _is_routing and not _is_shattered:
 		if broken_ratio < MoraleConstants.UNIT_RALLY_BROKEN_RATIO:
 			_is_routing = false
+			_rally_grace_timer = RALLY_GRACE_SECONDS
 			unit_rallied.emit()
 			BattleSignals.regiment_rallied.emit(owner_regiment)
 

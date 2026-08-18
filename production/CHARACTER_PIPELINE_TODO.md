@@ -31,8 +31,24 @@ Decree: `war_room/synthesis.md` (2026-08-18). Analyses in `war_room/analysis/`.
       FRONT-facing jaw poly) and the waist was never shrunk at all. Both fixed by measurement.
       Open for his eye: flat untextured forearms/hands (the 70-degenerate-UV consequence), a
       small dark diamond on the crown, shins milder than the architect's spec, skull-vs-helm.
-- [ ] 3. Orc bruiser + choppa — IN BUILD (`horde\horde_units.blend`); **carries the RETARGET
-      GATE** (hunched rest pose vs Mixamo clips: hunch persistence, foot slide, gaze, grip drift)
+- [x] 3. Orc bruiser — **DONE 8/18**, `horde\horde_units.blend`. 440 tris (434 body + 6 tusk),
+      counts invariant, shoulder mass 1.336× human, height 1.871m, 231/263 verts moved (max
+      132.5mm). Bare-headed deliberately (a helm fills the neckless notch the trapezius edit
+      creates, and the green tusked face is his only large area of race colour). Set 1 Iron
+      Spike, green recoloured to (84,107,60) because the sheet's orc cells are olive (R>G).
+      Tusks are a separate 6-tri object bone-parented to Head so the count gate survives —
+      3 tris each, because a flat 2-tri tusk vanishes edge-on in the sprite side view.
+      **0 degenerate-UV polys** — gave them real cylindrical islands, hash moved to `73a006a5`.
+- [x] **RETARGET GATE — PASSED, but the prescribed method was WRONG.** See RECIPE §3a: rest-pose
+      rotation adds only +1.7° (deformation is `pose @ rest⁻¹` — changing rest CONJUGATES, it
+      doesn't ADD) and drove gaze to −66°. The working method is pose → bake mesh → **Apply Pose
+      as Rest Pose**, which holds +16° on every frame with zero new foot slide, grips within
+      3.5%, and gaze LEVELER than the human. **Horde roster unblocked; no clip needs fixing.**
+- [x] 4b. Skeleton limb fix + **half-rotted revenant** — DONE 8/18. Forearms 0.50 shaft / 0.90
+      elbow, shins 0.50 / 0.92 knee, femur 0.55, real bone-strip islands (paired radius+ulna,
+      composited tibia+fibula), tone-matched within 0.85/channel, 0 degenerate polys. Revenant
+      at x=+3.0: right arm + left thigh restored to donor flesh width (shaft radius 0.0389–0.049
+      vs the bare left's 0.0194–0.0245), advanced-decay face from RECON's zombie atlas.
 - [ ] 4. Lizardman spearman + bone spear (snout + tail_01..04)
 - [x] 5. HORSE + UNDEAD HORSE — **DONE 8/18** → `D:\Projects\Asset COllector\mounts\`
       (`bp_mounts.blend`, `exports\horse.glb` 633KB + `undead_horse.glb` 636KB, README,

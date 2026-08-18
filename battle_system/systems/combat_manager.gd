@@ -2084,10 +2084,15 @@ func _process(delta: float) -> void:
 		melee_timer -= bucket_interval  # Subtract, don't reset, to avoid drift
 		_update_bucket = (_update_bucket + 1) % BUCKET_COUNT
 		var start_time := Time.get_ticks_usec()
+		# Count BEFORE resolving: melees that end during the tick are removed,
+		# so reporting the post-count produced nonsense like "took 84.8ms
+		# (melees=0)" and sent us hunting a phantom.
+		var melees_processed: int = active_melees.size()
 		_resolve_all_melees()
 		var elapsed := (Time.get_ticks_usec() - start_time) / 1000.0
 		if elapsed > 16.0:  # More than 16ms = frame drop
-			print("[PERF_WARN] Combat _resolve_all_melees took %.1fms (melees=%d)" % [elapsed, active_melees.size()])
+			print("[PERF_WARN] Combat _resolve_all_melees took %.1fms (melees=%d, bucket %d/%d)" % [
+				elapsed, melees_processed, _update_bucket + 1, BUCKET_COUNT])
 	_update_charge_timers(delta)
 
 	# Update melee ambience system for continuous combat sounds

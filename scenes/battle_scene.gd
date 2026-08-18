@@ -11,11 +11,13 @@ var enemy_regiments: Array[Regiment] = []
 # =============================================================================
 # STRESS TEST CONFIGURATION
 # =============================================================================
-# Set to true to spawn units on each side for performance testing
-@export var stress_test_mode: bool = true
+# Set to true to spawn units on each side for performance testing.
+# Default is FALSE: only the dedicated stress scenes opt in. A true default here
+# silently discards campaign/quick-battle armies on every one of the 33 maps.
+@export var stress_test_mode: bool = false
 @export var stress_test_units_per_side: int = 20
 @export var enable_dynamic_weather: bool = true
-@export var auto_start_battle: bool = true  # Auto-start battle after 2s for AI testing
+@export var auto_start_battle: bool = false  # Auto-start battle after 2s for AI testing
 @export var siege_defense_mode: bool = false  # Spawn defenders at capture points
 
 # Regiment data for stress testing - Player: Melee front, Ranged middle, Artillery back
@@ -75,6 +77,69 @@ const STRESS_TEST_ENEMY_REGIMENTS: Array[String] = [
 ]
 
 
+## The 33 generated battle maps are parameter stubs (BattleScene + BattleTerrain +
+## BattleOverScreen) with no camera, HUD, light or environment — without this they can
+## never leave the deployment phase because the start button lives in the HUD.
+## Injecting the rig here fixes every map through the one script they already share;
+## scenes that carry their own rig (battle_scene.tscn, blender stress map) are left alone.
+func _ensure_battle_rig() -> void:
+	if get_node_or_null("BattleCamera") == null:
+		var camera := Camera3D.new()
+		camera.name = "BattleCamera"
+		camera.set_script(load("res://camera/battle_camera.gd"))
+		camera.fov = 60.0
+		camera.position = Vector3(0, 30, 25)
+		camera.rotation_degrees = Vector3(-45, 0, 0)
+		var half := Vector2(300, 300)
+		var terrain := get_node_or_null("BattleTerrain")
+		if terrain != null and "terrain_size" in terrain:
+			half = terrain.terrain_size * 0.5
+		camera.map_bounds_min = Vector3(-half.x - 100.0, 0, -half.y - 100.0)
+		camera.map_bounds_max = Vector3(half.x + 100.0, 120, half.y + 100.0)
+		add_child(camera)
+		camera.make_current()
+
+	if get_node_or_null("WorldEnvironment") == null:
+		var env := Environment.new()
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color(0.45, 0.6, 0.75)
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.9, 0.9, 0.95)
+		env.ambient_light_energy = 0.7
+		var world_env := WorldEnvironment.new()
+		world_env.name = "WorldEnvironment"
+		world_env.environment = env
+		add_child(world_env)
+
+	if get_node_or_null("DirectionalLight3D") == null:
+		var light := DirectionalLight3D.new()
+		light.name = "DirectionalLight3D"
+		light.position = Vector3(0, 20, 0)
+		light.rotation_degrees = Vector3(-50, -30, 0)
+		light.light_energy = 1.2
+		light.shadow_enabled = true
+		add_child(light)
+
+	if get_node_or_null("BattleHUD") == null:
+		var hud := CanvasLayer.new()
+		hud.name = "BattleHUD"
+		hud.set_script(load("res://battle_system/ui/battle_hud.gd"))
+		add_child(hud)
+
+	if get_node_or_null("SelectionBoxOverlay") == null:
+		var selection := CanvasLayer.new()
+		selection.name = "SelectionBoxOverlay"
+		selection.layer = 10
+		selection.set_script(load("res://battle_system/ui/selection_box_overlay.gd"))
+		add_child(selection)
+
+	if get_node_or_null("BattleOverScreen") == null:
+		var over := CanvasLayer.new()
+		over.name = "BattleOverScreen"
+		over.set_script(load("res://battle_system/ui/battle_over_screen.gd"))
+		add_child(over)
+
+
 ## Units may only be placed once the ground and its props exist and navigation is baked.
 ## Falls back to a short timer only for maps whose terrain node predates the signal.
 func _await_terrain() -> void:
@@ -86,6 +151,8 @@ func _await_terrain() -> void:
 
 
 func _ready():
+	_ensure_battle_rig()
+
 	# Enable combat debug for stress testing
 	if CombatManager:
 		CombatManager.debug_combat = true

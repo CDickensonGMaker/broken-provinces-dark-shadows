@@ -40,6 +40,7 @@ script = ExtResource("0_main")
 stress_test_mode = true
 stress_test_units_per_side = 40
 enable_dynamic_weather = true
+auto_start_battle = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1")

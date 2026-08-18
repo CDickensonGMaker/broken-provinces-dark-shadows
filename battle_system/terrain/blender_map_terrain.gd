@@ -94,8 +94,14 @@ func _setup_collision():
 func _setup_navigation():
 	nav_region = NavigationRegion3D.new()
 	add_child(nav_region)
+	call_deferred("_bake_navigation")
 
-	var nav_mesh = NavigationMesh.new()
+
+## Every bake goes into a FRESH NavigationMesh (same law as biome_terrain.gd):
+## baking into the region's current instance and assigning it back is a no-op
+## setter — the region sees the same object and never uploads the new polygons.
+func _new_navigation_mesh() -> NavigationMesh:
+	var nav_mesh := NavigationMesh.new()
 	nav_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
 	nav_mesh.cell_size = 1.0
 	nav_mesh.cell_height = 0.5
@@ -108,21 +114,21 @@ func _setup_navigation():
 		Vector3(-350, -50, -350),
 		Vector3(700, 100, 700)
 	)
-
-	nav_region.navigation_mesh = nav_mesh
-	call_deferred("_bake_navigation")
+	return nav_mesh
 
 
 func _bake_navigation():
-	nav_region.bake_navigation_mesh()
-	# Phase 4B: Wait for nav mesh bake completion before combat starts
-	await nav_region.bake_finished
+	var nav_mesh := _new_navigation_mesh()
+	var source := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(nav_mesh, source, self)
+	NavigationServer3D.bake_from_source_geometry_data(nav_mesh, source)
+	nav_region.navigation_mesh = nav_mesh
 	print("[TERRAIN] Navigation mesh baked successfully")
 
 
 func rebake_navigation() -> void:
-	if nav_region and nav_region.navigation_mesh:
-		nav_region.bake_navigation_mesh()
+	if nav_region:
+		_bake_navigation()
 
 
 func _load_metadata():

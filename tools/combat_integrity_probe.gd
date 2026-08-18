@@ -1,0 +1,296 @@
+# Measures whether regiments actually FIGHT at scale — built for Caleb's 8/17 playtest
+# report: "units not really interacting with each other properly on the larger battle
+# scenes." Boots a real battle map in stress mode at several army sizes and records,
+# per regiment: time from battle start to first damage event, and every stretch where
+# an enemy stands inside engagement reach while neither side lands a hit
+# ("adjacent-idle" — the reported defect, made countable).
+#
+# Runs as a SCENE (autoloads are required, --script mode has none):
+#   godot --headless --path . tools/combat_integrity_probe.tscn
+#   godot --headless --path . tools/combat_integrity_probe.tscn -- sizes=5,20,40 map=plains_01 time_scale=2
+#
+# Informational exit: always 0 unless the harness itself breaks. The numbers are the
+# product — compare runs before/after a fix, don't gate on a threshold nobody has set.
+extends Node
+
+const MAP_DIR := "res://scenes/battle_maps/"
+const RUN_SECONDS := 90.0          # measured in scaled (game) seconds per size
+const SETTLE_TIMEOUT := 60.0       # terrain gen + deployment + auto-start allowance
+const ENGAGE_RANGE := 25.0         # capsule melee reach (8) x2 + closing margin
+const IDLE_FLAG_SECONDS := 10.0    # enemy in reach this long with no damage = defect
+
+var _sizes: PackedInt32Array = PackedInt32Array([5, 20, 40])
+var _map_name := "plains_01"
+var _time_scale := 2.0
+
+# Per-run bookkeeping, reset each size
+var _battle_start_msec := 0
+var _first_damage: Dictionary = {}     # Regiment -> seconds after battle start
+var _damage_events: Dictionary = {}    # Regiment -> count (as attacker or defender)
+var _damage_dealt: Dictionary = {}     # Regiment -> total damage dealt
+var _deaths: Array[String] = []
+var _routs: Array[String] = []
+var _charges := 0
+var _projectiles := 0
+var _idle_streak: Dictionary = {}      # Regiment -> seconds of adjacent-idle so far
+var _idle_flagged: Dictionary = {}     # Regiment -> worst adjacent-idle streak seconds
+var _last_positions: Dictionary = {}   # Regiment -> position at battle start
+var _never_moved: Array[String] = []
+
+
+func _ready() -> void:
+	_parse_args()
+	_run_all.call_deferred()
+
+
+func _parse_args() -> void:
+	for arg in OS.get_cmdline_user_args():
+		var parts := arg.split("=")
+		if parts.size() != 2:
+			continue
+		match parts[0]:
+			"sizes":
+				var sizes := PackedInt32Array()
+				for s in parts[1].split(","):
+					sizes.append(int(s))
+				if sizes.size() > 0:
+					_sizes = sizes
+			"map":
+				_map_name = parts[1]
+			"time_scale":
+				_time_scale = maxf(1.0, float(parts[1]))
+
+
+func _say(line: String) -> void:
+	printerr(line)
+
+
+func _run_all() -> void:
+	Engine.time_scale = _time_scale
+	for size in _sizes:
+		await _run_size(size)
+	Engine.time_scale = 1.0
+	_say("\n[PROBE] done")
+	get_tree().quit(0)
+
+
+func _run_size(units_per_side: int) -> void:
+	_say("\n===== COMBAT INTEGRITY: %s at %dv%d (%.0fs game time) =====" % [
+		_map_name, units_per_side, units_per_side, RUN_SECONDS])
+
+	var path := MAP_DIR + _map_name + ".tscn"
+	if not ResourceLoader.exists(path):
+		_say("  [PROBE-ERROR] no such map: " + path)
+		return
+	var scene: Node = (load(path) as PackedScene).instantiate()
+	scene.set("stress_test_mode", true)
+	scene.set("stress_test_units_per_side", units_per_side)
+	scene.set("auto_start_battle", true)
+	scene.set("enable_dynamic_weather", false)
+
+	_reset_books()
+	_connect_bus()
+	add_child(scene)
+
+	var started := await _await_battle_start()
+	if not started:
+		_say("  [PROBE-ERROR] battle never started within %.0fs — deployment/auto-start broken at this scale" % SETTLE_TIMEOUT)
+		_disconnect_bus()
+		scene.queue_free()
+		await get_tree().process_frame
+		return
+
+	_battle_start_msec = Time.get_ticks_msec()
+	_snapshot_positions(scene)
+
+	var elapsed := 0.0
+	while elapsed < RUN_SECONDS:
+		await get_tree().create_timer(1.0).timeout  # scaled by Engine.time_scale
+		elapsed += 1.0
+		_tick_adjacency(scene)
+
+	_check_movement(scene)
+	_report(units_per_side, scene)
+
+	_disconnect_bus()
+	scene.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+func _reset_books() -> void:
+	_first_damage.clear()
+	_damage_events.clear()
+	_damage_dealt.clear()
+	_deaths.clear()
+	_routs.clear()
+	_charges = 0
+	_projectiles = 0
+	_idle_streak.clear()
+	_idle_flagged.clear()
+	_last_positions.clear()
+	_never_moved.clear()
+
+
+func _connect_bus() -> void:
+	BattleSignals.regiment_attacked.connect(_on_attacked)
+	BattleSignals.charge_impact.connect(_on_charge)
+	BattleSignals.projectile_fired.connect(_on_projectile)
+	BattleSignals.regiment_dead.connect(_on_dead)
+	BattleSignals.regiment_routing.connect(_on_routing)
+
+
+func _disconnect_bus() -> void:
+	BattleSignals.regiment_attacked.disconnect(_on_attacked)
+	BattleSignals.charge_impact.disconnect(_on_charge)
+	BattleSignals.projectile_fired.disconnect(_on_projectile)
+	BattleSignals.regiment_dead.disconnect(_on_dead)
+	BattleSignals.regiment_routing.disconnect(_on_routing)
+
+
+func _await_battle_start() -> bool:
+	var waited := 0.0
+	var started := {"v": false}
+	var mark := func() -> void: started.v = true
+	BattleSignals.battle_started.connect(mark, CONNECT_ONE_SHOT)
+	while not started.v and waited < SETTLE_TIMEOUT:
+		await get_tree().create_timer(0.5).timeout
+		waited += 0.5
+	if BattleSignals.battle_started.is_connected(mark):
+		BattleSignals.battle_started.disconnect(mark)
+	return started.v
+
+
+func _seconds_since_start() -> float:
+	return float(Time.get_ticks_msec() - _battle_start_msec) / 1000.0 * _time_scale
+
+
+func _on_attacked(attacker: Regiment, defender: Regiment, damage: int) -> void:
+	for reg in [attacker, defender]:
+		if is_instance_valid(reg) and not _first_damage.has(reg):
+			_first_damage[reg] = _seconds_since_start()
+		if is_instance_valid(reg):
+			_damage_events[reg] = _damage_events.get(reg, 0) + 1
+			_idle_streak[reg] = 0.0
+	if is_instance_valid(attacker):
+		_damage_dealt[attacker] = _damage_dealt.get(attacker, 0) + damage
+
+
+func _on_charge(_charger: Regiment, _target: Regiment, _braced: bool) -> void:
+	_charges += 1
+
+
+func _on_projectile(from: Regiment, _target: Regiment) -> void:
+	_projectiles += 1
+	if is_instance_valid(from):
+		_idle_streak[from] = 0.0
+		if not _first_damage.has(from):
+			_first_damage[from] = _seconds_since_start()
+
+
+func _on_dead(regiment: Regiment) -> void:
+	if is_instance_valid(regiment):
+		_deaths.append(_name_of(regiment))
+
+
+func _on_routing(regiment: Regiment) -> void:
+	if is_instance_valid(regiment):
+		_routs.append(_name_of(regiment))
+
+
+func _name_of(reg: Regiment) -> String:
+	if reg.data != null and reg.data.regiment_name != "":
+		return "%s(%s)" % [reg.name, reg.data.regiment_name]
+	return String(reg.name)
+
+
+func _live_regiments(scene: Node) -> Array[Regiment]:
+	var out: Array[Regiment] = []
+	for child in scene.get_children():
+		if child is Regiment and is_instance_valid(child):
+			out.append(child)
+	return out
+
+
+func _snapshot_positions(scene: Node) -> void:
+	for reg in _live_regiments(scene):
+		_last_positions[reg] = reg.global_position
+
+
+## Once per (scaled) second: any regiment with a living enemy inside ENGAGE_RANGE that
+## has produced zero damage events grows an idle streak. Streaks past IDLE_FLAG_SECONDS
+## are the reported defect, counted with their worst duration.
+func _tick_adjacency(scene: Node) -> void:
+	var regs := _live_regiments(scene)
+	for reg in regs:
+		var nearest := INF
+		for other in regs:
+			if other == reg or other.is_player_controlled == reg.is_player_controlled:
+				continue
+			nearest = minf(nearest, reg.global_position.distance_to(other.global_position))
+		if nearest <= ENGAGE_RANGE:
+			_idle_streak[reg] = _idle_streak.get(reg, 0.0) + 1.0
+			if _idle_streak[reg] >= IDLE_FLAG_SECONDS:
+				_idle_flagged[reg] = maxf(_idle_flagged.get(reg, 0.0), _idle_streak[reg])
+		else:
+			_idle_streak[reg] = 0.0
+
+
+func _check_movement(scene: Node) -> void:
+	for reg in _live_regiments(scene):
+		if _last_positions.has(reg):
+			if reg.global_position.distance_to(_last_positions[reg]) < 2.0 \
+					and not _damage_events.has(reg):
+				_never_moved.append(_name_of(reg))
+
+
+func _report(units_per_side: int, scene: Node) -> void:
+	var regs := _live_regiments(scene)
+	var engaged := _first_damage.size()
+	var latencies: Array[float] = []
+	for reg in _first_damage:
+		latencies.append(_first_damage[reg])
+	latencies.sort()
+	var median := latencies[latencies.size() / 2] if latencies.size() > 0 else -1.0
+
+	_say("  regiments alive at end: %d | ever-engaged: %d | deaths: %d | routs: %d" % [
+		regs.size(), engaged, _deaths.size(), _routs.size()])
+	_say("  damage events: %d | projectiles: %d | charges: %d | median first-engagement: %.1fs" % [
+		_total_damage_events(), _projectiles, _charges, median])
+
+	if _idle_flagged.size() > 0:
+		_say("  [DEFECT] adjacent-idle regiments (enemy in %.0fm reach, >=%.0fs, zero damage): %d" % [
+			ENGAGE_RANGE, IDLE_FLAG_SECONDS, _idle_flagged.size()])
+		for reg in _idle_flagged:
+			if is_instance_valid(reg):
+				_say("    - %s  worst streak %.0fs  state=%s" % [
+					_name_of(reg), _idle_flagged[reg], _state_name(reg)])
+	else:
+		_say("  adjacent-idle regiments: 0")
+
+	if _never_moved.size() > 0:
+		_say("  [DEFECT] never moved AND never fought (%d): %s" % [
+			_never_moved.size(), ", ".join(_never_moved)])
+
+	var silent: Array[String] = []
+	for reg in regs:
+		if not _damage_events.has(reg):
+			silent.append(_name_of(reg))
+	if silent.size() > 0:
+		_say("  regiments with ZERO damage events all run (%d/%d): %s" % [
+			silent.size(), regs.size() + _deaths.size(), ", ".join(silent)])
+
+
+func _total_damage_events() -> int:
+	var total := 0
+	for reg in _damage_events:
+		total += _damage_events[reg]
+	return total / 2  # each event counted for attacker and defender
+
+
+func _state_name(reg: Regiment) -> String:
+	var keys: Array = Regiment.State.keys()
+	var idx: int = int(reg.state)
+	if idx >= 0 and idx < keys.size():
+		return String(keys[idx])
+	return str(idx)

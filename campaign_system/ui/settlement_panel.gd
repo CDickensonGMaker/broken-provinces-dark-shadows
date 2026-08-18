@@ -229,7 +229,7 @@ func show_settlement(settlement: Resource) -> void:
 	owner_label.text = owner_text
 
 	# Check if friendly or hostile
-	var is_player_owned := (settlement.owner_faction == "player" or settlement.owner_faction == "")
+	var is_player_owned: bool = (settlement.owner_faction == "player" or settlement.owner_faction == "")
 	if is_player_owned:
 		owner_label.add_theme_color_override("font_color", COLOR_FRIENDLY)
 		enter_button.visible = true

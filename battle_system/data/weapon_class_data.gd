@@ -295,7 +295,7 @@ static func _init_definitions() -> void:
 	var cannon := WeaponDef.new()
 	cannon.fire_pattern = FirePattern.SINGLE
 	cannon.trajectory = Trajectory.FLAT
-	cannon.reload_time = 2.0  # DEBUG: Was 15.0 - Testing 3D projectile visuals
+	cannon.reload_time = 15.0
 	cannon.soldiers_per_shot = 2  # 2-crew minimum; 0 crew = can't fire
 	cannon.requires_los = true
 	cannon.projectile_speed = 70.0  # Fast - gunpowder propulsion

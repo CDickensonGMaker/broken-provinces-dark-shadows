@@ -40,6 +40,9 @@ signal regiment_removed(regiment: Regiment)
 ## use this to stop ticking on the menu and campaign map.
 signal battle_scope_changed(active: bool)
 	# result = { "winner": String, "casualties": Dictionary, "duration": float }
+## Engine-side intent to leave the battle (e.g. "main_menu"). The game layer
+## decides which scene that maps to; the engine never changes scenes itself.
+signal battle_exit_requested(destination: String)
 
 # Deployment Phase
 signal deployment_started()

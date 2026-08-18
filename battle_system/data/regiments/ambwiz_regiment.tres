@@ -17,7 +17,6 @@ anti_cavalry = false
 is_large = false
 granted_spells = Array[ExtResource("1_ocapf")]([ExtResource("2_60pwn"), ExtResource("3_xpp2o"), ExtResource("4_lqm4y")])
 personality = 0
-fire_mode = 0
 is_elite = false
 discipline = 10
 attack = 16

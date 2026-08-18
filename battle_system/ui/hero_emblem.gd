@@ -4,21 +4,8 @@ extends Sprite3D
 ## Floating emblem displayed above hero units for battlefield identification.
 ## Billboards toward camera and pulses subtly to draw attention.
 
-# Emblem textures by faction/type
-# Factions: empire, dwarf, greenskin, undead, skaven, woodelf, neutral
-# Also supports "player" and "enemy" for side-based emblems
-const EMBLEM_PATHS := {
-	"player": "res://assets/ui/hero_emblems/emblem_player.png",
-	"enemy": "res://assets/ui/hero_emblems/emblem_enemy.png",
-	"empire": "res://assets/ui/hero_emblems/emblem_empire.png",
-	"undead": "res://assets/ui/hero_emblems/emblem_undead.png",
-	"greenskin": "res://assets/ui/hero_emblems/emblem_greenskin.png",
-	"dwarf": "res://assets/ui/hero_emblems/emblem_dwarf.png",
-	"skaven": "res://assets/ui/hero_emblems/emblem_skaven.png",
-	"woodelf": "res://assets/ui/hero_emblems/emblem_woodelf.png",
-	"neutral": "res://assets/ui/hero_emblems/emblem_neutral.png",
-	"default": "res://assets/ui/hero_emblems/emblem_default.png",
-}
+# Emblem textures by faction/type come from ThemePack.hero_emblem_paths
+# (faction string -> texture path, "default" is the fallback key)
 
 # Visual settings
 @export var float_height: float = 6.0  # Height above regiment center (lower for smaller heroes)
@@ -64,14 +51,16 @@ func _process(delta: float) -> void:
 
 func set_emblem_texture(faction: String) -> void:
 	"""Set emblem texture based on faction name."""
-	var path: String = EMBLEM_PATHS.get(faction.to_lower(), EMBLEM_PATHS["default"])
+	var emblem_paths: Dictionary = ThemePack.get_active().hero_emblem_paths
+	var default_path: String = emblem_paths.get("default", "")
+	var path: String = emblem_paths.get(faction.to_lower(), default_path)
 
 	if ResourceLoader.exists(path):
 		texture = load(path)
 	else:
 		# Fallback - try default
-		if ResourceLoader.exists(EMBLEM_PATHS["default"]):
-			texture = load(EMBLEM_PATHS["default"])
+		if ResourceLoader.exists(default_path):
+			texture = load(default_path)
 		else:
 			push_warning("HeroEmblem: No emblem texture found for faction '%s'" % faction)
 

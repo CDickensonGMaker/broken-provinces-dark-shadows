@@ -35,6 +35,7 @@ const EVENT_CAVALRY_CHARGE: float = -8.0          # Charged by cavalry (was -12)
 const EVENT_INFANTRY_CHARGE: float = -4.0         # Charged by infantry (was -6)
 const EVENT_FLANK_ATTACK: float = -5.0            # Hit from flank (was -8)
 const EVENT_REAR_ATTACK: float = -10.0            # Hit from behind (was -15)
+const EVENT_SUPPRESSION: float = -2.0             # Per sustained-fire burst received (era seam)
 
 # Psychology events (Warhammer-style Fear/Terror)
 const EVENT_FEAR: float = -8.0                    # Fear-causing unit engages

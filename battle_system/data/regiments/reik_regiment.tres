@@ -14,7 +14,6 @@ anti_cavalry = false
 is_large = false
 granted_spells = Array[ExtResource("1_rsu5a")]([])
 personality = 0
-fire_mode = 0
 is_elite = false
 discipline = 10
 attack = 14

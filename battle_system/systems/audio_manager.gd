@@ -27,14 +27,20 @@ const BUS_SFX: String = "SFX"
 const BUS_UI: String = "UI"
 
 # === AUDIO PATHS ===
-# Drop your audio files in these folders:
-const PATH_MUSIC: String = "res://assets/audio/music/"
-const PATH_SFX_COMBAT: String = "res://assets/audio/sfx/combat/"
-const PATH_SFX_UI: String = "res://assets/audio/sfx/ui/"
-const PATH_SFX_AMBIENT: String = "res://assets/audio/sfx/ambient/"
-const PATH_VOICE_ORDERS: String = "res://assets/audio/voice/orders/"
-const PATH_VOICE_COMBAT: String = "res://assets/audio/voice/combat/"
-const PATH_VOICE_MORALE: String = "res://assets/audio/voice/morale/"
+# Directory roots come from the active ThemePack (defaults preserve the
+# original res://assets/audio/ layout). Normalized to a trailing slash
+# because every lookup below concatenates "dir + filename".
+var PATH_MUSIC: String = _as_dir(ThemePack.get_active().audio_music_dir)
+var PATH_SFX_COMBAT: String = _as_dir(ThemePack.get_active().audio_sfx_combat_dir)
+var PATH_SFX_UI: String = _as_dir(ThemePack.get_active().audio_sfx_ui_dir)
+var PATH_SFX_AMBIENT: String = _as_dir(ThemePack.get_active().audio_sfx_ambient_dir)
+var PATH_VOICE_ORDERS: String = _as_dir(ThemePack.get_active().audio_voice_orders_dir)
+var PATH_VOICE_COMBAT: String = _as_dir(ThemePack.get_active().audio_voice_combat_dir)
+var PATH_VOICE_MORALE: String = _as_dir(ThemePack.get_active().audio_voice_morale_dir)
+
+
+static func _as_dir(path: String) -> String:
+	return path if path.ends_with("/") else path + "/"
 
 # === AUDIO FILE NAMING CONVENTIONS ===
 # Music:

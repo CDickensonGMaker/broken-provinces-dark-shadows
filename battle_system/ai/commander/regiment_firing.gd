@@ -43,15 +43,17 @@ func _initialize_timers() -> void:
 		return
 
 	var reload_time: float = _get_reload_time()
+	var pattern: int = _get_fire_pattern()
 
-	if weapon_def.fire_pattern == WeaponClassDataScript.FirePattern.STAGGER:
+	if pattern == WeaponClassDataScript.FirePattern.STAGGER:
 		# One timer per soldier, randomized initial offset for natural staggering
 		_soldier_timers.clear()
 		var soldier_count: int = _get_soldier_count()
 		for i in soldier_count:
 			# Random initial offset 0..reload_time so soldiers fire desynced
 			_soldier_timers.append(randf() * reload_time)
-	elif weapon_def.fire_pattern == WeaponClassDataScript.FirePattern.SINGLE:
+	elif pattern == WeaponClassDataScript.FirePattern.SINGLE \
+			or pattern == WeaponClassDataScript.FirePattern.CONTINUOUS:
 		# Artillery/crewed weapons start 80% loaded - first shot within 2-5 seconds
 		# This represents the gun being pre-loaded before battle
 		_shared_timer = reload_time * 0.8
@@ -70,14 +72,23 @@ func _get_soldier_count() -> int:
 
 
 func _get_reload_time() -> float:
-	## Returns the reload time, accounting for breath_cooldown if applicable.
+	## Returns the reload time: breath cooldown first, then the per-regiment
+	## override, then the weapon default (2026-08-17 era seam).
 	if not weapon_def:
 		return 3.0
 
 	if weapon_def.has_cooldown and regiment and regiment.data:
 		return regiment.data.breath_cooldown
 
-	return weapon_def.reload_time
+	var data: RegimentData = regiment.data if regiment and regiment.data else null
+	return WeaponClassDataScript.effective_reload_time(weapon_def, data)
+
+
+func _get_fire_pattern() -> int:
+	## Fire pattern with the per-regiment override applied — every pattern
+	## read in this file goes through here, never weapon_def.fire_pattern.
+	var data: RegimentData = regiment.data if regiment and regiment.data else null
+	return WeaponClassDataScript.effective_fire_pattern(weapon_def, data)
 
 
 func _get_soldiers_per_shot() -> int:
@@ -107,13 +118,15 @@ func tick(delta: float) -> int:
 
 	_shots_fired_this_cycle = 0
 
-	match weapon_def.fire_pattern:
+	match _get_fire_pattern():
 		WeaponClassDataScript.FirePattern.VOLLEY:
 			return _tick_volley(delta)
 		WeaponClassDataScript.FirePattern.STAGGER:
 			return _tick_stagger(delta)
 		WeaponClassDataScript.FirePattern.SINGLE:
 			return _tick_single(delta)
+		WeaponClassDataScript.FirePattern.CONTINUOUS:
+			return _tick_continuous(delta)
 
 	return 0
 
@@ -206,9 +219,30 @@ func _tick_single(delta: float) -> int:
 	return 0
 
 
+func _tick_continuous(delta: float) -> int:
+	## Sustained fire (machine guns): a burst of burst_size shots every reload
+	## interval, needing soldiers_per_shot crew like SINGLE. Suppression is
+	## applied by the combat layer when weapon_def.suppresses is set.
+	var soldiers_needed: int = _get_soldiers_per_shot()
+	if _get_soldier_count() < soldiers_needed:
+		return 0
+
+	var reload_time: float = _get_reload_time()
+	_shared_timer += delta
+	if _shared_timer >= reload_time:
+		_shared_timer = 0.0
+		_shooting_timer = SHOOTING_DURATION
+		_has_fired_first_shot = true
+		var shots: int = maxi(1, weapon_def.burst_size)
+		_shots_fired_this_cycle = shots
+		return shots
+
+	return 0
+
+
 func resync_after_casualty() -> void:
 	## Called when regiment loses soldiers — trim per-soldier timers.
-	if weapon_def and weapon_def.fire_pattern == WeaponClassDataScript.FirePattern.STAGGER:
+	if weapon_def and _get_fire_pattern() == WeaponClassDataScript.FirePattern.STAGGER:
 		var current: int = _get_soldier_count()
 		while _soldier_timers.size() > current:
 			_soldier_timers.pop_back()
@@ -236,8 +270,9 @@ func get_reload_progress() -> float:
 	if _breath_on_cooldown:
 		return 1.0 - (_breath_cooldown_timer / reload_time)
 
-	match weapon_def.fire_pattern:
-		WeaponClassDataScript.FirePattern.VOLLEY, WeaponClassDataScript.FirePattern.SINGLE:
+	match _get_fire_pattern():
+		WeaponClassDataScript.FirePattern.VOLLEY, WeaponClassDataScript.FirePattern.SINGLE, \
+		WeaponClassDataScript.FirePattern.CONTINUOUS:
 			return _shared_timer / reload_time
 		WeaponClassDataScript.FirePattern.STAGGER:
 			# Average progress across all soldiers
@@ -267,13 +302,15 @@ func get_fire_pattern_name() -> String:
 	## Returns the name of the current fire pattern (for debug).
 	if not weapon_def:
 		return "NONE"
-	match weapon_def.fire_pattern:
+	match _get_fire_pattern():
 		WeaponClassDataScript.FirePattern.VOLLEY:
 			return "VOLLEY"
 		WeaponClassDataScript.FirePattern.STAGGER:
 			return "STAGGER"
 		WeaponClassDataScript.FirePattern.SINGLE:
 			return "SINGLE"
+		WeaponClassDataScript.FirePattern.CONTINUOUS:
+			return "CONTINUOUS"
 	return "UNKNOWN"
 
 
@@ -308,8 +345,9 @@ func get_firing_state() -> FiringState:
 	# Calculate time remaining until next shot
 	var time_remaining: float = 0.0
 
-	match weapon_def.fire_pattern:
-		WeaponClassDataScript.FirePattern.VOLLEY, WeaponClassDataScript.FirePattern.SINGLE:
+	match _get_fire_pattern():
+		WeaponClassDataScript.FirePattern.VOLLEY, WeaponClassDataScript.FirePattern.SINGLE, \
+		WeaponClassDataScript.FirePattern.CONTINUOUS:
 			time_remaining = reload_time - _shared_timer
 		WeaponClassDataScript.FirePattern.STAGGER:
 			# For stagger, use average time remaining

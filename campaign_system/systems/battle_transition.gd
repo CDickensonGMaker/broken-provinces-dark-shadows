@@ -69,6 +69,38 @@ var pending_contract = null
 var pending_friendly_territory: bool = false
 
 
+func _ready() -> void:
+	# Deferred: BattleSignals is declared after BattleTransition in the
+	# autoload order, so it doesn't exist yet during this _ready.
+	_connect_battle_signals.call_deferred()
+
+
+func _connect_battle_signals() -> void:
+	## Campaign side of the engine seam: the battle layer emits intents on
+	## BattleSignals; this layer decides which scenes they map to.
+	var battle_signals = get_node_or_null("/root/BattleSignals")
+	if not battle_signals:
+		return
+	if not battle_signals.battle_ended.is_connected(_on_battle_ended):
+		battle_signals.battle_ended.connect(_on_battle_ended)
+	if not battle_signals.battle_exit_requested.is_connected(_on_battle_exit_requested):
+		battle_signals.battle_exit_requested.connect(_on_battle_exit_requested)
+
+
+func _on_battle_ended(result: Dictionary) -> void:
+	# Cache the result so the exit-intent handler can hand it to the campaign
+	battle_result = result
+
+
+func _on_battle_exit_requested(_destination: String) -> void:
+	# Old BattleOverScreen behavior: campaign battles return to the campaign
+	# map; quick/standalone battles go to the main menu.
+	if is_campaign_battle():
+		return_to_campaign(battle_result)
+	else:
+		get_tree().change_scene_to_file("res://ui/main_menu/main_menu.tscn")
+
+
 func start_battle_from_campaign(player_battalion, enemy_regiments: Array, terrain: String = "plains", region_id: String = "") -> void:
 	from_campaign = true
 
@@ -263,6 +295,12 @@ func _transition_to_battle() -> void:
 	# Set up BattleModifiers with general profiles before battle starts
 	_setup_battle_modifiers()
 
+	# Hand the battle engine its context (objectives, weather, difficulty,
+	# contract, ...) - the engine never reads BattleTransition directly.
+	var battle_manager = get_node_or_null("/root/BattleManager")
+	if battle_manager:
+		battle_manager.set_battle_context(battle_data)
+
 	var err := get_tree().change_scene_to_file(battle_scene)
 	if err != OK:
 		push_error("Failed to change to battle scene: %s (error %d)" % [battle_scene, err])
@@ -340,6 +378,12 @@ func _generate_enemy_general():
 func return_to_campaign(result: Dictionary) -> void:
 	battle_result = result
 
+	# Clear the engine's injected context so a later skirmish/probe boot
+	# doesn't inherit stale campaign data (mirrors battle_data.clear() below)
+	var battle_manager = get_node_or_null("/root/BattleManager")
+	if battle_manager:
+		battle_manager.set_battle_context({})
+
 	# Clear BattleModifiers when battle ends
 	_clear_battle_modifiers()
 
@@ -411,6 +455,9 @@ func clear_battle_data() -> void:
 	battle_data.clear()
 	battle_result.clear()
 	from_campaign = false
+	var battle_manager = get_node_or_null("/root/BattleManager")
+	if battle_manager:
+		battle_manager.set_battle_context({})
 
 
 ## Get weather for a battle, using WeatherScheduler if available.

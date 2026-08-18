@@ -37,17 +37,60 @@ const TALUS_PASSES: int = 6
 ## is still comfortably walkable after the mesh is triangulated.
 const TALUS_SLOPE_MARGIN_DEG: float = 6.0
 
+## River channel carve. Water is a NAVMESH HOLE: the channel banks are cut steeper than
+## MAX_WALKABLE_SLOPE so Recast drops the whole channel on its own - no NavigationLink3D,
+## no cost grid. 3.0 m over a 2.0 m shoulder is ~56 deg on the mesh even when the channel
+## runs diagonal to the cell grid; a ford is the same carve with the numbers relaxed
+## below walkability, so it stays connected automatically.
+const RIVER_CARVE_M: float = 3.0
+const RIVER_SHOULDER_M: float = 2.0
+## Hard ceiling on any single cell's carve, guarding the map's vertical budget.
+const RIVER_CARVE_MAX_M: float = 3.0
+## Ford profile: shallow enough to wade, banks graded well under the walkable limit
+## (0.7 m over 4.5 m is ~13 deg vs the 34 deg ceiling after TALUS_SLOPE_MARGIN_DEG).
+const FORD_CARVE_M: float = 0.7
+const FORD_SHOULDER_M: float = 4.5
+## Extra half-width a ford adds to the waterline, so the crossing reads as a broad shallows.
+const FORD_EXTRA_HALFWIDTH_M: float = 1.5
+## Approach terrain around a ford is levelled toward the crossing's own height with the
+## same lerp-and-taper idiom as _flatten_deployment_bands, so the banks units walk down
+## stay under the walkable slope from every direction.
+const FORD_GRADE_RADIUS_M: float = 12.0
+const FORD_GRADE_STRENGTH: float = 0.85
+## Fraction of a cell's carve that becomes standing water above the bed: full channel
+## (3.0 m) holds ~2.16 m of water - past wading; a ford (0.7 m) holds ~0.5 m.
+const WATER_DEPTH_RATIO: float = 0.72
+## Water sheet seating, ported from RECONgame water_system.gd (post-d520cfa3 winding fix).
+const CHANNEL_WATER_DEPTH_M: float = 2.0
+const RIVER_RECESS_M: float = 0.1
+## Metres of depth that map to full "deep" in the water shader's vertex-colour contract.
+const DEPTH_COLOR_RANGE_M: float = 2.5
+## Offsets into the terrain seed stream (engine uses +100..+400, +1000 internally).
+const RIVER_SEED_OFFSET: int = 500
+const FORD_SEED_OFFSET: int = 501
+
+const WATER_SHADER: Shader = preload("res://terrain/water/water_static.gdshader")
+
 var mesh_instance: MeshInstance3D
 var collision_shape: CollisionShape3D
 var static_body: StaticBody3D
 var nav_region: NavigationRegion3D
 var engine: TerrainEngine
 var storage: HeightmapStorage
+## Water surface visual only: NEVER a collider on layer 1 and NEVER in the
+## "navigation_geometry" group, or the bake parses it and fills the channel hole back in.
+var water_instance: MeshInstance3D
 
 var _cells: int = 129
 var _min_height: float = 0.0
 var _max_height: float = 0.0
 var _is_ready: bool = false
+var _rivers: Array[BattleRiver] = []
+## Per-cell standing-water depth in metres (0 = dry). Same layout as storage.data.
+var _water_depth: PackedFloat32Array = PackedFloat32Array()
+## Per-cell flag for carved river cells; the talus limiter must skip these or it shovels
+## the deliberately over-steep banks back under the walkable slope.
+var _river_mask: PackedByteArray = PackedByteArray()
 
 
 func _ready() -> void:
@@ -98,6 +141,7 @@ func _generate_terrain() -> void:
 	_setup_collision(mesh)
 	_setup_navigation()
 	_apply_material()
+	_build_water_surface()
 
 
 func _build_heightmap() -> void:
@@ -117,6 +161,7 @@ func _build_heightmap() -> void:
 	storage.data = engine.heightmap_data.duplicate()
 
 	_flatten_deployment_bands()
+	_carve_rivers()
 	_apply_talus_limit()
 	_measure_bounds()
 	TerrainZoning.configure(_min_height, _max_height, profile.get("woods_bias", 0.0))
@@ -149,6 +194,143 @@ func _flatten_deployment_bands() -> void:
 					taper * DEPLOY_FLATTEN_STRENGTH)
 
 
+## Cut river channels into the heightmap. Runs BETWEEN _flatten_deployment_bands and
+## _apply_talus_limit: the banks must be authored steeper than the walkable slope so the
+## nav bake drops the channel by itself, and the talus limiter is masked off river cells
+## so it cannot regrade them. Contributions from overlapping path-point discs combine by
+## MAX, never sum - summing is how RECON's carve gouged 7.97 m from a 1.2 m constant.
+func _carve_rivers() -> void:
+	_rivers.clear()
+	_water_depth = PackedFloat32Array()
+	_river_mask = PackedByteArray()
+
+	var river_cfg: Dictionary = BiomeProfiles.river_of(biome)
+	if river_cfg.is_empty():
+		return
+
+	var scale_m: float = _effective_height_scale()
+	if scale_m <= 0.0:
+		return
+
+	var total: int = _cells * _cells
+	_water_depth.resize(total)
+	_water_depth.fill(0.0)
+	_river_mask.resize(total)
+	_river_mask.fill(0)
+
+	var river_count: int = maxi(int(river_cfg.get("count", 1)), 1)
+	for r in range(river_count):
+		var river: BattleRiver = BattleRiver.trace(terrain_size,
+			engine.seed_value + RIVER_SEED_OFFSET + r * 17, river_cfg)
+		_place_crossings(river, int(river_cfg.get("fords", 3)),
+			engine.seed_value + FORD_SEED_OFFSET + r * 17)
+		_carve_channel(river, scale_m)
+		_rivers.append(river)
+
+
+## Ford sites along the river, then approach grading: terrain near each crossing is
+## levelled toward the crossing's own height with the _flatten_deployment_bands
+## lerp-and-taper idiom, so every walk-down stays under the walkable slope. Runs BEFORE
+## the carve so the shallow ford profile is cut into already-graded ground.
+func _place_crossings(river: BattleRiver, ford_count: int, ford_seed: int) -> void:
+	river.place_fords(ford_count, ford_seed)
+
+	var step_x: float = terrain_size.x / float(_cells - 1)
+	var step_z: float = terrain_size.y / float(_cells - 1)
+	var half_x: float = terrain_size.x * 0.5
+	var half_z: float = terrain_size.y * 0.5
+
+	for fi in river.ford_point_indices:
+		var centre: Vector2 = river.points[fi]
+		var anchor: float = _sample_storage_at(centre)
+		var r_cells_x: int = int(ceil(FORD_GRADE_RADIUS_M / step_x)) + 1
+		var r_cells_z: int = int(ceil(FORD_GRADE_RADIUS_M / step_z)) + 1
+		var ccx: int = int(round((centre.x + half_x) / step_x))
+		var ccz: int = int(round((centre.y + half_z) / step_z))
+
+		for cz in range(maxi(ccz - r_cells_z, 0), mini(ccz + r_cells_z + 1, _cells)):
+			for cx in range(maxi(ccx - r_cells_x, 0), mini(ccx + r_cells_x + 1, _cells)):
+				var wx: float = cx * step_x - half_x
+				var wz: float = cz * step_z - half_z
+				var dist: float = Vector2(wx - centre.x, wz - centre.y).length()
+				if dist > FORD_GRADE_RADIUS_M:
+					continue
+				var taper: float = 1.0 - smoothstep(0.0, FORD_GRADE_RADIUS_M, dist)
+				var idx: int = cz * _cells + cx
+				storage.data[idx] = lerpf(storage.data[idx], anchor,
+					taper * FORD_GRADE_STRENGTH)
+
+
+## Each cell takes its carve from the NEAREST path point only. Never max-of-full-discs
+## and NEVER a sum: summed discs are RECON's 7.97 m gouge, and even max-combined depth
+## discs bleed full channel depth sideways into a ford's shallow corridor. Nearest-point
+## keeps the along-channel ford profile crisp so the shallow bed stays shallow.
+func _carve_channel(river: BattleRiver, scale_m: float) -> void:
+	var step_x: float = terrain_size.x / float(_cells - 1)
+	var step_z: float = terrain_size.y / float(_cells - 1)
+	var half_x: float = terrain_size.x * 0.5
+	var half_z: float = terrain_size.y * 0.5
+
+	var total: int = _cells * _cells
+	var best_dist: PackedFloat32Array = PackedFloat32Array()
+	best_dist.resize(total)
+	best_dist.fill(INF)
+	var best_pi: PackedInt32Array = PackedInt32Array()
+	best_pi.resize(total)
+	best_pi.fill(-1)
+
+	for pi in range(river.points.size()):
+		var p: Vector2 = river.points[pi]
+		var f: float = river.ford_factor(pi)
+		var reach: float = river.widths[pi] * 0.5 + f * FORD_EXTRA_HALFWIDTH_M \
+			+ lerpf(RIVER_SHOULDER_M, FORD_SHOULDER_M, f)
+
+		var ccx: int = int(round((p.x + half_x) / step_x))
+		var ccz: int = int(round((p.y + half_z) / step_z))
+		var r_cells_x: int = int(ceil(reach / step_x)) + 1
+		var r_cells_z: int = int(ceil(reach / step_z)) + 1
+
+		for cz in range(maxi(ccz - r_cells_z, 0), mini(ccz + r_cells_z + 1, _cells)):
+			for cx in range(maxi(ccx - r_cells_x, 0), mini(ccx + r_cells_x + 1, _cells)):
+				var wx: float = cx * step_x - half_x
+				var wz: float = cz * step_z - half_z
+				var dist: float = Vector2(wx - p.x, wz - p.y).length()
+				var idx: int = cz * _cells + cx
+				if dist < best_dist[idx]:
+					best_dist[idx] = dist
+					best_pi[idx] = pi
+
+	for idx in range(total):
+		var pi: int = best_pi[idx]
+		if pi < 0:
+			continue
+		var f: float = river.ford_factor(pi)
+		var depth_p: float = lerpf(RIVER_CARVE_M, FORD_CARVE_M, f)
+		var shoulder_p: float = lerpf(RIVER_SHOULDER_M, FORD_SHOULDER_M, f)
+		var halfw_p: float = river.widths[pi] * 0.5 + f * FORD_EXTRA_HALFWIDTH_M
+		var c_m: float = depth_p * (1.0 - smoothstep(halfw_p, halfw_p + shoulder_p,
+			best_dist[idx]))
+		c_m = minf(c_m, RIVER_CARVE_MAX_M)
+		if c_m < 0.005:
+			continue
+		var pre: float = storage.data[idx]
+		var post: float = maxf(pre - c_m / scale_m, 0.0)
+		storage.data[idx] = post
+		var actual_m: float = (pre - post) * scale_m
+		_water_depth[idx] = maxf(_water_depth[idx], actual_m * WATER_DEPTH_RATIO)
+		if actual_m > 0.02:
+			_river_mask[idx] = 1
+
+
+## Normalized storage height at a map-centered world XZ, bilinear.
+func _sample_storage_at(world_xz: Vector2) -> float:
+	var fx: float = clampf((world_xz.x + terrain_size.x * 0.5) / terrain_size.x, 0.0, 1.0) \
+		* float(_cells - 1)
+	var fz: float = clampf((world_xz.y + terrain_size.y * 0.5) / terrain_size.y, 0.0, 1.0) \
+		* float(_cells - 1)
+	return storage.sample_bilinear(fx, fz)
+
+
 ## Shed material downhill wherever a cell is steeper than a regiment can climb. Operates
 ## in normalized units, so the threshold is computed from the map's own metres-per-cell.
 func _apply_talus_limit() -> void:
@@ -172,12 +354,16 @@ func _apply_talus_limit() -> void:
 			for cx in range(_cells):
 				var idx: int = cz * _cells + cx
 				var here: float = storage.data[idx]
+				if not _river_mask.is_empty() and _river_mask[idx] != 0:
+					continue
 				for offset: Vector2i in neighbours:
 					var nx: int = cx + offset.x
 					var nz: int = cz + offset.y
 					if nx < 0 or nx >= _cells or nz < 0 or nz >= _cells:
 						continue
 					var nidx: int = nz * _cells + nx
+					if not _river_mask.is_empty() and _river_mask[nidx] != 0:
+						continue
 					var diff: float = here - storage.data[nidx]
 					if diff <= max_step:
 						continue
@@ -361,8 +547,151 @@ func _apply_material() -> void:
 	mesh_instance.material_override = material
 
 
-## Ground-cover class at a world position, for dressing spawners.
+## One combined ArrayMesh ribbon per map for every river - one draw call, one material.
+## Ported from RECONgame water_system.gd with the d520cfa3 winding fix carried: the strip
+## indices below are authored for cull_back, and the vertex-colour contract matches the
+## shader (R shore, G depth, B flow heading).
+func _build_water_surface() -> void:
+	if _rivers.is_empty():
+		return
+
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+
+	for river in _rivers:
+		_append_river_strip(river, verts, normals, uvs, colors, indices)
+
+	if verts.is_empty():
+		return
+
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+
+	var array_mesh := ArrayMesh.new()
+	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := ShaderMaterial.new()
+	mat.shader = WATER_SHADER
+	array_mesh.surface_set_material(0, mat)
+
+	water_instance = MeshInstance3D.new()
+	water_instance.name = "RiverWater"
+	water_instance.mesh = array_mesh
+	water_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(water_instance)
+
+
+func _append_river_strip(river: BattleRiver, verts: PackedVector3Array,
+		normals: PackedVector3Array, uvs: PackedVector2Array, colors: PackedColorArray,
+		indices: PackedInt32Array) -> void:
+	var points: PackedVector2Array = river.points
+	if points.size() < 2:
+		return
+
+	var base: int = verts.size()
+	var run_len: float = 0.0
+	for i in range(points.size()):
+		var p: Vector2 = points[i]
+		var f: float = river.ford_factor(i)
+		# Sheet reaches halfway up the shoulder so its rim tucks under the banks.
+		var half: float = river.widths[i] * 0.5 + f * FORD_EXTRA_HALFWIDTH_M \
+			+ lerpf(RIVER_SHOULDER_M, FORD_SHOULDER_M, f) * 0.5
+		var perp: Vector2 = _path_perpendicular(points, i)
+		var left: Vector2 = p - perp * half
+		var right: Vector2 = p + perp * half
+		if i > 0:
+			run_len += points[i].distance_to(points[i - 1])
+
+		var bed: float = get_height_at(Vector3(p.x, 0.0, p.y))
+		var bank_l: float = get_height_at(Vector3(left.x, 0.0, left.y))
+		var bank_r: float = get_height_at(Vector3(right.x, 0.0, right.y))
+		# Seat the sheet IN the carved bed, never above the banks it runs between.
+		var y: float = minf(bed + CHANNEL_WATER_DEPTH_M, minf(bank_l, bank_r) - RIVER_RECESS_M)
+		y = maxf(y, bed + 0.05)
+
+		# Downstream heading -> COLOR.b as angle/TAU, biased into 0.02..0.98 so
+		# b == 0.0 stays the unambiguous "standing water" marker the shader tests.
+		var tangent := Vector2(-perp.y, perp.x)
+		var flow01: float = 0.02 + 0.96 * (fposmod(tangent.angle(), TAU) / TAU)
+
+		var d_mid: float = clampf((y - bed) / DEPTH_COLOR_RANGE_M, 0.0, 1.0)
+		var d_l: float = clampf((y - bank_l) / DEPTH_COLOR_RANGE_M, 0.0, 1.0)
+		var d_r: float = clampf((y - bank_r) / DEPTH_COLOR_RANGE_M, 0.0, 1.0)
+
+		verts.append(Vector3(left.x, y, left.y))
+		normals.append(Vector3.UP)
+		uvs.append(Vector2(0.0, run_len))
+		colors.append(Color(0.0, d_l, flow01, 1.0))
+
+		verts.append(Vector3(p.x, y, p.y))
+		normals.append(Vector3.UP)
+		uvs.append(Vector2(0.5, run_len))
+		colors.append(Color(1.0, d_mid, flow01, 1.0))
+
+		verts.append(Vector3(right.x, y, right.y))
+		normals.append(Vector3.UP)
+		uvs.append(Vector2(1.0, run_len))
+		colors.append(Color(0.0, d_r, flow01, 1.0))
+
+	for i in range(points.size() - 1):
+		var l0: int = base + i * 3
+		var c0: int = l0 + 1
+		var r0: int = l0 + 2
+		var l1: int = base + (i + 1) * 3
+		var c1: int = l1 + 1
+		var r1: int = l1 + 2
+		indices.append_array([l0, c1, c0, l0, l1, c1])
+		indices.append_array([c0, r1, r0, c0, c1, r1])
+
+
+func _path_perpendicular(path: PackedVector2Array, index: int) -> Vector2:
+	var direction: Vector2
+	if index == 0:
+		direction = (path[1] - path[0]).normalized()
+	elif index == path.size() - 1:
+		direction = (path[index] - path[index - 1]).normalized()
+	else:
+		var di: Vector2 = (path[index] - path[index - 1]).normalized()
+		var d_out: Vector2 = (path[index + 1] - path[index]).normalized()
+		direction = ((di + d_out) * 0.5).normalized()
+	return Vector2(-direction.y, direction.x)
+
+
+## Standing-water depth in metres at a world position; 0.0 = dry ground. Driven by the
+## carve pass's per-cell record, so combat modifiers read the same water the carve cut.
+func get_water_depth(world_pos: Vector3) -> float:
+	if _water_depth.is_empty():
+		return 0.0
+
+	var fx: float = clampf((world_pos.x + terrain_size.x * 0.5) / terrain_size.x, 0.0, 1.0) \
+		* float(_cells - 1)
+	var fz: float = clampf((world_pos.z + terrain_size.y * 0.5) / terrain_size.y, 0.0, 1.0) \
+		* float(_cells - 1)
+	var x0: int = clampi(int(fx), 0, _cells - 2)
+	var z0: int = clampi(int(fz), 0, _cells - 2)
+	var tx: float = fx - float(x0)
+	var tz: float = fz - float(z0)
+
+	var d00: float = _water_depth[z0 * _cells + x0]
+	var d10: float = _water_depth[z0 * _cells + x0 + 1]
+	var d01: float = _water_depth[(z0 + 1) * _cells + x0]
+	var d11: float = _water_depth[(z0 + 1) * _cells + x0 + 1]
+
+	return lerpf(lerpf(d00, d10, tx), lerpf(d01, d11, tx), tz)
+
+
+## Ground-cover class at a world position, for dressing spawners. Wet cells report ROCKY
+## so tree/building spawners (WOODS/LOWLAND seekers) never prefer the riverbed.
 func get_zone_at(world_pos: Vector3) -> int:
+	if get_water_depth(world_pos) > 0.05:
+		return TerrainZoning.ROCKY
 	return TerrainZoning.classify(get_height_at(world_pos), get_slope_at(world_pos),
 		world_pos.x, world_pos.z, engine.seed_value if engine else 0)
 
@@ -420,6 +749,9 @@ func regenerate(new_seed: int = -1) -> void:
 	if mesh_instance:
 		mesh_instance.queue_free()
 		mesh_instance = null
+	if water_instance:
+		water_instance.queue_free()
+		water_instance = null
 	if static_body:
 		static_body.queue_free()
 		static_body = null

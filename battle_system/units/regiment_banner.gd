@@ -16,29 +16,8 @@ extends Node3D
 @export var bob_amount: float = 0.3
 @export var bob_speed: float = 1.5
 
-# Banner textures by unit type (player)
-const UNIT_TYPE_BANNERS := {
-	UnitType.Type.INFANTRY: "res://assets/banners/sword_banner_player.png",
-	UnitType.Type.RANGED: "res://assets/banners/archer_banner_player.png",
-	UnitType.Type.CAVALRY: "res://assets/banners/calvary_banner_player.png",
-	UnitType.Type.ARTILLERY: "res://assets/banners/spear_banner_player.png",  # Reuse for artillery
-}
-
-# Banner textures by faction (enemy)
-const FACTION_BANNERS := {
-	"orc": "res://assets/banners/ork_units_banner.png",
-	"undead": "res://assets/banners/undead_units_banner.png",
-	"dwarf": "res://assets/banners/dwarf_units_banner.png",
-	"empire": "res://assets/banners/empire_units_banner.png",
-	"bandit": "res://assets/banners/sword_banner_player.png",  # Fallback
-}
-
-# Special unit type banners (override defaults)
-const SPECIAL_UNIT_BANNERS := {
-	"spearmen": "res://assets/banners/spear_banner_player.png",
-	"pikemen": "res://assets/banners/spear_banner_player.png",
-	"halberdiers": "res://assets/banners/spear_banner_player.png",
-}
+# Banner texture paths come from ThemePack (unit_type_banner_paths,
+# faction_banner_paths, special_unit_banner_paths)
 
 var banner_sprite: Sprite3D
 var regiment: Node = null  # Parent Regiment
@@ -102,20 +81,23 @@ func setup_for_regiment(reg: Node) -> void:
 
 func _get_player_unit_banner(reg: Node) -> String:
 	var data = reg.data
+	var theme_pack: ThemePack = ThemePack.get_active()
 
 	# Check for special unit name overrides first
 	var unit_name: String = data.unit_name.to_lower() if "unit_name" in data else ""
-	for keyword in SPECIAL_UNIT_BANNERS.keys():
+	for keyword in theme_pack.special_unit_banner_paths.keys():
 		if keyword in unit_name:
-			return SPECIAL_UNIT_BANNERS[keyword]
+			return theme_pack.special_unit_banner_paths[keyword]
 
 	# Fall back to unit type
 	var unit_type: int = data.unit_type if "unit_type" in data else UnitType.Type.INFANTRY
-	return UNIT_TYPE_BANNERS.get(unit_type, UNIT_TYPE_BANNERS[UnitType.Type.INFANTRY])
+	return theme_pack.unit_type_banner_paths.get(
+		unit_type, theme_pack.unit_type_banner_paths.get(UnitType.Type.INFANTRY, ""))
 
 
 func _get_enemy_faction_banner(reg: Node) -> String:
 	var data = reg.data
+	var faction_banners: Dictionary = ThemePack.get_active().faction_banner_paths
 
 	# Try to get faction from regiment data
 	var faction_name: String = ""
@@ -127,17 +109,17 @@ func _get_enemy_faction_banner(reg: Node) -> String:
 	elif "unit_name" in data:
 		# Try to infer faction from unit name
 		var unit_name: String = data.unit_name.to_lower()
-		for faction in FACTION_BANNERS.keys():
+		for faction in faction_banners.keys():
 			if faction in unit_name:
 				faction_name = faction
 				break
 
 	# Look up faction banner
-	if faction_name in FACTION_BANNERS:
-		return FACTION_BANNERS[faction_name]
+	if faction_name in faction_banners:
+		return faction_banners[faction_name]
 
 	# Fallback: empire banner for generic enemies
-	return FACTION_BANNERS["empire"]
+	return faction_banners.get("empire", "")
 
 
 func set_banner_visible(visible: bool) -> void:

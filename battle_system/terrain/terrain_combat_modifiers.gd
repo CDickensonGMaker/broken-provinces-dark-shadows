@@ -19,6 +19,11 @@ const HEIGHT_ADVANTAGE_MIN: float = 1.5      # Meters for small bonus
 const HEIGHT_ADVANTAGE_MAJOR: float = 3.0    # Meters for major bonus
 const SLOPE_SLOW_THRESHOLD: float = 20.0     # Degrees for movement penalty
 
+## Standing water shallower than this reads as wet ground, not WATER. Depths past wading
+## (> ~1.2 m) sit inside the navmesh hole the river carve cut, so no unit ever stands
+## there - combat only ever sees the fordable shallows.
+const WATER_MIN_DEPTH: float = 0.05
+
 # === HEIGHT COMBAT MODIFIERS ===
 # Melee
 const MELEE_UPHILL_DEFENSE: float = 1.15     # +15% defense when uphill
@@ -173,11 +178,15 @@ static func get_terrain_type_at(tree: SceneTree, pos: Vector3) -> TerrainType:
 				if cover.cover_type == CoverObject.CoverType.MEDIUM and cover.blocks_line_of_sight:
 					return TerrainType.FOREST
 
-	# Check terrain height for water (negative = water)
+	# Water comes from the terrain's own depth record (BiomeTerrain.get_water_depth,
+	# fed by the river carve). Terrains without one fall back to the old negative-height
+	# inference so authored/Blender maps keep their behaviour.
 	var terrain = TerrainHelper.get_terrain(tree)
 	if terrain:
-		var height: float = terrain.get_height_at(pos)
-		if height < -0.5:
+		if terrain.has_method("get_water_depth"):
+			if terrain.get_water_depth(pos) > WATER_MIN_DEPTH:
+				return TerrainType.WATER
+		elif terrain.get_height_at(pos) < -0.5:
 			return TerrainType.WATER
 
 		# Check slope for rocky terrain

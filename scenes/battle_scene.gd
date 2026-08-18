@@ -230,26 +230,65 @@ func _setup_from_campaign() -> void:
 	var player_data: Array = BattleTransition.get_player_regiments()
 	var enemy_data: Array = BattleTransition.get_enemy_regiments()
 
-	# Spawn player regiments (facing East toward enemy)
-	var player_spawn_x := -20.0
-	for i in range(player_data.size()):
-		var regiment_data: RegimentData = player_data[i]
-		var regiment := _spawn_regiment_from_data(regiment_data, true)
-		regiment.position = Vector3(player_spawn_x, 0, -10 + i * 8)
-		regiment.set_initial_facing(WorldCompassScript.EAST)  # Bug C fix: face enemy
-		player_regiments.append(regiment)
-
-	# Spawn enemy regiments (facing West toward player)
-	var enemy_spawn_x := 20.0
-	for i in range(enemy_data.size()):
-		var regiment_data: RegimentData = enemy_data[i]
-		var regiment := _spawn_regiment_from_data(regiment_data, false)
-		regiment.position = Vector3(enemy_spawn_x, 0, -10 + i * 8)
-		regiment.set_initial_facing(WorldCompassScript.WEST)  # Bug C fix: face player
-		enemy_regiments.append(regiment)
+	# Both sides deploy by archetype (melee front, ranged mid, artillery rear,
+	# cavalry on the flanks) instead of the old single naive column — this IS
+	# the AI pre-deployment for campaign battles (2026-08-17).
+	_deploy_army_by_archetype(player_data, true, -1.0)
+	_deploy_army_by_archetype(enemy_data, false, 1.0)
 
 	# Wire up reinforcement system (Bug 3 fix)
 	_setup_reinforcements()
+
+
+## side_sign: -1 = west/player half, +1 = east/enemy half.
+func _deploy_army_by_archetype(army: Array, is_player: bool, side_sign: float) -> void:
+	var front: Array = []    # melee infantry + monsters
+	var mid: Array = []      # ranged foot
+	var rear: Array = []     # artillery + generals
+	var flank: Array = []    # cavalry
+	for regiment_data in army:
+		var rd: RegimentData = regiment_data
+		match rd.unit_type:
+			UnitType.Type.CAVALRY:
+				flank.append(rd)
+			UnitType.Type.ARTILLERY, UnitType.Type.GENERAL:
+				rear.append(rd)
+			UnitType.Type.RANGED:
+				mid.append(rd)
+			_:
+				if rd.ballistic_skill > 0 and rd.weapon_class != RegimentData.WeaponClass.NONE:
+					mid.append(rd)
+				else:
+					front.append(rd)
+
+	var spawn_scale: float = _stress_spawn_scale()
+	var col_spacing: float = 20.0 * spawn_scale
+	var row_spacing: float = 25.0 * spawn_scale
+	var front_x: float = side_sign * 60.0 * spawn_scale
+	var facing: Vector3 = WorldCompassScript.EAST if side_sign < 0 else WorldCompassScript.WEST
+
+	var rows: Array = [front, mid, rear]
+	for row_idx in rows.size():
+		var row: Array = rows[row_idx]
+		var start_z: float = -(row.size() - 1) * col_spacing * 0.5
+		for i in row.size():
+			var regiment := _spawn_regiment_from_data(row[i], is_player)
+			regiment.position = Vector3(
+				front_x + side_sign * row_idx * row_spacing, 0,
+				start_z + i * col_spacing)
+			regiment.set_initial_facing(facing)
+			(player_regiments if is_player else enemy_regiments).append(regiment)
+
+	# Cavalry splits across both flanks, level with the mid row
+	var flank_x: float = front_x + side_sign * row_spacing
+	var flank_z: float = (front.size() + 1) * col_spacing * 0.5 + col_spacing
+	for i in flank.size():
+		var regiment := _spawn_regiment_from_data(flank[i], is_player)
+		var z_side: float = 1.0 if i % 2 == 0 else -1.0
+		regiment.position = Vector3(
+			flank_x, 0, z_side * (flank_z + float(i / 2) * col_spacing * 0.6))
+		regiment.set_initial_facing(facing)
+		(player_regiments if is_player else enemy_regiments).append(regiment)
 
 
 func _setup_reinforcements() -> void:

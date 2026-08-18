@@ -415,13 +415,6 @@ func _on_continue_pressed() -> void:
 	# Ensure game is unpaused before scene transition
 	get_tree().paused = false
 
-	# Return to campaign if this was a campaign battle
-	var battle_transition = get_node_or_null("/root/BattleTransition")
-	if battle_transition and battle_transition.is_campaign_battle():
-		battle_transition.return_to_campaign(battle_result)
-	elif battle_transition and battle_transition.battle_data.get("is_quick_battle", false):
-		# Quick battle - return to main menu
-		get_tree().change_scene_to_file("res://ui/main_menu/main_menu.tscn")
-	else:
-		# Standalone battle - return to main menu
-		get_tree().change_scene_to_file("res://ui/main_menu/main_menu.tscn")
+	# Engine emits intent; the game layer (e.g. BattleTransition) decides
+	# whether that means campaign map, main menu, or nothing at all.
+	BattleSignals.battle_exit_requested.emit("main_menu")

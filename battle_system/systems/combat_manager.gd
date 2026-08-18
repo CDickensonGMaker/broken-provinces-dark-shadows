@@ -378,10 +378,17 @@ func _get_projectile_config(regiment: Regiment) -> Dictionary:
 
 	# Check if regiment has non-STANDARD round type (artillery only)
 	var round_type: int = regiment.current_round_type if regiment else 0
+	var config: Dictionary
 	if round_type != WeaponClassDataScript.RoundType.STANDARD and WeaponClassDataScript.is_artillery_weapon(wc):
-		return _config_for_weapon_class_with_round(wc, round_type)
+		config = _config_for_weapon_class_with_round(wc, round_type)
+	else:
+		config = _config_for_weapon_class(wc)
 
-	return _config_for_weapon_class(wc)
+	# Per-regiment scatter override (era seam 2026-08-17)
+	var wdef = WeaponClassDataScript.get_def(wc)
+	if wdef:
+		config["scatter_angle"] = WeaponClassDataScript.effective_scatter(wdef, regiment.data)
+	return config
 
 
 func _config_for_weapon_class(weapon_class: int) -> Dictionary:
@@ -1176,6 +1183,15 @@ func fire_ranged_multi(attacker: Regiment, target: Regiment, shot_count: int) ->
 		var spawn_offset: Vector3 = attacker.get_facing_direction().cross(Vector3.UP).normalized() * lateral_offset
 		_spawn_projectile_at_offset(attacker, actual_target, spawn_offset)
 
+	# Sustained-fire suppression: being the TARGET of a suppressing weapon
+	# applies morale pressure regardless of hits — fire pressure is the
+	# mechanic, not damage (era seam; dormant until a weapon sets suppresses).
+	var att_wdef = WeaponClassDataScript.get_def(weapon_class)
+	if att_wdef and att_wdef.suppresses and is_instance_valid(actual_target) \
+			and actual_target.unit_morale:
+		actual_target.unit_morale.apply_event_to_all(
+			MoraleEvent.suppression(attacker.global_position))
+
 	BattleSignals.projectile_fired.emit(attacker, actual_target)
 
 	# Apply morale effects
@@ -1657,14 +1673,19 @@ func resolve_ranged_hit_with_multiplier(attacker: Regiment, defender: Regiment, 
 	# Note: This modifies the threshold, not re-rolling
 	var weather_mod: float = WeatherSystem.get_ranged_accuracy_modifier()
 
-	# Apply fire mode modifier (Stainless Steel pattern)
-	# VOLLEY: Fires more arrows but each is less accurate
-	# DIRECT: Fires fewer but more accurate shots
+	# Fire-pattern accuracy modifier (Stainless Steel pattern), from the
+	# regiment's EFFECTIVE pattern (weapon default + per-.tres override —
+	# replaces the dead fire_mode enum, 2026-08-17):
+	# aimed fire (STAGGER/SINGLE) +15%, massed volley -5%, sustained spray -10%
 	var fire_mode_mod: float = 1.0
-	if attacker.data.fire_mode == RegimentData.FireMode.DIRECT:
-		fire_mode_mod = 1.15  # +15% effective accuracy
-	else:
-		fire_mode_mod = 0.95  # -5% (volley compensates with volume)
+	var att_def = WeaponClassDataScript.get_def(attacker.data.weapon_class)
+	match WeaponClassDataScript.effective_fire_pattern(att_def, attacker.data):
+		WeaponClassDataScript.FirePattern.STAGGER, WeaponClassDataScript.FirePattern.SINGLE:
+			fire_mode_mod = 1.15
+		WeaponClassDataScript.FirePattern.CONTINUOUS:
+			fire_mode_mod = 0.90
+		_:
+			fire_mode_mod = 0.95
 
 	# Combine modifiers for effective accuracy check (including round type accuracy modifier)
 	var effective_accuracy: float = result.accuracy * weather_mod * fire_mode_mod * round_accuracy_mod

@@ -581,6 +581,52 @@ func _update_artillery_visual_state() -> void:
 		artillery_formation.set_visual_firing_state(visual_state)
 
 
+var _last_firing_anim: String = ""
+
+func _update_infantry_firing_visuals() -> void:
+	## Sprite infantry firing-state animations (AIMING/SHOOTING/RELOADING).
+	## Before 2026-08-17 only 3D artillery got firing visuals — a rifle line
+	## T-posed through its reload cycle. VISUAL-AGNOSTIC and atlas-OPTIONAL:
+	## plays "aim"/"fire"/"reload" only when the atlas declares them, so
+	## existing 4-animation atlases (idle/walk/attack/dead) are untouched and
+	## new art lights this up with zero code changes.
+	if not sprite_overlay or not firing or not data:
+		return
+	if data.unit_type == UnitType.Type.ARTILLERY:
+		return  # 3D path above owns artillery
+	if state != State.IDLE:
+		if _last_firing_anim != "":
+			_last_firing_anim = ""
+		return
+
+	var atlas: SpriteUnitAtlas = data.sprite_atlas
+	if atlas == null or atlas.animations.is_empty():
+		return
+
+	# RegimentFiring.FiringState ordinals (class preload is blocked by the
+	# parse-order issue noted at the top of this file): IDLE 0, AIMING 1,
+	# SHOOTING 2, RELOADING 3.
+	var anim: String = ""
+	match int(firing.get_firing_state()):
+		1:
+			anim = "aim"
+		2:
+			anim = "fire"
+		3:
+			anim = "reload"
+
+	if anim == "" or not atlas.animations.has(anim):
+		# Atlas doesn't carry firing anims — leave the state machine's choice.
+		if _last_firing_anim != "":
+			_last_firing_anim = ""
+			sprite_overlay.play_animation_all("idle")
+		return
+
+	if anim != _last_firing_anim:
+		_last_firing_anim = anim
+		sprite_overlay.play_animation_all(anim)
+
+
 func _setup_war_banner():
 	## Set up floating war banner above the regiment.
 	var banner_script := load("res://battle_system/units/regiment_banner.gd")
@@ -803,8 +849,9 @@ func _process(delta):
 	if abilities:
 		abilities.update(delta)
 
-	# Update artillery visual state based on firing state
+	# Update firing-state visuals (3D artillery models + sprite infantry anims)
 	_update_artillery_visual_state()
+	_update_infantry_firing_visuals()
 
 	# Smooth rotation toward enemy during combat (spring1944-style)
 	_update_combat_facing(delta)

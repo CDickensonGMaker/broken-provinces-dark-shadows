@@ -26,22 +26,23 @@ Status legend: [ ] todo · [~] in progress · [x] done · [!] blocked/needs-his-
 15. [~] Round-3 probe running; numbers land in COMBAT_LEDGER.md; then SAFETY COMMIT B
 
 ## PHASE C — DE-WARHAMMER THE ENGINE CODE (16–24)
-16. [ ] Delete hatred_calculator name-substring race table → data-driven hates_faction path only
-17. [ ] Delete weapon-from-name fallback (combat_manager.gd:376) → hard error; audit all 83 .tres declare weapon_class
-18. [ ] is_spear_unit name-sniff → @export anti_cavalry flag on RegimentData (+ set on pike/halberd/spear tres, both dup sites killed)
-19. [ ] _is_large_target keyword list → @export is_large flag
-20. [ ] Color-literal spell dispatch (regiment.gd:429) → @export granted_spells on RegimentData
-21. [ ] Emblem/banner faction-string→path maps → faction registry lookup
-22. [ ] UnitCatalog: 116 hard paths → directory scan of an injected content root (engine stops knowing the roster)
-23. [ ] ThemePack resource for the ~45 hard-coded asset paths (icons, banners, audio roots)
-24. [ ] BattleContext seam: battle_system loses its last campaign reference (BattleTransition null-guarded injection); SAFETY COMMIT C
+16. [x] hatred_calculator keyword table DELETED → data.race (faction shim retires in F)
+17. [x] weapon-from-name fallback DELETED → hard error; tres audited (Flame Cannon→WAR_MACHINE, Wardens→BOW fixed by hand)
+18. [x] anti_cavalry flag live (both sniff sites killed); migration set it from names ONCE offline
+19. [x] is_large flag live
+20. [x] granted_spells live (color-literal dispatch deleted; migration filled general kits)
+21. [x] Emblem/banner maps → ThemePack (agent)
+22. [→F] UnitCatalog scan-rewrite deliberately folded into the Phase F roster rebuild (one rebuild, not two)
+23. [x] ThemePack: emblems/banners/7 audio roots (agent; ability/stance/weather icons listed for the ability-resource conversion later)
+24. [x] BattleContext seam: battle_system has ZERO campaign references; battle_over exit is a signal the campaign layer handles; scenes/battle_scene.gd keeps its BattleTransition reads BY DESIGN (game-side glue). SAFETY COMMIT C pending gauntlet
 
 ## PHASE D — TAXONOMY TO DATA (25–29)
-25. [ ] AbilityType enum+dict → AbilityData resources (mirror SpellData pattern)
-26. [ ] FormationType const-dict farm → FormationProfile resources (adds rifle-era postures later for free)
-27. [ ] UnitType matchup const tables → UnitArchetype resource + data matchup matrix; delete dead base_health/damage/armor dicts
-28. [ ] fire_pattern / reload_time / scatter promoted to RegimentData overrides; delete vestigial fire_mode
-29. [ ] FirePattern.CONTINUOUS + suppression morale channel (dormant for fantasy; the WW1/WW2/modern seam); SAFETY COMMIT D
+25. [DEFER] AbilityType → AbilityData resources — deliberate defer (engine-quality, not a blocker for game #1; pair with ability-icon theming)
+26. [DEFER] FormationType → FormationProfile resources — deliberate defer, same reasoning
+27. [DEFER] UnitType matchup tables → UnitArchetype resource — deliberate defer
+28. [x] fire_pattern/reload_time/scatter RegimentData overrides live; fire_mode enum+export+helper+tres lines DELETED; accuracy mod now pattern-based
+29. [x] FirePattern.CONTINUOUS (+burst_size, suppresses on WeaponDef) + SUPPRESSION morale source + fire-time hook — dormant until an era pack sets it
+Also done early from Phase E: step 30 (atlas-optional aim/fire/reload infantry visuals), step 31 (campaign armies deploy by archetype, both sides)
 
 ## PHASE E — BATTLE FEATURE COMPLETION (30–34)
 30. [ ] Infantry firing-state visual hooks (AIMING/SHOOTING/RELOADING beyond artillery) — visual-agnostic, atlas rows optional

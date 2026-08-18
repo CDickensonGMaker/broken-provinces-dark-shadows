@@ -63,6 +63,10 @@ enum Source {
 
 	# Custom/generic
 	CUSTOM,
+
+	# Sustained-fire suppression (CONTINUOUS-pattern weapons; era seam 2026-08-17)
+	# Appended after CUSTOM so existing ordinals stay stable.
+	SUPPRESSION,
 }
 
 enum State {
@@ -106,6 +110,12 @@ static func friend_killed(position: Vector3, close: bool = false) -> MoraleEvent
 	if close:
 		return create(Source.FRIEND_KILLED_CLOSE, MoraleConstants.EVENT_FRIEND_KILLED_CLOSE, position)
 	return create(Source.FRIEND_KILLED, MoraleConstants.EVENT_FRIEND_KILLED, position)
+
+
+static func suppression(shooter_position: Vector3) -> MoraleEvent:
+	## Factory for sustained-fire suppression (machine guns / later eras).
+	## Small per-burst pressure; the RATE of CONTINUOUS fire is what pins units.
+	return create(Source.SUPPRESSION, MoraleConstants.EVENT_SUPPRESSION, shooter_position)
 
 
 static func cavalry_charge(cavalry_position: Vector3) -> MoraleEvent:

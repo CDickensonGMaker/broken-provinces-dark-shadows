@@ -6,6 +6,11 @@ const BattleObjectiveClass = preload("res://battle_system/ai/data/battle_objecti
 var battle_start_time: float = 0.0
 var is_battle_active: bool = false
 
+# Campaign context injected via set_battle_context() before the battle scene
+# loads (weather, objectives, difficulty, contract, etc). Empty for
+# skirmish/standalone boots - every read below has a default.
+var battle_context: Dictionary = {}
+
 # Regiments currently in the scene tree (drives battle_scope_changed)
 var _live_regiment_count: int = 0
 
@@ -128,6 +133,12 @@ func _ready() -> void:
 	BattleSignals.regiment_removed.connect(_on_regiment_removed)
 
 
+func set_battle_context(ctx: Dictionary) -> void:
+	## Inject campaign/game context for the next battle. Shallow copy so the
+	## caller clearing its own dictionary later can't wipe an active battle.
+	battle_context = ctx.duplicate()
+
+
 func is_battle_scope_active() -> bool:
 	## True while at least one regiment exists, i.e. a battle scene is loaded.
 	## Battle-only autoloads gate their per-frame work on this.
@@ -172,17 +183,17 @@ func _setup_enemy_general() -> void:
 	# Create GeneralAI for enemy faction (1)
 	_enemy_general_ai = GeneralAI.new(1)  # faction 1 = enemy
 
-	# Read objective from battle_data. Skirmish default is ANNIHILATE — per
+	# Read objective from battle_context. Skirmish default is ANNIHILATE — per
 	# battle_objective.gd's own doc, "a normal field battle for both sides is
 	# ANNIHILATE". The old HOLD_GROUND default scored defensive plays +45 and
 	# assault -40, so every non-campaign enemy army just stood there — a large
 	# part of the reported "battles feel dead" (2026-08-17). Campaign sieges
-	# still pass HOLD_GROUND explicitly via battle_data.
+	# still pass HOLD_GROUND explicitly via battle_context.
 	var enemy_obj_type: int = BattleObjectiveClass.Type.ANNIHILATE
 	var time_limit: float = -1.0
-	if BattleTransition and BattleTransition.battle_data.has("enemy_objective_type"):
-		enemy_obj_type = BattleTransition.battle_data["enemy_objective_type"]
-		time_limit = BattleTransition.battle_data.get("battle_time_limit_sec", -1.0)
+	if battle_context.has("enemy_objective_type"):
+		enemy_obj_type = battle_context["enemy_objective_type"]
+		time_limit = battle_context.get("battle_time_limit_sec", -1.0)
 
 	var enemy_obj := BattleObjectiveClass.new()
 	enemy_obj.type = enemy_obj_type
@@ -473,13 +484,9 @@ func _end_battle(winner: String):
 	# Disconnect stat signals
 	_disconnect_stat_signals()
 
-	# Get contract and battalion info from BattleTransition for campaign integration
-	var transition = get_node_or_null("/root/BattleTransition")
-	var contract_ref = null
-	var battalion_id := ""
-	if transition and transition.has_battle_data():
-		contract_ref = transition.battle_data.get("contract_data", null)
-		battalion_id = transition.battle_data.get("battalion_id", "")
+	# Get contract and battalion info from battle_context for campaign integration
+	var contract_ref = battle_context.get("contract_data", null)
+	var battalion_id: String = battle_context.get("battalion_id", "")
 
 	var result = {
 		"winner": winner,
@@ -613,15 +620,14 @@ func _export_battle_stats_to_json() -> void:
 
 
 ## Apply weather from campaign to the battle.
-## Reads weather from BattleTransition.battle_data and syncs to WeatherSystem/WeatherController.
+## Reads weather from battle_context and syncs to WeatherSystem/WeatherController.
 func _apply_campaign_weather() -> void:
-	var transition = get_node_or_null("/root/BattleTransition")
-	if not transition or not transition.has_battle_data():
+	if battle_context.is_empty():
 		return
 
-	var weather: int = transition.battle_data.get("weather", -1)
-	var weather_name: String = transition.battle_data.get("weather_name", "")
-	var region_id: String = transition.battle_data.get("region_id", "")
+	var weather: int = battle_context.get("weather", -1)
+	var weather_name: String = battle_context.get("weather_name", "")
+	var region_id: String = battle_context.get("region_id", "")
 
 	if weather < 0:
 		# No weather specified - let WeatherController do its thing
@@ -666,7 +672,7 @@ func _get_weather_preset_name(weather_type: int) -> String:
 
 
 ## Apply difficulty profile to CombatManager.
-## Reads difficulty_level from BattleTransition.battle_data if available,
+## Reads difficulty_level from battle_context if available,
 ## otherwise defaults to NORMAL. This enables the BattleDebug agent's
 ## calibration system - without this call, difficulty multipliers stay at 1.0.
 const DifficultyProfileScript = preload("res://battle_system/ai/data/difficulty_profile.gd")
@@ -678,12 +684,10 @@ func _apply_difficulty_profile() -> void:
 	# Default to NORMAL difficulty
 	var profile = DifficultyProfileScript.normal()
 
-	# Check if BattleTransition specifies a difficulty level
-	var transition = get_node_or_null("/root/BattleTransition")
-	if transition and transition.has_method("has_battle_data") and transition.has_battle_data():
-		var level = transition.battle_data.get("difficulty_level", -1)
-		if level >= 0:
-			profile = DifficultyProfileScript.from_level(level)
+	# Check if the context specifies a difficulty level
+	var level = battle_context.get("difficulty_level", -1)
+	if level >= 0:
+		profile = DifficultyProfileScript.from_level(level)
 
 	# Apply to CombatManager
 	if combat_manager.has_method("set_difficulty_profile"):

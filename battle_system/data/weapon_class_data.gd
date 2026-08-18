@@ -13,6 +13,9 @@ enum FirePattern {
 	VOLLEY,     # All soldiers fire on the same tick, then all reload together
 	STAGGER,    # Soldiers fire continuously, each on their own reload cycle
 	SINGLE,     # One projectile per regiment per reload (crewed weapons)
+	CONTINUOUS, # Sustained bursts (machine guns): burst_size shots per interval,
+	            # suppression morale pressure on the receiving unit. The
+	            # WW1/WW2/modern era seam — fantasy content never sets it.
 }
 
 ## Trajectory determines arc and LOS rules.
@@ -98,6 +101,10 @@ class WeaponDef extends RefCounted:
 	# Volley scatter (how much arrows/bolts spread in a volley)
 	# Higher = more spread, simulating inaccuracy at range
 	var scatter_angle: float = 3.0         # Degrees of scatter (Total War style)
+
+	# Sustained fire (CONTINUOUS pattern — machine guns and later-era weapons)
+	var burst_size: int = 1                # Shots released per CONTINUOUS interval
+	var suppresses: bool = false           # Being fired on applies suppression morale pressure
 
 	# Particle effect settings
 	var trail_enabled: bool = true
@@ -434,6 +441,29 @@ static func get_def(weapon_class: int) -> WeaponDef:
 	if not _initialized:
 		_init_definitions()
 	return DEFINITIONS.get(weapon_class, null)
+
+
+# --- PER-REGIMENT OVERRIDE RESOLUTION ---
+# A .tres can re-pattern its weapon ("volley musket" vs "skirmish rifle" on the
+# same weapon class) via RegimentData overrides. All fire-behavior reads go
+# through these instead of raw WeaponDef fields (2026-08-17 era seam).
+
+static func effective_fire_pattern(def: WeaponDef, regiment_data: RegimentData = null) -> int:
+	if regiment_data != null and regiment_data.fire_pattern_override >= 0:
+		return regiment_data.fire_pattern_override
+	return def.fire_pattern if def else FirePattern.VOLLEY
+
+
+static func effective_reload_time(def: WeaponDef, regiment_data: RegimentData = null) -> float:
+	if regiment_data != null and regiment_data.reload_time_override >= 0.0:
+		return regiment_data.reload_time_override
+	return def.reload_time if def else 3.0
+
+
+static func effective_scatter(def: WeaponDef, regiment_data: RegimentData = null) -> float:
+	if regiment_data != null and regiment_data.scatter_override >= 0.0:
+		return regiment_data.scatter_override
+	return def.scatter_angle if def else 3.0
 
 
 static func get_reload_time(weapon_class: int, regiment_data: RegimentData = null) -> float:

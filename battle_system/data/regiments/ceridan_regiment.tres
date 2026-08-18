@@ -17,7 +17,6 @@ anti_cavalry = false
 is_large = false
 granted_spells = Array[ExtResource("1_ceajo")]([ExtResource("2_nsug4"), ExtResource("3_lrt7j"), ExtResource("4_n277l")])
 personality = 0
-fire_mode = 0
 is_elite = false
 discipline = 10
 attack = 16

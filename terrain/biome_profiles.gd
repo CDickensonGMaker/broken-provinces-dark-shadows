@@ -54,6 +54,34 @@ const PROFILES: Dictionary = {
 		"building_mult": 0.5,
 		"trees": ["props/kenney_tree_shrub.glb", "trees/fir_001.fbx"],
 	},
+	"river_grasslands": {
+		"preset": TerrainConfig.Preset.ROLLING_HILLS,
+		"relief_ratio": 0.55,
+		"params": {
+			"base_frequency": 0.0022,
+			"warp_strength": 26.0,
+			"ridge_blend": 0.10,
+			"detail_amplitude": 0.05,
+			"smoothing_passes": 4,
+		},
+		"ground": "plains_floor1.png",
+		"ground_tint": Color(1.0, 1.0, 1.0),
+		"uv_meters": 12.0,
+		"woods_bias": -0.24,
+		"tree_mult": 0.6,
+		"bush_mult": 1.25,
+		"rock_mult": 0.5,
+		"building_mult": 0.8,
+		"trees": ["props/kenney_tree_large.glb", "props/kenney_tree_shrub.glb"],
+		# See `river_of()` for the field contract. One channel along Z through x ~ 0
+		# splits the two deployment sides - the classic river-battle layout.
+		"river": {
+			"count": 1,
+			"width_min": 6.0,
+			"width_max": 12.0,
+			"fords": 3,
+		},
+	},
 	"woodlands": {
 		"preset": TerrainConfig.Preset.ROLLING_HILLS,
 		"relief_ratio": 0.70,
@@ -198,6 +226,13 @@ static func relief_ratio_of(biome: String) -> float:
 	if profile.has("relief_ratio"):
 		return clampf(profile["relief_ratio"], 0.05, 1.0)
 	return TerrainConfig.preset_relief_ratio(preset_of(biome))
+
+
+## The biome's river request, or {} for no river (the default for every biome without a
+## "river" key). Fields: count (int, channels per map), width_min/width_max (waterline
+## metres), fords (int, crossings per channel). BiomeTerrain._carve_rivers() consumes it.
+static func river_of(biome: String) -> Dictionary:
+	return get_profile(biome).get("river", {})
 
 
 static func ground_texture_path(biome: String) -> String:

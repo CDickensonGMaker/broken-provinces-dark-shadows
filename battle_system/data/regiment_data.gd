@@ -11,12 +11,6 @@ enum Personality {
 	FANATIC,     # Locked morale (cannot rout), +10% attack, -20% defense
 }
 
-## Ranged fire mode for missile units
-enum FireMode {
-	VOLLEY,  # Area effect, less accurate, high rate - default for archers
-	DIRECT,  # Accurate single target, lower rate - for skirmishers/crossbows
-}
-
 ## Hero trait-based weaknesses (flexible system for any hero)
 enum HeroTrait {
 	NONE,
@@ -57,7 +51,6 @@ enum WeaponClass {
 
 # Unit personality and behavior
 @export var personality: Personality = Personality.NORMAL
-@export var fire_mode: FireMode = FireMode.VOLLEY  # Only matters for ranged units
 
 # Elite and discipline
 @export var is_elite: bool = false      # Elite units have delayed casualty reactions
@@ -96,6 +89,13 @@ enum WeaponClass {
 @export var range_distance: float = 0.0
 @export var breath_cooldown: float = 8.0  # Cooldown for breath/magic attacks (dragons, heroes)
 @export var default_round_type: int = 0  # WeaponClassData.RoundType.STANDARD
+
+# Per-regiment weapon behavior overrides. A .tres can author "volley musket"
+# vs "skirmish rifle" on the SAME weapon class without engine edits — the old
+# fire_mode enum duplicated this concept and nothing consumed it (2026-08-17).
+@export var fire_pattern_override: int = -1   ## WeaponClassData.FirePattern, -1 = weapon default
+@export var reload_time_override: float = -1.0  ## seconds, < 0 = weapon default
+@export var scatter_override: float = -1.0      ## degrees, < 0 = weapon default
 
 # Aura (for heroes/generals) - affects nearby allied units
 @export var has_aura: bool = false                  # Enable aura effects
@@ -213,11 +213,6 @@ func get_armor_fatigue_multiplier() -> float:
 		return 1.25
 	else:
 		return 1.0
-
-
-func is_skirmisher_type() -> bool:
-	## Returns true if this is a skirmisher (direct fire, better melee).
-	return ballistic_skill > 0 and fire_mode == FireMode.DIRECT
 
 
 # --- HERO TRAIT HELPERS ---

@@ -34,9 +34,28 @@ Decree: `war_room/synthesis.md` (2026-08-18). Analyses in `war_room/analysis/`.
 - [ ] 3. Orc bruiser + choppa — IN BUILD (`horde\horde_units.blend`); **carries the RETARGET
       GATE** (hunched rest pose vs Mixamo clips: hunch persistence, foot slide, gaze, grip drift)
 - [ ] 4. Lizardman spearman + bone spear (snout + tail_01..04)
-- [ ] 5. HORSE + UNDEAD HORSE variant (Caleb 8/18: pulled into proof wave; headless agent
-      running → D:\Projects\Asset COllector\mounts\; donor = RECON world/animals cow/buffalo
-      rig first, online CC0 fallback authorized)
+- [x] 5. HORSE + UNDEAD HORSE — **DONE 8/18** → `D:\Projects\Asset COllector\mounts\`
+      (`bp_mounts.blend`, `exports\horse.glb` 633KB + `undead_horse.glb` 636KB, README,
+      contact sheet, re-runnable `tools\`). Both **796 tris / 400 verts**, withers 1.561m,
+      **28-bone shared rig** (spine 6, tail 4, legs 4×4, root, body), 0 n-gons, 0 unweighted,
+      weights exactly 1.0. Clips Idle/Walk/WalkSlow/Run/Death. One 256×512 atlas, 228KB
+      embedded; **colourway swap is a pure V offset of 0.125, rows 5/6/7 reserved for
+      wolf/boar/drake.** Conventions: forward −Y up +Z in Blender, origin at ground centre,
+      **rider seat (0.000, +0.071, +1.513)** identical on both.
+      Method kept from the first attempt: donor verts moved by a measured deformation field,
+      the same field applied to rest bones, baked location channels corrected through the
+      field's local Jacobian — so the CC0 clips survive turning a cow into a horse.
+      **Five defects the crashed agent never reported, all fixed:** world bbox was scaled 5.4×
+      (stale `matrix_basis` from zeroing `matrix_world` while the parent armature still held
+      its own) · the "barcode" was DUTY CYCLE not contrast (equal-width pale/dark bands are a
+      zebra at any tone — bone now owns ~75% of the area with narrow score lines) · the stripes
+      weren't even from the ribcage (donor `Shoulders` group was being sent to the head/neck UV
+      column) · belly clearance was 0.926m not the claimed 0.787m · **both GLBs contained all
+      10 actions** (`use_selection` limits objects, NOT actions — shared bone names mean each
+      mount shipped the other's clips).
+      Soft spots left for his eye: head is slab-sided and slightly bovine head-on; chest depth
+      0.71m vs a real horse's ~0.78m; undead ribs converge into a chevron at the neck join
+      (invisible past ~100px, but worth a UV tweak before the drake reuses the layout).
 - [ ] 4b. **HALF-ROTTED REVENANT** (Caleb 8/18) — same body, asymmetric treatment: one arm +
       opposite thigh kept at donor width (rot has bulk), exposed limbs bone-thin; decay palette
       (`all skin sheets.png` ROTTING FLESH cells + RECON `zed_rotted_recovered_gore_tex.png` +
@@ -73,8 +92,17 @@ with normal ±Y. Weapons carry 2–4 materials each, not one.
 Musket donor: `CatacombsOfGore\assets\weapons\musket\ps1_musket_tp.obj` (already existed, better
 than the Mosin edit) — its `MARKER_*` boxes are grip datums, documented in the README.
 Verified by `tools/export_verify.py` + `tools/reimport_check.py`, 0 failures, donors untouched.
-Second pass in flight: heater shield (CC0 donor now that Sketchfab is on), skull finial on the
-necromancer staff, larger war standard banner.
+**Second pass DONE — 21 items · 2,184 tris · 188KB GLB · 0 embedded images · rebuilds clean
+from empty via `tools/`.** Heater shield 60 tris (CC0 Quaternius via plain HTTP, headless — no
+MCP; local donors genuinely had no heater silhouette; donor was 27 shells and decimating them
+together stabbed slivers through the face, so only the body island was kept). Necromancer staff
+150 tris with a real skull finial — **the zombie head was tried and REJECTED on the render:
+PSX character heads carry the face in a TEXTURE, so the geometry is a featureless ovoid with no
+sockets or jaw; it dies in a flat-colour library.** Replaced with a CC0 anatomical skull whose
+sockets are geometry. Mandible deliberately dropped (tore loose in decimation; jawless cranium
+reads correctly). War standard 0.23→0.50m with an asymmetric out-of-plane hang.
+Provenance in `armory\donors_cc0\SOURCE.txt`; donor textures deliberately NOT copied (the skull
+pack's PNGs are 4.6/2.8/1.7MB and would each breach the 1MB law).
 **Open swap decision:** the spearman currently carries the Mosin-derived improvised spear from
 his own build; the armory `spear.glb` is now the canonical asset. Swap when convenient.
 

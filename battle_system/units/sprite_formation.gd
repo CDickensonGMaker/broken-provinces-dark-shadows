@@ -77,6 +77,10 @@ var _ground_snap_armed: bool = false
 var _ground_snap_checked: bool = false
 const SOLDIER_HEIGHT_LERP_SPEED: float = 15.0  # Higher = snappier, lower = smoother
 const SOLDIER_HEIGHT_SNAP_THRESHOLD: float = 2.0  # Instant snap if difference > this
+## Vertical half-extent of the formation's custom AABB, in metres. Must cover
+## the worst terrain relief a formation can straddle plus sprite height, since
+## the GPU ground snap moves men vertically without touching their transforms.
+const TERRAIN_RELIEF_MARGIN: float = 40.0
 
 # Phase 11: LOD optimization - reduce update frequency for distant formations
 var _lod_level: int = 0  # 0 = full quality, 1 = medium, 2 = low
@@ -88,6 +92,29 @@ const LOD_CHECK_INTERVAL: float = 0.5  # Check LOD level 2x/sec
 # Corpse system - dead soldiers stay at world position where they died
 var _corpse_world_positions: PackedVector3Array  # World position where soldier died
 var _is_corpse: PackedFloat32Array  # 1.0 if this slot is now a static corpse
+
+# === OBSTACLE DEFORMATION (his "total war feeling" ruling) ===
+# The leader paths as a 3 m point agent, but a 40-man line is ~20 m wide: the
+# leader legally threads a gap and the FORMATION sweeps straight through the
+# houses either side. Total War's answer isn't per-man pathfinding (40x the
+# path cost) — men stay slot-attracted but are pushed out of obstacles
+# locally, so the block visibly deforms around a building and re-forms after.
+# Obstacles are cached as circles from the same navigation_geometry bodies the
+# navmesh bake carves with, so the deformation agrees with the pathing.
+var _obstacle_centers: PackedVector3Array = PackedVector3Array()
+var _obstacle_radii: PackedFloat32Array = PackedFloat32Array()
+var _obstacle_refresh_timer: float = 0.0
+const OBSTACLE_REFRESH_INTERVAL: float = 0.5
+## Only obstacles within this of the formation centre can matter.
+const OBSTACLE_SCAN_RADIUS: float = 45.0
+## How far a man is pushed clear of an obstacle's edge.
+const OBSTACLE_CLEARANCE: float = 1.1
+## Per-soldier push-out currently applied (world XZ), and the target it eases
+## toward. Easing keeps the 10 Hz recompute from reading as a snap.
+var _soldier_push: PackedVector3Array = PackedVector3Array()
+var _soldier_push_target: PackedVector3Array = PackedVector3Array()
+const PUSH_LERP_SPEED: float = 6.0
+var _has_active_push: bool = false
 
 # Camera-relative direction tracking
 var _world_facing_angle: float = 0.0  # Store world-space facing for camera updates
@@ -259,6 +286,20 @@ func _process(delta: float):
 	var terrain_interval: float = TERRAIN_UPDATE_INTERVAL * (1.0 + float(_lod_level))  # 0.1s, 0.2s, 0.3s
 	var direction_interval: float = DIRECTION_UPDATE_INTERVAL * (1.0 + float(_lod_level) * 2.0)  # 0.05s, 0.15s, 0.25s
 
+	# Obstacle deformation (his "units must detect and go around, and sometimes
+	# break formation" ruling). Rescan at 2 Hz, recompute the push with the
+	# terrain tick, ease it in every frame. All three stages early-out to
+	# nothing when no obstacle is near, which is the common case.
+	_obstacle_refresh_timer += delta
+	if _obstacle_refresh_timer >= OBSTACLE_REFRESH_INTERVAL:
+		_obstacle_refresh_timer = 0.0
+		_refresh_obstacle_cache()
+		_update_obstacle_push()
+		if _has_active_push:
+			_push_settled = false
+	if not _push_settled:
+		_apply_obstacle_push(delta)
+
 	_terrain_update_timer += delta
 	if _terrain_update_timer >= terrain_interval:
 		_terrain_update_timer = 0.0
@@ -383,6 +424,15 @@ func _setup_multimesh():
 	_multimesh_instance.multimesh = _multimesh
 	_multimesh_instance.material_override = _material
 	_multimesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The vertex shader billboards each quad and (when armed) snaps its Y to
+	# the terrain, so the real drawn bounds have nothing to do with the
+	# instance transforms Godot derives its AABB from. Without an explicit box
+	# the formation gets frustum-culled while still on screen — men popping out
+	# at the screen edge. Sized to the formation's spread plus terrain relief.
+	var extent: float = maxf(spacing * 12.0, 24.0)
+	_multimesh_instance.custom_aabb = AABB(
+		Vector3(-extent, -TERRAIN_RELIEF_MARGIN, -extent),
+		Vector3(extent * 2.0, TERRAIN_RELIEF_MARGIN * 2.0, extent * 2.0))
 	add_child(_multimesh_instance)
 
 
@@ -405,6 +455,10 @@ func spawn_formation(count: int):
 	_soldier_current_heights.resize(max_soldiers)  # Smooth terrain height
 	_soldier_target_heights.fill(0.0)
 	_soldier_current_heights.fill(0.0)
+	_soldier_push.resize(max_soldiers)
+	_soldier_push_target.resize(max_soldiers)
+	_soldier_push.fill(Vector3.ZERO)
+	_soldier_push_target.fill(Vector3.ZERO)
 	_heights_initialized = false
 
 	var cols := ceili(float(count) / float(rows))
@@ -444,6 +498,7 @@ func spawn_formation(count: int):
 	# Initialize cohesion to 1.0 (fully formed)
 	_cohesion = 1.0
 	_last_emitted_cohesion = 1.0
+	_update_visible_instance_count()
 	formation_ready.emit()
 	soldiers_updated.emit(alive_count)
 
@@ -892,7 +947,24 @@ func set_soldier_count(count: int):
 		_update_instance_custom_data(i)
 
 	alive_count = count
+	_update_visible_instance_count()
 	soldiers_updated.emit(alive_count)
+
+
+## Stop submitting dead slots to the GPU.
+## instance_count is the ALLOCATION (always max_soldiers); visible_instance_count
+## is how many the renderer actually walks. Without this every formation drew
+## its full roster forever — a 40-man regiment down to 3 survivors still paid
+## for 40 — and the shader discarded the corpses per-pixel instead. Slots are
+## packed alive-first (kills take from the back), so a prefix count is exact.
+func _update_visible_instance_count() -> void:
+	if not _multimesh:
+		return
+	var highest_live: int = 0
+	for i in max_soldiers:
+		if _soldier_alive[i] > 0.5:
+			highest_live = i + 1
+	_multimesh.visible_instance_count = highest_live
 
 
 func kill_soldiers(amount: int):
@@ -950,6 +1022,7 @@ func kill_soldiers(amount: int):
 	for dead_idx in front_rank_deaths:
 		_reassign_front_rank_slot(dead_idx)
 
+	_update_visible_instance_count()
 	soldiers_updated.emit(alive_count)
 
 	# Consolidate formation - fill gaps in back ranks (animated)
@@ -1353,6 +1426,14 @@ func _update_soldier_terrain_positions():
 	if not _ground_snap_checked:
 		_try_arm_ground_snap(terrain)
 
+	# Once the shader owns Y, this whole per-soldier resample is dead work:
+	# nothing reads the smoothed heights any more (corpses sample the terrain
+	# directly at death; cohesion is XZ-only). It was 40 men x every formation
+	# x 10 Hz of bilinear terrain lookups — ~32,000 samples/sec at 40v40 — to
+	# compute numbers that never reached the screen.
+	if _ground_snap_armed:
+		return
+
 	var delta: float = get_process_delta_time()
 
 	for i in max_soldiers:
@@ -1382,6 +1463,126 @@ func _update_soldier_terrain_positions():
 		_apply_ground_heights()
 
 
+## Rebuild the nearby-obstacle circle list from the navigation_geometry bodies
+## (the same ones the navmesh bake carves with, so deformation and pathing
+## agree). Runs twice a second, and only ever looks at bodies near us.
+func _refresh_obstacle_cache() -> void:
+	_obstacle_centers.clear()
+	_obstacle_radii.clear()
+
+	var here: Vector3 = global_position
+	var scan_sq: float = OBSTACLE_SCAN_RADIUS * OBSTACLE_SCAN_RADIUS
+	for body in get_tree().get_nodes_in_group("navigation_geometry"):
+		if body is not Node3D:
+			continue
+		var node3d := body as Node3D
+		var to_body: Vector3 = node3d.global_position - here
+		to_body.y = 0.0
+		if to_body.length_squared() > scan_sq:
+			continue
+		# Approximate the footprint as a circle from its box shape. Bridges are
+		# WALKABLE navigation_geometry — never push men off a crossing.
+		if node3d.is_in_group("bridge_deck"):
+			continue
+		var radius: float = _footprint_radius(node3d)
+		if radius <= 0.1:
+			continue
+		_obstacle_centers.append(node3d.global_position)
+		_obstacle_radii.append(radius)
+
+
+## Footprint radius in metres for a navigation_geometry body, from its first
+## box/sphere/capsule collision shape. Returns 0 when it has no usable shape.
+func _footprint_radius(body: Node3D) -> float:
+	for child in body.get_children():
+		if child is not CollisionShape3D:
+			continue
+		var shape: Shape3D = (child as CollisionShape3D).shape
+		if shape is BoxShape3D:
+			var s: Vector3 = (shape as BoxShape3D).size * 0.5
+			var sc: Vector3 = body.global_transform.basis.get_scale()
+			return maxf(s.x * absf(sc.x), s.z * absf(sc.z))
+		elif shape is SphereShape3D:
+			return (shape as SphereShape3D).radius
+		elif shape is CylinderShape3D:
+			return (shape as CylinderShape3D).radius
+	return 0.0
+
+
+## Compute each man's push-out from cached obstacles, in WORLD space.
+## Nothing here queries physics or navigation — it is circle math over a list
+## that is almost always empty, so open-field battles pay nothing.
+func _update_obstacle_push() -> void:
+	_has_active_push = false
+	if _obstacle_centers.is_empty():
+		for i in max_soldiers:
+			_soldier_push_target[i] = Vector3.ZERO
+		return
+
+	var xform: Transform3D = global_transform
+	for i in max_soldiers:
+		if _soldier_alive[i] < 0.5 or _soldier_dead[i] > 0.5:
+			_soldier_push_target[i] = Vector3.ZERO
+			continue
+		var local := _soldier_positions[i]
+		# The slot WITHOUT the current push — we want where the man belongs.
+		var world: Vector3 = xform * Vector3(local.x, 0.0, local.z)
+		var push := Vector3.ZERO
+		for o in _obstacle_centers.size():
+			var center: Vector3 = _obstacle_centers[o]
+			var need: float = _obstacle_radii[o] + OBSTACLE_CLEARANCE
+			var away: Vector3 = world - center
+			away.y = 0.0
+			var dist: float = away.length()
+			if dist >= need:
+				continue
+			if dist < 0.01:
+				# Dead centre: pick a deterministic bearing from the slot index
+				# so men don't all squirt out the same side.
+				away = Vector3(cos(float(i)), 0.0, sin(float(i)))
+				dist = 1.0
+			push += away.normalized() * (need - dist)
+		if push.length_squared() > 0.0001:
+			_has_active_push = true
+		_soldier_push_target[i] = push
+
+
+## Ease each man toward his push-out target and write the transforms.
+## Runs per-frame ONLY while a push is live or decaying, so a formation in the
+## open never enters this loop.
+func _apply_obstacle_push(delta: float) -> void:
+	if not _multimesh:
+		return
+	var basis_inv: Basis = global_transform.basis.inverse()
+	var t: float = clampf(PUSH_LERP_SPEED * delta, 0.0, 1.0)
+	var still_moving: bool = false
+	for i in max_soldiers:
+		if _soldier_alive[i] < 0.5 or _soldier_dead[i] > 0.5:
+			continue
+		var cur: Vector3 = _soldier_push[i]
+		var tgt: Vector3 = _soldier_push_target[i]
+		if cur.distance_squared_to(tgt) > 0.0001:
+			cur = cur.lerp(tgt, t)
+			_soldier_push[i] = cur
+			still_moving = true
+		if cur.length_squared() < 0.0001:
+			continue
+		# World-space push into the formation's local frame, so a rotating
+		# regiment keeps its men clear of the same building.
+		var local_push: Vector3 = basis_inv * cur
+		var xf := Transform3D()
+		xf.origin = _soldier_positions[i] + Vector3(local_push.x, 0.0, local_push.z)
+		_multimesh.set_instance_transform(i, xf)
+	if not still_moving and not _has_active_push:
+		# Everything settled back on its slot — stop paying for this.
+		for i in max_soldiers:
+			_soldier_push[i] = Vector3.ZERO
+		_push_settled = true
+
+
+var _push_settled: bool = true
+
+
 ## Hand the soldier Y axis to the vertex shader when the terrain can supply its
 ## heightmap. The shader samples the exact bilinear surface get_height_at()
 ## reads, so the feet sit ON the ground regardless of how far the CPU smoothing
@@ -1405,6 +1606,17 @@ func _try_arm_ground_snap(terrain: Node) -> void:
 	_material.set_shader_parameter("ground_snap_enabled", true)
 	_ground_snap_checked = true
 	_ground_snap_armed = true
+
+	# The CPU stops tracking Y from here on, so park every man's local Y at the
+	# sprite anchor. Leaving stale heights would skew get_formation_bounds()
+	# and any debug readout that inspects the transforms.
+	var anchor_y: float = sprite_scale.y * 0.5 + height_offset
+	for i in max_soldiers:
+		_soldier_positions[i].y = anchor_y
+		if _soldier_alive[i] > 0.5:
+			var xform := Transform3D()
+			xform.origin = _soldier_positions[i]
+			_multimesh.set_instance_transform(i, xform)
 
 
 func _apply_ground_heights() -> void:

@@ -298,6 +298,30 @@ func _diagnostic_snapshot(scene: Node) -> void:
 		# With the GPU snap armed the vertex shader replaces Y with the exact
 		# get_height_at() surface, so the VISUAL gap is 0 by construction; the
 		# CPU number then only measures the sim-side bookkeeping.
+		# OBSTACLE DEFORMATION: how many formations are currently bending men
+		# around world objects, and the largest push in metres. Zero on open
+		# maps is correct; zero on a map WITH buildings means the feature is
+		# not reaching the men.
+		var deforming := 0
+		var worst_push := 0.0
+		for reg in _live_regiments(scene):
+			var ov: Node = reg.get("sprite_overlay")
+			if ov == null or ov.get("_soldier_push") == null:
+				continue
+			var pushes: PackedVector3Array = ov._soldier_push
+			var any := false
+			for p in pushes:
+				var mag: float = p.length()
+				if mag > 0.01:
+					any = true
+				if mag > worst_push:
+					worst_push = mag
+			if any:
+				deforming += 1
+		if deforming > 0:
+			_say("  [DIAG-OBSTACLE] %d formation(s) deforming around world objects, max push %.2fm" % [
+				deforming, worst_push])
+
 		if snap_armed == snap_total and snap_total > 0:
 			_say("  [DIAG-GROUND] GPU snap armed on %d/%d formations — visual gap 0 by construction (cpu sim gap %.2fm, %s)" % [
 				snap_armed, snap_total, worst_gap, worst_reg])

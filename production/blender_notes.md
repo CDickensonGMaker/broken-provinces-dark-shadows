@@ -130,3 +130,37 @@ Sources: <https://en.wikipedia.org/wiki/Trestle_bridge>,
 <https://familygardentrains.com/primer/bridges/trestle/trestle.htm>,
 <https://romansinscotland.com/roman-bridge-building/>,
 <https://www.swedishwood.com/building-with-wood/construction/a_variety_of_wooden_structures/wooden_bridges/>.
+
+
+## 2026-08-18 - mounts library seeded (horse + undead horse)
+
+`D:\Projects\Asset COllector\mounts\` - `bp_mounts.blend`, `exports/*.glb`,
+`mount_atlas.png`, `contact_sheet.png`, `MOUNTS_README.md`, `tools/` (full re-runnable
+pipeline). Read the README before touching any of it; the conventions below are binding on
+the wolf, boar and fen drake, which are meant to derive from the horse.
+
+* **Donor:** Quaternius *Ultimate Animated Animals* cow (CC0), already in
+  `C:\Users\caleb\RECONgame\assets\world\animals\cow.glb`. Mesh + 28-bone quadruped rig +
+  5 kept clips (Idle/Walk/WalkSlow/Run/Death). No geometry generated - a measured
+  deformation field is applied to verts, to the rest bones AND to the baked location
+  channels through the field's local Jacobian, which is what lets the CC0 clips survive
+  turning a cow into a horse. That machinery is the reusable part.
+* **Conventions:** metres; forward **-Y**, up **+Z** in Blender (forward **+Z**, up **+Y**
+  in the GLB); origin at ground level centred between the feet; identity transforms on all
+  four objects; flat shading; one material; nearest filtering.
+* **Rider seat: (0.000, +0.071, +1.513)** - identical on both mounts, so a staged rider
+  swaps between them with no re-fit.
+* **Atlas contract:** 256x512, 4 cols x 8 rows of 64 px. col0 barrel (incl. shoulder),
+  col1 legs, col2 head+neck, col3 dark accent. Row = colourway; **a swap is a pure V offset
+  of 0.125 and nothing else.** Rows 5/6/7 are reserved for dire_wolf / boar / drake - a new
+  species should be a new ROW, never a new sheet.
+* **Numbers:** 796 tris each, 400 verts, 0 n-gons, 0 unweighted verts, weight sums exactly
+  1.0. Withers 1.561 m, nose-to-tail 2.356 m, belly 0.865 m (horse) / 0.932 m (undead).
+  GLBs 618/621 KB, embedded atlas 228 KB (texture budget law: nothing over 1 MB).
+* **The shoulder belongs to the BARREL, not to head/neck.** The donor's `Shoulders` group
+  was being sent to the head UV column, which laid the undead's cervical-vertebra bands
+  across the forehand and read as a barcode. Any derived species must keep `SHLD` in
+  `BODYREG` in `build_uv_mat.py`.
+* Open soft spots, in priority order: the head is slab-sided and reads bovine head-on; chest
+  depth is 0.71 m against a real ~0.78 m; the undead's ribs chevron where the barrel meets
+  the neck (worth a UV tweak before the drake reuses the layout).

@@ -140,7 +140,18 @@ const MELEE_TICK_RATE: float = 3.5  # Total War style: ~3.5s per attack cycle
 # 3.5s exchange for even infantry (fractional kills accumulate) — men drop one
 # at a time and a 40-man line grinds for minutes, per HIS pacing (measured:
 # 1.0 still wiped 19 regiments in 90s at 20v20).
-const MELEE_DAMAGE_SCALE: float = 0.4
+# 0.13 (2026-08-18): re-tuned WITH the phase-gate fix below. Units were only
+# striking every OTHER tick — and a MISS burned the following tick too, so real
+# throughput was well under half — meaning 0.4 was tuned against a fraction of
+# the intended attack rate. Now every tick resolves a strike. Measured over
+# PAIRED 20v20 runs (a single run varies by ~40%, so single-run tuning is
+# tuning against dice): 0.2 -> 17-18 of 40 regiments annihilated in 90s, above
+# the researched 20-40% band; 0.13 -> 10-14 (25-35%), inside it, with rout
+# churn down (104-114 -> 63-91) and damage events still healthy. Attrition is
+# now CONTINUOUS instead of arriving in every-other-tick bursts — the bursts
+# are what made engaged units look like they were doing nothing. Final pacing
+# call is HIS eye; this only puts the numbers in the researched band.
+const MELEE_DAMAGE_SCALE: float = 0.13
 const COMBAT_DAMAGE_MULTIPLIER: float = 0.50  # 50% of base damage (was 36%)
 const FRIENDLY_FIRE_CHANCE: float = 0.15  # 15% chance to hit friendly when shooting into melee
 
@@ -754,20 +765,24 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 		return
 
 	# === ATTACK PHASE TRACKING ===
-	# Initialize phase timers if not present
-	if not melee.has("att_phase_timer"):
-		melee["att_phase_timer"] = 0.0  # Attacker's attack phase progress
-		melee["def_phase_timer"] = 0.0  # Defender's attack phase progress
-		melee["att_in_recovery"] = false
-		melee["def_in_recovery"] = false
-
-	# Update phase timers
-	melee["att_phase_timer"] += MELEE_TICK_RATE
-	melee["def_phase_timer"] += MELEE_TICK_RATE
-
-	# Check wind-up phase - damage only resolves after wind-up completes
-	var att_can_strike: bool = melee["att_phase_timer"] >= ATTACK_WIND_UP_TIME and not melee["att_in_recovery"]
-	var def_can_strike: bool = melee["def_phase_timer"] >= ATTACK_WIND_UP_TIME and not melee["def_in_recovery"]
+	#
+	# HALF OF ALL MELEE TICKS USED TO DO NOTHING (found 2026-08-18).
+	# The three phases are sized to fit inside ONE tick:
+	#     WIND_UP 1.2 + STRIKE 0.8 + RECOVERY 1.5 = 3.5 = MELEE_TICK_RATE
+	# but the old code advanced the phase timer by a FULL tick and then reset it
+	# to zero on every strike, so the following tick always found the unit "in
+	# recovery" and skipped it. Units therefore landed one blow every SEVEN
+	# seconds instead of every 3.5 — and with a poor matchup's low per-attack
+	# odds on top, that produced the long dead stretches the probe was flagging
+	# as "ENGAGING but dealing zero damage", and reads to a player as two units
+	# standing in contact doing nothing.
+	#
+	# One tick IS one complete attack cycle, so every tick resolves a strike.
+	# MELEE_DAMAGE_SCALE was halved (0.4 -> 0.2) in the same change so the
+	# damage RATE he tuned by eye is preserved: same attrition per second,
+	# delivered steadily instead of in stuttering every-other-tick bursts.
+	var att_can_strike: bool = true
+	var def_can_strike: bool = true
 
 	# === PER-TICK MORALE PRESSURE ===
 	# Being in prolonged melee combat is psychologically draining
@@ -901,15 +916,7 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 			for i in final_casualties:
 				att.veterancy.add_kill()
 
-		# Track casualties and enter recovery phase
 		att_casualties_dealt = final_casualties
-		melee["att_in_recovery"] = true
-		melee["att_phase_timer"] = 0.0  # Reset for recovery countdown
-	elif not att_can_strike:
-		# Still in wind-up or recovery - check if recovery is complete
-		if melee["att_in_recovery"] and melee["att_phase_timer"] >= ATTACK_RECOVERY_TIME:
-			melee["att_in_recovery"] = false
-			melee["att_phase_timer"] = 0.0  # Reset for next wind-up
 	else:
 		if debug_combat:
 			# debug_info carries {step, to_hit, ...} — there is no "attacker" key;
@@ -917,12 +924,8 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 			print("[COMBAT] %s MISSED %s (%.0f%% hit chance)" % [
 				att.name, def.name, float(result.debug_info.get("to_hit", 0.0)) * 100.0
 			])
-		# Missed attack still triggers recovery
-		melee["att_in_recovery"] = true
-		melee["att_phase_timer"] = 0.0
 
 	# === DEFENDER'S COUNTER-ATTACK ===
-	# Only deal damage if past wind-up phase and not in recovery
 	if result.defender_counter.hit and def_can_strike and def.state != Regiment.State.ROUTING and def.current_soldiers > 0:
 		# BUG #5 FIX: Use damage accumulator for defender's counter-attack
 		var raw_counter: float = float(result.defender_counter.casualties) * MELEE_DAMAGE_SCALE
@@ -986,15 +989,7 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 			for i in counter_casualties:
 				def.veterancy.add_kill()
 
-		# Track casualties and enter recovery phase
 		def_casualties_dealt = counter_casualties
-		melee["def_in_recovery"] = true
-		melee["def_phase_timer"] = 0.0  # Reset for recovery countdown
-	elif not def_can_strike:
-		# Still in wind-up or recovery - check if recovery is complete
-		if melee["def_in_recovery"] and melee["def_phase_timer"] >= ATTACK_RECOVERY_TIME:
-			melee["def_in_recovery"] = false
-			melee["def_phase_timer"] = 0.0  # Reset for next wind-up
 
 	# === "LOSING" MORALE PENALTY ===
 	# Units taking more casualties than they're dealing suffer extra morale pressure

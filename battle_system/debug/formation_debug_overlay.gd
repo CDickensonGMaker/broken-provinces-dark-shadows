@@ -326,7 +326,7 @@ func _estimate_formation_width(regiment: Regiment) -> float:
 	var soldier_count: int = regiment.current_soldiers
 
 	# Get formation info
-	var ranks: int = FormationType.RANKS.get(formation_type, 3)
+	var ranks: int = FormationType.get_ranks(formation_type)
 	if ranks == 0:
 		ranks = maxi(2, ceili(sqrt(float(soldier_count)) / 2.0))
 
@@ -340,7 +340,7 @@ func _estimate_formation_depth(regiment: Regiment) -> float:
 	## Estimate formation depth based on soldier count and formation type.
 	var formation_type: FormationType.Type = regiment.current_formation
 
-	var ranks: int = FormationType.RANKS.get(formation_type, 3)
+	var ranks: int = FormationType.get_ranks(formation_type)
 	if ranks == 0:
 		ranks = maxi(2, ceili(sqrt(float(regiment.current_soldiers)) / 2.0))
 

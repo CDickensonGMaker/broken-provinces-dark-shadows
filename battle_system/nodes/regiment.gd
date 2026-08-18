@@ -123,12 +123,11 @@ func get_front_rank_offset() -> float:
 	var ranks: int = 3  # Default for LINE formation
 	var spacing: float = FORMATION_SPACING
 
-	# Get actual rank count from formation type
-	if current_formation in FormationType.RANKS:
-		ranks = FormationType.RANKS[current_formation]
-		if ranks == 0:
-			# Special formations (wedge, square, schiltron) - estimate based on soldier count
-			ranks = maxi(2, ceili(sqrt(float(current_soldiers)) / 2.0))
+	# Get actual rank count from the formation's FormationProfile
+	ranks = FormationType.get_ranks(current_formation)
+	if ranks == 0:
+		# Special formations (wedge, square, schiltron) - estimate based on soldier count
+		ranks = maxi(2, ceili(sqrt(float(current_soldiers)) / 2.0))
 
 	# Front rank is at: -(ranks/2 - 0.5) * spacing from center (negative Z is forward)
 	# Simplified: (ranks - 1) / 2.0 * spacing
@@ -145,11 +144,9 @@ func get_engagement_distance(other: Node) -> float:
 		other_offset = other.get_front_rank_offset()
 	elif other is Regiment:
 		# Estimate from formation type
-		var other_ranks: int = 3
-		if other.current_formation in FormationType.RANKS:
-			other_ranks = FormationType.RANKS[other.current_formation]
-			if other_ranks == 0:
-				other_ranks = maxi(2, ceili(sqrt(float(other.current_soldiers)) / 2.0))
+		var other_ranks: int = FormationType.get_ranks(other.current_formation)
+		if other_ranks == 0:
+			other_ranks = maxi(2, ceili(sqrt(float(other.current_soldiers)) / 2.0))
 		other_offset = (float(other_ranks - 1) / 2.0) * FORMATION_SPACING
 
 	# Total engagement distance = both front rank offsets + minimum gap

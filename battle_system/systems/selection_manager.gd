@@ -483,8 +483,8 @@ func _use_ability_hotkey(slot: int):
 		var abilities_list: Array = regiment.abilities.available_abilities
 		if slot < abilities_list.size():
 			var ability: AbilityType.Type = abilities_list[slot]
-			var data: Dictionary = AbilityType.get_ability_data(ability)
-			var target_mode: int = data.get("target_mode", AbilityType.TargetMode.SELF)
+			var data: AbilityData = AbilityType.get_ability(ability)
+			var target_mode: int = data.target_mode if data else AbilityType.TargetMode.SELF
 
 			match target_mode:
 				AbilityType.TargetMode.SELF, AbilityType.TargetMode.NONE:

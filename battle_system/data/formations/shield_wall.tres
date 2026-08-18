@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FormationProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/formation_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+formation_id = 5
+formation_name = "Shield Wall"
+hotkey = 0
+speed_modifier = 0.5
+attack_modifier = 0.8
+defense_modifier = 1.5
+anti_cavalry = 1.3
+charge_modifier = 0.2
+ranged_modifier = 0.6
+allowed_units = Array[int]([0])
+ranks = 2
+transition_time = 3.0

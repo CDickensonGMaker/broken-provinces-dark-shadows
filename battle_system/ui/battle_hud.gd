@@ -1524,18 +1524,20 @@ func _update_ability_buttons(regiment: Regiment):
 	var idx: int = 0
 
 	for ability in regiment.abilities.available_abilities:
-		var data: Dictionary = AbilityType.get_ability_data(ability)
+		var data: AbilityData = AbilityType.get_ability(ability)
+		if data == null:
+			continue
 
 		# Create container to hold button and overlay
 		var container: Control = Control.new()
 		container.custom_minimum_size = Vector2(58, 38)  # Larger click target
 
 		var btn: Button = Button.new()
-		btn.text = data.get("name", "?").substr(0, 3)
+		btn.text = data.ability_name.substr(0, 3)
 		btn.tooltip_text = "%s\n%s\nCooldown: %.0fs" % [
-			data.get("name", "Unknown"),
-			data.get("description", ""),
-			data.get("cooldown", 0.0)
+			data.ability_name,
+			data.description,
+			data.cooldown
 		]
 		btn.set_anchors_preset(Control.PRESET_FULL_RECT)
 		btn.add_theme_font_size_override("font_size", 11)
@@ -1552,7 +1554,7 @@ func _update_ability_buttons(regiment: Regiment):
 		if not regiment.abilities.can_use(ability):
 			btn.disabled = true
 			if cooldown_ratio > 0:
-				btn.tooltip_text += "\n(%.1fs remaining)" % (data.get("cooldown", 0.0) * cooldown_ratio)
+				btn.tooltip_text += "\n(%.1fs remaining)" % (data.cooldown * cooldown_ratio)
 
 		# Check if active - green glowing border
 		if regiment.abilities.is_ability_active(ability):
@@ -1564,7 +1566,7 @@ func _update_ability_buttons(regiment: Regiment):
 		# Create cooldown overlay on top of button
 		var overlay: AbilityCooldownOverlay = AbilityCooldownOverlay.new()
 		overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-		overlay.set_cooldown(cooldown_ratio, data.get("cooldown", 0.0) * cooldown_ratio)
+		overlay.set_cooldown(cooldown_ratio, data.cooldown * cooldown_ratio)
 		container.add_child(overlay)
 
 		ability_container.add_child(container)
@@ -1576,8 +1578,8 @@ func _update_ability_buttons(regiment: Regiment):
 
 func _on_ability_button_pressed(ability: AbilityType.Type):
 	# Phase 2: Apply to all selected units that have this ability
-	var data: Dictionary = AbilityType.get_ability_data(ability)
-	var is_toggle: bool = data.get("duration", 1.0) == 0.0
+	var data: AbilityData = AbilityType.get_ability(ability)
+	var is_toggle: bool = data != null and data.duration == 0.0
 
 	for regiment in SelectionManager.selected_regiments:
 		if not is_instance_valid(regiment) or not regiment.abilities:
@@ -1640,13 +1642,15 @@ func _update_command_bar_abilities():
 		var ability = ability_info["ability"]
 		var available_count: int = ability_info["available_count"]
 		var total: int = ability_info["total"]
-		var data: Dictionary = AbilityType.get_ability_data(ability)
+		var data: AbilityData = AbilityType.get_ability(ability)
+		if data == null:
+			continue
 
 		var container: Control = Control.new()
 		container.custom_minimum_size = Vector2(52, 32)
 
 		var btn: Button = Button.new()
-		var btn_text: String = data.get("name", "?").substr(0, 3)
+		var btn_text: String = data.ability_name.substr(0, 3)
 		if idx < hotkeys.size():
 			btn_text = "[%s] %s" % [hotkeys[idx], btn_text]
 
@@ -1656,9 +1660,9 @@ func _update_command_bar_abilities():
 
 		btn.text = btn_text
 		btn.tooltip_text = "%s\n%s\nCooldown: %.0fs\n%d/%d units" % [
-			data.get("name", "Unknown"),
-			data.get("description", ""),
-			data.get("cooldown", 0.0),
+			data.ability_name,
+			data.description,
+			data.cooldown,
 			available_count, total
 		]
 		btn.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1757,10 +1761,10 @@ func _update_ability_cooldowns():
 
 		var overlay: AbilityCooldownOverlay = ability_overlays[i]
 		var ability = ability_types[i]
-		var data: Dictionary = AbilityType.get_ability_data(ability)
+		var data: AbilityData = AbilityType.get_ability(ability)
 
 		var ratio: float = current_selected_regiment.abilities.get_cooldown_ratio(ability)
-		var total_cooldown: float = data.get("cooldown", 0.0)
+		var total_cooldown: float = data.cooldown if data else 0.0
 		var remaining: float = total_cooldown * ratio
 
 		overlay.set_cooldown(ratio, remaining)

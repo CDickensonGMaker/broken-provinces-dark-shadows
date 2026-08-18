@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_type = 1
+ability_name = "Charge"
+description = "Gallop at full speed into the enemy. +50% damage on impact."
+cooldown = 30.0
+duration = 5.0
+target_mode = 5
+hotkey = 81
+unit_types = Array[int]([1])
+stamina_cost = 30.0
+ammo_cost = 0
+effect_radius = 0.0
+icon_path = "res://assets/ui/ability_charge.png"

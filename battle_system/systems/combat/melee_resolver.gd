@@ -68,16 +68,15 @@ func get_front_rank_size(regiment: Node) -> int:
 	if "current_soldiers" in regiment:
 		total_soldiers = regiment.current_soldiers
 
-	# Get ranks from current_formation using FormationType.RANKS dictionary
+	# Get ranks from the formation's FormationProfile
 	var ranks: int = 3  # Default LINE formation
 	if "current_formation" in regiment:
 		var formation_type = regiment.current_formation
-		if formation_type in FormationType.RANKS:
-			ranks = FormationType.RANKS[formation_type]
-			# Special formations (0) use dynamic calculation
-			if ranks == 0:
-				# Wedge/Square/Schiltron: estimate based on soldier count
-				ranks = maxi(2, ceili(sqrt(float(total_soldiers)) / 2.0))
+		ranks = FormationType.get_ranks(formation_type)
+		# Special formations (0) use dynamic calculation
+		if ranks == 0:
+			# Wedge/Square/Schiltron: estimate based on soldier count
+			ranks = maxi(2, ceili(sqrt(float(total_soldiers)) / 2.0))
 
 	# Files = soldiers / ranks (how many in front rank)
 	return ceili(float(total_soldiers) / float(maxi(ranks, 1)))

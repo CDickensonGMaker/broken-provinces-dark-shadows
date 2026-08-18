@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FormationProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/formation_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+formation_id = 3
+formation_name = "Square"
+hotkey = 4194335
+speed_modifier = 0.7
+attack_modifier = 0.8
+defense_modifier = 1.3
+anti_cavalry = 1.5
+charge_modifier = 0.3
+ranged_modifier = 0.8
+allowed_units = Array[int]([0])
+ranks = 0
+transition_time = 4.0

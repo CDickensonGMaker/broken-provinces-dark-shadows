@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_type = 3
+ability_name = "Brace"
+description = "Plant spears against incoming charge. +200% vs cavalry."
+cooldown = 15.0
+duration = 10.0
+target_mode = 1
+hotkey = 81
+unit_types = Array[int]([0])
+stamina_cost = 0.0
+ammo_cost = 0
+effect_radius = 0.0
+icon_path = "res://assets/ui/ability_brace.png"

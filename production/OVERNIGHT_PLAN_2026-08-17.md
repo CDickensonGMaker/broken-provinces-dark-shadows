@@ -75,6 +75,29 @@ Also done early from Phase E: step 30 (atlas-optional aim/fire/reload infantry v
 49. [ ] Full gauntlet: boot probe 33 maps + combat integrity probe + balance sim, all on 4.7; fix reds; final local commit
 50. [ ] GRAND_REPORT_2026-08-18.md for his morning: what changed, measured before/afters, his decision queue (lizardman roster, visual-type fence, public-repo/purge-of-atlases, anything that needs his eye), docs trued (implementation_status rewritten two-column: exists / reachable; README+CLAUDE.md → 4.7 + D:\ path)
 
+## NIGHT 2 EXTENSION (his "keep going through the night", 08-18 early hours)
+- [x] **THE CAMPAIGN LOOP CLOSES** — tools/campaign_loop_probe: 0 failures across two
+  consecutive REAL contract battles (accept → March to Battle → pre-battle screen →
+  real battle scene fields the real campaign army → victory → paid exactly once →
+  contract cleared → battle 2 re-arms). Commit e583e85.
+- [x] Two fresh Godot 4.7 breaks found by the probe (the campaign path had never
+  run): `trait` is now a RESERVED KEYWORD (general_profile failed to PARSE = every
+  general silently null) + typed-array assignment strictness in trait_manager.
+- [x] Save v2 (46-field generic regiment serialization — v1 dropped 14/15 fields;
+  veterancy/upkeep metas, atlas/spell restore by path, contract state, version).
+- [x] Veterancy persists both directions (report → battalion meta → seeds
+  VeterancySystem next battle).
+- [x] Multi-battle session resets (deployment re-arm + combat/AI/manager flush);
+  verified 20v20+20v20 both fight in one process. OPEN: the 5v5-then-20v20 ordering
+  still yields a dead second battle — [DIAG]/[DIAG-NAV]/[DIAG-MAP] instrumentation
+  is now permanent in the integrity probe for next session.
+- [x] Print sweep (~40 gated/deleted) + unit zoo/debug packet on the four races.
+- [x] Four-race balance round-robin regenerated (67 units, 4,489 matchups —
+  tools/stress_test_results.txt; lizardman rows for HIS roster review).
+- [~] Enum→resource conversions (abilities/formations/matchup matrix) — agent in
+  flight at time of writing; see the final commit for the outcome.
+- Steps 32 (difficulty selector UI) and 34 (menu-path headless walk) remain open.
+
 ## Standing hazards
 - Flash drive: everything on D: — if the drive drops mid-run, STOP, don't half-write.
 - .godot cache is pre-4.7: first `--import` is slow and may surface migration warnings — triage before blaming edits.

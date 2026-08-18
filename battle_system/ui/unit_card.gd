@@ -1058,8 +1058,8 @@ func _update_ability_cooldowns_throttled():
 	for ability in regiment.abilities.available_abilities:
 		var ratio = regiment.abilities.get_cooldown_ratio(ability)
 		if ratio > 0:
-			var data = AbilityType.get_ability_data(ability)
-			var remaining = ratio * data.get("cooldown", 0.0)
+			var data: AbilityData = AbilityType.get_ability(ability)
+			var remaining: float = ratio * (data.cooldown if data else 0.0)
 			var badge = _create_cooldown_badge(remaining)
 			ability_cooldown_container.add_child(badge)
 

@@ -8,6 +8,14 @@ extends RefCounted
 # Spear units get bonus vs cavalry (historical pike/lance effectiveness)
 const SPEAR_VS_CAVALRY_BONUS: float = 1.25
 
+# Authored matchup data — the ruling copy of the matrices below.
+const MATRIX_PATH := "res://battle_system/data/matchup_matrix.tres"
+
+static var _matrix: UnitArchetypeMatrix = null
+static var _matrix_checked: bool = false
+
+# Built-in defaults, used only if the .tres is missing (headless probes must
+# never null out). Same numbers as matchup_matrix.tres.
 # Melee matchup table: attacker type -> defender type -> damage multiplier
 # Values > 1.0 = attacker has advantage, < 1.0 = defender has advantage
 const MELEE_MATCHUPS: Dictionary = {
@@ -83,9 +91,22 @@ const RANGED_MATCHUPS: Dictionary = {
 }
 
 
+## Lazy-load the authored matrix; null if the .tres is missing (fall back to
+## the built-in const defaults so headless probes can never null out).
+static func _get_matrix() -> UnitArchetypeMatrix:
+	if not _matrix_checked:
+		_matrix_checked = true
+		if ResourceLoader.exists(MATRIX_PATH):
+			_matrix = load(MATRIX_PATH) as UnitArchetypeMatrix
+	return _matrix
+
+
 ## Get melee damage multiplier based on attacker and defender unit types.
 ## Returns 1.0 if either type is not found in the matchup table.
 static func get_melee_matchup(attacker_type: UnitType.Type, defender_type: UnitType.Type) -> float:
+	var matrix: UnitArchetypeMatrix = _get_matrix()
+	if matrix:
+		return matrix.get_melee(attacker_type, defender_type)
 	if not MELEE_MATCHUPS.has(attacker_type):
 		return 1.0
 	var attacker_matchups: Dictionary = MELEE_MATCHUPS[attacker_type]
@@ -97,6 +118,9 @@ static func get_melee_matchup(attacker_type: UnitType.Type, defender_type: UnitT
 ## Get ranged accuracy multiplier based on shooter and target unit types.
 ## Returns 1.0 if the shooter type has no ranged matchups defined.
 static func get_ranged_matchup(shooter_type: UnitType.Type, target_type: UnitType.Type) -> float:
+	var matrix: UnitArchetypeMatrix = _get_matrix()
+	if matrix:
+		return matrix.get_ranged(shooter_type, target_type)
 	if not RANGED_MATCHUPS.has(shooter_type):
 		return 1.0
 	var shooter_matchups: Dictionary = RANGED_MATCHUPS[shooter_type]

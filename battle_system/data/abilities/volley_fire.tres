@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_type = 5
+ability_name = "Volley Fire"
+description = "Synchronized volley. +50% morale damage."
+cooldown = 20.0
+duration = 0.0
+target_mode = 3
+hotkey = 81
+unit_types = Array[int]([2])
+stamina_cost = 0.0
+ammo_cost = 5
+effect_radius = 0.0
+icon_path = "res://assets/ui/ability_volley.png"

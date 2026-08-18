@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FormationProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/formation_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+formation_id = 1
+formation_name = "Column"
+hotkey = 4194333
+speed_modifier = 1.2
+attack_modifier = 0.6
+defense_modifier = 0.7
+anti_cavalry = 0.5
+charge_modifier = 1.3
+ranged_modifier = 0.5
+allowed_units = Array[int]([0, 2, 1, 3])
+ranks = 8
+transition_time = 1.5

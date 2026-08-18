@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_type = 10
+ability_name = "Inspire"
+description = "Boost combat effectiveness of nearby troops."
+cooldown = 90.0
+duration = 20.0
+target_mode = 1
+hotkey = 70
+unit_types = Array[int]([4])
+stamina_cost = 0.0
+ammo_cost = 0
+effect_radius = 20.0
+icon_path = "res://assets/ui/ability_inspire.png"

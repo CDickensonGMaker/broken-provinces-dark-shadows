@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_type = 8
+ability_name = "War Cry"
+description = "Inspire nearby troops. +10 morale for 30s."
+cooldown = 60.0
+duration = 30.0
+target_mode = 1
+hotkey = 81
+unit_types = Array[int]([4])
+stamina_cost = 0.0
+ammo_cost = 0
+effect_radius = 25.0
+icon_path = "res://assets/ui/ability_warcry.png"

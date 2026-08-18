@@ -96,18 +96,18 @@ func can_use(ability: AbilityType.Type) -> bool:
 	if regiment.state == Regiment.State.ROUTING or regiment.state == Regiment.State.DEAD:
 		return false
 
-	var data: Dictionary = AbilityType.get_ability_data(ability)
+	var data: AbilityData = AbilityType.get_ability(ability)
+	if data == null:
+		return true
 
 	# Check stamina cost
-	var stamina_cost: float = data.get("stamina_cost", 0.0)
-	if stamina_cost > 0.0 and regiment.stamina:
-		if regiment.stamina.current_stamina < stamina_cost:
+	if data.stamina_cost > 0.0 and regiment.stamina:
+		if regiment.stamina.current_stamina < data.stamina_cost:
 			return false
 
 	# Check ammo cost for ranged abilities
-	var ammo_cost: int = data.get("ammo_cost", 0)
-	if ammo_cost > 0:
-		if regiment.current_ammo < ammo_cost:
+	if data.ammo_cost > 0:
+		if regiment.current_ammo < data.ammo_cost:
 			return false
 
 	return true
@@ -117,14 +117,14 @@ func activate(ability: AbilityType.Type, target: Variant = null) -> bool:
 	if not can_use(ability):
 		return false
 
-	var data: Dictionary = AbilityType.get_ability_data(ability)
+	var data: AbilityData = AbilityType.get_ability(ability)
 
 	# Consume resources
-	var stamina_cost: float = data.get("stamina_cost", 0.0)
+	var stamina_cost: float = data.stamina_cost if data else 0.0
 	if stamina_cost > 0.0 and regiment.stamina:
 		regiment.stamina.consume_stamina(stamina_cost)
 
-	var ammo_cost: int = data.get("ammo_cost", 0)
+	var ammo_cost: int = data.ammo_cost if data else 0
 	if ammo_cost > 0:
 		regiment.current_ammo -= ammo_cost
 
@@ -132,10 +132,10 @@ func activate(ability: AbilityType.Type, target: Variant = null) -> bool:
 	_apply_ability_effect(ability, target)
 
 	# Start cooldown
-	cooldowns[ability] = data.get("cooldown", 0.0)
+	cooldowns[ability] = data.cooldown if data else 0.0
 
 	# Track duration if not instant/toggle
-	var duration: float = data.get("duration", 0.0)
+	var duration: float = data.duration if data else 0.0
 	if duration > 0.0:
 		active_abilities[ability] = duration
 
@@ -145,8 +145,8 @@ func activate(ability: AbilityType.Type, target: Variant = null) -> bool:
 
 func toggle(ability: AbilityType.Type) -> bool:
 	## Toggle an ability on/off.
-	var data: Dictionary = AbilityType.get_ability_data(ability)
-	if data.get("duration", 1.0) != 0.0:
+	var data: AbilityData = AbilityType.get_ability(ability)
+	if data == null or data.duration != 0.0:
 		return false  # Not a toggle ability
 
 	toggle_states[ability] = not toggle_states.get(ability, false)
@@ -262,8 +262,8 @@ func _do_volley_fire(target: Variant) -> void:
 
 
 func _do_war_cry() -> void:
-	var data: Dictionary = AbilityType.get_ability_data(AbilityType.Type.WAR_CRY)
-	var radius: float = data.get("effect_radius", 25.0)
+	var data: AbilityData = AbilityType.get_ability(AbilityType.Type.WAR_CRY)
+	var radius: float = data.effect_radius if data else 25.0
 	var my_faction: int = 0 if regiment.is_player_controlled else 1
 
 	# Use spatial hash for efficient radius query
@@ -296,8 +296,8 @@ func _end_war_cry() -> void:
 
 
 func _do_rally() -> void:
-	var data: Dictionary = AbilityType.get_ability_data(AbilityType.Type.RALLY)
-	var radius: float = data.get("effect_radius", 30.0)
+	var data: AbilityData = AbilityType.get_ability(AbilityType.Type.RALLY)
+	var radius: float = data.effect_radius if data else 30.0
 	var my_faction: int = 0 if regiment.is_player_controlled else 1
 
 	# Use spatial hash for efficient radius query
@@ -340,8 +340,8 @@ func _end_inspire() -> void:
 
 
 func get_cooldown_ratio(ability: AbilityType.Type) -> float:
-	var data: Dictionary = AbilityType.get_ability_data(ability)
-	var total: float = data.get("cooldown", 1.0)
+	var data: AbilityData = AbilityType.get_ability(ability)
+	var total: float = data.cooldown if data else 1.0
 	if total <= 0.0:
 		return 0.0
 	return cooldowns.get(ability, 0.0) / total

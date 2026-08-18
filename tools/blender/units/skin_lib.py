@@ -215,4 +215,6 @@ def report(tag, arr, target=None):
     mu, c = skin_mean(arr), contrast(arr)
     line = f"[{tag}] mean {tuple(mu.round(1))}  contrast {c:.2f}"
     if target is not None:
-        line += f"  vs face {tuple(np.round(target,1))}  max delta 
+        line += f"  vs face {tuple(np.round(target,1))}  max delta {np.abs(mu-target).max():.2f}"
+    print(line)
+    return mu, c

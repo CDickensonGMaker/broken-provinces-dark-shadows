@@ -75,8 +75,8 @@ ORIG_LIFT, ORIG_GAMMA = 0.10, 0.70
 #: A single gamma cannot do this job, because bone and cavity must move in OPPOSITE
 #: directions.  Hence the KNEE below.
 BONE_KNEE = 0.18          # source level that separates cavity from bone
-BONE_CAV = (0.098, 0.130)  # cavity output range -> L 25..33, under the L40 gate line
-BONE_BONE_GAMMA = 0.55     # bone above the knee, lifted into the pale
+BONE_CAV = (0.112, 0.140)   # cavity output range -> L 29..36
+BONE_BONE_GAMMA = 0.46     # bone above the knee, lifted hard into the pale
 ROT_LIFT, ROT_GAMMA = 0.10, 0.62
 SKIN_LIFT, SKIN_GAMMA = 0.10, 0.60
 

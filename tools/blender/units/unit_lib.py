@@ -195,8 +195,19 @@ def sheet_luminance(obj, exclude_above_z=1.56, grid=6):
         return None
     w, h = img.size
     px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, :3]
-    px = np.where(px <= 0.0031308, px * 12.92,
-                  1.055 * np.power(np.clip(px, 0, None), 1 / 2.4) - 0.055) * 255.0
+    # DEFECT FOUND 2026-08-18, and it had corrupted every luminance number this
+    # pipeline ever printed.  For a BYTE image Blender's `image.pixels` hands back
+    # the raw buffer, byte/255 -- values that are ALREADY sRGB-encoded.  Applying a
+    # linear->sRGB transfer to them a second time lifts every dark texel enormously
+    # (a byte 25 cavity was reported as L88) and CRUSHES the measured contrast.  That
+    # is why the undead body measured "2.29:1" and why no amount of darkening the
+    # sheet moved the number.  Proof: the atlas's max byte is 249 and Blender reports
+    # a max pixel of 0.97647 = 249/255 exactly -- no conversion has been applied.
+    # Only a FLOAT image (`is_float`) carries genuinely linear data.
+    if img.is_float:
+        px = np.where(px <= 0.0031308, px * 12.92,
+                      1.055 * np.power(np.clip(px, 0, None), 1 / 2.4) - 0.055)
+    px = np.clip(px, 0.0, 1.0) * 255.0
     lum = (px * np.array([0.2126, 0.7152, 0.0722], np.float32)).sum(2)  # row 0 = BOTTOM
     lay = obj.data.uv_layers[0].data
     vals, wts = [], []

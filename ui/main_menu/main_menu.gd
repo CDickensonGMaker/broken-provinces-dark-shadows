@@ -61,11 +61,15 @@ func _setup_ui() -> void:
 	version_label.add_theme_font_size_override("font_size", 12)
 	version_label.add_theme_color_override("font_color", DarkShadowsTheme.COLOR_TEXT_DIM)
 
-	# Setup buttons with cursor hints and better click targets
+	# Setup buttons with cursor hints and TIGHT click targets: in the VBox the
+	# buttons stretched to the panel's full 400px width, so the clickable rect
+	# ran ~50px past each side of the 300px button he sees. SHRINK_CENTER makes
+	# hit box == visible box, exactly (his "tighten those up", 2026-08-18).
 	for button in buttons_container.get_children():
 		if button is Button:
 			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			button.focus_mode = Control.FOCUS_ALL  # Allow keyboard navigation
+			button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
 
 func _connect_signals() -> void:

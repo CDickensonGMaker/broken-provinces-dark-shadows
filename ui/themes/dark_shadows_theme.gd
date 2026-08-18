@@ -63,8 +63,11 @@ static func _setup_button_styles(theme: Theme) -> void:
 	normal.set_corner_radius_all(4)
 	normal.content_margin_left = 18
 	normal.content_margin_right = 18
-	normal.content_margin_top = 12
-	normal.content_margin_bottom = 8
+	# Symmetric: the old 12/8 pushed the label toward the top of the box, so
+	# the text read higher than the clickable rect's centre — his "click points
+	# don't align" report (2026-08-18).
+	normal.content_margin_top = 10
+	normal.content_margin_bottom = 10
 
 	# Hover - more obvious visual feedback
 	var hover := normal.duplicate()

@@ -1,0 +1,226 @@
+{
+ "source": "source_atlas.png",
+ "cursor_size": 64,
+ "cells": [
+  {
+   "index": 0,
+   "file": "cursor_00.png",
+   "atlas_bbox": [
+    24,
+    16,
+    152,
+    192
+   ]
+  },
+  {
+   "index": 1,
+   "file": "cursor_01.png",
+   "atlas_bbox": [
+    192,
+    16,
+    328,
+    200
+   ]
+  },
+  {
+   "index": 2,
+   "file": "cursor_02.png",
+   "atlas_bbox": [
+    344,
+    32,
+    504,
+    208
+   ]
+  },
+  {
+   "index": 3,
+   "file": "cursor_03.png",
+   "atlas_bbox": [
+    512,
+    16,
+    672,
+    192
+   ]
+  },
+  {
+   "index": 4,
+   "file": "cursor_04.png",
+   "atlas_bbox": [
+    688,
+    16,
+    824,
+    200
+   ]
+  },
+  {
+   "index": 5,
+   "file": "cursor_05.png",
+   "atlas_bbox": [
+    840,
+    32,
+    992,
+    208
+   ]
+  },
+  {
+   "index": 6,
+   "file": "cursor_06.png",
+   "atlas_bbox": [
+    16,
+    216,
+    168,
+    376
+   ]
+  },
+  {
+   "index": 7,
+   "file": "cursor_07.png",
+   "atlas_bbox": [
+    184,
+    200,
+    344,
+    384
+   ]
+  },
+  {
+   "index": 8,
+   "file": "cursor_08.png",
+   "atlas_bbox": [
+    344,
+    216,
+    504,
+    376
+   ]
+  },
+  {
+   "index": 9,
+   "file": "cursor_09.png",
+   "atlas_bbox": [
+    688,
+    232,
+    832,
+    384
+   ]
+  },
+  {
+   "index": 10,
+   "file": "cursor_10.png",
+   "atlas_bbox": [
+    864,
+    208,
+    976,
+    408
+   ]
+  },
+  {
+   "index": 11,
+   "file": "cursor_11.png",
+   "atlas_bbox": [
+    504,
+    216,
+    664,
+    576
+   ]
+  },
+  {
+   "index": 12,
+   "file": "cursor_12.png",
+   "atlas_bbox": [
+    16,
+    400,
+    168,
+    552
+   ]
+  },
+  {
+   "index": 13,
+   "file": "cursor_13.png",
+   "atlas_bbox": [
+    192,
+    400,
+    312,
+    568
+   ]
+  },
+  {
+   "index": 14,
+   "file": "cursor_14.png",
+   "atlas_bbox": [
+    328,
+    392,
+    488,
+    568
+   ]
+  },
+  {
+   "index": 15,
+   "file": "cursor_15.png",
+   "atlas_bbox": [
+    680,
+    408,
+    824,
+    560
+   ]
+  },
+  {
+   "index": 16,
+   "file": "cursor_16.png",
+   "atlas_bbox": [
+    840,
+    408,
+    992,
+    568
+   ]
+  },
+  {
+   "index": 17,
+   "file": "cursor_17.png",
+   "atlas_bbox": [
+    40,
+    568,
+    120,
+    744
+   ]
+  },
+  {
+   "index": 18,
+   "file": "cursor_18.png",
+   "atlas_bbox": [
+    184,
+    584,
+    368,
+    752
+   ]
+  },
+  {
+   "index": 19,
+   "file": "cursor_19.png",
+   "atlas_bbox": [
+    392,
+    584,
+    568,
+    752
+   ]
+  },
+  {
+   "index": 20,
+   "file": "cursor_20.png",
+   "atlas_bbox": [
+    8,
+    744,
+    400,
+    976
+   ]
+  },
+  {
+   "index": 21,
+   "file": "cursor_21.png",
+   "atlas_bbox": [
+    392,
+    760,
+    1000,
+    968
+   ]
+  }
+ ]
+}

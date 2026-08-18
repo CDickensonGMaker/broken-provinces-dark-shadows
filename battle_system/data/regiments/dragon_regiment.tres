@@ -12,6 +12,7 @@ faction = "human"
 race = "human"
 anti_cavalry = false
 is_large = true
+kills_per_wound = 4
 granted_spells = Array[ExtResource("1_pvy1n")]([])
 personality = 0
 is_elite = false

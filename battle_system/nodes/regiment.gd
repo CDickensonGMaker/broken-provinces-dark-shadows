@@ -525,7 +525,7 @@ func _setup_artillery_formation():
 
 		# Artillery crew are smaller than normal infantry (working around cannons)
 		crew_formation.sprite_scale = Vector2(2.0, 2.5)
-		crew_formation.height_offset = 1.2
+		crew_formation.height_offset = 0.0  # crews stand ON the ground (2026-08-18 grounding law)
 		crew_formation.spacing = 1.0  # Tight spacing, positioned by artillery crew mode
 
 		# Set sprite front direction from regiment data
@@ -969,6 +969,11 @@ func set_state(new_state: State):
 	# Update formation tolerance mode based on state
 	_update_tolerance_mode_for_state()
 
+	# A human order is "resolved" once the regiment arrives (IDLE), makes
+	# contact (ENGAGING), routs or dies — AI may command it again after.
+	if new_state in [State.IDLE, State.ENGAGING, State.ROUTING, State.DEAD]:
+		player_command_active = false
+
 	match new_state:
 		State.ROUTING:
 			BattleSignals.regiment_routing.emit(self)
@@ -1047,10 +1052,21 @@ func attempt_disengage() -> bool:
 		return false
 
 
+# While true, a HUMAN order is in flight and the AI layers (auto-engage,
+# general plays, BT move tasks) must not override it. Cleared on arrival
+# (IDLE), contact (ENGAGING) or rout. HIS report 2026-08-18: "units are
+# ignoring my orders to keep going to attack enemies."
+var player_command_active: bool = false
+
+
 # --- ORDER HANDLING ---
-func give_order(order: OrderType.Type, target: Variant = null, append: bool = false, run: bool = false):
+func give_order(order: OrderType.Type, target: Variant = null, append: bool = false, run: bool = false, is_player_order: bool = false):
 	## Issue an order to this regiment.
 	## run: If true, unit will run (double-click). If false, unit will walk (single-click).
+	## is_player_order: human-issued (selection/drag UI) — locks out AI overrides
+	## until the order resolves.
+	if is_player_order and is_player_controlled:
+		player_command_active = true
 
 	# QOL Phase 4: If append is true, queue the order instead of executing immediately
 	if append:

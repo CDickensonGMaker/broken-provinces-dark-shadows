@@ -519,7 +519,7 @@ func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 			# During combat, set movement group and issue move order
 			# Double-click = run, single-click = walk
 			regiment.set_movement_group(move_group)
-			regiment.give_order(OrderType.Type.MOVE, target_pos, append, run)
+			regiment.give_order(OrderType.Type.MOVE, target_pos, append, run, true)
 
 
 func _apply_formation(center: Vector3, facing: Vector3, width: float):
@@ -578,7 +578,7 @@ func _apply_formation(center: Vector3, facing: Vector3, width: float):
 			# QOL Phase 4: Shift+click queues orders instead of replacing
 			var append: bool = Input.is_key_pressed(KEY_SHIFT)
 			regiment.set_movement_group(move_group)
-			regiment.give_order(OrderType.Type.MOVE, target_pos, append)
+			regiment.give_order(OrderType.Type.MOVE, target_pos, append, false, true)
 
 		BattleSignals.formation_applied.emit(regiment, target_pos, facing, width)
 
@@ -986,4 +986,4 @@ func _issue_attack_order(regiment: Regiment, target: Regiment) -> void:
 		# QOL Phase 4: Shift+click queues orders instead of replacing
 		var append: bool = Input.is_key_pressed(KEY_SHIFT)
 		var attack_pos: Vector3 = Regiment.get_attack_approach_position(regiment.global_position, target.global_position)
-		regiment.give_order(OrderType.Type.ATTACK_MOVE, attack_pos, append)
+		regiment.give_order(OrderType.Type.ATTACK_MOVE, attack_pos, append, false, true)

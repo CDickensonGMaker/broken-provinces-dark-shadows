@@ -12,6 +12,7 @@ faction = "lizardman"
 race = "lizardman"
 anti_cavalry = false
 is_large = true
+kills_per_wound = 3
 granted_spells = Array[ExtResource("1_y0yxl")]([])
 personality = 0
 is_elite = false

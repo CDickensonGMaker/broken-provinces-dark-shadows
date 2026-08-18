@@ -26,6 +26,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 4,
 		},
 		"ground": "plains_floor1.png",
+		"ground_steep": "rockhill_floor1.png",
 		"ground_tint": Color(1.0, 1.0, 1.0),
 		"uv_meters": 12.0,
 		"woods_bias": -0.24,
@@ -45,6 +46,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 3,
 		},
 		"ground": "rockhill_floor2.png",
+		"ground_steep": "cliff.png",
 		"ground_tint": Color(0.92, 0.95, 0.86),
 		"uv_meters": 10.0,
 		"woods_bias": -0.34,
@@ -65,6 +67,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 4,
 		},
 		"ground": "plains_floor1.png",
+		"ground_steep": "rockhill_floor1.png",
 		"ground_tint": Color(1.0, 1.0, 1.0),
 		"uv_meters": 12.0,
 		"woods_bias": -0.24,
@@ -74,12 +77,13 @@ const PROFILES: Dictionary = {
 		"building_mult": 0.8,
 		"trees": ["props/kenney_tree_large.glb", "props/kenney_tree_shrub.glb"],
 		# See `river_of()` for the field contract. One channel along Z through x ~ 0
-		# splits the two deployment sides - the classic river-battle layout.
+		# splits the two deployment sides - the classic river-battle layout. Crossings
+		# are BRIDGES (owner ruling 2026-08-17: no crossing water without a bridge).
 		"river": {
 			"count": 1,
 			"width_min": 6.0,
 			"width_max": 12.0,
-			"fords": 3,
+			"crossings": 3,
 		},
 	},
 	"woodlands": {
@@ -93,6 +97,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 3,
 		},
 		"ground": "plains_floor2.png",
+		"ground_steep": "rockhill_floor2.png",
 		"ground_tint": Color(0.82, 0.90, 0.74),
 		"uv_meters": 11.0,
 		"woods_bias": 0.30,
@@ -113,6 +118,7 @@ const PROFILES: Dictionary = {
 			"cliff_sharpness": 2.2,
 		},
 		"ground": "rockhill_floor1.png",
+		"ground_steep": "cliff.png",
 		"ground_tint": Color(0.80, 0.86, 0.72),
 		"uv_meters": 10.0,
 		"woods_bias": 0.10,
@@ -132,6 +138,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 5,
 		},
 		"ground": "snow_floor1.png",
+		"ground_steep": "snow_rock1.png",
 		"ground_tint": Color(1.0, 1.0, 1.0),
 		"uv_meters": 13.0,
 		"woods_bias": -0.10,
@@ -151,6 +158,7 @@ const PROFILES: Dictionary = {
 			"cliff_sharpness": 2.4,
 		},
 		"ground": "snow_rock1.png",
+		"ground_steep": "cliff.png",
 		"ground_tint": Color(1.0, 1.0, 1.0),
 		"uv_meters": 10.0,
 		"woods_bias": -0.22,
@@ -171,6 +179,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 2,
 		},
 		"ground": "sand_floor1.png",
+		"ground_steep": "sand_rock1.png",
 		"ground_tint": Color(1.0, 1.0, 1.0),
 		"uv_meters": 14.0,
 		"woods_bias": -0.60,
@@ -191,6 +200,7 @@ const PROFILES: Dictionary = {
 			"smoothing_passes": 2,
 		},
 		"ground": "sand_rock1.png",
+		"ground_steep": "cliff.png",
 		"ground_tint": Color(1.0, 1.0, 1.0),
 		"uv_meters": 11.0,
 		"woods_bias": -0.70,
@@ -230,13 +240,20 @@ static func relief_ratio_of(biome: String) -> float:
 
 ## The biome's river request, or {} for no river (the default for every biome without a
 ## "river" key). Fields: count (int, channels per map), width_min/width_max (waterline
-## metres), fords (int, crossings per channel). BiomeTerrain._carve_rivers() consumes it.
+## metres), crossings (int, BRIDGE sites per channel - the channel itself is never
+## walkable). BiomeTerrain._carve_rivers() consumes it.
 static func river_of(biome: String) -> Dictionary:
 	return get_profile(biome).get("river", {})
 
 
 static func ground_texture_path(biome: String) -> String:
 	return GROUND_DIR + str(get_profile(biome).get("ground", "plains_floor1.png"))
+
+
+## Rock/dirt sheet the slope splat shows on steep ground; falls back to the shared cliff
+## sheet so every biome always has a steep face even before one is authored.
+static func ground_steep_texture_path(biome: String) -> String:
+	return GROUND_DIR + str(get_profile(biome).get("ground_steep", "cliff.png"))
 
 
 ## Tree model paths that actually resolved. A biome whose anchor model is missing falls

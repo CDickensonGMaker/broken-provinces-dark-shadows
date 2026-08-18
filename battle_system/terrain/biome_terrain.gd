@@ -40,25 +40,21 @@ const TALUS_SLOPE_MARGIN_DEG: float = 6.0
 ## River channel carve. Water is a NAVMESH HOLE: the channel banks are cut steeper than
 ## MAX_WALKABLE_SLOPE so Recast drops the whole channel on its own - no NavigationLink3D,
 ## no cost grid. 3.0 m over a 2.0 m shoulder is ~56 deg on the mesh even when the channel
-## runs diagonal to the cell grid; a ford is the same carve with the numbers relaxed
-## below walkability, so it stays connected automatically.
+## runs diagonal to the cell grid. OWNER RULING 2026-08-17: "people shouldn't be able to
+## cross the water without a bridge" - the channel carves to FULL depth end to end (no
+## shallow ford grading anywhere), and every crossing site gets a wooden bridge instead.
 const RIVER_CARVE_M: float = 3.0
 const RIVER_SHOULDER_M: float = 2.0
 ## Hard ceiling on any single cell's carve, guarding the map's vertical budget.
 const RIVER_CARVE_MAX_M: float = 3.0
-## Ford profile: shallow enough to wade, banks graded well under the walkable limit
-## (0.7 m over 4.5 m is ~13 deg vs the 34 deg ceiling after TALUS_SLOPE_MARGIN_DEG).
-const FORD_CARVE_M: float = 0.7
-const FORD_SHOULDER_M: float = 4.5
-## Extra half-width a ford adds to the waterline, so the crossing reads as a broad shallows.
-const FORD_EXTRA_HALFWIDTH_M: float = 1.5
-## Approach terrain around a ford is levelled toward the crossing's own height with the
-## same lerp-and-taper idiom as _flatten_deployment_bands, so the banks units walk down
-## stay under the walkable slope from every direction.
-const FORD_GRADE_RADIUS_M: float = 12.0
-const FORD_GRADE_STRENGTH: float = 0.85
+## Approach terrain around a crossing is levelled toward the crossing's own height with
+## the same lerp-and-taper idiom as _flatten_deployment_bands, so both banks meet the
+## bridge aprons at near-equal height and the walk-downs stay under the walkable slope.
+## Radius covers the apron tips (max half-span ~11 m) with real strength.
+const CROSSING_GRADE_RADIUS_M: float = 16.0
+const CROSSING_GRADE_STRENGTH: float = 0.85
 ## Fraction of a cell's carve that becomes standing water above the bed: full channel
-## (3.0 m) holds ~2.16 m of water - past wading; a ford (0.7 m) holds ~0.5 m.
+## (3.0 m) holds ~2.16 m of water - past wading everywhere.
 const WATER_DEPTH_RATIO: float = 0.72
 ## Water sheet seating, ported from RECONgame water_system.gd (post-d520cfa3 winding fix).
 const CHANNEL_WATER_DEPTH_M: float = 2.0
@@ -66,10 +62,45 @@ const RIVER_RECESS_M: float = 0.1
 ## Metres of depth that map to full "deep" in the water shader's vertex-colour contract.
 const DEPTH_COLOR_RANGE_M: float = 2.5
 ## Offsets into the terrain seed stream (engine uses +100..+400, +1000 internally).
+## CROSSING_SEED_OFFSET keeps the old ford-placement stream so maps keep their sites.
 const RIVER_SEED_OFFSET: int = 500
-const FORD_SEED_OFFSET: int = 501
+const CROSSING_SEED_OFFSET: int = 501
+
+## Procedural PSX wooden bridge, one per crossing site. The DECK is the only collider:
+## a box on layer 1 in "navigation_geometry", spawned during terrain build - so it is
+## in the tree before BiomeTerrain's own first bake AND BattleTerrain's post-dressing
+## rebake. Rails and posts are visual-only; a rail collider would erode the deck's
+## walkable strip to nothing.
+##
+## DECK_WIDTH is the walking corridor (along the river). Recast erodes AGENT_RADIUS
+## (3 m) from EACH free edge, so a 14 m deck leaves an 8 m walkable lane; the 6 m plank
+## deck first sketched would erode to zero and the map would have no crossing at all.
+const BRIDGE_DECK_WIDTH_M: float = 14.0
+## Deck runs this far past the carve shoulder onto each bank, overlapping graded ground
+## so bake voxels merge deck and bank into one region (gap always < AGENT_MAX_CLIMB).
+const BRIDGE_APRON_M: float = 3.0
+const BRIDGE_DECK_THICKNESS_M: float = 0.35
+## Deck top sits this far above the higher bank end - a visible lip, well under climb.
+const BRIDGE_DECK_LIP_M: float = 0.15
+const BRIDGE_RAIL_HEIGHT_M: float = 0.9
+const BRIDGE_RAIL_WIDTH_M: float = 0.25
+const BRIDGE_POST_SIZE_M: float = 0.6
+## Fraction of the half-span where the two support-post pairs stand (over the channel).
+const BRIDGE_POST_SPAN_FRACTION: float = 0.45
+## Plank pitch along the deck; alternating tint sells the plank read at zero texture cost.
+const BRIDGE_PLANK_PITCH_M: float = 1.0
+const BRIDGE_WOOD_A: Color = Color(0.33, 0.24, 0.15)
+const BRIDGE_WOOD_B: Color = Color(0.28, 0.20, 0.12)
+const BRIDGE_WOOD_RAIL: Color = Color(0.24, 0.17, 0.11)
+const BRIDGE_WOOD_POST: Color = Color(0.20, 0.14, 0.09)
+
+## Wet-bank vertex darkening for the ground shader: metres of standing water that read
+## as fully wet, and how far (in cells) the damp stain climbs the banks.
+const WETNESS_FULL_DEPTH_M: float = 1.0
+const WETNESS_SPREAD_CELLS: int = 2
 
 const WATER_SHADER: Shader = preload("res://terrain/water/water_static.gdshader")
+const GROUND_SHADER: Shader = preload("res://terrain/ground_psx.gdshader")
 
 var mesh_instance: MeshInstance3D
 var collision_shape: CollisionShape3D
@@ -91,6 +122,12 @@ var _water_depth: PackedFloat32Array = PackedFloat32Array()
 ## Per-cell flag for carved river cells; the talus limiter must skip these or it shovels
 ## the deliberately over-steep banks back under the walkable slope.
 var _river_mask: PackedByteArray = PackedByteArray()
+## Per-cell wet-bank factor 0..1, dilated from _water_depth; baked into terrain vertex
+## COLOR.r for the ground shader's dark wet-bank band. Empty when the map has no river.
+var _wetness: PackedFloat32Array = PackedFloat32Array()
+## Bridge roots (one per crossing), freed on regenerate. The deck StaticBody3D under
+## each is on layer 1 + "navigation_geometry" so every bake sees it.
+var _bridge_nodes: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -142,6 +179,10 @@ func _generate_terrain() -> void:
 	_setup_navigation()
 	_apply_material()
 	_build_water_surface()
+	# Bridges spawn HERE, synchronously, so their deck colliders are in
+	# "navigation_geometry" before _first_bake (deferred above) ever runs - and
+	# BattleTerrain's post-dressing rebake picks them up again for free.
+	_spawn_bridges()
 
 
 func _build_heightmap() -> void:
@@ -222,29 +263,32 @@ func _carve_rivers() -> void:
 	for r in range(river_count):
 		var river: BattleRiver = BattleRiver.trace(terrain_size,
 			engine.seed_value + RIVER_SEED_OFFSET + r * 17, river_cfg)
-		_place_crossings(river, int(river_cfg.get("fords", 3)),
-			engine.seed_value + FORD_SEED_OFFSET + r * 17)
+		_place_crossings(river, int(river_cfg.get("crossings", 3)),
+			engine.seed_value + CROSSING_SEED_OFFSET + r * 17)
 		_carve_channel(river, scale_m)
 		_rivers.append(river)
+	_build_wetness_map()
 
 
-## Ford sites along the river, then approach grading: terrain near each crossing is
+## Bridge sites along the river, then approach grading: terrain near each crossing is
 ## levelled toward the crossing's own height with the _flatten_deployment_bands
-## lerp-and-taper idiom, so every walk-down stays under the walkable slope. Runs BEFORE
-## the carve so the shallow ford profile is cut into already-graded ground.
-func _place_crossings(river: BattleRiver, ford_count: int, ford_seed: int) -> void:
-	river.place_fords(ford_count, ford_seed)
+## lerp-and-taper idiom, so the two banks meet the bridge aprons at near-equal height
+## and every walk-down stays under the walkable slope. Runs BEFORE the carve, so the
+## full-depth channel is then cut straight through the graded ground - the grading
+## helps the BRIDGE ends, never the water.
+func _place_crossings(river: BattleRiver, crossing_count: int, crossing_seed: int) -> void:
+	river.place_crossings(crossing_count, crossing_seed)
 
 	var step_x: float = terrain_size.x / float(_cells - 1)
 	var step_z: float = terrain_size.y / float(_cells - 1)
 	var half_x: float = terrain_size.x * 0.5
 	var half_z: float = terrain_size.y * 0.5
 
-	for fi in river.ford_point_indices:
+	for fi in river.crossing_indices:
 		var centre: Vector2 = river.points[fi]
 		var anchor: float = _sample_storage_at(centre)
-		var r_cells_x: int = int(ceil(FORD_GRADE_RADIUS_M / step_x)) + 1
-		var r_cells_z: int = int(ceil(FORD_GRADE_RADIUS_M / step_z)) + 1
+		var r_cells_x: int = int(ceil(CROSSING_GRADE_RADIUS_M / step_x)) + 1
+		var r_cells_z: int = int(ceil(CROSSING_GRADE_RADIUS_M / step_z)) + 1
 		var ccx: int = int(round((centre.x + half_x) / step_x))
 		var ccz: int = int(round((centre.y + half_z) / step_z))
 
@@ -253,18 +297,21 @@ func _place_crossings(river: BattleRiver, ford_count: int, ford_seed: int) -> vo
 				var wx: float = cx * step_x - half_x
 				var wz: float = cz * step_z - half_z
 				var dist: float = Vector2(wx - centre.x, wz - centre.y).length()
-				if dist > FORD_GRADE_RADIUS_M:
+				if dist > CROSSING_GRADE_RADIUS_M:
 					continue
-				var taper: float = 1.0 - smoothstep(0.0, FORD_GRADE_RADIUS_M, dist)
+				var taper: float = 1.0 - smoothstep(0.0, CROSSING_GRADE_RADIUS_M, dist)
 				var idx: int = cz * _cells + cx
 				storage.data[idx] = lerpf(storage.data[idx], anchor,
-					taper * FORD_GRADE_STRENGTH)
+					taper * CROSSING_GRADE_STRENGTH)
 
 
 ## Each cell takes its carve from the NEAREST path point only. Never max-of-full-discs
-## and NEVER a sum: summed discs are RECON's 7.97 m gouge, and even max-combined depth
-## discs bleed full channel depth sideways into a ford's shallow corridor. Nearest-point
-## keeps the along-channel ford profile crisp so the shallow bed stays shallow.
+## and NEVER a sum: summed discs are RECON's 7.97 m gouge. Nearest-point keeps the bank
+## profile crisp where the channel bends back on itself.
+##
+## FULL depth everywhere: the old ford shallowing is gone (owner ruling 2026-08-17).
+## Bank slope over the walkable limit runs the whole channel, so the navmesh hole is
+## continuous from map wall to map wall and the bridges are the only way over.
 func _carve_channel(river: BattleRiver, scale_m: float) -> void:
 	var step_x: float = terrain_size.x / float(_cells - 1)
 	var step_z: float = terrain_size.y / float(_cells - 1)
@@ -281,9 +328,7 @@ func _carve_channel(river: BattleRiver, scale_m: float) -> void:
 
 	for pi in range(river.points.size()):
 		var p: Vector2 = river.points[pi]
-		var f: float = river.ford_factor(pi)
-		var reach: float = river.widths[pi] * 0.5 + f * FORD_EXTRA_HALFWIDTH_M \
-			+ lerpf(RIVER_SHOULDER_M, FORD_SHOULDER_M, f)
+		var reach: float = river.widths[pi] * 0.5 + RIVER_SHOULDER_M
 
 		var ccx: int = int(round((p.x + half_x) / step_x))
 		var ccz: int = int(round((p.y + half_z) / step_z))
@@ -304,12 +349,9 @@ func _carve_channel(river: BattleRiver, scale_m: float) -> void:
 		var pi: int = best_pi[idx]
 		if pi < 0:
 			continue
-		var f: float = river.ford_factor(pi)
-		var depth_p: float = lerpf(RIVER_CARVE_M, FORD_CARVE_M, f)
-		var shoulder_p: float = lerpf(RIVER_SHOULDER_M, FORD_SHOULDER_M, f)
-		var halfw_p: float = river.widths[pi] * 0.5 + f * FORD_EXTRA_HALFWIDTH_M
-		var c_m: float = depth_p * (1.0 - smoothstep(halfw_p, halfw_p + shoulder_p,
-			best_dist[idx]))
+		var halfw_p: float = river.widths[pi] * 0.5
+		var c_m: float = RIVER_CARVE_M * (1.0 - smoothstep(halfw_p,
+			halfw_p + RIVER_SHOULDER_M, best_dist[idx]))
 		c_m = minf(c_m, RIVER_CARVE_MAX_M)
 		if c_m < 0.005:
 			continue
@@ -599,10 +641,8 @@ func _append_river_strip(river: BattleRiver, verts: PackedVector3Array,
 	var run_len: float = 0.0
 	for i in range(points.size()):
 		var p: Vector2 = points[i]
-		var f: float = river.ford_factor(i)
 		# Sheet reaches halfway up the shoulder so its rim tucks under the banks.
-		var half: float = river.widths[i] * 0.5 + f * FORD_EXTRA_HALFWIDTH_M \
-			+ lerpf(RIVER_SHOULDER_M, FORD_SHOULDER_M, f) * 0.5
+		var half: float = river.widths[i] * 0.5 + RIVER_SHOULDER_M * 0.5
 		var perp: Vector2 = _path_perpendicular(points, i)
 		var left: Vector2 = p - perp * half
 		var right: Vector2 = p + perp * half

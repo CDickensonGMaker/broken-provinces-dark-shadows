@@ -3,18 +3,12 @@ extends RefCounted
 
 ## One battle-scale river: a meandering polyline roughly along Z through x ~ 0, so it
 ## crosses the deployment line (DeploymentManager splits armies at x = 0) - the classic
-## river-battle layout. Pure data + deterministic tracing; the carve/mesh passes live in
-## BiomeTerrain. All randomness derives from the seed passed in, never from time.
-
-## Along-channel half-length of a ford's full-shallow section. 9 m each way gives an
-## 18 m shallow corridor; Recast erodes agent_radius (3 m) off each steep neighbour,
-## leaving >= 12 m of walkable crossing - comfortably over 3x agent radius.
-const FORD_HALF_LEN_M: float = 9.0
-## Along-channel run over which a ford's shallow bed drops to full channel depth.
-## DELIBERATELY SHORT: ~2.3 m of extra depth over 2 m is ~60 deg, so the ford bed and
-## the deep bed never connect on the navmesh - otherwise regiments would path down a
-## ford and march the riverbed underwater to the next crossing.
-const FORD_TAPER_M: float = 2.0
+## river-battle layout. Pure data + deterministic tracing; the carve/mesh/bridge passes
+## live in BiomeTerrain. All randomness derives from the seed passed in, never from time.
+##
+## OWNER RULING 2026-08-17: "people shouldn't be able to cross the water without a
+## bridge." Crossing sites no longer shallow the carve - the channel is full depth
+## end to end (a continuous navmesh hole) and each site gets a wooden bridge instead.
 
 ## Fraction of the map's shorter side the meander may push the river off centre.
 ## 0.15 keeps the whole channel outside the deployment bands (inner lip at 0.28).
@@ -30,8 +24,8 @@ var points: PackedVector2Array = PackedVector2Array()
 var widths: PackedFloat32Array = PackedFloat32Array()
 ## Cumulative arc length per point, metres from the first point.
 var arc: PackedFloat32Array = PackedFloat32Array()
-var ford_point_indices: PackedInt32Array = PackedInt32Array()
-var ford_arcs: PackedFloat32Array = PackedFloat32Array()
+## Bridge sites: indices into `points`. Placed by place_crossings().
+var crossing_indices: PackedInt32Array = PackedInt32Array()
 
 
 static func trace(terrain_size: Vector2, rng_seed: int, cfg: Dictionary) -> BattleRiver:
@@ -79,23 +73,21 @@ func length() -> float:
 	return arc[arc.size() - 1]
 
 
-## Pick `ford_count` crossing sites spread along the channel, away from the Z edges.
+## Pick `crossing_count` bridge sites spread along the channel, away from the Z edges.
 ## Deterministic from the seed; jitter keeps the spacing from reading as a metronome.
-func place_fords(ford_count: int, rng_seed: int) -> void:
-	ford_point_indices.clear()
-	ford_arcs.clear()
-	if points.size() < 4 or ford_count <= 0:
+func place_crossings(crossing_count: int, rng_seed: int) -> void:
+	crossing_indices.clear()
+	if points.size() < 4 or crossing_count <= 0:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = rng_seed
 
 	var total: float = length()
-	for f in range(ford_count):
-		var frac: float = lerpf(0.18, 0.82, (float(f) + 0.5) / float(ford_count))
+	for f in range(crossing_count):
+		var frac: float = lerpf(0.18, 0.82, (float(f) + 0.5) / float(crossing_count))
 		frac += rng.randf_range(-0.04, 0.04)
 		var target: float = clampf(frac, 0.12, 0.88) * total
-		ford_point_indices.append(_index_at_arc(target))
-		ford_arcs.append(target)
+		crossing_indices.append(_index_at_arc(target))
 
 
 func _index_at_arc(target: float) -> int:
@@ -105,14 +97,16 @@ func _index_at_arc(target: float) -> int:
 	return arc.size() - 1
 
 
-## 1.0 at a ford centre, 0.0 in full channel; smooth taper between. Drives how the
-## carve pass shallows and widens the crossing.
-func ford_factor(point_index: int) -> float:
-	if ford_arcs.is_empty():
-		return 0.0
-	var s: float = arc[point_index]
-	var best: float = 0.0
-	for fa in ford_arcs:
-		var d: float = absf(s - fa)
-		best = maxf(best, 1.0 - smoothstep(FORD_HALF_LEN_M, FORD_HALF_LEN_M + FORD_TAPER_M, d))
-	return best
+## Downstream heading at a point, unit XZ. Bridges span the channel along its
+## perpendicular so the deck meets both banks square-on.
+func tangent_at(point_index: int) -> Vector2:
+	var i: int = clampi(point_index, 0, points.size() - 1)
+	if points.size() < 2:
+		return Vector2(0.0, 1.0)
+	if i == 0:
+		return (points[1] - points[0]).normalized()
+	if i == points.size() - 1:
+		return (points[i] - points[i - 1]).normalized()
+	var d_in: Vector2 = (points[i] - points[i - 1]).normalized()
+	var d_out: Vector2 = (points[i + 1] - points[i]).normalized()
+	return ((d_in + d_out) * 0.5).normalized()

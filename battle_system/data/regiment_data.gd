@@ -47,6 +47,12 @@ enum WeaponClass {
 @export var race: String = ""            ## Hatred/trait taxonomy id (e.g. "human", "orc"). Empty = use faction.
 @export var anti_cavalry: bool = false   ## Spear/pike/halberd class — bonus vs cavalry
 @export var is_large: bool = false       ## Large target (monsters, war machines) for AI ammo choice
+
+## HIS combat doctrine (2026-08-18): regular units kill ONE man per landed
+## wound — soldiers die individually to their dice. En-masse killing belongs to
+## SPECIAL units only (trolls, giants, dragons; artillery and wizards get it
+## through blasts/spells). >1 here is what makes a melee unit "special".
+@export var kills_per_wound: int = 1
 @export var granted_spells: Array[SpellData] = []  ## Spells granted on spawn (generals/heroes)
 
 # Unit personality and behavior

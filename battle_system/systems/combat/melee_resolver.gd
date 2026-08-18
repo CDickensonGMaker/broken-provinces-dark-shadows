@@ -378,9 +378,13 @@ func resolve_bidirectional_melee(
 	var to_wound_chance: float = calculate_to_wound(att_strength, def_defense)
 	var armor_save: float = calculate_armor_save(def_armor, def_formation_bonus)
 
-	# BUG #3 FIX: Damage per wound uses BASE strength (before charge bonus).
-	# Charge bonus affects hit/wound chances, not damage scaling.
-	var att_damage_per_wound: int = maxi(1, att_base_strength / 3)
+	# ONE WOUND = ONE MAN for regular units (his combat doctrine, 2026-08-18):
+	# each failed save is one soldier dying to his dice roll; the unit dies
+	# when the last man does. En-masse killing is reserved for SPECIAL units
+	# via RegimentData.kills_per_wound (trolls, giants, dragons — artillery and
+	# wizards get theirs through blasts/spells). The old strength/3 multiplier
+	# gave EVERYONE chunk kills.
+	var att_damage_per_wound: int = maxi(1, attacker.data.kills_per_wound if attacker.data else 1)
 
 	# Check for Hatred (Warhammer-style re-roll failed hits)
 	var attacker_has_hatred: bool = _check_hatred(attacker, defender)
@@ -478,8 +482,8 @@ func resolve_bidirectional_melee(
 	var counter_wound_chance: float = calculate_to_wound(def_strength, att_defense)
 	var counter_armor_save: float = calculate_armor_save(att_armor, att_formation_bonus)
 
-	# Damage per wound based on defender strength
-	var def_damage_per_wound: int = maxi(1, def_strength / 3)
+	# ONE WOUND = ONE MAN unless the defender is a special unit (see attacker side)
+	var def_damage_per_wound: int = maxi(1, defender.data.kills_per_wound if defender.data else 1)
 
 	# Check for Hatred (Warhammer-style re-roll failed hits)
 	var defender_has_hatred: bool = _check_hatred(defender, attacker)

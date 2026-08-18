@@ -31,7 +31,13 @@ var _parent_regiment: Node = null
 @export var sprite_scale: Vector2 = Vector2(2.5, 3.0)
 
 ## Height offset above ground (so sprites float above 3D blocks)
-@export var height_offset: float = 1.5
+# 0.0: men stand ON the ground. This was 1.5 — every soldier in the game
+# hovered a metre and a half above the terrain, HIS top-priority bug for
+# months ("units floating above the terrain", ruled 2026-08-18). The quad is
+# center-origin, so sprite_scale.y * 0.5 already puts the feet at ground —
+# any extra lift here is literal levitation. Keep 0 unless a unit is meant
+# to fly.
+@export var height_offset: float = 0.0
 
 ## Faction color tint (not used yet, reserved)
 @export var faction_color: Color = Color.WHITE
@@ -895,8 +901,9 @@ func kill_soldiers(amount: int):
 			# Check if this is a front-rank soldier (for instant reassignment)
 			var was_front_rank: bool = _is_front_rank_soldier(i)
 
-			# Calculate world position where soldier died
-			var world_pos: Vector3 = global_position + _soldier_positions[i]
+			# Calculate world position where soldier died (rotation-aware)
+			var world_pos: Vector3 = global_transform * Vector3(
+				_soldier_positions[i].x, 0.0, _soldier_positions[i].z)
 			# Drop corpse to ground level (Phase 6.4: use helper)
 			var terrain := TerrainHelperScript.get_terrain(get_tree())
 			if terrain:
@@ -1331,9 +1338,12 @@ func _update_soldier_terrain_positions():
 	for i in max_soldiers:
 		# Only update LIVING soldiers - corpses are in CorpseField now
 		if _soldier_alive[i] > 0.5 and _soldier_dead[i] < 0.5:
-			var world_pos: Vector3 = global_position + _soldier_positions[i]
+			# Rotation-aware: sample the ground under the soldier's ACTUAL world
+			# slot. The old global_position + local ignored regiment yaw, so a
+			# turned regiment sampled the wrong ground per man.
+			var local := _soldier_positions[i]
+			var world_pos: Vector3 = global_transform * Vector3(local.x, 0.0, local.z)
 			var terrain_height: float = terrain.get_height_at(world_pos)
-			# Include height_offset so sprites properly float above terrain slopes
 			var target_y: float = terrain_height - global_position.y + sprite_scale.y * 0.5 + height_offset
 
 			_soldier_target_heights[i] = target_y

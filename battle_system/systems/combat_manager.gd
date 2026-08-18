@@ -131,7 +131,16 @@ var active_melees: Array[Dictionary] = []
 # Based on research: Total War uses ~3.8s attack intervals
 # Our tick represents the full attack cycle (wind-up + strike + recovery)
 const MELEE_TICK_RATE: float = 3.5  # Total War style: ~3.5s per attack cycle
-const MELEE_DAMAGE_SCALE: float = 7.0  # Compensate for slower ticks (3.5/0.5 = 7.0)
+# 1.0, NOT 7.0: the resolver's per-tick casualties already model a FULL attack
+# cycle (whole front rank swings once), so the old "7x tick compensation" dealt
+# seven rounds of kills per swing. The bucket-starvation bug masked it — once
+# melee actually resolved every tick (2026-08-17 fix), whole regiments died in
+# seconds, per HIS eye 2026-08-18.
+# 0.4: with one-wound-one-man doctrine this yields ~1-2 individual deaths per
+# 3.5s exchange for even infantry (fractional kills accumulate) — men drop one
+# at a time and a 40-man line grinds for minutes, per HIS pacing (measured:
+# 1.0 still wiped 19 regiments in 90s at 20v20).
+const MELEE_DAMAGE_SCALE: float = 0.4
 const COMBAT_DAMAGE_MULTIPLIER: float = 0.50  # 50% of base damage (was 36%)
 const FRIENDLY_FIRE_CHANCE: float = 0.15  # 15% chance to hit friendly when shooting into melee
 

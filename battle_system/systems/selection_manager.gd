@@ -141,7 +141,7 @@ func _handle_key_input(event: InputEventKey):
 	# Hold position command (H key - not S, since S is used for WASD camera)
 	if event.keycode == KEY_H:
 		for regiment in selected_regiments:
-			regiment.give_order(OrderType.Type.HOLD_POSITION)
+			regiment.give_order(OrderType.Type.HOLD_POSITION, null, false, false, true)
 
 	# === CAMERA SHORTCUTS (QOL Phase 1) ===
 
@@ -334,7 +334,7 @@ func _issue_move_order(screen_pos: Vector2):
 	# Move all selected regiments to target
 	for regiment in selected_regiments:
 		if is_instance_valid(regiment):
-			regiment.give_order(OrderType.Type.MOVE, target)
+			regiment.give_order(OrderType.Type.MOVE, target, false, false, true)
 
 
 func _raycast_ground(screen_pos: Vector2) -> Vector3:

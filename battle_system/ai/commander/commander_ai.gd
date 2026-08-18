@@ -641,8 +641,18 @@ func is_stance(stance: Stance) -> bool:
 # ORDER ISSUING
 # =============================================================================
 
+## A human order in flight outranks every AI layer — auto-engage, general
+## plays and BT tasks all come through these issuers, so gating here is the
+## single choke point (HIS report 2026-08-18: units ignored his orders and
+## kept attacking on their own).
+func _player_holds_command() -> bool:
+	return regiment and regiment.is_player_controlled and regiment.player_command_active
+
+
 func issue_move_order(destination: Vector3) -> void:
 	## Issue a move command.
+	if _player_holds_command():
+		return
 	current_order = { "type": OrderType.Type.MOVE, "destination": destination }
 	blackboard["destination"] = destination
 	regiment.give_order(OrderType.Type.MOVE, destination)
@@ -651,6 +661,8 @@ func issue_move_order(destination: Vector3) -> void:
 
 func issue_attack_order(target: Node) -> void:
 	## Issue an attack command.
+	if _player_holds_command():
+		return
 	set_target(target)
 	current_order = { "type": OrderType.Type.ATTACK_MOVE, "target": target }
 	# Use approach position to avoid pathing through enemy
@@ -661,6 +673,8 @@ func issue_attack_order(target: Node) -> void:
 
 func issue_charge_order(target: Node) -> void:
 	## Issue a charge command.
+	if _player_holds_command():
+		return
 	set_target(target)
 	current_order = { "type": OrderType.Type.CHARGE, "target": target }
 	# Use approach position to avoid pathing through enemy

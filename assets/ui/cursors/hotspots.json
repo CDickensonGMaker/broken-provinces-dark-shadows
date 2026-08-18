@@ -1,0 +1,14 @@
+{
+ "comment": "Cursor shape -> {file, hotspot}. Edit with tools/cursor_bench.tscn (click the zoomed cursor to set the click point). Hotspots are pixels in the 64x64 cursor image.",
+ "shapes": {
+  "arrow":         {"file": "cursor_00.png", "hotspot": [8, 4]},
+  "pointing_hand": {"file": "cursor_20.png", "hotspot": [12, 8]},
+  "forbidden":     {"file": "cursor_12.png", "hotspot": [32, 32]},
+  "wait":          {"file": "cursor_13.png", "hotspot": [32, 32]},
+  "busy":          {"file": "cursor_13.png", "hotspot": [32, 32]},
+  "move":          {"file": "cursor_14.png", "hotspot": [32, 32]},
+  "cross":         {"file": "cursor_15.png", "hotspot": [32, 32]},
+  "can_drop":      {"file": "cursor_19.png", "hotspot": [32, 32]},
+  "help":          {"file": "cursor_11.png", "hotspot": [10, 6]}
+ }
+}

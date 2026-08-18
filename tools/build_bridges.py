@@ -204,12 +204,15 @@ def add_aprons(B, span_half):
                    "WoodBeam", y0=sy * (DECK_HW - 0.28), y1=sy * DECK_HW)
 
 
-def add_bent(B, x, deck_bottom_z, batter_out=0.50, post_w=0.34):
+def add_bent(B, x, deck_bottom_z, batter_out=0.48, post_w=0.34):
     """One trestle bent: battered post pair + cap beam + sway X-brace.
-    Posts batter OUTWARD going down but stay inside +-DECK_HW so the AABB
-    is not widened by them."""
-    top_y = DECK_HW - 0.55                 # 2.45
-    bot_y = min(DECK_HW - 0.05, top_y + batter_out)   # 2.95
+    Posts batter OUTWARD going down (reference: timber trestle bents lean
+    ~1 in/ft) but the OUTER CORNER of the tilted bottom end cap must stay
+    inside +-DECK_HW, or it widens the AABB the game colliders from.
+    bot_y + (post_w/2) must clear 3.0."""
+    top_y = 2.28
+    bot_y = top_y + batter_out                       # 2.76; +0.17 cap = 2.93
+    assert bot_y + post_w * 0.5 <= DECK_HW - 0.05, "bent would widen the AABB"
     z_top = deck_bottom_z - 0.10
     for s in (-1, 1):
         B.beam((x, s * top_y, z_top), (x, s * bot_y, POST_BOTTOM),
@@ -222,8 +225,6 @@ def add_bent(B, x, deck_bottom_z, batter_out=0.50, post_w=0.34):
     for s in (-1, 1):
         B.beam((x, -s * (top_y - 0.05), z_hi), (x, s * (bot_y - 0.05), z_lo),
                0.16, 0.16, "WoodBeam")
-    # lower sill tying the legs
-    B.box(x, 0.0, POST_BOTTOM + 0.25, 0.24, bot_y * 2.0 - 0.2, 0.22, "WoodBeam")
 
 
 def add_deck(B, segs):
@@ -331,15 +332,16 @@ def build_b():
             B.slab(xa, xb, _profile_z(segs, xa) + RAIL_H,
                    _profile_z(segs, xb) + RAIL_H, 0.18, 0, "WoodBeam",
                    y0=y - 0.11, y1=y + 0.11)
-        for (xa, xb) in bays:
+        for bi, (xa, xb) in enumerate(bays):
             za = _profile_z(segs, xa) + RAIL_H
             zb = _profile_z(segs, xb) + RAIL_H
             B.slab(xa, xb, za, zb, 0.18, 0, "WoodBeam", y0=y - 0.11, y1=y + 0.11)
-            # X brace inside the bay
-            da = _profile_z(segs, xa) + 0.10
-            db = _profile_z(segs, xb) + 0.10
-            B.beam((xa, y, da), (xb, y, zb - 0.12), 0.12, 0.12, "WoodPlank")
-            B.beam((xa, y, za - 0.12), (xb, y, db), 0.12, 0.12, "WoodPlank")
+            # X brace: outer bays only (tri budget; middle bay reads as the gate)
+            if bi in (0, len(bays) - 1):
+                da = _profile_z(segs, xa) + 0.10
+                db = _profile_z(segs, xb) + 0.10
+                B.beam((xa, y, da), (xb, y, zb - 0.12), 0.12, 0.12, "WoodPlank")
+                B.beam((xa, y, za - 0.12), (xb, y, db), 0.12, 0.12, "WoodPlank")
     return "bridge_wood_b", B
 
 
@@ -357,7 +359,8 @@ def build_c():
         x = segs[i][1]
         za, zb = heights[i], heights[i + 1]
         lo, hi = min(za, zb) - DECK_T, max(za, zb)
-        if hi - lo > DECK_T + 0.005:
+        # only close a step that actually opens a visible slot (tri budget)
+        if hi - lo > DECK_T + 0.10:
             B.box(x, 0.0, (lo + hi) * 0.5, 0.14, DECK_W, hi - lo, "WoodBeam")
 
     add_stringers(B, segs, 4)
@@ -372,10 +375,11 @@ def build_c():
     for s in (-1, 1):
         y = s * (DECK_HW - 0.18)
         runs = [(RAIL_H, 0.09), (RAIL_H * 0.52, 0.07)]
+        # a rope run is taut: 3 long straight chunks between the outer uprights,
+        # not one per bay. Cheaper AND more correct than following every wobble.
+        anchors = [-half, posts_x[1], posts_x[-2], half]
         for (hgt, th) in runs:
-            for (xa, xb) in zip([-half] + posts_x, posts_x + [half]):
-                if xb - xa < 0.05:
-                    continue
+            for (xa, xb) in zip(anchors[:-1], anchors[1:]):
                 za = _profile_z(segs, xa) + hgt
                 zb = _profile_z(segs, xb) + hgt
                 B.slab(xa, xb, za, zb, th, 0, "WoodPlank",
@@ -444,6 +448,22 @@ def doubles_count(obj, eps=1e-4):
     return dup
 
 
+def _coincident_faces(me):
+    """Count back-to-back face pairs. Chunked runs (rail caps, stringers,
+    rope runs) butt end to end, so their shared end faces are buried between
+    two solids: invisible, but they are wasted tris and worth reporting.
+    Keyed on the SORTED welded corner set, so winding does not hide a pair."""
+    seen = {}
+    n = 0
+    for f in me.polygons:
+        k = tuple(sorted(tuple(round(c, 4) for c in me.vertices[i].co)
+                         for i in f.vertices))
+        if k in seen:
+            n += 1
+        seen[k] = 1
+    return n
+
+
 def verify(name, path):
     """Fresh re-import of the WRITTEN glb, then measure. Returns (ok, report)."""
     reset()
@@ -479,6 +499,22 @@ def verify(name, path):
                                       tuple(round(v, 4) for v in meshes[0].scale))))
     checks.append(("no n-gons", st["ngons"] == 0, str(st["ngons"])))
     checks.append(("no loose verts", st["loose"] == 0, str(st["loose"])))
+
+    me = meshes[0].data
+    # Y-mirror symmetry of the raw vertex SET. Every bridge here is symmetric
+    # across the crossing axis by construction; an off-by-one in any `for s in
+    # (-1, 1)` loop survives every extents check but not this one.
+    S = {tuple(round(c, 4) for c in v.co) for v in me.vertices}
+    Mi = {(a, round(-b, 4), c) for (a, b, c) in S}
+    checks.append(("Y-mirror symmetric", len(S ^ Mi) == 0, "%d odd" % len(S ^ Mi)))
+    degen = sum(1 for f in me.polygons if f.area < 1e-6)
+    checks.append(("no zero-area polys", degen == 0, str(degen)))
+    checks.append(("3 materials, all used",
+                   len(me.materials) == 3 and
+                   len({f.material_index for f in me.polygons}) == 3,
+                   "%d mats / %d used" % (len(me.materials),
+                                          len({f.material_index for f in me.polygons}))))
+    st["coincident"] = _coincident_faces(me)
     ok = all(c[1] for c in checks)
     return ok, dict(checks=checks, stats=st, dim=dim, lo=lo, hi=hi)
 
@@ -545,12 +581,13 @@ def main():
     for fn in (build_a, build_b, build_c):
         reset()
         name, B = fn()
+        trimmed = B.clamp_z_floor(POST_BOTTOM)
         obj = B.to_object(name)
         bpy.context.view_layer.update()
         path = os.path.join(OUT_DIR, name + ".glb")
         export_glb(obj, path)
-        print("BUILT  %s  solids=%d  quads=%d  (pre-export)" %
-              (name, B.solids, len(B.faces)))
+        print("BUILT  %s  solids=%d  quads=%d  z-floor-trimmed=%d  (pre-export)" %
+              (name, B.solids, len(B.faces), trimmed))
 
         ok, rep = verify(name, path)
         png = os.path.join(PREVIEW_DIR, name + ".png")
@@ -564,8 +601,9 @@ def main():
     for name, ok, rep, png, eng in results:
         st, lo, hi, dim = rep["stats"], rep["lo"], rep["hi"], rep["dim"]
         print("\n%s   %s" % (name, "PASS" if ok else "FAIL"))
-        print("  tris=%d verts=%d  dim=(%.3f, %.3f, %.3f)" %
-              (st["tris"], st["verts"], dim.x, dim.y, dim.z))
+        print("  tris=%d verts=%d  dim=(%.3f, %.3f, %.3f)  buried_face_pairs=%d" %
+              (st["tris"], st["verts"], dim.x, dim.y, dim.z,
+               st.get("coincident", -1)))
         print("  aabb  min=(%.3f, %.3f, %.3f)  max=(%.3f, %.3f, %.3f)" %
               (lo.x, lo.y, lo.z, hi.x, hi.y, hi.z))
         print("  preview=%s  engine=%s  exists=%s" %

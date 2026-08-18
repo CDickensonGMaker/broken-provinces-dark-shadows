@@ -96,6 +96,16 @@
    "index": 9,
    "file": "cursor_09.png",
    "atlas_bbox": [
+    504,
+    216,
+    664,
+    393
+   ]
+  },
+  {
+   "index": 10,
+   "file": "cursor_10.png",
+   "atlas_bbox": [
     688,
     232,
     832,
@@ -103,23 +113,13 @@
    ]
   },
   {
-   "index": 10,
-   "file": "cursor_10.png",
+   "index": 11,
+   "file": "cursor_11.png",
    "atlas_bbox": [
     864,
     208,
     976,
     408
-   ]
-  },
-  {
-   "index": 11,
-   "file": "cursor_11.png",
-   "atlas_bbox": [
-    504,
-    216,
-    664,
-    576
    ]
   },
   {
@@ -156,6 +156,16 @@
    "index": 15,
    "file": "cursor_15.png",
    "atlas_bbox": [
+    504,
+    393,
+    664,
+    576
+   ]
+  },
+  {
+   "index": 16,
+   "file": "cursor_16.png",
+   "atlas_bbox": [
     680,
     408,
     824,
@@ -163,8 +173,8 @@
    ]
   },
   {
-   "index": 16,
-   "file": "cursor_16.png",
+   "index": 17,
+   "file": "cursor_17.png",
    "atlas_bbox": [
     840,
     408,
@@ -173,8 +183,8 @@
    ]
   },
   {
-   "index": 17,
-   "file": "cursor_17.png",
+   "index": 18,
+   "file": "cursor_18.png",
    "atlas_bbox": [
     40,
     568,
@@ -183,8 +193,8 @@
    ]
   },
   {
-   "index": 18,
-   "file": "cursor_18.png",
+   "index": 19,
+   "file": "cursor_19.png",
    "atlas_bbox": [
     184,
     584,
@@ -193,8 +203,8 @@
    ]
   },
   {
-   "index": 19,
-   "file": "cursor_19.png",
+   "index": 20,
+   "file": "cursor_20.png",
    "atlas_bbox": [
     392,
     584,
@@ -203,20 +213,50 @@
    ]
   },
   {
-   "index": 20,
-   "file": "cursor_20.png",
+   "index": 21,
+   "file": "cursor_21.png",
    "atlas_bbox": [
     8,
+    744,
+    138,
+    976
+   ]
+  },
+  {
+   "index": 22,
+   "file": "cursor_22.png",
+   "atlas_bbox": [
+    138,
+    744,
+    269,
+    976
+   ]
+  },
+  {
+   "index": 23,
+   "file": "cursor_23.png",
+   "atlas_bbox": [
+    269,
     744,
     400,
     976
    ]
   },
   {
-   "index": 21,
-   "file": "cursor_21.png",
+   "index": 24,
+   "file": "cursor_24.png",
    "atlas_bbox": [
     392,
+    760,
+    848,
+    968
+   ]
+  },
+  {
+   "index": 25,
+   "file": "cursor_25.png",
+   "atlas_bbox": [
+    848,
     760,
     1000,
     968

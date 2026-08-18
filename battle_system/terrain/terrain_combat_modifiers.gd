@@ -19,10 +19,15 @@ const HEIGHT_ADVANTAGE_MIN: float = 1.5      # Meters for small bonus
 const HEIGHT_ADVANTAGE_MAJOR: float = 3.0    # Meters for major bonus
 const SLOPE_SLOW_THRESHOLD: float = 20.0     # Degrees for movement penalty
 
-## Standing water shallower than this reads as wet ground, not WATER. Depths past wading
-## (> ~1.2 m) sit inside the navmesh hole the river carve cut, so no unit ever stands
-## there - combat only ever sees the fordable shallows.
+## Standing water shallower than this reads as wet ground, not WATER. The river channel
+## is a continuous navmesh hole (bridges are the only crossings - owner ruling
+## 2026-08-17), so no unit ever stands in crossing-depth water; the WATER modifiers only
+## fire in the residual shallow rim along the banks where the carve tapers out.
 const WATER_MIN_DEPTH: float = 0.05
+
+## A unit this far above the water surface is ON something (a bridge deck), not in the
+## river - the depth record is an XZ map and knows nothing about height.
+const WATER_SURFACE_CLEARANCE: float = 1.0
 
 # === HEIGHT COMBAT MODIFIERS ===
 # Melee
@@ -180,12 +185,17 @@ static func get_terrain_type_at(tree: SceneTree, pos: Vector3) -> TerrainType:
 
 	# Water comes from the terrain's own depth record (BiomeTerrain.get_water_depth,
 	# fed by the river carve). Terrains without one fall back to the old negative-height
-	# inference so authored/Blender maps keep their behaviour.
+	# inference so authored/Blender maps keep their behaviour. A unit crossing on a
+	# bridge deck shares the water's XZ but stands metres above its surface - the check
+	# is height-gated or the bridge would fight with WATER penalties.
 	var terrain = TerrainHelper.get_terrain(tree)
 	if terrain:
 		if terrain.has_method("get_water_depth"):
-			if terrain.get_water_depth(pos) > WATER_MIN_DEPTH:
-				return TerrainType.WATER
+			var depth: float = terrain.get_water_depth(pos)
+			if depth > WATER_MIN_DEPTH:
+				var surface_y: float = terrain.get_height_at(pos) + depth
+				if pos.y <= surface_y + WATER_SURFACE_CLEARANCE:
+					return TerrainType.WATER
 		elif terrain.get_height_at(pos) < -0.5:
 			return TerrainType.WATER
 

@@ -94,6 +94,20 @@ const BRIDGE_WOOD_B: Color = Color(0.28, 0.20, 0.12)
 const BRIDGE_WOOD_RAIL: Color = Color(0.24, 0.17, 0.11)
 const BRIDGE_WOOD_POST: Color = Color(0.20, 0.14, 0.09)
 
+## Authored bridge GLBs are PREFERRED when present (deterministic pick by crossing
+## ordinal); the procedural plank bridge is the fallback so a river map never ships
+## bridgeless. GLB contract: origin at deck-centre midspan y = 0, +X = crossing
+## direction, deck top arcs +1.2..+1.8 above origin, span ~14-20 m.
+const BRIDGE_MODEL_DIR: String = "res://assets/models/bridges/"
+const BRIDGE_MODEL_VARIANTS: Array[String] = [
+	"bridge_wood_a.glb", "bridge_wood_b.glb", "bridge_wood_c.glb",
+]
+## Collider profile for an arched GLB deck: apron ends this high above the origin,
+## midspan flat this high - three box segments track the arc so units walk ON the
+## visible deck instead of through it.
+const BRIDGE_GLB_END_TOP_M: float = 0.15
+const BRIDGE_GLB_MID_TOP_M: float = 1.3
+
 ## Wet-bank vertex darkening for the ground shader: metres of standing water that read
 ## as fully wet, and how far (in cells) the damp stain climbs the banks.
 const WETNESS_FULL_DEPTH_M: float = 1.0
@@ -244,6 +258,7 @@ func _carve_rivers() -> void:
 	_rivers.clear()
 	_water_depth = PackedFloat32Array()
 	_river_mask = PackedByteArray()
+	_wetness = PackedFloat32Array()
 
 	var river_cfg: Dictionary = BiomeProfiles.river_of(biome)
 	if river_cfg.is_empty():
@@ -468,24 +483,78 @@ func _create_terrain_mesh() -> ArrayMesh:
 			var uv2 := Vector2(x * uv_step, (z + 1) * uv_step)
 			var uv3 := Vector2((x + 1) * uv_step, (z + 1) * uv_step)
 
+			# COLOR.r = wet-bank factor for the ground shader; 0 on riverless maps.
+			var c0 := Color(_cell_wetness(x, z), 0.0, 0.0)
+			var c1 := Color(_cell_wetness(x + 1, z), 0.0, 0.0)
+			var c2 := Color(_cell_wetness(x, z + 1), 0.0, 0.0)
+			var c3 := Color(_cell_wetness(x + 1, z + 1), 0.0, 0.0)
+
 			st.set_normal(n1)
 			st.set_uv(uv0)
+			st.set_color(c0)
 			st.add_vertex(v0)
 			st.set_uv(uv1)
+			st.set_color(c1)
 			st.add_vertex(v1)
 			st.set_uv(uv2)
+			st.set_color(c2)
 			st.add_vertex(v2)
 
 			st.set_normal(n2)
 			st.set_uv(uv1)
+			st.set_color(c1)
 			st.add_vertex(v1)
 			st.set_uv(uv3)
+			st.set_color(c3)
 			st.add_vertex(v3)
 			st.set_uv(uv2)
+			st.set_color(c2)
 			st.add_vertex(v2)
 
 	st.generate_tangents()
 	return st.commit()
+
+
+func _cell_wetness(cx: int, cz: int) -> float:
+	if _wetness.is_empty():
+		return 0.0
+	cx = clampi(cx, 0, _cells - 1)
+	cz = clampi(cz, 0, _cells - 1)
+	return _wetness[cz * _cells + cx]
+
+
+## Dilate the carve's water record into a wet-bank stain: a wet cell wets itself fully
+## (relative to WETNESS_FULL_DEPTH_M) and its banks at falling strength out to
+## WETNESS_SPREAD_CELLS, so the channel rim reads damp and dark under the ground shader
+## instead of dry grass running to the waterline.
+func _build_wetness_map() -> void:
+	_wetness = PackedFloat32Array()
+	if _water_depth.is_empty():
+		return
+
+	var total: int = _cells * _cells
+	_wetness.resize(total)
+	_wetness.fill(0.0)
+
+	var spread: int = WETNESS_SPREAD_CELLS
+	for cz in range(_cells):
+		for cx in range(_cells):
+			var best: float = 0.0
+			for dz in range(-spread, spread + 1):
+				var nz: int = cz + dz
+				if nz < 0 or nz >= _cells:
+					continue
+				for dx in range(-spread, spread + 1):
+					var nx: int = cx + dx
+					if nx < 0 or nx >= _cells:
+						continue
+					var d: float = _water_depth[nz * _cells + nx]
+					if d <= 0.0:
+						continue
+					var ring: int = maxi(absi(dx), absi(dz))
+					var fall: float = 1.0 - float(ring) / float(spread + 1)
+					best = maxf(best, clampf(d / WETNESS_FULL_DEPTH_M, 0.0, 1.0) * fall)
+			_wetness[cz * _cells + cx] = best
 
 
 func _setup_collision(mesh: ArrayMesh) -> void:
@@ -568,24 +637,40 @@ func rebake_navigation() -> void:
 	bake_navigation()
 
 
+## Ground look: the slope-splat PSX shader (terrain/ground_psx.gdshader) instead of the
+## old single-texture StandardMaterial3D - that flat wallpaper was the owner's
+## "daggerfall style terrain generator vibes" complaint (2026-08-17). Same biome
+## textures, nearest-filtered in-shader; only the missing-texture fallback keeps the
+## plain green StandardMaterial3D.
 func _apply_material() -> void:
 	var profile: Dictionary = BiomeProfiles.get_profile(biome)
-	var material := StandardMaterial3D.new()
-	var albedo_path: String = BiomeProfiles.ground_texture_path(biome)
+	var flat_path: String = BiomeProfiles.ground_texture_path(biome)
+	var steep_path: String = BiomeProfiles.ground_steep_texture_path(biome)
 
-	if ResourceLoader.exists(albedo_path):
-		var tex: Texture2D = load(albedo_path) as Texture2D
-		if tex:
-			material.albedo_texture = tex
-			material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-			material.albedo_color = profile.get("ground_tint", Color.WHITE)
-			var uv_m: float = maxf(profile.get("uv_meters", 12.0), 1.0)
-			material.uv1_scale = Vector3(terrain_size.x / uv_m, terrain_size.y / uv_m, 1.0)
-	else:
-		material.albedo_color = Color(0.3, 0.5, 0.2)
+	var flat_tex: Texture2D = null
+	if ResourceLoader.exists(flat_path):
+		flat_tex = load(flat_path) as Texture2D
 
-	material.roughness = 0.9
-	material.metallic = 0.0
+	if flat_tex == null:
+		var fallback := StandardMaterial3D.new()
+		fallback.albedo_color = Color(0.3, 0.5, 0.2)
+		fallback.roughness = 0.9
+		fallback.metallic = 0.0
+		mesh_instance.material_override = fallback
+		return
+
+	var steep_tex: Texture2D = null
+	if ResourceLoader.exists(steep_path):
+		steep_tex = load(steep_path) as Texture2D
+
+	var material := ShaderMaterial.new()
+	material.shader = GROUND_SHADER
+	material.set_shader_parameter("tex_flat", flat_tex)
+	material.set_shader_parameter("tex_steep", steep_tex if steep_tex else flat_tex)
+	material.set_shader_parameter("albedo_tint", profile.get("ground_tint", Color.WHITE))
+	var uv_m: float = maxf(profile.get("uv_meters", 12.0), 1.0)
+	material.set_shader_parameter("uv_tiles",
+		Vector2(terrain_size.x / uv_m, terrain_size.y / uv_m))
 	mesh_instance.material_override = material
 
 
@@ -704,6 +789,248 @@ func _path_perpendicular(path: PackedVector2Array, index: int) -> Vector2:
 	return Vector2(-direction.y, direction.x)
 
 
+## One wooden bridge per crossing site - the ONLY way over the channel. Runs inside
+## _generate_terrain, so the deck colliders exist before the first bake and before
+## BattleTerrain's post-dressing rebake. Deterministic: sites come from the seeded
+## river trace, the model variant from the crossing ordinal.
+func _spawn_bridges() -> void:
+	if _rivers.is_empty():
+		return
+
+	var variants: Array[String] = []
+	for file_name in BRIDGE_MODEL_VARIANTS:
+		if ResourceLoader.exists(BRIDGE_MODEL_DIR + file_name):
+			variants.append(BRIDGE_MODEL_DIR + file_name)
+
+	var ordinal: int = 0
+	for river in _rivers:
+		for point_index in river.crossing_indices:
+			_build_bridge(river, point_index, variants, ordinal)
+			ordinal += 1
+
+
+func _build_bridge(river: BattleRiver, point_index: int, variants: Array[String],
+		ordinal: int) -> void:
+	var p: Vector2 = river.points[point_index]
+	var tang: Vector2 = river.tangent_at(point_index)
+	var perp := Vector2(-tang.y, tang.x)
+
+	## Deck reaches from apron tip to apron tip: waterline half-width + the carve
+	## shoulder + BRIDGE_APRON_M of overlap onto graded bank ground on each side.
+	var half_span: float = river.widths[point_index] * 0.5 + RIVER_SHOULDER_M \
+		+ BRIDGE_APRON_M
+	var end_a: Vector2 = p - perp * half_span
+	var end_b: Vector2 = p + perp * half_span
+	var h_a: float = get_height_at(Vector3(end_a.x, 0.0, end_a.y))
+	var h_b: float = get_height_at(Vector3(end_b.x, 0.0, end_b.y))
+	var deck_y: float = maxf(h_a, h_b) + BRIDGE_DECK_LIP_M
+
+	var root := Node3D.new()
+	root.name = "Bridge%d" % ordinal
+	# Local +X spans the channel (the crossing direction, matching the GLB contract);
+	# -Z runs downstream. z = -tangent keeps the basis right-handed (det +1), so the
+	# authored winding and normals survive the transform.
+	var x_axis := Vector3(perp.x, 0.0, perp.y)
+	var z_axis := Vector3(-tang.x, 0.0, -tang.y)
+	root.transform = Transform3D(Basis(x_axis, Vector3.UP, z_axis),
+		Vector3(p.x, deck_y, p.y))
+	add_child(root)
+	_bridge_nodes.append(root)
+
+	var used_glb: bool = false
+	if not variants.is_empty():
+		used_glb = _mount_bridge_glb(root, variants[ordinal % variants.size()], half_span)
+	if not used_glb:
+		_build_bridge_mesh(root, half_span, deck_y)
+	_add_deck_collider(root, half_span, used_glb)
+
+
+## Instance an authored bridge GLB under root, scaled so its span fills apron tip to
+## apron tip and its deck is at least BRIDGE_DECK_WIDTH_M wide (the nav corridor the
+## collider promises - a narrower visual would leave units walking on air beside it).
+## The GLB's own physics bodies are neutered: the nav story runs entirely off the
+## synthetic deck collider so every variant behaves identically.
+func _mount_bridge_glb(root: Node3D, path: String, half_span: float) -> bool:
+	var packed: PackedScene = load(path) as PackedScene
+	if packed == null:
+		return false
+	var inst: Node3D = packed.instantiate() as Node3D
+	if inst == null:
+		return false
+
+	_neuter_physics_bodies(inst)
+	root.add_child(inst)
+
+	var aabb: AABB = _combined_mesh_aabb(inst, Transform3D.IDENTITY)
+	if aabb.size.x < 0.1:
+		inst.queue_free()
+		return false
+	inst.scale = Vector3(
+		(half_span * 2.0) / aabb.size.x,
+		1.0,
+		maxf(BRIDGE_DECK_WIDTH_M / maxf(aabb.size.z, 0.1), 1.0))
+	return true
+
+
+## Procedural PSX fallback: chunky flat-shaded boxes, vertex-colour wood, one
+## StandardMaterial3D with no PBR shine. Plank deck + low side rails + two support
+## post pairs reaching the bed.
+func _build_bridge_mesh(root: Node3D, half_span: float, deck_y: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	var span: float = half_span * 2.0
+	var plank_count: int = maxi(int(ceil(BRIDGE_DECK_WIDTH_M / BRIDGE_PLANK_PITCH_M)), 1)
+	var pitch: float = BRIDGE_DECK_WIDTH_M / float(plank_count)
+	for i in range(plank_count):
+		var zc: float = -BRIDGE_DECK_WIDTH_M * 0.5 + pitch * (float(i) + 0.5)
+		var col: Color = BRIDGE_WOOD_A if i % 2 == 0 else BRIDGE_WOOD_B
+		_add_box(st, Vector3(0.0, -BRIDGE_DECK_THICKNESS_M * 0.5, zc),
+			Vector3(span, BRIDGE_DECK_THICKNESS_M, pitch * 0.94), col)
+
+	for side in [-1.0, 1.0]:
+		var zr: float = side * (BRIDGE_DECK_WIDTH_M * 0.5 - BRIDGE_RAIL_WIDTH_M * 0.5)
+		_add_box(st, Vector3(0.0, BRIDGE_RAIL_HEIGHT_M * 0.5, zr),
+			Vector3(span, BRIDGE_RAIL_HEIGHT_M, BRIDGE_RAIL_WIDTH_M), BRIDGE_WOOD_RAIL)
+
+	for sx in [-1.0, 1.0]:
+		var lx: float = sx * half_span * BRIDGE_POST_SPAN_FRACTION
+		var world_at: Vector3 = root.transform * Vector3(lx, 0.0, 0.0)
+		var bed: float = get_height_at(world_at)
+		var bottom: float = bed - deck_y - 0.4
+		var top: float = -BRIDGE_DECK_THICKNESS_M
+		var h: float = maxf(top - bottom, 0.3)
+		for sz in [-1.0, 1.0]:
+			var zc: float = sz * (BRIDGE_DECK_WIDTH_M * 0.5 - BRIDGE_POST_SIZE_M)
+			_add_box(st, Vector3(lx, top - h * 0.5, zc),
+				Vector3(BRIDGE_POST_SIZE_M, h, BRIDGE_POST_SIZE_M), BRIDGE_WOOD_POST)
+
+	var mesh: ArrayMesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 1.0
+	mat.metallic = 0.0
+	mesh.surface_set_material(0, mat)
+
+	var mi := MeshInstance3D.new()
+	mi.name = "BridgeMesh"
+	mi.mesh = mesh
+	root.add_child(mi)
+
+
+## The nav-facing deck. ONE StaticBody3D on layer 1 in "navigation_geometry"; rails
+## and posts never collide (a rail collider would erode the walkable strip to zero).
+## Flat single box for the procedural deck; three segments (ramp-flat-ramp) tracking
+## the authored arc for a GLB deck.
+func _add_deck_collider(root: Node3D, half_span: float, arched: bool) -> void:
+	var body := StaticBody3D.new()
+	body.name = "BridgeDeckBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.add_to_group("navigation_geometry")
+	root.add_child(body)
+
+	if not arched:
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(half_span * 2.0, BRIDGE_DECK_THICKNESS_M, BRIDGE_DECK_WIDTH_M)
+		shape.shape = box
+		shape.position = Vector3(0.0, -BRIDGE_DECK_THICKNESS_M * 0.5, 0.0)
+		body.add_child(shape)
+		return
+
+	var seg: float = half_span * 2.0 / 3.0
+	var rise: float = BRIDGE_GLB_MID_TOP_M - 0.05 - BRIDGE_GLB_END_TOP_M
+	var angle: float = atan2(rise, seg)
+
+	var mid := CollisionShape3D.new()
+	var mid_box := BoxShape3D.new()
+	mid_box.size = Vector3(seg, BRIDGE_DECK_THICKNESS_M, BRIDGE_DECK_WIDTH_M)
+	mid.shape = mid_box
+	mid.position = Vector3(0.0, BRIDGE_GLB_MID_TOP_M - BRIDGE_DECK_THICKNESS_M * 0.5, 0.0)
+	body.add_child(mid)
+
+	for side in [-1.0, 1.0]:
+		var ramp := CollisionShape3D.new()
+		var ramp_box := BoxShape3D.new()
+		ramp_box.size = Vector3(sqrt(seg * seg + rise * rise),
+			BRIDGE_DECK_THICKNESS_M, BRIDGE_DECK_WIDTH_M)
+		ramp.shape = ramp_box
+		var mid_top_y: float = (BRIDGE_GLB_END_TOP_M + BRIDGE_GLB_MID_TOP_M - 0.05) * 0.5
+		ramp.position = Vector3(side * (half_span - seg * 0.5),
+			mid_top_y - BRIDGE_DECK_THICKNESS_M * 0.5, 0.0)
+		# Positive Z-rotation raises the +X end; each ramp climbs toward midspan.
+		ramp.rotation = Vector3(0.0, 0.0, -side * angle)
+		body.add_child(ramp)
+
+
+## Axis-aligned box as 6 flat-shaded quads, clockwise-front winding (Godot 4), one
+## face normal each. size is full extents.
+func _add_box(st: SurfaceTool, center: Vector3, size: Vector3, color: Color) -> void:
+	var h: Vector3 = size * 0.5
+	# For each face: outward normal n, screen-right u and screen-down v as seen from
+	# OUTSIDE along -n; corners (-u,-v)(+u,-v)(+u,+v)(-u,+v) then wind clockwise.
+	var faces: Array = [
+		[Vector3.UP, Vector3.RIGHT, Vector3.BACK],
+		[Vector3.DOWN, Vector3.RIGHT, Vector3.FORWARD],
+		[Vector3.RIGHT, Vector3.FORWARD, Vector3.DOWN],
+		[Vector3.LEFT, Vector3.BACK, Vector3.DOWN],
+		[Vector3.BACK, Vector3.RIGHT, Vector3.DOWN],
+		[Vector3.FORWARD, Vector3.LEFT, Vector3.DOWN],
+	]
+	for face: Array in faces:
+		var n: Vector3 = face[0]
+		var u: Vector3 = face[1]
+		var v: Vector3 = face[2]
+		var n_off := Vector3(n.x * h.x, n.y * h.y, n.z * h.z)
+		var u_off := Vector3(u.x * h.x, u.y * h.y, u.z * h.z)
+		var v_off := Vector3(v.x * h.x, v.y * h.y, v.z * h.z)
+		var c0: Vector3 = center + n_off - u_off - v_off
+		var c1: Vector3 = center + n_off + u_off - v_off
+		var c2: Vector3 = center + n_off + u_off + v_off
+		var c3: Vector3 = center + n_off - u_off + v_off
+		st.set_normal(n)
+		st.set_color(color)
+		st.add_vertex(c0)
+		st.add_vertex(c1)
+		st.add_vertex(c2)
+		st.add_vertex(c0)
+		st.add_vertex(c2)
+		st.add_vertex(c3)
+
+
+## GLBs may ship their own -col bodies with unknown shapes; the bridge's nav and
+## physics story must be the synthetic deck box alone, identical across variants.
+func _neuter_physics_bodies(node: Node) -> void:
+	if node is PhysicsBody3D:
+		node.collision_layer = 0
+		node.collision_mask = 0
+	for child in node.get_children():
+		_neuter_physics_bodies(child)
+
+
+## Merged local-space AABB of every MeshInstance3D under node (node's own frame).
+func _combined_mesh_aabb(node: Node, xform: Transform3D) -> AABB:
+	var combined := AABB()
+	var first: bool = true
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh:
+		combined = xform * (node as MeshInstance3D).get_aabb()
+		first = false
+	for child in node.get_children():
+		if child is not Node3D:
+			continue
+		var child_aabb: AABB = _combined_mesh_aabb(child,
+			xform * (child as Node3D).transform)
+		if child_aabb.size == Vector3.ZERO:
+			continue
+		if first:
+			combined = child_aabb
+			first = false
+		else:
+			combined = combined.merge(child_aabb)
+	return combined
+
+
 ## Standing-water depth in metres at a world position; 0.0 = dry ground. Driven by the
 ## carve pass's per-cell record, so combat modifiers read the same water the carve cut.
 func get_water_depth(world_pos: Vector3) -> float:
@@ -798,6 +1125,10 @@ func regenerate(new_seed: int = -1) -> void:
 	if nav_region:
 		nav_region.queue_free()
 		nav_region = null
+	for bridge in _bridge_nodes:
+		if is_instance_valid(bridge):
+			bridge.queue_free()
+	_bridge_nodes.clear()
 
 	await get_tree().process_frame
 	_generate_terrain()

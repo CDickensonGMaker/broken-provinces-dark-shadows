@@ -19,8 +19,11 @@ Decree: `war_room/synthesis.md` (2026-08-18). Analyses in `war_room/analysis/`.
 
 ## Queue — RE-ORDERED by Caleb 8/18: "one of each race type first... and than well give each one a weapon and start like that"
 **Race-proof lineup wave (one armed representative per race, THEN roster depth):**
-- [ ] 1. Human spearman + spear (fix pass in flight)
-- [ ] 2. Skeleton warrior + rusted sword (undead recipe: loop-shrink, painted ribs, `undead specific.png` + `all skin sheets.png` bone cells)
+- [x] 1. Human spearman + spear — **PASSED Caleb's eye 8/18** ("looks like a basic milita
+      unit"); one defect: spear tip 180° flipped — fix dispatched. 608 tris, kettle helm
+      (pith-helmet donor; sheet only has nasal helms — his call open), Mosin-rod spear.
+- [ ] 2. Skeleton warrior + rusted sword — IN BUILD (live window, `undead_army_units.blend`;
+      loop-shrink recipe, `undead specific.png` set pos 2 + `all skin sheets.png` bone cells)
 - [ ] 3. Orc bruiser + choppa (rest-pose hunch clone — this IS the horde vertical-slice gate, run it on this body)
 - [ ] 4. Lizardman spearman + bone spear (snout + tail_01..04)
 - [ ] 5. HORSE + UNDEAD HORSE variant (Caleb 8/18: pulled into proof wave; headless agent
@@ -51,6 +54,12 @@ All body-skin + mount gaps CLOSED.**
 second cavalry tiers · generals (re-dress later) · fanatics spin clip · extra artillery crews
 
 ## Standing laws for builders
+**TONE-MATCH LAW (Caleb 8/18, "important for any unit we make so they read right"):** every
+unit's exposed body-surface tone MUST match its face-cell tone — skin to skin, bone to bone,
+green to green. The base body carries ~70 degenerate single-pixel UV polys (hands, forearms,
+neck) that silently sample an arbitrary texel; every new unit must deliberately repoint them
+to material matching its face cell, and the verify pass compares mean RGB of face-cell
+skin region vs body-skin texels before calling the unit done.
 Sheet set identity = POSITION not printed label (labels garble) · race blends embed own
 sheet/crop only, ≤1MB · clips bake in Blender, never retarget in Godot · tail bones
 `tail_01..04` under mixamorig_Hips, never mixamorig-prefixed · uniform armature-object

@@ -1361,14 +1361,11 @@ func _process_march(delta):
 	if not leader:
 		return
 
+	# RVO's safe velocity is applied VERBATIM. Flocking now folds into the
+	# DESIRED velocity inside RegimentLeader BEFORE the avoidance solve —
+	# blending it here (after) broke ORCA's no-collision guarantee every
+	# frame (engine audit 2026-08-18).
 	var velocity: Vector3 = leader.current_velocity
-
-	# Apply flocking forces for group movement (SC2/Spring1944-style)
-	# Flocking adds separation, alignment, cohesion to keep groups moving together
-	# NOTE: Separation steering removed - was causing double-avoidance with RVO+flocking
-	# NavigationAgent3D RVO handles close-range avoidance, flocking handles group coordination
-	if flocking and velocity.length_squared() > 0.01:
-		velocity = flocking.calculate_flocking_velocity(velocity, delta)
 
 	if velocity.length_squared() > 0.0001:
 		# Apply velocity to regiment position

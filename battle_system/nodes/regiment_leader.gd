@@ -127,27 +127,37 @@ func _ready():
 		nav_agent.velocity_computed.connect(_on_velocity_computed)
 
 
-## Set avoidance priority based on unit type.
-## Lower priority value = yields to others less (pushes through more).
-## Higher priority = yields to others more (moves out of the way).
+## Base RVO priority per unit type. Godot semantics: an agent only adjusts its
+## velocity for agents of HIGHER OR EQUAL priority — so HIGH priority pushes
+## through and LOW priority yields. The old table had this backwards (generals
+## at 0.2 yielded to everyone, parked artillery at 0.8 plowed through the
+## line) — one of the "mutual-yield mush" roots named in the 2026-08-18 RTS
+## research pass.
+var _base_avoidance_priority: float = 0.5
+## Moving regiments get precedence over idle ones (idle yields, movers cut
+## through) — kills the both-sides-yield deadlock in front of melees.
+const PRIORITY_MOVING_BOOST: float = 0.15
+
+
 func set_avoidance_priority_from_type(unit_type: int) -> void:
 	if not nav_agent:
 		return
 	match unit_type:
 		UnitType.Type.GENERAL:
-			nav_agent.avoidance_priority = 0.2  # Generals push through - important units
+			_base_avoidance_priority = 0.8   # Generals push through - important units
 		UnitType.Type.CAVALRY:
-			nav_agent.avoidance_priority = 0.3  # Fast units yield little
+			_base_avoidance_priority = 0.7   # Fast units yield little
 		UnitType.Type.MONSTER:
-			nav_agent.avoidance_priority = 0.35  # Big units push through
+			_base_avoidance_priority = 0.65  # Big units push through
 		UnitType.Type.INFANTRY:
-			nav_agent.avoidance_priority = 0.5  # Standard priority
+			_base_avoidance_priority = 0.5   # Standard priority
 		UnitType.Type.RANGED:
-			nav_agent.avoidance_priority = 0.55  # Ranged yields slightly more
+			_base_avoidance_priority = 0.45  # Ranged yields slightly more
 		UnitType.Type.ARTILLERY:
-			nav_agent.avoidance_priority = 0.8  # Artillery stationary, yields most
+			_base_avoidance_priority = 0.2   # Artillery stationary, yields most
 		_:
-			nav_agent.avoidance_priority = 0.5  # Default
+			_base_avoidance_priority = 0.5   # Default
+	nav_agent.avoidance_priority = _base_avoidance_priority
 
 
 func _get_terrain() -> Node3D:
@@ -197,6 +207,9 @@ func _physics_process(delta):
 		_stuck_time = 0.0  # Reset stuck timer when navigation complete
 		current_velocity = Vector3.ZERO
 		nav_agent.set_velocity(Vector3.ZERO)
+		# Idle: yield to anyone still marching.
+		nav_agent.avoidance_priority = maxf(0.05,
+			_base_avoidance_priority - PRIORITY_MOVING_BOOST)
 		return
 
 	# DISABLED: Synchronized arrival was causing units to stop prematurely in congested areas
@@ -281,8 +294,22 @@ func _physics_process(delta):
 	# Compute desired velocity
 	var desired_velocity: Vector3 = direction * effective_speed
 
+	# Fold flocking into the DESIRED velocity BEFORE the RVO solve. ORCA's
+	# no-collision guarantee only holds when its output is applied verbatim;
+	# the old order (solve, then perturb in Regiment._process_march)
+	# reintroduced the very overlaps RVO existed to prevent — the #1 miswire
+	# named by the 2026-08-18 engine audit. Flocking preserves speed, so this
+	# only bends the request, never breaks the solve.
+	var reg := get_parent()
+	if reg and reg.get("flocking") != null:
+		desired_velocity = reg.flocking.calculate_flocking_velocity(desired_velocity, delta)
+
 	# Store for debug visualization
 	_debug_desired_velocity = desired_velocity
+
+	# Marching: take precedence over idle agents so movers cut through.
+	nav_agent.avoidance_priority = minf(1.0,
+		_base_avoidance_priority + PRIORITY_MOVING_BOOST)
 
 	# Pass through NavigationAgent3D avoidance system
 	# The velocity_computed callback will update current_velocity with the safe velocity

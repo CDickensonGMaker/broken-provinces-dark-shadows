@@ -17,12 +17,12 @@ const UnitTypeScript = preload("res://battle_system/data/unit_type.gd")
 @export var hero_emblem_paths: Dictionary[String, String] = {
 	"player": "res://assets/ui/hero_emblems/emblem_player.png",
 	"enemy": "res://assets/ui/hero_emblems/emblem_enemy.png",
-	"empire": "res://assets/ui/hero_emblems/emblem_empire.png",
+	# 4-race taxonomy (2026-08-17). Textures are inherited placeholders:
+	# horde reuses the old greenskin emblem, lizardman the old woodelf emblem.
+	"human": "res://assets/ui/hero_emblems/emblem_empire.png",
 	"undead": "res://assets/ui/hero_emblems/emblem_undead.png",
-	"greenskin": "res://assets/ui/hero_emblems/emblem_greenskin.png",
-	"dwarf": "res://assets/ui/hero_emblems/emblem_dwarf.png",
-	"skaven": "res://assets/ui/hero_emblems/emblem_skaven.png",
-	"woodelf": "res://assets/ui/hero_emblems/emblem_woodelf.png",
+	"horde": "res://assets/ui/hero_emblems/emblem_greenskin.png",
+	"lizardman": "res://assets/ui/hero_emblems/emblem_woodelf.png",
 	"neutral": "res://assets/ui/hero_emblems/emblem_neutral.png",
 	"default": "res://assets/ui/hero_emblems/emblem_default.png",
 }
@@ -37,12 +37,17 @@ const UnitTypeScript = preload("res://battle_system/data/unit_type.gd")
 }
 
 # Banner textures by faction (enemy). "empire" key is the generic fallback.
+# 4-race taxonomy (2026-08-17). Placeholder textures: horde reuses the old
+# ork banner, lizardman reuses the old dwarf banner until real art lands.
 @export var faction_banner_paths: Dictionary[String, String] = {
-	"orc": "res://assets/banners/ork_units_banner.png",
+	"horde": "res://assets/banners/ork_units_banner.png",
 	"undead": "res://assets/banners/undead_units_banner.png",
-	"dwarf": "res://assets/banners/dwarf_units_banner.png",
-	"empire": "res://assets/banners/empire_units_banner.png",
+	"lizardman": "res://assets/banners/dwarf_units_banner.png",
+	"human": "res://assets/banners/empire_units_banner.png",
 	"bandit": "res://assets/banners/sword_banner_player.png",  # Fallback
+	# Legacy fallback key: regiment_banner.gd resolves unknown factions via
+	# faction_banners.get("empire", ""). Keep until that fallback is re-keyed.
+	"empire": "res://assets/banners/empire_units_banner.png",
 }
 
 # Special unit name keyword -> banner path (overrides unit type banners)

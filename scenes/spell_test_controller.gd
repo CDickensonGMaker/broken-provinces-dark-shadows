@@ -28,9 +28,9 @@ const CASTER_REGIMENT_MAP: Dictionary = {
 	"CelestialWizard": "res://battle_system/data/regiments/celwiz_regiment.tres",
 	"Dragon": "res://battle_system/data/regiments/dragon_regiment.tres",
 	"Wyvern": "res://battle_system/data/regiments/wyvern_regiment.tres",
-	"EmpireGeneral": "res://battle_system/data/regiments/empire_general_regiment.tres",
-	"DwarfGeneral": "res://battle_system/data/regiments/dwarf_general_regiment.tres",
-	"OrcGeneral": "res://battle_system/data/regiments/orc_general_regiment.tres",
+	"EmpireGeneral": "res://battle_system/data/regiments/human_general_regiment.tres",
+	"DwarfGeneral": "res://battle_system/data/regiments/lizard_general_regiment.tres",
+	"OrcGeneral": "res://battle_system/data/regiments/horde_general_regiment.tres",
 	"UndeadGeneral": "res://battle_system/data/regiments/undead_general_regiment.tres",
 }
 

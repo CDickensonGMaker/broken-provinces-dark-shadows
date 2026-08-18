@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Vampire Lord"
+regiment_name = "Deathless Lord"
 unit_type = 4
 faction = "undead"
 race = "undead"

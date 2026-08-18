@@ -87,6 +87,9 @@ func tick(_delta: float) -> Status:
 	# and no AI charge ever counted (found 2026-08-17).
 	if distance <= CHARGE_RANGE and regiment.data.charge_bonus > 0:
 		if regiment.current_order != OrderType.Type.CHARGE:
+			if DebugFlags and DebugFlags.combat:
+				print("[CHARGE] %s initiating at %.1fm (order was %d)" % [
+					regiment.data.regiment_name, distance, regiment.current_order])
 			_initiate_charge(target)
 		return Status.RUNNING
 

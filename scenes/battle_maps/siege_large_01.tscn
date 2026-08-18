@@ -19,6 +19,7 @@ tree_count = 25
 building_count = 20
 prop_count = 60
 bush_count = 30
+wall_ring = true
 
 [node name="SiegeManager" type="Node" parent="." unique_id=1683546181]
 script = ExtResource("5_siege")

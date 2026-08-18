@@ -337,7 +337,7 @@ func _create_test_regiment(is_player: bool) -> Regiment:
 	if is_player:
 		regiment_path = "res://battle_system/data/regiments/grtsword_regiment.tres"
 	else:
-		regiment_path = "res://battle_system/data/regiments/orcboyz_regiment.tres"
+		regiment_path = "res://battle_system/data/regiments/orc_reavers_regiment.tres"
 
 	var data: RegimentData = load(regiment_path)
 	if not data:

@@ -9,9 +9,9 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Celwiz"
+regiment_name = "Storm Mage"
 unit_type = 4
-faction = "empire"
+faction = "human"
 race = "human"
 anti_cavalry = false
 is_large = false

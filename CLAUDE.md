@@ -1,8 +1,18 @@
-# BP RTS Dark Shadows
+# BP RTS Dark Shadows (Broken Provinces: Dark Shadows)
 
-Total War-style RTS battle system in Godot 4.5+
+Total War-style RTS battle engine in **Godot 4.7** (binary:
+`C:\Users\caleb\_tools\godot47\Godot_v4.7-stable_win64.exe` — never open with
+any other version).
 
-**Project Location:** `C:\Users\caleb\BP_RTS_Dark_Shadows`
+**Project Location:** `D:\Projects\BP_RTS_Dark_Shadows` (the "onn Disk" flash
+drive must be plugged in)
+
+**Factions (2026-08-17 four-race ruling):** human / undead / horde / lizardman.
+Old GW-derived rosters are parked in `battle_system/data/regiments/_unused/`.
+
+**Standing docs:** `production/OVERNIGHT_PLAN_2026-08-17.md` (state of the
+engine push), `production/COMBAT_LEDGER.md` (combat integrity measurements),
+`production/ENGINE_100_BACKLOG.md`, `production/war_room/` (audit + decrees).
 
 ## Agent Guidelines
 

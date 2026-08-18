@@ -17,6 +17,16 @@ signal terrain_dressed
 @export var rock_count: int = 15
 @export var bush_count: int = 25
 @export var spawn_seed: int = -1  # -1 for random
+## Siege maps set this true: a rectangular wall circuit is built around the capture-point
+## cluster (the defender's holding) with one gate_house on the attacker-facing side.
+@export var wall_ring: bool = false
+## Measured X span of buildings_joined/wall_large.glb (AABB -1.00..14.95). Segments are
+## pitched at usable_length/ceil(n) so they overlap slightly rather than leave nav leaks.
+@export var wall_segment_length: float = 15.95
+## How far outside the capture-point bounding rect the wall circuit stands.
+@export var wall_ring_margin: float = 25.0
+## Width of the collider-free opening in the gate wall; gate_house (6.6 m wide) sits in it.
+@export var wall_gate_gap: float = 14.0
 ## Key into BiomeProfiles.PROFILES: drives terrain shape, ground palette and how much of
 ## each dressing class this map gets. Per-map counts below are the map's own budget; the
 ## biome multiplier scales them so a desert does not sprout a forest's worth of trees.
@@ -25,6 +35,12 @@ signal terrain_dressed
 var terrain: BiomeTerrain
 var spawned_objects: Array[Node3D] = []
 var cover_objects: Array[Node3D] = []  # Tracked for cover system
+
+## Landmark anchors stamped at CapturePoints; scatter passes keep clear of these.
+var _landmark_positions: Array[Vector3] = []
+var _landmark_clearances: Array[float] = []
+## XZ rect of the wall circuit (position/size in world XZ), zero when no ring built.
+var _wall_rect: Rect2 = Rect2()
 
 ## Buildings stay out of the deployment strips. Derived from terrain_size rather than
 ## fixed points, which drifted: two hardcoded coordinates 15 m from the centre guarded
@@ -40,17 +56,73 @@ const TREE_MODELS = [
 	"props/kenney_tree_shrub.glb",
 ]
 
+## Civilian scatter palette from the draw-call-optimized kit (one mesh per GLB).
+## Weighted by repetition: small dwellings common, manors and big civic pieces rare.
+## Walls / keep / towers / temples are deliberately absent - those are landmark and
+## siege pieces placed by _spawn_landmarks() / _spawn_wall_ring().
 const BUILDING_MODELS = [
-	"buildings/cottage.glb",
-	"buildings/house_small.glb",
-	"buildings/house_medium.glb",
-	"buildings/farm.glb",
-	"buildings/shop.glb",
-	"buildings/blacksmith.glb",
-	"buildings/windmill.glb",
-	"buildings/guard_tower.glb",
-	"buildings/wooden_outpost_tower.glb",
+	"buildings_joined/hovel.glb",
+	"buildings_joined/hovel.glb",
+	"buildings_joined/hovel.glb",
+	"buildings_joined/cottage.glb",
+	"buildings_joined/cottage.glb",
+	"buildings_joined/cottage.glb",
+	"buildings_joined/house_small.glb",
+	"buildings_joined/house_small.glb",
+	"buildings_joined/house_small.glb",
+	"buildings_joined/house_medium.glb",
+	"buildings_joined/house_medium.glb",
+	"buildings_joined/house_large.glb",
+	"buildings_joined/manor.glb",
+	"buildings_joined/house_small_cluster.glb",
+	"buildings_joined/house_medium_cluster.glb",
+	"buildings_joined/shop.glb",
+	"buildings_joined/shop.glb",
+	"buildings_joined/blacksmith.glb",
+	"buildings_joined/market_stall.glb",
+	"buildings_joined/weapons_merchant_stall.glb",
+	"buildings_joined/warehouse.glb",
+	"buildings_joined/farm.glb",
+	"buildings_joined/farm.glb",
+	"buildings_joined/windmill.glb",
 ]
+
+## Landmark model per CapturePoint, keyed on a substring of point_name (first match
+## wins - "guild" must sit above "hall" so "Guild Hall" doesn't fall to town_hall).
+const LANDMARK_MODELS = {
+	"palace": "buildings_joined/castle_keep.glb",
+	"keep": "buildings_joined/castle_keep.glb",
+	"citadel": "buildings_joined/castle_keep.glb",
+	"cathedral": "buildings_joined/temple_harvest.glb",
+	"temple": "buildings_joined/temple_harvest.glb",
+	"guild": "buildings_joined/guild_adventure.glb",
+	"barracks": "buildings_joined/warehouse.glb",
+	"treasury": "buildings_joined/bank.glb",
+	"gate": "buildings_joined/gate_house.glb",
+	"square": "buildings_joined/market_stall_threeinarow.glb",
+	"market": "buildings_joined/market_stall_threeinarow.glb",
+	"chapel": "buildings_joined/chapel.glb",
+	"inn": "buildings_joined/house_large.glb",
+}
+const LANDMARK_FALLBACK = "buildings_joined/town_hall.glb"
+
+## Uniform scale for landmark models whose authored size dwarfs a battle map.
+## castle_keep is 62 x 75 m at scale 1 (measured GLB AABB) - it would swallow a map.
+const LANDMARK_SCALE = {
+	"castle_keep.glb": 0.35,
+}
+
+## Metres (at scale 1) a model's mesh extends below its ground plane - measured from
+## the GLB AABBs. The AABB bottom-snap in _spawn_model() would otherwise hoist these
+## onto a floating plinth (windmill blade sweep, keep basement).
+const MODEL_SINK = {
+	"windmill.glb": 5.29,
+	"castle_keep.glb": 15.0,
+}
+
+const WALL_SEGMENT_MODEL = "buildings_joined/wall_large.glb"        # 15.95 x 2.6 x 2.0 m
+const WALL_CORNER_MODEL = "buildings_joined/wall_large_tower_L.glb"  # L-corner, ~9.9 x 10.1 m arms
+const WALL_GATE_MODEL = "buildings_joined/gate_house.glb"            # 6.6 x 2.6 x 2.4 m
 
 const PROP_MODELS = [
 	"props/kenney_detail_barrel.glb",
@@ -133,6 +205,11 @@ func _create_boundary_walls():
 
 
 func _spawn_objects():
+	# Landmarks and walls go down FIRST: the scatter passes read _landmark_positions /
+	# _wall_rect to keep clear, and everything here must exist before the nav rebake below.
+	_spawn_landmarks()
+	if wall_ring:
+		_spawn_wall_ring()
 	_spawn_trees()
 	_spawn_buildings()
 	_spawn_props()
@@ -172,6 +249,8 @@ func _spawn_trees():
 	for i in range(_biome_count(tree_count, "tree_mult")):
 		var model_path: String = paths[randi() % paths.size()]
 		var pos := _get_zoned_terrain_position([TerrainZoning.WOODS, TerrainZoning.SCRUB])
+		if _in_landmark_clearance(pos) or _near_wall_ring(pos):
+			continue
 		var tree = _spawn_model(model_path, pos, randf_range(0.8, 1.5))
 		if tree:
 			# Add cover component to tree
@@ -193,8 +272,20 @@ func _spawn_buildings():
 	var num_clusters = max(1, wanted_buildings / buildings_per_cluster)
 	var cluster_centers: Array[Vector3] = []
 
+	# A village surrounds its square: when a "square" CapturePoint exists - or the map
+	# has a single objective (the village archetype) - the first cluster centres on it
+	# instead of scattering 120 m away from the objective.
+	var cps := _get_capture_points()
+	for cp in cps:
+		if cps.size() == 1 or cp.point_name.to_lower().contains("square"):
+			var sq := Vector3(cp.global_position.x, 0.0, cp.global_position.z)
+			if terrain:
+				sq.y = terrain.get_height_at(sq)
+			cluster_centers.append(sq)
+			break
+
 	# First, find valid cluster center positions
-	for c in range(num_clusters):
+	for c in range(num_clusters - cluster_centers.size()):
 		var attempts = 0
 		var center_pos = Vector3.ZERO
 		var valid = false
@@ -258,6 +349,11 @@ func _spawn_buildings():
 						valid = false
 						break
 
+				# Landmarks anchor the map - random scatter stays out of their clearance,
+				# and out of the curtain wall's band on siege maps.
+				if valid and (_in_landmark_clearance(pos) or _near_wall_ring(pos)):
+					valid = false
+
 				# Avoid steep slopes
 				if valid and terrain:
 					var slope = _get_terrain_slope(pos)
@@ -269,8 +365,226 @@ func _spawn_buildings():
 			if valid:
 				building_positions.append(pos)
 				var model_path = ASSETS_PATH + BUILDING_MODELS[randi() % BUILDING_MODELS.size()]
-				_spawn_model(model_path, pos, randf_range(0.8, 1.2), true)
+				var building := _spawn_model(model_path, pos, randf_range(0.8, 1.2), true)
+				if building:
+					# Face the nearest anchor (landmark or map centre) with jitter
+					# instead of a pure random spin, so doors point at something.
+					building.rotation.y = _face_yaw(pos)
 				buildings_spawned += 1
+
+
+## CapturePoints are siblings under the battle scene. Scanning the parent's children by
+## class avoids a _ready ordering race: siblings may not have run add_to_group yet when
+## terrain finishes on a fast machine. Group lookup is the fallback for odd scene shapes.
+func _get_capture_points() -> Array[CapturePoint]:
+	var found: Array[CapturePoint] = []
+	var parent := get_parent()
+	if parent:
+		for child in parent.get_children():
+			if child is CapturePoint:
+				found.append(child as CapturePoint)
+	if found.is_empty() and is_inside_tree():
+		for node in get_tree().get_nodes_in_group("capture_points"):
+			if node is CapturePoint:
+				found.append(node as CapturePoint)
+	return found
+
+
+func _landmark_model_for(point_name: String) -> String:
+	var lower := point_name.to_lower()
+	for key in LANDMARK_MODELS:
+		if lower.contains(key):
+			return LANDMARK_MODELS[key]
+	return LANDMARK_FALLBACK
+
+
+func _model_sink(path: String) -> float:
+	return float(MODEL_SINK.get(path.get_file(), 0.0))
+
+
+## Stamp a landmark building AT each CapturePoint so objectives are real places, not
+## capture radii over empty grass. Runs before every scatter pass and the nav rebake.
+func _spawn_landmarks() -> void:
+	for cp in _get_capture_points():
+		# On wall-ring maps the circuit builds the real gate; stamping a second
+		# gate_house (with a nav-carving box collider) at the gate CP would both
+		# duplicate it and block the capture area.
+		if wall_ring and cp.point_name.to_lower().contains("gate"):
+			continue
+		var model_rel: String = _landmark_model_for(cp.point_name)
+		var scale_f: float = float(LANDMARK_SCALE.get(model_rel.get_file(), 1.0))
+		var pos := Vector3(cp.global_position.x, 0.0, cp.global_position.z)
+		if terrain:
+			pos.y = terrain.get_height_at(pos)
+		# Face the map centre; landmark at dead centre keeps its authored facing.
+		var to_center := Vector3.ZERO - pos
+		var yaw := 0.0
+		if Vector2(to_center.x, to_center.z).length() > 1.0:
+			yaw = atan2(to_center.x, to_center.z)
+		var building := _spawn_anchored(ASSETS_PATH + model_rel, pos, yaw, scale_f)
+		if building:
+			var aabb := _get_combined_aabb(building)
+			var clearance := maxf(aabb.size.x, aabb.size.z) * 0.5 * scale_f + 6.0
+			_landmark_positions.append(pos)
+			_landmark_clearances.append(clearance)
+
+
+## Spawn a model, then re-centre its AABB footprint on pos (kit origins are not centred:
+## castle_keep's origin sits 30 m off its middle) and re-snap to terrain height there.
+func _spawn_anchored(path: String, pos: Vector3, yaw: float, scale_f: float = 1.0) -> Node3D:
+	var scene := _spawn_model(path, pos, scale_f, true)
+	if not scene:
+		return null
+	scene.rotation.y = yaw
+	var aabb := _get_combined_aabb(scene)
+	var center := (aabb.position + aabb.size * 0.5) * scale_f
+	scene.position -= Basis(Vector3.UP, yaw) * Vector3(center.x, 0.0, center.z)
+	if terrain:
+		var h := terrain.get_height_at(scene.position)
+		scene.position.y = h - aabb.position.y * scale_f - _model_sink(path) * scale_f
+	return scene
+
+
+func _in_landmark_clearance(pos: Vector3) -> bool:
+	for i in range(_landmark_positions.size()):
+		var lp := _landmark_positions[i]
+		if Vector2(pos.x - lp.x, pos.z - lp.z).length() < _landmark_clearances[i]:
+			return true
+	return false
+
+
+## Within the wall band (8 m either side of the circuit line) nothing may scatter,
+## or houses clip through the curtain wall.
+func _near_wall_ring(pos: Vector3) -> bool:
+	if _wall_rect.size == Vector2.ZERO:
+		return false
+	var p := Vector2(pos.x, pos.z)
+	var d_edge := minf(
+		minf(absf(p.x - _wall_rect.position.x), absf(p.x - _wall_rect.end.x)),
+		minf(absf(p.y - _wall_rect.position.y), absf(p.y - _wall_rect.end.y)))
+	# Only the band matters when the point is near the rect boundary in BOTH axes' range
+	var in_x := p.x > _wall_rect.position.x - 8.0 and p.x < _wall_rect.end.x + 8.0
+	var in_y := p.y > _wall_rect.position.y - 8.0 and p.y < _wall_rect.end.y + 8.0
+	return in_x and in_y and d_edge < 8.0
+
+
+## Yaw that faces pos toward the nearest landmark (or the map centre when none is
+## closer), with +/-15 degrees of jitter so streets don't look machine-ruled.
+func _face_yaw(pos: Vector3) -> float:
+	var target := Vector3.ZERO
+	var best_dist := Vector2(pos.x, pos.z).length()
+	for lp in _landmark_positions:
+		var d := Vector2(pos.x - lp.x, pos.z - lp.z).length()
+		if d < best_dist:
+			best_dist = d
+			target = lp
+	var dir := target - pos
+	if Vector2(dir.x, dir.z).length() < 1.0:
+		return randf() * TAU
+	return atan2(dir.x, dir.z) + randf_range(-PI / 12.0, PI / 12.0)
+
+
+## Rectangular curtain wall around the capture-point cluster: wall_large runs pitched to
+## overlap slightly (never gap - a gap is a navmesh leak), wall_large_tower_L corners,
+## and ONE collider-free opening holding the gate_house on the attacker-facing side.
+func _spawn_wall_ring() -> void:
+	var points := _get_capture_points()
+	if points.is_empty():
+		return
+
+	# Bounding rect of the objectives, pushed out by the margin, kept inside the map.
+	var rect_min := Vector2(INF, INF)
+	var rect_max := Vector2(-INF, -INF)
+	var gate_cp: CapturePoint = null
+	for cp in points:
+		var p: Vector3 = cp.global_position
+		rect_min = Vector2(minf(rect_min.x, p.x), minf(rect_min.y, p.z))
+		rect_max = Vector2(maxf(rect_max.x, p.x), maxf(rect_max.y, p.z))
+		if gate_cp == null and cp.point_name.to_lower().contains("gate"):
+			gate_cp = cp
+	rect_min -= Vector2.ONE * wall_ring_margin
+	rect_max += Vector2.ONE * wall_ring_margin
+	var lim := Vector2(terrain_size.x, terrain_size.y) * 0.5 - Vector2.ONE * 15.0
+	rect_min = rect_min.clamp(-lim, lim)
+	rect_max = rect_max.clamp(-lim, lim)
+	_wall_rect = Rect2(rect_min, rect_max - rect_min)
+
+	# Corners clockwise from (min,min); yaws align wall_large_tower_L's two arms
+	# (+X and -Z at yaw 0) into each corner of the circuit.
+	var corners := [
+		Vector2(rect_min.x, rect_min.y),
+		Vector2(rect_max.x, rect_min.y),
+		Vector2(rect_max.x, rect_max.y),
+		Vector2(rect_min.x, rect_max.y),
+	]
+	var corner_yaws := [PI * 1.5, PI, PI * 0.5, 0.0]
+	for i in range(4):
+		var c: Vector2 = corners[i]
+		_spawn_anchored(ASSETS_PATH + WALL_CORNER_MODEL, Vector3(c.x, 0.0, c.y), corner_yaws[i])
+
+	# Gate side: the edge nearest a "gate" CapturePoint; else the +Z (south) edge,
+	# which is where every current siege map stages the attacker.
+	var gate_edge := 2  # edge index: 0 = north(minZ), 1 = east(maxX), 2 = south(maxZ), 3 = west(minX)
+	if gate_cp:
+		var gp: Vector3 = gate_cp.global_position
+		var dists := [
+			absf(gp.z - rect_min.y), absf(gp.x - rect_max.x),
+			absf(gp.z - rect_max.y), absf(gp.x - rect_min.x),
+		]
+		var best := 0
+		for e in range(1, 4):
+			if dists[e] < dists[best]:
+				best = e
+		gate_edge = best
+
+	# Edges as (start corner, end corner) pairs matching the index scheme above.
+	var edge_pairs := [[0, 1], [1, 2], [3, 2], [0, 3]]
+	var corner_arm := 6.0  # keep runs off the corner pieces' arms
+	for e in range(4):
+		var a: Vector2 = corners[edge_pairs[e][0]] as Vector2
+		var b: Vector2 = corners[edge_pairs[e][1]] as Vector2
+		var along := (b - a).normalized()
+		var edge_len := (b - a).length()
+		var start := a + along * corner_arm
+		var usable := edge_len - corner_arm * 2.0
+		if usable < wall_segment_length * 0.5:
+			continue
+		var yaw := 0.0 if absf(along.x) > absf(along.y) else PI * 0.5
+		if e == gate_edge:
+			# Two runs flanking a gap; the gap centres on the gate CapturePoint's
+			# projection onto this edge so the objective sits on the gate axis.
+			var gap_center := usable * 0.5
+			if gate_cp:
+				var gp2 := Vector2(gate_cp.global_position.x, gate_cp.global_position.z)
+				var t := (gp2 - start).dot(along)
+				gap_center = clampf(t, wall_gate_gap, usable - wall_gate_gap)
+			_spawn_wall_run(start, along, gap_center - wall_gate_gap * 0.5, yaw)
+			_spawn_wall_run(start + along * (gap_center + wall_gate_gap * 0.5), along,
+					usable - gap_center - wall_gate_gap * 0.5, yaw)
+			var gate_pos_2d := start + along * gap_center
+			var gate_pos := Vector3(gate_pos_2d.x, 0.0, gate_pos_2d.y)
+			if terrain:
+				gate_pos.y = terrain.get_height_at(gate_pos)
+			# is_building = false: the gate arch must stay walkable, so the gate_house
+			# gets NO synthetic box collider and stays out of the nav bake. The wall gap
+			# is the one hole in the circuit's navigation_geometry.
+			var gate := _spawn_model(ASSETS_PATH + WALL_GATE_MODEL, gate_pos, 1.0, false)
+			if gate:
+				gate.rotation.y = yaw
+		else:
+			_spawn_wall_run(start, along, usable, yaw)
+
+
+## A straight run of wall_large segments from start_2d along dir_2d (XZ), pitched at
+## run_len / ceil(run_len / wall_segment_length) so segments overlap rather than gap.
+func _spawn_wall_run(start_2d: Vector2, dir_2d: Vector2, run_len: float, yaw: float) -> void:
+	if run_len < wall_segment_length * 0.35:
+		return
+	var count := int(ceil(run_len / wall_segment_length))
+	var pitch := run_len / float(count)
+	for i in range(count):
+		var center_2d := start_2d + dir_2d * (pitch * (float(i) + 0.5))
+		_spawn_anchored(ASSETS_PATH + WALL_SEGMENT_MODEL, Vector3(center_2d.x, 0.0, center_2d.y), yaw)
 
 
 func _spawn_props():
@@ -341,6 +655,10 @@ func _spawn_model(path: String, pos: Vector3, scale_factor: float = 1.0, is_buil
 		# Replace complex GLB collisions with simple axis-aligned box collision
 		# This makes pathfinding around buildings predictable and smooth
 		BuildingCollisionHelper.replace_with_box_collision(scene)
+		# Belt-and-suspenders: the helper groups the box it creates, but bails without
+		# one when it can't find an AABB - whatever StaticBody3D survives must still
+		# reach the nav bake or units path straight through the building.
+		_add_to_navigation_group(scene)
 	else:
 		# Non-buildings: configure existing shapes for terrain layer
 		_hide_collision_shapes(scene)
@@ -352,8 +670,9 @@ func _spawn_model(path: String, pos: Vector3, scale_factor: float = 1.0, is_buil
 	var aabb = _get_combined_aabb(scene)
 	var bottom_offset = aabb.position.y * scale_factor  # Bottom of model relative to origin
 
-	# Adjust position so bottom of model sits on terrain
-	scene.position = Vector3(pos.x, pos.y - bottom_offset, pos.z)
+	# Adjust position so bottom of model sits on terrain. MODEL_SINK counters models
+	# whose AABB dips below their true ground plane (windmill blades, keep basement).
+	scene.position = Vector3(pos.x, pos.y - bottom_offset - _model_sink(path) * scale_factor, pos.z)
 
 	spawned_objects.append(scene)
 	return scene
@@ -460,6 +779,9 @@ func regenerate():
 			obj.queue_free()
 	spawned_objects.clear()
 	cover_objects.clear()
+	_landmark_positions.clear()
+	_landmark_clearances.clear()
+	_wall_rect = Rect2()
 
 	# Regenerate terrain
 	if terrain:

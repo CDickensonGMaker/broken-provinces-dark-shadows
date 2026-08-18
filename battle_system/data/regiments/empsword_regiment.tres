@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Empire Swordsmen"
+regiment_name = "Westervale Swordsmen"
 unit_type = 0
-faction = "empire"
+faction = "human"
 race = "human"
 anti_cavalry = false
 is_large = false

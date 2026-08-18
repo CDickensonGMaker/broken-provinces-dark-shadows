@@ -1,5 +1,5 @@
 # Faction Selection Screen - Choose your warband
-# Orcs or Human Mercenaries
+# The horde or human mercenaries
 extends Control
 
 
@@ -23,8 +23,8 @@ var factions: Array[Dictionary] = [
 	},
 	{
 		"id": "orcs",
-		"name": "Da Bloodfang Boyz",
-		"subtitle": "Orc Warband",
+		"name": "The Bloodfang Horde",
+		"subtitle": "Orc & Goblin Horde",
 		"description": "Brutal and savage, the Bloodfang horde sweeps across the land. Heavy infantry, devastating charges, and raw aggression. Start with orc warriors and goblin skirmishers.",
 		"color": Color(0.4, 0.6, 0.3),  # Orc green
 		"starting_gold": 1500,

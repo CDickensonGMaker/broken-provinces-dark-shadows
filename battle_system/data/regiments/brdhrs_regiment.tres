@@ -8,7 +8,7 @@
 script = ExtResource("1")
 regiment_name = "Border Horse"
 unit_type = 1
-faction = "empire"
+faction = "human"
 race = "human"
 anti_cavalry = false
 is_large = false

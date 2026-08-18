@@ -8,9 +8,9 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Orc Warboss"
+regiment_name = "Horde Warchief"
 unit_type = 4
-faction = "greenskin"
+faction = "horde"
 race = "orc"
 anti_cavalry = false
 is_large = false

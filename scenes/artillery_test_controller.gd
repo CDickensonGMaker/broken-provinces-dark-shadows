@@ -17,7 +17,7 @@ var selection_indicator: MeshInstance3D  # Visual ring under selected weapon
 # === REGIMENT DATA MAPPING ===
 # Maps Model Zoo weapon names to regiment .tres files
 const WEAPON_REGIMENT_MAP: Dictionary = {
-	"Catapult": "res://battle_system/data/regiments/rocklob_regiment.tres",
+	"Catapult": "res://battle_system/data/regiments/stonehurler_regiment.tres",
 	"MedievalMortar": "res://battle_system/data/regiments/mortar_regiment.tres",
 	"GreatCannon": "res://battle_system/data/regiments/grtcanon_regiment.tres",
 	"VolleyGunWagon": "res://battle_system/data/regiments/vollywag_regiment.tres",
@@ -122,11 +122,11 @@ var dummy_attacker_regiment: Regiment = null  # Dummy regiment for damage origin
 # Target regiment configuration: {distance: regiment_path}
 const TARGET_REGIMENT_CONFIG: Dictionary = {
 	25: "res://battle_system/data/regiments/grtsword_regiment.tres",   # Heavy infantry, high armor
-	50: "res://battle_system/data/regiments/dwxbow_regiment.tres",     # Ranged unit, medium armor
-	75: "res://battle_system/data/regiments/nlnhlb_regiment.tres",     # Light infantry (halberdiers)
+	50: "res://battle_system/data/regiments/misthunter_regiment.tres",     # Ranged unit, medium armor
+	75: "res://battle_system/data/regiments/halberdiers_regiment.tres",     # Light infantry (halberdiers)
 	100: "res://battle_system/data/regiments/brdhrs_regiment.tres",    # Cavalry, high armor + speed
 	125: "res://battle_system/data/regiments/peasant_regiment.tres",   # Peasants, no armor - max damage test
-	150: "res://battle_system/data/regiments/ironbrks_regiment.tres",  # Dwarfs, max armor - armor test
+	150: "res://battle_system/data/regiments/scaleguard_regiment.tres",  # Dwarfs, max armor - armor test
 }
 
 # Damage tracking for stats panel

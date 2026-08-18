@@ -10,16 +10,20 @@ extends RefCounted
 ## combat hot path and hard-wired the Warhammer roster into the engine.
 ## Name matching now happens exactly once, offline, in tools/migrate_taxonomy.gd.
 
-## Legacy faction ids -> race ids, used only when RegimentData.race is empty
-## (unmigrated content). Data-keyed, not name-sniffed; retire with Phase F
-## when the 4-race factions land and every .tres declares race.
+## Faction ids -> race ids, used only when RegimentData.race is empty
+## (unmigrated content). Data-keyed, not name-sniffed.
+## 4-race taxonomy (2026-08-17): human / undead / horde / lizardman.
+## The legacy pre-restructure ids are kept as fallbacks for stray old content;
+## retire them once every .tres declares race.
 const FACTION_TO_RACE: Dictionary = {
-	"empire": "human",
-	"dwarf": "dwarf",
-	"greenskin": "orc",
+	# current taxonomy
+	"human": "human",
 	"undead": "undead",
-	"skaven": "skaven",
-	"woodelf": "elf",
+	"horde": "orc",
+	"lizardman": "lizardman",
+	# legacy ids (pre-2026-08-17 content)
+	"empire": "human",
+	"greenskin": "orc",
 }
 
 

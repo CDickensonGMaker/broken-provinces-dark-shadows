@@ -33,6 +33,24 @@ func tick(_delta: float) -> Status:
 	if distance <= _arrival_threshold:
 		return Status.SUCCESS
 
+	# CHARGE UPGRADE: this task owns the whole approach (the melee task behind
+	# it in the sequence only ticks after arrival — and MeleeArea contact fires
+	# at 12-16m, mid-move), so the charge MUST be initiated here. Before
+	# 2026-08-18 no AI charge ever happened: every regiment arrived at contact
+	# still carrying ATTACK_MOVE (probe-traced).
+	var target: Variant = blackboard.get("target")
+	if target != null and is_instance_valid(target) and target is Node \
+			and regiment.data and regiment.data.charge_bonus > 0 \
+			and regiment.current_order != OrderType.Type.CHARGE:
+		var target_dist: float = regiment.global_position.distance_to(target.global_position)
+		if target_dist <= TaskEngageMelee.CHARGE_RANGE \
+				and not (regiment.data.ballistic_skill > 0 and regiment.current_ammo > 0):
+			if DebugFlags and DebugFlags.combat:
+				print("[CHARGE] %s initiating at %.1fm (move task)" % [
+					regiment.data.regiment_name, target_dist])
+			commander.issue_charge_order(target)
+			return Status.RUNNING
+
 	# Issue move order if not already moving there
 	if regiment.state != Regiment.State.MARCHING:
 		commander.issue_move_order(destination)

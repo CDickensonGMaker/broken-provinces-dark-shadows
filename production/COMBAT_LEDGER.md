@@ -120,16 +120,43 @@ routing now, not oscillation), zero crashes. **The reported defect class — uni
 contact not fighting — is measurably closed in AI-vs-AI battles.** HIS EYE still rules
 the feel.
 
+## CHARGES SOLVED — 2026-08-18 dawn (defects 17-19)
+
+17. **The charge branch was structurally unreachable**: the BT melee branch is a
+    SEQUENCE [MoveToPosition → EngageMelee]; the engage task (which owned charging)
+    only ticks after the move task returns SUCCESS, but the move task runs the whole
+    approach and MeleeArea contact fires at 12-16m MID-MOVE. Probe trace: every
+    arrival carried ATTACK_MOVE; _initiate_charge never ran once. Fix: the MOVE task
+    initiates the charge inside 35m (melee-capable, not mid-ammo, once).
+18. **Play-layer downgrade**: GeneralAI plays re-issue attack-moves, overwriting the
+    charge and resetting charge_start_position (arrivals showed ~2.5m traveled).
+    Fix: AI regiments refuse MOVE/ATTACK_MOVE downgrades while a charge is in
+    progress (players can still cancel theirs).
+19. Verified: first valid charge in project history (traveled=15.0m), then at scale.
+
+## FINAL — 2026-08-18, four-race content live
+
+| size | ever-engaged | dmg events | deaths | routs | **charges** | adjacent-idle | errors |
+|---|---|---|---|---|---|---|---|
+| 20v20 | 38 | 126 | 26 | 52 | **17** | 3 | 0 |
+| 40v40 | 48 | 242 | 27 | 81 | **11** | 3 | 0 |
+
+Baseline (8/17 evening) was ZERO combat at these sizes. Mid-scrum re-charges
+correctly fail the 10m validity gate (no room = no impact bonus).
+
 ## OPEN
-- **Charges still 0 at every size** even after fixes 5/13/16 — something earlier in the
-  chain never initiates or never survives to contact. Needs a dedicated charge probe
-  (instrument _initiate_charge / give_order(CHARGE) / begin_melee attacker.current_order).
-- 4 cannons never move or fire (stationary doctrine + 120m cap + back-row spawn).
-- Sim-time dilation at 40v40 (engagement median 110s in a 90s window = sub-realtime).
-- Projectile volume swings run-to-run (123 vs 5 at 20v20) — ranged cadence variance,
-  watch after the artillery work.
-- ~38/80 regiments with zero damage events at 40v40 in 90s — reserves/back ranks never
-  reach the front in-window; longer-run probe or pacing question for HIS ruling.
+- Cannons never fire in the probe window (stationary doctrine + 120m target cap +
+  back-row spawn — enemy reaches them only late). Artillery AI reposition-or-range
+  ruling needed (HIS call: do guns limber up and move?).
+- Sim-time dilation at 40v40 (median 125s in a 90-game-second window = sub-realtime
+  headless; perf axis, not correctness).
+- ~35/80 regiments silent at 40v40 in-window — reserves/back ranks; pacing question
+  for HIS eye (or probes just need a longer window).
+- cliff_edge boot-probe FLAKE (1 seed observed): building scatter is random per boot
+  and now carves the navmesh — a bad roll can pinch a constrained map. Fix direction:
+  deterministic dressing seed from map seed, or path-check retry in placement.
+- Charge knockback/scatter now actually reachable — HIS EYE has never seen it.
+- [MELEE SETUP] per-spawn prints still ungated (40 lines per battle boot; minor).
 
 Still-open scale hazards (measured/mechanism known, not yet fixed): 200m→1000m spatial
 fallback costs 10,201 dict lookups per ranged BT tick per unit at long range; DEFENSIVE

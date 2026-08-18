@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ContractData" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://campaign_system/data/contract_data.gd" id="1"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/dwwar_regiment.tres" id="2"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/ironbrks_regiment.tres" id="3"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/dwxbow_regiment.tres" id="4"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/empsword_regiment.tres" id="2"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/grtsword_regiment.tres" id="3"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/xbow_regiment.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -19,7 +19,7 @@ gold_reward = 800
 bonus_gold = 200
 ongoing_income = 200
 enemy_regiments = [ExtResource("2"), ExtResource("3"), ExtResource("4")]
-enemy_faction_name = "Ironforge Dwarves"
+enemy_faction_name = "Ironforge Freeholders"
 terrain_type = "hills"
 time_of_day = "day"
 is_story_contract = false

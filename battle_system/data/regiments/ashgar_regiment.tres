@@ -5,9 +5,10 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Azgu"
+regiment_name = "Warchief Ashgar"
 unit_type = 0
-faction = "neutral"
+faction = "horde"
+race = "orc"
 attack = 10
 defense = 10
 weapon_skill = 10

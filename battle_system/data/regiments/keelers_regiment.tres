@@ -8,7 +8,7 @@
 script = ExtResource("1")
 regiment_name = "Ironhoof Lancers"
 unit_type = 1
-faction = "empire"
+faction = "human"
 race = "human"
 anti_cavalry = true
 is_large = false

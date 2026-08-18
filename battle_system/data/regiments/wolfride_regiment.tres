@@ -8,8 +8,8 @@
 script = ExtResource("1")
 regiment_name = "Wolf Riders"
 unit_type = 1
-faction = "greenskin"
-race = "orc"
+faction = "horde"
+race = "goblin"
 anti_cavalry = false
 is_large = false
 granted_spells = Array[ExtResource("1_x5h6b")]([])

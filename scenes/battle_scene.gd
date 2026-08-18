@@ -25,25 +25,25 @@ var enemy_regiments: Array[Regiment] = []
 const STRESS_TEST_PLAYER_REGIMENTS: Array[String] = [
 	# === FRONT LINE: Melee Infantry (10 units) ===
 	"res://battle_system/data/regiments/grtsword_regiment.tres",  # Greatswords
-	"res://battle_system/data/regiments/empsword_regiment.tres",  # Empire Swords
-	"res://battle_system/data/regiments/mcsword_regiment.tres",   # Merc Swords
-	"res://battle_system/data/regiments/bodygrd_regiment.tres",   # Bodyguard
-	"res://battle_system/data/regiments/carlgrd_regiment.tres",   # Carls Guard
-	"res://battle_system/data/regiments/nlnhlb_regiment.tres",    # Halberdiers
-	"res://battle_system/data/regiments/ironbrks_regiment.tres",  # Ironbreakers
-	"res://battle_system/data/regiments/dwwar_regiment.tres",     # Dwarf Warriors
-	"res://battle_system/data/regiments/hammers_regiment.tres",   # Hammerers
+	"res://battle_system/data/regiments/empsword_regiment.tres",  # Westervale Swordsmen
+	"res://battle_system/data/regiments/mcsword_regiment.tres",   # Sellswords
+	"res://battle_system/data/regiments/bodygrd_regiment.tres",   # Westervale Footguard
+	"res://battle_system/data/regiments/carlgrd_regiment.tres",   # Blackmere Greatswords
+	"res://battle_system/data/regiments/halberdiers_regiment.tres",    # Halberdiers
+	"res://battle_system/data/regiments/scaleguard_regiment.tres",  # Scaleback Guard
+	"res://battle_system/data/regiments/dreadfen_spears_regiment.tres",  # Dreadfen Spears
+	"res://battle_system/data/regiments/hammers_regiment.tres",   # Hammer Guard
 	"res://battle_system/data/regiments/avengers_regiment.tres",  # Avengers
 	# === SECOND LINE: Ranged Infantry (6 units) ===
-	"res://battle_system/data/regiments/dwxbow_regiment.tres",    # Dwarf Crossbows
-	"res://battle_system/data/regiments/mercxbow_regiment.tres",  # Merc Crossbows
+	"res://battle_system/data/regiments/misthunter_regiment.tres",  # Mistfen Hunters
+	"res://battle_system/data/regiments/mercxbow_regiment.tres",  # Blackwood Marksmen
 	"res://battle_system/data/regiments/xbow_regiment.tres",      # Crossbowmen
-	"res://battle_system/data/regiments/engr_regiment.tres",      # Engineers
-	"res://battle_system/data/regiments/mercxbow_regiment.tres",  # Merc Crossbows 2
-	"res://battle_system/data/regiments/dwxbow_regiment.tres",    # Dwarf Crossbows 2
+	"res://battle_system/data/regiments/gravearch_regiment.tres",  # Skeleton Archers
+	"res://battle_system/data/regiments/mercxbow_regiment.tres",  # Blackwood Marksmen 2
+	"res://battle_system/data/regiments/misthunter_regiment.tres",  # Mistfen Hunters 2
 	# === BACK LINE: Cavalry & Artillery (4 units) ===
-	"res://battle_system/data/regiments/reik_regiment.tres",      # Reiksguard Cavalry
-	"res://battle_system/data/regiments/keelers_regiment.tres",   # Keelers Cavalry
+	"res://battle_system/data/regiments/knights_regiment.tres",      # Blackmere Knights
+	"res://battle_system/data/regiments/keelers_regiment.tres",   # Ironhoof Lancers
 	"res://battle_system/data/regiments/impcanon_regiment.tres",  # Imperial Cannon
 	"res://battle_system/data/regiments/grtcanon_regiment.tres",  # Great Cannon
 ]
@@ -52,27 +52,27 @@ const STRESS_TEST_PLAYER_REGIMENTS: Array[String] = [
 # ORDER MATTERS: First units spawn in FRONT row, last units spawn in BACK
 const STRESS_TEST_ENEMY_REGIMENTS: Array[String] = [
 	# === FRONT LINE: Elite Infantry & Monsters (10 units) ===
-	"res://battle_system/data/regiments/blackorc_regiment.tres",  # Black Orcs
-	"res://battle_system/data/regiments/biguns_regiment.tres",    # Big'Uns
+	"res://battle_system/data/regiments/ironback_regiment.tres",  # Ironback Veterans
+	"res://battle_system/data/regiments/bruisers_regiment.tres",    # Orc Bruisers
 	"res://battle_system/data/regiments/giant_regiment.tres",     # Giant
 	"res://battle_system/data/regiments/troll_regiment.tres",     # Trolls
-	"res://battle_system/data/regiments/ratogre_regiment.tres",   # Rat Ogres
-	"res://battle_system/data/regiments/stmverm_regiment.tres",   # Stormvermin
-	"res://battle_system/data/regiments/plagmonk_regiment.tres",  # Plague Monks
-	"res://battle_system/data/regiments/orcboyz_regiment.tres",   # Orc Boyz
-	"res://battle_system/data/regiments/orcboyz_regiment.tres",   # Orc Boyz 2
-	"res://battle_system/data/regiments/clanrats_regiment.tres",  # Clanrats
+	"res://battle_system/data/regiments/fen_behemoth_regiment.tres",  # Fen Behemoth
+	"res://battle_system/data/regiments/sunscale_regiment.tres",  # Sunscale Vanguard
+	"res://battle_system/data/regiments/fenrunner_regiment.tres",  # Fenrunner Skirmishers
+	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Orc Reavers
+	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Orc Reavers 2
+	"res://battle_system/data/regiments/skelwar_regiment.tres",  # Skeleton Warriors
 	# === SECOND LINE: Light Infantry (6 units) ===
-	"res://battle_system/data/regiments/ntgoblin_regiment.tres",  # Night Goblins
-	"res://battle_system/data/regiments/ntgoblin_regiment.tres",  # Night Goblins 2
-	"res://battle_system/data/regiments/ratslave_regiment.tres",  # Rat Slaves
+	"res://battle_system/data/regiments/gloamgob_regiment.tres",  # Gloamwood Goblins
+	"res://battle_system/data/regiments/gloamgob_regiment.tres",  # Gloamwood Goblins 2
+	"res://battle_system/data/regiments/skelwar_regiment.tres",  # Skeleton Warriors 2
 	"res://battle_system/data/regiments/fanatic_regiment.tres",   # Fanatics
-	"res://battle_system/data/regiments/orcboyz_regiment.tres",   # Orc Boyz 3
-	"res://battle_system/data/regiments/clanrats_regiment.tres",  # Clanrats 2
+	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Orc Reavers 3
+	"res://battle_system/data/regiments/barrowward_regiment.tres",  # Barrow Wardens
 	# === BACK LINE: Cavalry & Ranged (4 units) ===
-	"res://battle_system/data/regiments/boarboyz_regiment.tres",  # Boar Boyz
+	"res://battle_system/data/regiments/tusker_regiment.tres",  # Tusker Riders
 	"res://battle_system/data/regiments/wolfride_regiment.tres",  # Wolf Riders
-	"res://battle_system/data/regiments/arraboyz_regiment.tres",  # Arrer Boyz
+	"res://battle_system/data/regiments/tuskbow_regiment.tres",  # Tuskbow Archers
 	"res://battle_system/data/regiments/gobarch_regiment.tres",   # Goblin Archers
 ]
 

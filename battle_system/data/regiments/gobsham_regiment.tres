@@ -8,10 +8,10 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Gobsham"
+regiment_name = "Goblin Shaman"
 unit_type = 4
-faction = "greenskin"
-race = "orc"
+faction = "horde"
+race = "goblin"
 anti_cavalry = false
 is_large = false
 granted_spells = Array[ExtResource("1_xhvw0")]([ExtResource("2_h0oll"), ExtResource("3_5mufb")])

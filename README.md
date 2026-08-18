@@ -1,6 +1,12 @@
-# BP RTS Dark Shadows
+# Broken Provinces: Dark Shadows
 
-A 2.5D isometric RTS game in the spirit of Warhammer: Shadow of the Horned Rat, built with Godot 4.5.
+A 2.5D isometric regiment battle ENGINE and game, in the spirit of classic
+late-90s regiment battlers, built with Godot 4.7 (open with 4.7 ONLY).
+
+First game target: medieval fantasy with four original races — Humans, Skeleton
+Undead, Orc & Goblin Horde, Lizardmen. The battle_system/ engine core is
+era-agnostic (data-driven weapons incl. volley/sustained fire and suppression)
+so later games can go turn-of-century, WW1/WW2, and modern.
 
 ## Features
 

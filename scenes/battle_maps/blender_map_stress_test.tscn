@@ -12,12 +12,12 @@
 
 ; Regiment Data - Player
 [ext_resource type="Resource" path="res://battle_system/data/regiments/grtsword_regiment.tres" id="player_sword"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/dwxbow_regiment.tres" id="player_archer"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/misthunter_regiment.tres" id="player_archer"]
 [ext_resource type="Resource" path="res://battle_system/data/regiments/brdhrs_regiment.tres" id="player_cavalry"]
 
 ; Regiment Data - Enemy
-[ext_resource type="Resource" path="res://battle_system/data/regiments/blackorc_regiment.tres" id="enemy_sword"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/arraboyz_regiment.tres" id="enemy_archer"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/ironback_regiment.tres" id="enemy_sword"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/tuskbow_regiment.tres" id="enemy_archer"]
 [ext_resource type="Resource" path="res://battle_system/data/regiments/wolfride_regiment.tres" id="enemy_cavalry"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_1"]

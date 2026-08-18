@@ -1071,6 +1071,16 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 	if state == State.ROUTING and order in [OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE, OrderType.Type.CHARGE]:
 		return
 
+	# An AI charge in progress must not be downgraded by the AI's own play/
+	# commander layers re-issuing attack-moves — each re-issue reset
+	# charge_start_position, so charges arrived with ~2.5m traveled and never
+	# validated (probe-traced 2026-08-18). Players may still cancel their own
+	# charges; the charge ends naturally at impact.
+	if not is_player_controlled and current_order == OrderType.Type.CHARGE \
+			and state == State.MARCHING \
+			and order in [OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE]:
+		return
+
 	# Player-controlled units CAN disengage from melee (with roll)
 	# AI units stay locked in combat until it resolves
 	if state == State.ENGAGING and order in [OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE, OrderType.Type.CHARGE]:

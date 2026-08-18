@@ -7,9 +7,9 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Rock Lobber"
+regiment_name = "Stone Hurler"
 unit_type = 3
-faction = "greenskin"
+faction = "horde"
 race = "orc"
 anti_cavalry = false
 is_large = false

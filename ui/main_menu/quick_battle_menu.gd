@@ -14,49 +14,51 @@ const ARMOR_UPGRADE_COST: int = 100    # +2 defense/armor
 
 # Unit base costs (calculated from stats if not defined)
 const UNIT_COSTS: Dictionary = {
-	# Empire
-	"halb": 400,
+	# Human
+	"halberdiers": 400,
 	"mcsword": 500,
 	"empsword": 600,
 	"grtsword": 900,
 	"xbow": 550,
-	"reik": 1200,
+	"knights": 1200,
 	"impcanon": 1500,
-	# Dwarf
-	"dwwar": 500,
-	"iron": 700,
-	"ironbrks": 1000,
-	"engr": 600,
 	"grtcanon": 1400,
-	"gyrocopt": 1100,
-	# Orc
-	"gob1": 200,
-	"orcboyz": 450,
-	"blackorc": 850,
+	# Horde
+	"gloamgob": 200,
+	"orc_reavers": 450,
+	"ironback": 850,
 	"gobarch": 300,
 	"wolfride": 550,
-	"boarboyz": 800,
+	"tusker": 800,
 	# Undead
-	"vanheims": 300,
-	"graveguard": 650,
+	"skelwar": 300,
+	"barrowward": 650,
 	"gravearch": 400,
 	"graveknight": 900,
+	# Lizardman
+	"fenrunner": 250,
+	"misthunter": 350,
+	"dreadfen_spears": 450,
+	"scaleguard": 700,
+	"sunscale": 1000,
+	"raptor_rider": 800,
+	"fen_behemoth": 1300,
 }
 
 # Faction display names
 const FACTION_NAMES: Dictionary = {
-	"empire": "The Empire",
-	"dwarf": "Dwarven Holds",
-	"orc": "Orc Warband",
+	"human": "Human Realms",
 	"undead": "Undead Legion",
+	"horde": "Orc & Goblin Horde",
+	"lizardman": "Lizardmen",
 }
 
 # Faction colors
 const FACTION_COLORS: Dictionary = {
-	"empire": Color(0.3, 0.5, 0.8),
-	"dwarf": Color(0.6, 0.5, 0.3),
-	"orc": Color(0.4, 0.6, 0.3),
+	"human": Color(0.3, 0.5, 0.8),
 	"undead": Color(0.5, 0.3, 0.5),
+	"horde": Color(0.4, 0.6, 0.3),
+	"lizardman": Color(0.15, 0.55, 0.45),
 }
 
 # UI Colors
@@ -68,8 +70,8 @@ const COLOR_TEXT := Color(0.9, 0.85, 0.75, 1.0)
 const COLOR_TEXT_DIM := Color(0.6, 0.55, 0.5, 1.0)
 
 # Army data
-var player_faction: String = "empire"
-var enemy_faction: String = "orc"
+var player_faction: String = "human"
+var enemy_faction: String = "horde"
 var player_gold: int = STARTING_GOLD
 var enemy_gold: int = STARTING_GOLD
 var player_army: Array = []  # Array of {unit_id, veteran_level, arms_upgrade, armor_upgrade}
@@ -219,11 +221,11 @@ func _create_army_panel(title_text: String, is_player: bool) -> PanelContainer:
 		faction_btn.add_item(FACTION_NAMES[faction_id])
 	if is_player:
 		player_faction_btn = faction_btn
-		faction_btn.selected = 0  # Empire
+		faction_btn.selected = 0  # Human
 		faction_btn.item_selected.connect(_on_player_faction_changed)
 	else:
 		enemy_faction_btn = faction_btn
-		faction_btn.selected = 2  # Orc
+		faction_btn.selected = 2  # Horde
 		faction_btn.item_selected.connect(_on_enemy_faction_changed)
 	header.add_child(faction_btn)
 

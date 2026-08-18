@@ -13,15 +13,15 @@
 
 ; Player Regiment Data (3 sword, 2 archer, 1 cavalry)
 [ext_resource type="Resource" path="res://battle_system/data/regiments/grtsword_regiment.tres" id="player_sword"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/dwxbow_regiment.tres" id="player_archer"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/misthunter_regiment.tres" id="player_archer"]
 [ext_resource type="Resource" path="res://battle_system/data/regiments/brdhrs_regiment.tres" id="player_cavalry"]
 
 ; Enemy Regiment Data - Goblins/Orcs (3 sword, 2 archer, 1 cavalry)
-[ext_resource type="Resource" path="res://battle_system/data/regiments/blackorc_regiment.tres" id="enemy_sword1"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/orcboyz_regiment.tres" id="enemy_sword2"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/ntgoblin_regiment.tres" id="enemy_sword3"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/arraboyz_regiment.tres" id="enemy_archer1"]
-[ext_resource type="Resource" path="res://battle_system/data/regiments/biguns_regiment.tres" id="enemy_archer2"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/ironback_regiment.tres" id="enemy_sword1"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/orc_reavers_regiment.tres" id="enemy_sword2"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/gloamgob_regiment.tres" id="enemy_sword3"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/tuskbow_regiment.tres" id="enemy_archer1"]
+[ext_resource type="Resource" path="res://battle_system/data/regiments/bruisers_regiment.tres" id="enemy_archer2"]
 [ext_resource type="Resource" path="res://battle_system/data/regiments/wolfride_regiment.tres" id="enemy_cavalry"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_1"]
@@ -216,7 +216,7 @@ shape = SubResource("CapsuleShape_1")
 
 ; ========== ENEMY UNITS (Right side, X = +30) ==========
 
-; Enemy Black Orcs - Front Center
+; Enemy Ironback Veterans - Front Center
 [node name="EnemyBlackOrcs" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 10, 0)
 script = ExtResource("2")
@@ -266,7 +266,7 @@ monitorable = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyOrcs/MeleeArea"]
 shape = SubResource("CapsuleShape_1")
 
-; Enemy Night Goblins - Front Right
+; Enemy Gloamwood Goblins - Front Right
 [node name="EnemyGoblins" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 10, 20)
 script = ExtResource("2")

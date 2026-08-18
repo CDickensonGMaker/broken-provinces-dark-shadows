@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Grave Knights"
+regiment_name = "Barrow Knights"
 unit_type = 1
 faction = "undead"
 race = "undead"

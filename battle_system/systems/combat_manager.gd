@@ -499,6 +499,14 @@ func begin_melee(attacker: Regiment, defender: Regiment) -> bool:
 		if charge_result.get("triggered_knockback", false):
 			_apply_dramatic_knockback(defender, charge_result)
 
+	if debug_combat and attacker.current_order == OrderType.Type.CHARGE:
+		print("[CHARGE] begin_melee: %s -> %s valid=%s traveled=%.1f" % [
+			attacker.data.regiment_name, defender.data.regiment_name,
+			valid_charge, attacker.charge_distance_traveled])
+	elif debug_combat:
+		print("[CHARGE] begin_melee: %s arrived with order %d (not CHARGE)" % [
+			attacker.data.regiment_name, attacker.current_order])
+
 	# BUG #1 FIX: Track whether impact damage was applied at contact.
 	# If true, skip the first combat tick to avoid double-counting charge damage.
 	# Impact casualties (crash damage) and charge bonus stats should not stack on the same tick.

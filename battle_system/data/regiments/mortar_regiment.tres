@@ -9,7 +9,7 @@
 script = ExtResource("1")
 regiment_name = "Mortar"
 unit_type = 3
-faction = "empire"
+faction = "human"
 race = "human"
 anti_cavalry = false
 is_large = false

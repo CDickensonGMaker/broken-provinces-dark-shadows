@@ -59,6 +59,9 @@ func _parse_args() -> void:
 				_map_name = parts[1]
 			"time_scale":
 				_time_scale = maxf(1.0, float(parts[1]))
+			"debug":
+				# Turns on gated combat tracing ([CHARGE]/[MELEE ...]) for a run
+				DebugFlags.combat = parts[1] == "1"
 
 
 func _say(line: String) -> void:

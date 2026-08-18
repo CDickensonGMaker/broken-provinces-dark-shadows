@@ -3,12 +3,14 @@
   "blend": "assets/models/units/undead_army/undead_army_units.blend",
   "body": "ud_skeleton_body",
   "armature": "PSXRig_skeleton",
-  "material": "ud_units_mat",
+  "material": "ud_bone_mat",
   "sheet": "assets/textures/units/ud_units_sheet.png",
+  "atlas": "assets/textures/units/ud_units_atlas.json",
   "bones": 41,
   "armature_scale": 1.0,
   "xspan_preserved": true,
   "skeletal_torso": true,
+  "bone_texture": true,
   "luminance_ref": 152.0,
   "exports_glb": false,
   "derive_from": {
@@ -17,5 +19,38 @@
     "armature": "PSXRig_spearman"
   },
   "x_offset": 1.5,
-  "notes": "Skeletal torso targets are ABSOLUTE (unit_lib.SKELETAL_TORSO_TARGETS) and therefore idempotent - a second run cannot double-pinch the waist. Limb schedule per LIMB_SCHEDULE. Do NOT rebuild this figure from the human donor: 205 of 263 verts carry approved limb work."
+  "retexture": {
+    "atlas_size": [256, 256],
+    "park_legacy": [
+      {"image": "ud_units_sheet", "rename_to": "ud_units_sheet_legacy",
+       "filepath": "assets/textures/units/ud_units_sheet_legacy.png",
+       "expect_size": [1228, 819]}
+    ],
+    "rebind": [
+      {"object": "ud_revenant_body", "material": "ud_units_mat"}
+    ],
+    "translate_islands": [
+      {"name": "head_face", "groups": ["Head"], "cell": "FACE",
+       "from_size": [1228, 819], "src_px": [50, 588]}
+    ],
+    "islands": [
+      {"name": "torso_front", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y+"], "cell": "RIBCAGE_FRONT"},
+      {"name": "torso_back", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y-"], "cell": "RIBCAGE_BACK"},
+      {"name": "torso_side", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["x+", "x-"], "cell": "RIBCAGE_FRONT"},
+      {"name": "torso_cap", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["z+", "z-"], "cell": "IVORY"},
+      {"name": "pelvis", "groups": ["Hips"], "cell": "PELVIS"},
+      {"name": "neck", "groups": ["Neck"], "cell": "GREY_BONE"},
+      {"name": "uparm_r", "groups": ["RightArm"], "cell": "ARM_BONE", "axes": ["z", "x"], "flip_v": true},
+      {"name": "uparm_l", "groups": ["LeftArm"], "cell": "ARM_BONE", "axes": ["z", "x"]},
+      {"name": "forearm_r", "groups": ["RightForeArm"], "cell": "ARM_BONE", "axes": ["z", "x"], "flip_v": true},
+      {"name": "forearm_l", "groups": ["LeftForeArm"], "cell": "ARM_BONE", "axes": ["z", "x"]},
+      {"name": "hands", "groups": ["LeftHand*", "RightHand*"], "cell": "IVORY"},
+      {"name": "thigh_r", "groups": ["RightUpLeg"], "cell": "LEG_BONE"},
+      {"name": "thigh_l", "groups": ["LeftUpLeg"], "cell": "LEG_BONE"},
+      {"name": "shin_r", "groups": ["RightLeg"], "cell": "LEG_BONE"},
+      {"name": "shin_l", "groups": ["LeftLeg"], "cell": "LEG_BONE"},
+      {"name": "feet", "groups": ["LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"], "cell": "IVORY"}
+    ]
+  },
+  "notes": "APPROVED BY CALEB 2026-08-18 ('skeleton lord guy looks good') - silhouette, proportions and head are FROZEN; retexture touches UVs and materials only and asserts vhash unchanged end to end. Skeletal torso targets are ABSOLUTE (unit_lib.SKELETAL_TORSO_TARGETS) and idempotent. Do NOT rebuild from the human donor: 205 of 263 verts carry approved limb work. RIBBING PASS 2026-08-18: the body was sampling the CLOTHING sheet and measured contrast 2.29:1 against bone's >=5:1; it now samples painted bone from 'all skin sheets.png' section 3 UNDEAD BONE & ROT row 5 through the compact 256x256 atlas built by build_undead_sheet.py. The CUT revenant stays in this blend on the legacy 1228x819 sheet (fossil law: stop feeding it, do not destroy it)."
 }

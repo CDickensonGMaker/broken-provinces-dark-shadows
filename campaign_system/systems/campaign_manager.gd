@@ -133,9 +133,54 @@ func end_turn() -> void:
 	for battalion in battalions:
 		battalion.refresh_movement()
 
+	# Replenish losses. BattalionData.apply_replenishment() had ZERO call sites
+	# — the turn cycle only paid upkeep and refreshed movement — so armies never
+	# recovered a single man between battles, ~50 settlement .tres carried
+	# base_replenishment values nothing read, and the veterancy dilution rule
+	# (the Napoleon trade this whole campaign layer is built around) could never
+	# fire because the function containing it was never called.
+	_replenish_battalions()
+
 	turn_number += 1
 	CampaignSignals.turn_ended.emit(turn_number - 1)
 	CampaignSignals.turn_started.emit(turn_number)
+
+
+## Base fraction of a regiment restored per turn in the field, before any
+## settlement or trait bonus. Deliberately small: recovery should feel like a
+## reason to hold territory, not a reason to ignore casualties.
+const FIELD_REPLENISH_RATE: float = 0.03
+## Turns a battalion must wait after a battle before it recovers at all.
+const REPLENISH_COOLDOWN_TURNS: int = 1
+
+
+## Recover losses for every battalion, then tick their post-battle cooldown.
+func _replenish_battalions() -> void:
+	for battalion in battalions:
+		if battalion.replenishment_cooldown > 0:
+			battalion.replenishment_cooldown -= 1
+			continue
+
+		var rate: float = FIELD_REPLENISH_RATE
+		if not battalion.in_friendly_territory:
+			rate *= 0.5  # Deep in hostile country, recovery nearly stops.
+		# A general's logistics traits speed it up (army_stamina_mod doubles as
+		# the "keeps his army in the field" statistic).
+		if BattleModifiers and BattleModifiers.is_active():
+			rate *= 1.0 + BattleModifiers.get_army_stamina_mod(true)
+
+		var before: int = _battalion_strength(battalion)
+		battalion.apply_replenishment(rate)
+		var gained: int = _battalion_strength(battalion) - before
+		if gained > 0:
+			CampaignSignals.replenishment_applied.emit(battalion, gained)
+
+
+func _battalion_strength(battalion) -> int:
+	var total: int = 0
+	for regiment in battalion.regiments:
+		total += regiment.current_soldiers
+	return total
 
 
 func get_total_upkeep() -> int:
@@ -328,10 +373,41 @@ const REGIMENT_SAVE_METAS: Array[String] = [
 	"upkeep_cost", "veterancy_level", "veterancy_xp",
 ]
 
+## Exports that are Resources/Textures — saved as PATHS below, not by value,
+## and therefore skipped by the reflective sweep.
+const REGIMENT_SAVE_SKIP: Array[String] = [
+	"sprite_atlas", "granted_spells", "sprite_texture", "unit_card_portrait",
+	"artillery_model",
+]
+
+
+## Every storable export on a RegimentData, discovered by REFLECTION.
+##
+## REGIMENT_SAVE_FIELDS above is a hand-maintained list, and it had already
+## drifted: RegimentData carries 59 exports and the list named 46. Silently
+## dropped on every campaign save/load were kills_per_wound (HIS specials
+## doctrine — trolls and dragons reverted to killing one man per wound),
+## aura_casualty_resistance and aura_threshold_bonus (both consumed live), and
+## all five artillery_* fields. The v1 list had the same failure before it, per
+## the comment above. A hand-written mirror of a growing class WILL drift
+## again, so the list is no longer the authority — this is.
+func _storable_regiment_fields(regiment: RegimentData) -> Array:
+	var fields: Array = []
+	for prop in regiment.get_property_list():
+		if not (prop.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):
+			continue
+		if not (prop.usage & PROPERTY_USAGE_STORAGE):
+			continue
+		var pname: String = prop.name
+		if pname in REGIMENT_SAVE_SKIP:
+			continue
+		fields.append(pname)
+	return fields
+
 
 func _serialize_regiment(regiment: RegimentData) -> Dictionary:
 	var out := {}
-	for field in REGIMENT_SAVE_FIELDS:
+	for field in _storable_regiment_fields(regiment):
 		out[field] = regiment.get(field)
 	var metas := {}
 	for meta_key in REGIMENT_SAVE_METAS:
@@ -356,7 +432,10 @@ func _deserialize_regiment(reg_data: Dictionary) -> RegimentData:
 	# Legacy v1 key: "name" instead of "regiment_name"
 	if reg_data.has("name"):
 		regiment.regiment_name = reg_data["name"]
-	for field in REGIMENT_SAVE_FIELDS:
+	# Load by reflection too, so a field added to RegimentData round-trips
+	# without anyone remembering to update a list. Old saves simply lack the
+	# newer keys and keep their defaults.
+	for field in _storable_regiment_fields(regiment):
 		if reg_data.has(field):
 			regiment.set(field, reg_data[field])
 	var metas: Dictionary = reg_data.get("metas", {})

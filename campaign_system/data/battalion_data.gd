@@ -71,6 +71,11 @@ func refresh_movement() -> void:
 
 
 func apply_battle_casualties(casualty_report: Dictionary) -> void:
+	# A battalion that has just fought does not recover this turn — the field
+	# is the one place an army cannot rebuild. Nothing set this cooldown before
+	# (nor read it, since replenishment itself never ran).
+	replenishment_cooldown = 1
+
 	# Casualty report has player_unit_stats nested dict with regiment names as keys
 	var player_stats: Dictionary = casualty_report.get("player_unit_stats", {})
 

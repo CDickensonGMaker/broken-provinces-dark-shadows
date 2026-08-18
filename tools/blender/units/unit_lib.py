@@ -397,7 +397,8 @@ def make_material(name, image_path, pack=True):
     return mat, img
 
 
-def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None):
+def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None,
+                         axes=None, flip_u=False, flip_v=False):
     """Rebuild a UV island by POLYGON-NORMAL classification, then planar-project
     each facing group into its part of the cell.
 
@@ -426,7 +427,11 @@ def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None):
         # planar project on the two axes that are not the facing axis
         a = key[0]
         pu, pv = {"x": ("y", "z"), "y": ("x", "z"), "z": ("x", "y")}[a]
-        pu, pv = axis_map.get(key, (pu, pv))
+        # `axes` forces the projection plane for EVERY facing group.  A limb needs it:
+        # the arms run along +/-X, so the default (x, z) plane puts the long axis on U
+        # and lays the painted bone on its side across the cell.  Forcing v="x" stands
+        # the bone up along the limb, which is the only orientation the art can read in.
+        pu, pv = tuple(axes) if axes else axis_map.get(key, (pu, pv))
         pts = [(getattr(obj.data.vertices[v].co, pu), getattr(obj.data.vertices[v].co, pv))
                for pi in polys for v in obj.data.polygons[pi].vertices]
         mnu, mxu = min(p[0] for p in pts), max(p[0] for p in pts)
@@ -439,8 +444,112 @@ def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None):
                 co = obj.data.vertices[vi].co
                 fu = (getattr(co, pu) - mnu) / du
                 fv = (getattr(co, pv) - mnv) / dv
+                if flip_u:
+                    fu = 1.0 - fu
+                if flip_v:
+                    fv = 1.0 - fv
                 lay[li].uv = (u0 + fu * (u1 - u0), v0 + fv * (v1 - v0))
     return {k: len(v) for k, v in groups.items()}
+
+
+def median_triangle_height(obj, poly_indices):
+    """Rib pitch must never sit near the median triangle height.  On the undead horse
+    a 7.4 px rib pitch against a 7.44 px median triangle produced textbook moire
+    (ratio 0.99) -- the painted rhythm beat against the tessellation.  Returned in
+    the object's own units; convert with the cell's texels-per-metre to compare."""
+    import statistics
+    hs = []
+    for pi in poly_indices:
+        p = obj.data.polygons[pi]
+        vs = [obj.data.vertices[v].co for v in p.vertices]
+        zs = [v.z for v in vs]
+        hs.append(max(zs) - min(zs))
+    return statistics.median(hs) if hs else 0.0
+
+
+def retexture(obj, atlas, islands, image_size, verbose=True):
+    """Apply a retexture spec: a list of islands, each selecting polys by bone /
+    facing / side and projecting them into a NAMED atlas cell.
+
+    Islands are applied in order and a later one overwrites an earlier one, so a
+    broad island can be laid down first and a specific one placed on top.  Every
+    island reports how many polys it actually claimed: an island that claims ZERO
+    is a spec bug that would otherwise be invisible (the polys simply keep whatever
+    they had), so it raises."""
+    total = 0
+    for isl in islands:
+        polys = select_polys(obj, groups=isl.get("groups"), facing=isl.get("facing"),
+                             z_range=isl.get("z_range"), side=isl.get("side"))
+        if not polys:
+            raise ValueError(f"retexture island {isl['name']!r} selected 0 polys -- "
+                             f"the spec does not match the mesh")
+        cell = atlas["cells"][isl["cell"]]
+        uv_project_by_facing(obj, polys, cell, image_size, axes=isl.get("axes"),
+                             flip_u=isl.get("flip_u", False),
+                             flip_v=isl.get("flip_v", False))
+        total += len(polys)
+        if verbose:
+            print(f"    {isl['name']:18s} {len(polys):3d} polys -> {isl['cell']:14s} {cell}")
+    return total
+
+
+def select_polys(obj, groups=None, facing=None, z_range=None, side=None):
+    """Pick polys by DEFORMING BONE, by POLYGON-NORMAL facing, by height band and by
+    body side.  This is how a retexture spec stays readable and re-runnable: a
+    hard-coded index list is stable under the fingerprint law but says nothing about
+    what it selected, and silently selects the wrong thing the day a race adds a poly.
+
+    `groups` are bone names WITHOUT the `mixamorig:` prefix.  A name ending in `*` is
+    a prefix match (`Hand*` catches Hand, HandIndex1, HandThumb2 ...).
+    `facing` is a list like ["y+", "x-"], classified from the POLYGON normal -- never
+    from its vertices' positions, because a rear polygon's edge verts sit forward of
+    the form's midpoint and take front-facing coordinates with them.
+    `side` is "+x" / "-x" on the polygon centroid, for splitting the arms: projecting
+    both arms in ONE group normalises them against a shared bounding box and stretches
+    a single bone cell across the whole span."""
+    gname = {g.index: g.name.split(":")[-1] for g in obj.vertex_groups}
+    out = []
+    for p in obj.data.polygons:
+        if groups is not None:
+            tally = {}
+            for vi in p.vertices:
+                for g in obj.data.vertices[vi].groups:
+                    tally[gname[g.group]] = tally.get(gname[g.group], 0.0) + g.weight
+            dom = max(tally, key=tally.get)
+            if not any(dom.startswith(g[:-1]) if g.endswith("*") else dom == g
+                       for g in groups):
+                continue
+        if facing is not None:
+            n = p.normal
+            a = max(("x", "y", "z"), key=lambda c: abs(getattr(n, c)))
+            if a + ("+" if getattr(n, a) >= 0 else "-") not in facing:
+                continue
+        c = [sum(obj.data.vertices[v].co[i] for v in p.vertices) / len(p.vertices)
+             for i in range(3)]
+        if z_range is not None and not (z_range[0] <= c[2] <= z_range[1]):
+            continue
+        if side is not None and (c[0] > 0) != (side == "+x"):
+            continue
+        out.append(p.index)
+    return out
+
+
+def translate_uv_island(obj, poly_indices, src_px, src_size, dst_px, dst_size):
+    """Move a FINISHED UV island onto a new atlas as a pure pixel translation.
+
+    UNIT_BUILD_RECIPE trap 3: never re-unwrap the face island; translate/scale only.
+    Done in PIXELS against both images so the island keeps its texel-per-poly ratio
+    exactly -- the approved face is then bit-identical art sampled bit-identically,
+    and there is nothing left for a 'the face changed' argument to be about."""
+    SW, SH = src_size
+    DW, DH = dst_size
+    lay = obj.data.uv_layers[0].data
+    for pi in poly_indices:
+        for li in obj.data.polygons[pi].loop_indices:
+            u, v = lay[li].uv
+            px = u * SW - src_px[0] + dst_px[0]
+            py = (1 - v) * SH - src_px[1] + dst_px[1]
+            lay[li].uv = (px / DW, 1 - py / DH)
 
 
 def repoint_polys(obj, poly_indices, uv_px, image_size):
@@ -570,12 +679,34 @@ def run_gates(cfg, verbose=True):
     lum = sheet_luminance(body)
     if lum:
         ref = cfg.get("luminance_ref", 85.0)
-        chk("body texels not a dark blob (mean >= ref-15)", lum["mean"] >= ref - 15,
-            f"mean {lum['mean']:.1f} vs ref {ref:.1f}")
-        chk("body has a light AND a dark region (spread >= 60)", lum["spread"] >= 60,
-            f"{lum['spread']:.1f}")
-        chk("frac of body texels below L40 <= 0.15", lum["frac_below_40"] <= 0.15,
-            f"{lum['frac_below_40']:.3f}")
+        if cfg.get("bone_texture"):
+            # A BONE unit is judged by skeleton-and-gore-craft section 7, not by the
+            # flesh benchmark.  This is not a gate relaxed to let something pass; the
+            # flesh gate is arithmetically unsatisfiable by real bone art and would
+            # reward exactly the defect it was written to catch:
+            #   * "mean >= ref-15" wants 137 on a 152 human.  A painted ribcage is
+            #     ~50% cavity by area (measured on the master cell), so hitting 137
+            #     means lifting the cavity to ~L60 -- which flattens the value
+            #     structure and produces the grey mannequin of FAILURE MODE 7.
+            #   * contrast >= 5:1 needs p5 <= ~34 at p95 219.  Those two demands pull
+            #     in opposite directions and contrast is the one that survives the
+            #     44 px shrink test; the reference models prove it (KayKit 10.06:1
+            #     reads at 44 px, LonesomeDucky 3.31:1 dissolves).
+            # So: contrast and spread are the law, and a floor on the mean keeps the
+            # original "dark blob" complaint honest.
+            chk("bone contrast >= 5:1 (skill sec 7)", lum["contrast"] >= 5.0,
+                f"{lum['contrast']:.2f}:1")
+            chk("bone luminance spread >= 110", lum["spread"] >= 110,
+                f"{lum['spread']:.1f}")
+            chk("bone body not a black blob (mean >= 100)", lum["mean"] >= 100,
+                f"mean {lum['mean']:.1f} (flesh ref {ref:.1f})")
+        else:
+            chk("body texels not a dark blob (mean >= ref-15)", lum["mean"] >= ref - 15,
+                f"mean {lum['mean']:.1f} vs ref {ref:.1f}")
+            chk("body has a light AND a dark region (spread >= 60)", lum["spread"] >= 60,
+                f"{lum['spread']:.1f}")
+            chk("frac of body texels below L40 <= 0.15", lum["frac_below_40"] <= 0.15,
+                f"{lum['frac_below_40']:.3f}")
 
     if cfg.get("skeletal_torso"):
         ok, trows, _ = torso_gate(body)

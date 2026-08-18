@@ -157,6 +157,34 @@ only the value-lift and the human's flat-texel forearms remain.
 Contract to preserve through the rework: 28-bone rig, 5 clips, rider seat (0.000,+0.071,+1.513),
 atlas rows 5/6/7 reserved for wolf/boar/drake, origin at ground centre, forward −Y up +Z.
 
+## HIS RULINGS, 8/18 evening
+- **REVENANT CUT.** *"drop the revenant than... the other one, just skeleton lord guy looks
+  good."* The half-rotted revenant leaves the roster — kept in the blend, unused (fossil law),
+  removed from lineup/configs/exports. This also retires the "revenant and skeleton read as the
+  same figure at distance" problem: he solved it by deleting one, which is the cheaper answer.
+- **The SKELETON LORD is APPROVED** — silhouette, proportions and head are settled; no reshaping.
+- **Outstanding on him: CHEST RIBBING.** *"you still didn't update the skeleton chest rigs with
+  ribbing."* RIBCAGE FRONT / RIBCAGE BACK cells from `all skin sheets.png` §3, per-poly facing
+  classification, sternum aligned to the rebuilt sternum ridge, contrast ≥5:1 (from 2.29:1),
+  verified at 44 px. Watch rib pitch vs median triangle height — 0.99 ratio is what caused the
+  horse moiré.
+
+## TONIGHT'S STANDING ORDER (Caleb, 8/18 evening, before going out)
+1. **Report to the Claude app on his PHONE when done** — this overrides the standing
+   no-notifications rule for tonight only.
+2. **Send image updates of the armour, per race** (proactive file sends, not just text).
+3. **ONE RACE'S FULL ROSTER AT A TIME** (his ruling 8/18 eve: *"i would try to make one race
+   full unit roster at a time before moving to the next"*) — supersedes the one-per-race wave.
+   Order: **HUMAN EMPIRE first** (spearman approved, all 6 human weapons exist, helmet
+   progression ruled), then undead, horde, lizardmen.
+   Also his verdict: *"overall the model creation is coming out really good."*
+4. **Build the UNIT VARIANTS on the finished race models** — the roster wave. Each race's
+   accepted body becomes spearman / swordsman / sword+shield / archer / crossbow / crew, using
+   `tools\blender\units\build_unit.py` + configs (this is exactly what the pipeline was built
+   for: a variant should be a config + a render check, not an agent exploration).
+   Musket stays HUMAN-EXCLUSIVE per D2; race substitutes are necromancers (undead),
+   goblin-crewed Stone Hurler (horde), none for lizards (behemoth is their power pick).
+
 ## Sheets (all delivered, D:\Projects\Asset COllector\)
 `unit skin sheets humans.png` · `other armies textures.png` (lizard/horde columns) ·
 `undead specific.png` (beats shared for undead) · **`all skin sheets.png` (8/18 11:45 —

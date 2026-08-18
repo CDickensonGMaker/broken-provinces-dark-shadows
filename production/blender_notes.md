@@ -362,3 +362,37 @@ exploration; everything after runs through `build_unit.py`.
 * `hd_units_sheet.png` is now **1228×903** (extended downward, y 828–879 holds the
   orc face patch). Every original cell keeps its pixel coordinates — same
   precedent as the lizard sheet's 819 → 1024.
+
+## 2026-08-18 · REVIEW_LINEUP.blend rebuilt from current race blends
+
+`assets\models\units\REVIEW_LINEUP.blend` is an APPENDED SNAPSHOT, never a source.
+It went stale within an hour last time (saved 16:25, sources moved to 18:16) and a
+review off a stale snapshot is worse than no review. **Check source mtimes against
+the snapshot before trusting it, and re-append rather than editing it.**
+
+Rebuild recipe that works over the MCP bridge (`bpy.data.libraries.load` is a
+silent no-op there — see the global ledger):
+
+```python
+d = blend_path + os.sep + "Object" + os.sep
+bpy.ops.wm.append(directory=d, files=[{"name": n} for n in names], link=False)  # ALL names in ONE call
+```
+
+Per figure the names are: `PSXRig_<race>` plus every `<prefix>_*` mesh. Weapons for
+the undead and the orc are NOT in the race blends — they were bone-parented in the
+lineup and must be carried across by copying `parent_type` / `parent_bone` /
+`matrix_basis` / `matrix_parent_inverse` onto the freshly appended rig.
+
+Lineup layout (current): six figures at x = −4.5 −2.7 −0.9 +0.9 +2.7 +4.5, spacing
+**1.8 m** (1.5 m let the skeleton's sword and the orc's fist touch), y = 0, feet at
+z = 0, all rotated (90°, 0, 0) so they face **−Y**. Mounts behind at y = +5.2,
+x −2.4 and +3.6 — at y +3.2 the undead horse's skull sat inside the orc's head
+silhouette. Ground plane 18×14, one sun, Workbench + TEXTURE + shadows + cavity.
+
+Live-window framing left for Caleb: SOLID/TEXTURE, overlays off, armatures hidden
+(`hide_set`), nothing selected, `view_location (0.2, 1.4, 1.75)`, `view_distance 12.6`,
+`space.lens 55`. Remember the viewport applies lens VERTICALLY — at lens 40 /
+distance 15.9 the row filled only 39 % of the window.
+
+Re-render the review image with the same camera: `LineupCam`, loc (−3.2, −14.0, 3.4),
+lens 40, 2200×760 → `production\review_lineup.png`.

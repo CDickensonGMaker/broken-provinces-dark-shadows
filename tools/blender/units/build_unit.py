@@ -150,6 +150,93 @@ def cmd_build(cfg_path):
     return True
 
 
+def cmd_retexture(cfg_path):
+    """Re-map an EXISTING, APPROVED unit onto a new atlas, in its own blend.
+
+    `build` cannot do this job.  `build` derives a unit from its parent, and the
+    undead skeleton's config says in as many words: do NOT rebuild this figure from
+    the human donor, 205 of its 263 verts carry approved limb work.  Caleb has since
+    approved the figure outright ("skeleton lord guy looks good"), so a retexture must
+    touch UVs and materials and NOTHING ELSE.  This command therefore asserts the
+    vertex hash is unchanged end to end: if a retexture moved a vertex, that is a bug,
+    not a feature.
+    """
+    cfg = L.load_config(cfg_path)
+    rt = cfg["retexture"]
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, cfg["blend"]))
+    print(f"=== RETEXTURE {cfg['name']}  ({cfg['blend']})")
+    body = bpy.data.objects[cfg["body"]]
+    v_before, uv_before = L.vhash(body), L.uvhash(body)
+    print(f"  before: fp {L.fingerprint(body)}  vhash {v_before}  uvhash {uv_before}")
+
+    # Park the OLD sheet on its own image datablock before loading the new one.  The
+    # image datablock keeps the PACKED pixels, and `bpy.data.images.load` with
+    # check_existing=True would hand back the stale 1228x819 packed data under the
+    # same name -- the file on disk having changed shape underneath it.
+    for legacy in rt.get("park_legacy", []):
+        img = bpy.data.images.get(legacy["image"])
+        if img is None:
+            continue
+        img.name = legacy["rename_to"]
+        # The datablock still points at the path whose FILE has just been replaced by
+        # a 256x256 atlas, and the packed pixels are stale the moment anything touches
+        # it.  Re-point at the preserved copy, force a reload and re-pack, then ASSERT
+        # the shape -- a cut unit silently re-textured onto the new atlas is the exact
+        # divergence class this pipeline exists to make loud.
+        img.filepath = bpy.path.relpath(os.path.join(ROOT, legacy["filepath"]))
+        img.reload()
+        img.pack()
+        assert tuple(img.size) == tuple(legacy["expect_size"]), (
+            f"{img.name} reloaded at {tuple(img.size)}, expected "
+            f"{tuple(legacy['expect_size'])} from {legacy['filepath']}")
+        print(f"  parked old image -> {img.name} {tuple(img.size)} {legacy['filepath']}")
+
+    with open(os.path.join(ROOT, cfg["atlas"])) as f:
+        atlas = json.load(f)
+    size = tuple(atlas["size"])
+    mat, img = L.make_material(cfg["material"], os.path.join(ROOT, cfg["sheet"]))
+    assert tuple(img.size) == size, f"{img.name} is {tuple(img.size)}, atlas says {size}"
+    body.data.materials.clear()
+    body.data.materials.append(mat)
+    print(f"  material {mat.name} on {img.name} {tuple(img.size)}")
+
+    claimed = 0
+    for t in rt.get("translate_islands", []):
+        polys = L.select_polys(body, groups=t.get("groups"))
+        cell = atlas["cells"][t["cell"]]
+        L.translate_uv_island(body, polys, t["src_px"], t["from_size"],
+                              (cell[0], cell[1]), size)
+        claimed += len(polys)
+        print(f"    {t['name']:18s} {len(polys):3d} polys -> {t['cell']:14s} "
+              f"{cell}  (translate only: the approved face is never re-unwrapped)")
+    claimed += L.retexture(body, atlas, rt["islands"], size)
+
+    assert claimed == len(body.data.polygons), (
+        f"retexture claimed {claimed} of {len(body.data.polygons)} polys -- the "
+        f"unclaimed ones silently keep UVs pointing into the OLD atlas layout, which "
+        f"on a re-composited sheet is how legend text lands on a chest")
+    assert L.vhash(body) == v_before, "a retexture moved a vertex"
+    print(f"  after:  vhash {L.vhash(body)} (unchanged)  uvhash {uv_before} -> "
+          f"{L.uvhash(body)}")
+
+    for reb in rt.get("rebind", []):
+        o = bpy.data.objects[reb["object"]]
+        m = bpy.data.materials.get(reb["material"])
+        if m:
+            o.data.materials.clear()
+            o.data.materials.append(m)
+            print(f"  {o.name} left on {m.name} (cut from the roster, not deleted)")
+
+    print("--- gates")
+    ok, rows = L.run_gates(cfg)
+    assert ok, "gates FAILED -- refusing to save. " + \
+        "; ".join(f"{n}={v}" for n, p, v in rows if not p)
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_mainfile(filepath=os.path.join(ROOT, cfg["blend"]), compress=True)
+    print(f"=== saved {os.path.join(ROOT, cfg['blend'])}")
+    return True
+
+
 def cmd_render(cfg_path, outdir):
     """Front / three-quarter / side / back, flat, Standard view transform.
 
@@ -214,6 +301,8 @@ def main():
         sys.exit(0 if cmd_verify(_cfg(argv[1])) else 1)
     if cmd == "build":
         sys.exit(0 if cmd_build(_cfg(argv[1])) else 1)
+    if cmd == "retexture":
+        sys.exit(0 if cmd_retexture(_cfg(argv[1])) else 1)
     if cmd == "render":
         cmd_render(_cfg(argv[1]), argv[2])
         return

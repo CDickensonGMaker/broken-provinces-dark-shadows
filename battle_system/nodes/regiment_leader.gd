@@ -457,6 +457,12 @@ func _attempt_unstuck() -> void:
 		global_position.y = terrain.get_height_at(global_position)
 	nav_agent.target_position = target_position
 	_last_position = global_position  # Prevent immediate re-stuck detection
+	# Unstuck is a TELEPORT — drop the interpolation history or the leader
+	# visibly slides from its old spot to the recovery point.
+	reset_physics_interpolation()
+	var reg := get_parent()
+	if reg is Node3D:
+		(reg as Node3D).reset_physics_interpolation()
 
 
 func _is_valid_position(pos: Vector3) -> bool:

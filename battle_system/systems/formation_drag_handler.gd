@@ -614,6 +614,10 @@ func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 			regiment.global_position = target_pos
 			if regiment.leader:
 				regiment.leader.global_position = target_pos
+				regiment.leader.reset_physics_interpolation()
+			# Teleports must clear interpolation history, else the unit renders
+			# as sliding from its old deployment spot.
+			regiment.reset_physics_interpolation()
 			BattleSignals.unit_repositioned.emit(regiment, target_pos)
 		else:
 			# During combat, set movement group and issue move order
@@ -674,6 +678,8 @@ func _apply_formation(center: Vector3, facing: Vector3, width: float):
 			regiment.global_position = target_pos
 			regiment.leader.global_position = target_pos
 			_face_regiment(regiment, facing)
+			regiment.leader.reset_physics_interpolation()
+			regiment.reset_physics_interpolation()
 			BattleSignals.unit_repositioned.emit(regiment, target_pos)
 		else:
 			# During combat, set movement group and issue move order

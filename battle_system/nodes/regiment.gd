@@ -2432,6 +2432,11 @@ func sync_all_positions(pos: Vector3) -> void:
 		sprite_overlay.global_position = pos
 	if melee_area:
 		melee_area.global_position = pos
+	# Physics interpolation smooths between physics ticks by blending the
+	# PREVIOUS transform toward the current one — which means a teleport
+	# renders as the unit sliding across the map from wherever it used to be.
+	# Every deliberate jump must drop that history.
+	reset_physics_interpolation()
 
 
 # --- AMMO TYPE ---

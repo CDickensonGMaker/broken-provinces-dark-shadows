@@ -34,6 +34,12 @@ func _ready():
 	target_position = global_position
 	current_zoom = clampf(global_position.y, min_zoom, max_zoom)
 	rotation_degrees.x = current_tilt
+	# The camera is driven in _process (an RTS camera must answer the mouse at
+	# render rate, not at the physics tick), so it must OPT OUT of physics
+	# interpolation — otherwise the engine blends it from stale physics
+	# transforms and every pan judders. The army interpolates; the camera does
+	# not. Godot warns about exactly this case if left on.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 
 func _input(event):

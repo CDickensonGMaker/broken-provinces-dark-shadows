@@ -241,11 +241,23 @@ func _physics_process(delta):
 	# If next position is basically our current position but we're not at target, move directly
 	# This handles: nav mesh not ready, position outside nav mesh, or nav stuck
 	if dist_to_next < 0.5 and dist_to_target > 1.0:
-		# Navigation is stuck or unavailable - move directly towards target
+		# Navigation is stuck or unavailable - move directly towards target.
+		# THE BEELINE MUST RESPECT WATER: this fallback ignores the navmesh, so
+		# on river maps it marched whole regiments straight through the channel
+		# (and through the bridge posts) — HIS live report 2026-08-18. If the
+		# next stride lands in deep water, stand at the bank instead; the nav
+		# path (via the bridge) resumes when the corridor frees up.
 		var dir_to_target = (nav_agent.target_position - global_position)
 		dir_to_target.y = 0
 		if dir_to_target.length() > 0.1:
 			direction = dir_to_target.normalized()
+			var terrain := _get_terrain()
+			if terrain and terrain.has_method("get_water_depth"):
+				var step_probe: Vector3 = global_position + direction * 2.0
+				if terrain.get_water_depth(step_probe) > 0.6:
+					current_velocity = Vector3.ZERO
+					nav_agent.set_velocity(Vector3.ZERO)
+					return
 		else:
 			current_velocity = Vector3.ZERO
 			nav_agent.set_velocity(Vector3.ZERO)

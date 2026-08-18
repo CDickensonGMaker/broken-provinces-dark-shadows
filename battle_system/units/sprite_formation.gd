@@ -256,6 +256,10 @@ func _process(delta: float):
 	if _terrain_update_timer >= terrain_interval:
 		_terrain_update_timer = 0.0
 		_update_soldier_terrain_positions()
+	else:
+		# Between resamples the ROOT keeps moving on slopes — keep the block
+		# glued to its smoothed world ground every frame (arithmetic only).
+		_apply_ground_heights()
 
 	# Update sprite directions when camera rotates
 	_direction_update_timer += delta
@@ -1327,8 +1331,13 @@ func _update_instance_custom_data(index: int):
 
 
 func _update_soldier_terrain_positions():
-	"""Update soldier Y positions based on terrain height with smooth interpolation.
-	Note: Corpses are now handled by CorpseField in world space, not here."""
+	"""Resample the ground under every living soldier and smooth it IN WORLD
+	SPACE. The old version smoothed a LOCAL y — valid only for the regiment
+	root's height at sample time, so on slopes the whole block trailed the
+	root by whole metres between resamples (measured 4.4m on forest_hills,
+	HIS top bug, 2026-08-18). World-space targets are root-independent; the
+	cheap per-frame _apply_ground_heights() converts to local against the
+	root's CURRENT height. Corpses live in CorpseField, not here."""
 	var terrain := TerrainHelperScript.get_terrain(get_tree())
 	if not terrain:
 		return
@@ -1336,43 +1345,46 @@ func _update_soldier_terrain_positions():
 	var delta: float = get_process_delta_time()
 
 	for i in max_soldiers:
-		# Only update LIVING soldiers - corpses are in CorpseField now
 		if _soldier_alive[i] > 0.5 and _soldier_dead[i] < 0.5:
-			# Rotation-aware: sample the ground under the soldier's ACTUAL world
-			# slot. The old global_position + local ignored regiment yaw, so a
-			# turned regiment sampled the wrong ground per man.
+			# Rotation-aware world slot (yaw-blind sampling grounded turned
+			# regiments onto the wrong terrain per man).
 			var local := _soldier_positions[i]
 			var world_pos: Vector3 = global_transform * Vector3(local.x, 0.0, local.z)
-			var terrain_height: float = terrain.get_height_at(world_pos)
-			var target_y: float = terrain_height - global_position.y + sprite_scale.y * 0.5 + height_offset
+			# World-space target: sprite CENTER height for feet-on-ground
+			var target_y: float = terrain.get_height_at(world_pos) \
+				+ sprite_scale.y * 0.5 + height_offset
 
 			_soldier_target_heights[i] = target_y
-
-			# First time or uninitialized - snap immediately
 			if not _heights_initialized:
 				_soldier_current_heights[i] = target_y
 			else:
-				# Smooth interpolation
 				var height_diff: float = absf(_soldier_current_heights[i] - target_y)
 				if height_diff > SOLDIER_HEIGHT_SNAP_THRESHOLD:
-					# Large difference - snap immediately
 					_soldier_current_heights[i] = target_y
 				else:
-					# Smooth lerp toward target
 					_soldier_current_heights[i] = lerpf(
-						_soldier_current_heights[i],
-						target_y,
-						SOLDIER_HEIGHT_LERP_SPEED * delta
-					)
+						_soldier_current_heights[i], target_y,
+						SOLDIER_HEIGHT_LERP_SPEED * delta)
 
-			# Apply the smoothed height
-			if absf(_soldier_positions[i].y - _soldier_current_heights[i]) > 0.005:
-				_soldier_positions[i].y = _soldier_current_heights[i]
+	_heights_initialized = true
+	_apply_ground_heights()
+
+
+func _apply_ground_heights() -> void:
+	"""Per-frame: convert each soldier's smoothed WORLD ground height to local
+	space against the root's current height. Pure arithmetic — no terrain
+	samples — so it can run every frame and the block never trails the root."""
+	if not _heights_initialized or not _multimesh:
+		return
+	var root_y: float = global_position.y
+	for i in max_soldiers:
+		if _soldier_alive[i] > 0.5 and _soldier_dead[i] < 0.5:
+			var local_y: float = _soldier_current_heights[i] - root_y
+			if absf(_soldier_positions[i].y - local_y) > 0.005:
+				_soldier_positions[i].y = local_y
 				var xform := Transform3D()
 				xform.origin = _soldier_positions[i]
 				_multimesh.set_instance_transform(i, xform)
-
-	_heights_initialized = true
 
 
 # === ARTILLERY CREW POSITIONING ===

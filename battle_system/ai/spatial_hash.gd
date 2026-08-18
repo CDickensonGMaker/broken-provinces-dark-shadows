@@ -112,6 +112,25 @@ func query_radius(center: Vector3, radius: float, faction_filter: int = -1, type
 	var min_cell: Vector2i = _get_cell_key(center - Vector3(radius, 0, radius))
 	var max_cell: Vector2i = _get_cell_key(center + Vector3(radius, 0, radius))
 
+	# LARGE-RADIUS GUARD: a 1000m fallback query spans 101x101 = 10,201 cell
+	# probes to find at most ~80 entities — and it ran per ROUTING regiment per
+	# physics frame (~12.8M dict probes/sec at 20 routers), a top suspect for
+	# sub-realtime 40v40 (engine audit 2026-08-18). When the cell span exceeds
+	# the entity count, brute-force the entity map instead: strictly cheaper.
+	var cell_span: int = (max_cell.x - min_cell.x + 1) * (max_cell.y - min_cell.y + 1)
+	if cell_span > _entity_map.size():
+		for entity in _entity_map:
+			var data: EntityData = _entity_map[entity]
+			if faction_filter >= 0 and data.faction != faction_filter:
+				continue
+			if type_filter >= 0 and data.entity_type != type_filter:
+				continue
+			var ddx: float = data.position.x - center.x
+			var ddz: float = data.position.z - center.z
+			if ddx * ddx + ddz * ddz <= radius_sq and is_instance_valid(data.entity):
+				results.append(data.entity)
+		return results
+
 	for x in range(min_cell.x, max_cell.x + 1):
 		for y in range(min_cell.y, max_cell.y + 1):
 			var cell_key: Vector2i = Vector2i(x, y)

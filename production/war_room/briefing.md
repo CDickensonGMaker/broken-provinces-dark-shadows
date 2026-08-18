@@ -1,24 +1,43 @@
-# War Room Briefing — 2026-08-17
+# War Room Briefing — 2026-08-18
 
 ## Summoner's query (Caleb, verbatim intent)
 
-Full audit of BP_RTS_Dark_Shadows. What are we doing good, bad, and how to improve. Goals:
+Plan the PSX character pipeline equivalents of the Human Empires army for the other three
+Dark Shadows races. Each race must carry unique PSX rig/mesh features so its units READ as
+that race at RTS distance:
 
-1. Take the core battle engine and make it viable for BOTH medieval/fantasy games AND turn-of-the-century imperial-army games (his model: early-era Total War / Warhammer Total War early titles — "niche market for retro-styled versions of our favorite games").
-2. Integrate the TerrainEngine with the newer map-generation learnings from RECONgame.
-3. PSX-style battle maps with WATER and BRIDGES.
-4. Reuse the CatacombsOfGore building sets for towns/villages on battle maps — and improve the placement logic.
-5. His new Blender workflow can produce any model AND sprites.
-6. He wants "a pretty easy to recreate game flow" per game — but notes the core prototype must truly work front to back, which he estimates at 40–50%.
+- **Lizard Men** — longer face (snout) and a TAIL.
+- **Undead Skeletons** — skinnier in spots, a mix of ribs and bones showing.
+- **Orcs** — bulkier and brutish.
+- **Goblins** — smaller bodies, larger oval heads, long noses.
 
-## Constraints in force
+He has a SHARED texture sheet all non-human races can use (same format family as
+`D:\Projects\Asset COllector\unit skin sheets humans.png` — 16 clothing sets ×
+vest/pants/sleeves/extra × ~6 colorways, helmet row, shoulders row, belts/shields row,
+10×10 face atlas). Not yet delivered; layout assumed similar until he drops it.
 
-- 8/1 ruling: RE-SKIN into Broken Provinces IP (Warhammer content must go).
-- 8/1 two-games ruling: Empty Throne and Dark Shadows stay SEPARATE games; the old sequencing law said Empty Throne first — this query implies a redirect toward Dark Shadows-as-engine (surfaced to him in the decree, not re-litigated).
-- Soldier visuals 3D-vs-2D was left ON THE FENCE 8/1; archived 3D-block system recoverable via git.
-- Godot 4.6 project; no 4.6 binary was on the machine at last audit (4.5 + 4.7 binaries exist; RECON is 4.7-only).
-- Projects live on the "onn Disk" flash drive (D:); RECONgame lives on C:.
+Directive: "do lots of research online of models that hit these marks."
+
+## Constraints (standing rulings)
+
+1. **The RECON PSX stack is the base** (ruled this session): every race derives from
+   PSXRig (41 bones, `mixamorig_*`) + the joined PSX body appended from
+   `C:\Users\caleb\RECONgame\assets\us\characters\us_base_v3.blend`. Mixamo drop-in
+   compatibility is the crown jewel — bone renames are banned.
+2. **No procedural geometry generation** — duplicate known-good meshes and edit, or
+   transplant from reference models. New shapes with no donor get flagged to Caleb.
+3. Precedent already ruled 8/2 (PSX pivot): "dwarf = shortened clone, goblin = rest-pose
+   hunch, Tegnar = new skeleton" — clone-don't-rebuild is the pattern.
+4. Human roster being built NOW in `assets\models\units\human_empire\human_empire_units.blend`:
+   spear / sword / sword+shield / archer / crossbow / musket / unarmed crew / light+armored
+   horse / light+heavy cavalry. Non-human rosters should map onto it where the fiction allows.
+5. PSX register: low-poly, low-res, Closest filtering, painted detail over geometry,
+   silhouette does the reading. Possible future 3D→2D sprite render — nothing may preclude it.
+6. Godot 4.7, one .blend per race family, exported GLB embedded textures < 1MB.
 
 ## Architects summoned
 
-Lead Programmer (engine-ification), Terrain/Technical Director (three-stack diff + water/bridges), Game Designer (front-to-back loop), Technical Artist (IP, sprites, building kits, placement). Devil's Advocate folded into synthesis.
+- lizardman character architect (analysis/lizardman_architect.md)
+- undead character architect (analysis/undead_architect.md)
+- orc & goblin character architect (analysis/orc_goblin_architect.md)
+- devil's advocate + systems (analysis/devils_advocate.md)

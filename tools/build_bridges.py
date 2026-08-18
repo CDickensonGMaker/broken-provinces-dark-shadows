@@ -138,6 +138,59 @@ class Builder:
             c.append((x0, w, z0_top))
         self.hex(c, mat)
 
+    # -- continuous lofted strip -------------------------------------------
+    def _quad(self, i0, i1, i2, i3, mat, want):
+        """Append one quad from EXISTING vertex indices, oriented so its normal
+        agrees with `want`. strip() shares vertices between segments, so its
+        faces cannot be winding-checked by the signed-volume route hex() uses."""
+        p = [self.verts[i] for i in (i0, i1, i2, i3)]
+        n = (p[2] - p[0]).cross(p[3] - p[1])
+        if n.length < 1e-9:
+            raise ValueError("degenerate quad in strip")
+        idx = (i0, i1, i2, i3)
+        if n.dot(Vector(want)) < 0.0:
+            idx = idx[::-1]
+        self.faces.append((idx, mat))
+
+    def strip(self, nodes, y0, y1, thick, mat_side, mat_top=None):
+        """ONE continuous bent solid running along +X.
+
+        `nodes` is [(x, z_top), ...] sampled off a SMOOTH curve. Consecutive
+        segments SHARE their ring vertices, so the deck, its fascia and its
+        underside are each an unbroken run and the silhouette is a real curve --
+        not a stack of independent boxes butted end to end. Cross-section is a
+        rectangle in the Y-Z plane and the end caps are vertical, which keeps
+        the X extents exact for the collider AABB.
+
+        mat_top may be a callable(segment_index) so plank tone can alternate
+        along the run WITHOUT splitting the geometry.
+        """
+        assert len(nodes) >= 2
+        if mat_top is None:
+            mat_top = mat_side
+        rings = []
+        for (x, zt) in nodes:
+            b = len(self.verts)
+            self.verts.extend([
+                Vector((x, y0, zt - thick)),   # 0 bottom near
+                Vector((x, y1, zt - thick)),   # 1 bottom far
+                Vector((x, y1, zt)),           # 2 top far
+                Vector((x, y0, zt)),           # 3 top near
+            ])
+            rings.append((b, b + 1, b + 2, b + 3))
+
+        for i in range(len(rings) - 1):
+            a, c = rings[i], rings[i + 1]
+            mt = mat_top(i) if callable(mat_top) else mat_top
+            self._quad(a[3], a[2], c[2], c[3], mt, (0, 0, 1))         # top
+            self._quad(a[0], a[1], c[1], c[0], mat_side, (0, 0, -1))  # underside
+            self._quad(a[0], a[3], c[3], c[0], mat_side, (0, -1, 0))  # near fascia
+            self._quad(a[1], a[2], c[2], c[1], mat_side, (0, 1, 0))   # far fascia
+        f, l = rings[0], rings[-1]
+        self._quad(f[0], f[1], f[2], f[3], mat_side, (-1, 0, 0))
+        self._quad(l[0], l[1], l[2], l[3], mat_side, (1, 0, 0))
+        self.strips = getattr(self, "strips", 0) + 1
+
     # -- finish -------------------------------------------------------------
     def clamp_z_floor(self, z):
         """Trim everything flat at the riverbed plane. The battered post beams
@@ -204,7 +257,24 @@ def add_aprons(B, span_half):
                    "WoodBeam", y0=sy * (DECK_HW - 0.28), y1=sy * DECK_HW)
 
 
-def add_bent(B, x, deck_bottom_z, batter_out=0.48, post_w=0.34):
+def arc_z(x, half=7.0, z_end=DECK_END_Y, z_mid=1.8):
+    """Deck-top height on a true CIRCULAR arc through (+-half, z_end) and
+    (0, z_mid). Continuous and smooth -- sample it, do not step it.
+    R = (h^2 + s^2) / 2h for rise h over half-span s."""
+    h = z_mid - z_end
+    R = (h * h + half * half) / (2.0 * h)
+    x = max(-half, min(half, x))
+    return z_mid - (R - math.sqrt(max(0.0, R * R - x * x)))
+
+
+def arc_nodes(n, half=7.0, z_end=DECK_END_Y, z_mid=1.8, dz=0.0):
+    """n segments -> n+1 sample points along the arc, offset vertically by dz."""
+    return [(-half + 2.0 * half * i / n, arc_z(-half + 2.0 * half * i / n,
+                                               half, z_end, z_mid) + dz)
+            for i in range(n + 1)]
+
+
+def add_bent(B, x, deck_bottom_z, batter_out=0.48, post_w=0.34, z_top=None):
     """One trestle bent: battered post pair + cap beam + sway X-brace.
     Posts batter OUTWARD going down (reference: timber trestle bents lean
     ~1 in/ft) but the OUTER CORNER of the tilted bottom end cap must stay
@@ -213,7 +283,11 @@ def add_bent(B, x, deck_bottom_z, batter_out=0.48, post_w=0.34):
     top_y = 2.28
     bot_y = top_y + batter_out                       # 2.76; +0.17 cap = 2.93
     assert bot_y + post_w * 0.5 <= DECK_HW - 0.05, "bent would widen the AABB"
-    z_top = deck_bottom_z - 0.10
+    # z_top override lets a caller seat the cap beam UP INTO the stringer it
+    # carries. The default leaves a 0.10 m standoff, which is what A and C were
+    # approved with -- do not change it for them.
+    if z_top is None:
+        z_top = deck_bottom_z - 0.10
     for s in (-1, 1):
         B.beam((x, s * top_y, z_top), (x, s * bot_y, POST_BOTTOM),
                post_w, post_w, "WoodBeam")
@@ -301,47 +375,50 @@ def build_a():
 def build_b():
     """Arched: 7 quantized flat plank steps, crest +1.8 m. X-braced rails."""
     B = Builder()
-    span, half = 14.0, 7.0
-    heights = [1.20, 1.42, 1.66, 1.80, 1.66, 1.42, 1.20]
-    n = len(heights)
-    segs = [(-half + i * span / n, -half + (i + 1) * span / n, h, h)
-            for i, h in enumerate(heights)]
+    half = 7.0
+    DECK_SEGS = 14          # 14 x 1.0 m planks over the 14 m span
+    RIB_SEGS = 7            # under-beams and rails: half the sampling, same curve
 
-    add_deck(B, segs)
-    # riser boards closing the vertical steps between plank slabs
-    for i in range(n - 1):
-        x = segs[i][1]
-        za, zb = heights[i], heights[i + 1]
-        lo, hi = min(za, zb) - DECK_T, max(za, zb)
-        B.box(x, 0.0, (lo + hi) * 0.5, 0.16, DECK_W, hi - lo, "WoodBeam")
+    # --- deck: ONE continuous bent solid, vertices shared segment to segment.
+    # Plank tone alternates per top face, so the boards read without the
+    # geometry being cut into separate boxes.
+    deck = arc_nodes(DECK_SEGS, half)
+    B.strip(deck, -DECK_HW, DECK_HW, DECK_T, "WoodBeam",
+            mat_top=lambda i: "WoodPlank" if i % 2 == 0 else "WoodPlankAlt")
 
-    add_stringers(B, segs, 3)
+    # --- arched stringers: same curve, seated 0.04 m up into the deck underside
+    # so they penetrate rather than sit coplanar with it.
+    ST_H, ST_W, ST_Y = 0.34, 0.26, 2.05
+    ribs = arc_nodes(RIB_SEGS, half, dz=-DECK_T + 0.04)
+    for s in (-1, 1):
+        B.strip(ribs, s * ST_Y - ST_W * 0.5, s * ST_Y + ST_W * 0.5,
+                ST_H, "WoodBeam")
+
     add_aprons(B, half)
 
+    # --- bents: posts VERTICAL-ish (battered, as before), cap beam seated up
+    # into the stringer it carries so there is no floating gap under the arch.
     for x in (-4.0, 4.0):
-        add_bent(B, x, min(heights) - DECK_T - 0.34)
+        rib_bottom = arc_z(x, half) - DECK_T + 0.04 - ST_H
+        add_bent(B, x, 0.0, z_top=rib_bottom + 0.06)
 
+    # --- rails: top run is a BENT strip on the same arc, not a stepped chain.
     posts_x = [-6.2, -2.1, 2.1, 6.2]
-    rp = add_rail_posts(B, segs, posts_x)
-    # rail caps follow the arch, one per bay
-    bays = list(zip(posts_x[:-1], posts_x[1:]))
+    rail = arc_nodes(RIB_SEGS, half, dz=RAIL_H)
     for s in (-1, 1):
         y = s * (DECK_HW - 0.18)
-        # end stubs
-        for (xa, xb) in [(-half, posts_x[0]), (posts_x[-1], half)]:
-            B.slab(xa, xb, _profile_z(segs, xa) + RAIL_H,
-                   _profile_z(segs, xb) + RAIL_H, 0.18, 0, "WoodBeam",
-                   y0=y - 0.11, y1=y + 0.11)
-        for bi, (xa, xb) in enumerate(bays):
-            za = _profile_z(segs, xa) + RAIL_H
-            zb = _profile_z(segs, xb) + RAIL_H
-            B.slab(xa, xb, za, zb, 0.18, 0, "WoodBeam", y0=y - 0.11, y1=y + 0.11)
-            # X brace: outer bays only (tri budget; middle bay reads as the gate)
-            if bi in (0, len(bays) - 1):
-                da = _profile_z(segs, xa) + 0.10
-                db = _profile_z(segs, xb) + 0.10
-                B.beam((xa, y, da), (xb, y, zb - 0.12), 0.12, 0.12, "WoodPlank")
-                B.beam((xa, y, za - 0.12), (xb, y, db), 0.12, 0.12, "WoodPlank")
+        B.strip(rail, y - 0.11, y + 0.11, 0.18, "WoodBeam")
+        # rail posts, vertical, standing off the curved deck up to the curved rail
+        for x in posts_x:
+            zt = arc_z(x, half)
+            B.box(x, y, zt + RAIL_H * 0.5, 0.20, 0.20, RAIL_H + 0.10, "WoodBeam")
+        # X bracing in the outer bays only (tri budget)
+        for (xa, xb) in [(posts_x[0], posts_x[1]), (posts_x[-2], posts_x[-1])]:
+            za, zb = arc_z(xa, half), arc_z(xb, half)
+            B.beam((xa, y, za + 0.10), (xb, y, zb + RAIL_H - 0.12),
+                   0.12, 0.12, "WoodPlank")
+            B.beam((xa, y, za + RAIL_H - 0.12), (xb, y, zb + 0.10),
+                   0.12, 0.12, "WoodPlank")
     return "bridge_wood_b", B
 
 
@@ -515,7 +592,35 @@ def verify(name, path):
                    "%d mats / %d used" % (len(me.materials),
                                           len({f.material_index for f in me.polygons}))))
     st["coincident"] = _coincident_faces(me)
-    ok = all(c[1] for c in checks)
+
+    if name == "bridge_wood_b":
+        # The rejected version was a stack of offset boxes. Measure the delivered
+        # deck instead of trusting it: drop rays onto the centreline and require
+        # (a) the surface to sit on the circular arc, and (b) NO vertical step
+        # between adjacent samples. A stepped deck shows ~0.20 m jumps here.
+        o = meshes[0]
+        inv = o.matrix_world.inverted()
+        hits = []
+        for k in range(57):
+            x = -7.0 + 14.0 * k / 56.0
+            org = inv @ Vector((x, 0.0, 6.0))
+            d = (inv.to_3x3() @ Vector((0, 0, -1))).normalized()
+            ok_h, loc, _nrm, _idx = o.ray_cast(org, d)
+            hits.append((x, (o.matrix_world @ loc).z if ok_h else None))
+        missed = sum(1 for _x, z in hits if z is None)
+        err = max(abs(z - arc_z(x)) for x, z in hits if z is not None)
+        steps = [abs(hits[i + 1][1] - hits[i][1]) for i in range(len(hits) - 1)
+                 if hits[i][1] is not None and hits[i + 1][1] is not None]
+        checks.append(("deck fully hit", missed == 0, "%d missed" % missed))
+        checks.append(("deck on the arc <=0.02", err <= 0.02, "%.4f m" % err))
+        checks.append(("no deck step >0.05", max(steps) <= 0.05,
+                       "max step %.4f m" % max(steps)))
+        checks.append(("deck crest = 1.80",
+                       abs(max(z for _x, z in hits if z is not None) - 1.80) <= 0.02,
+                       "%.3f" % max(z for _x, z in hits if z is not None)))
+        st["deck_err"] = err
+        st["deck_step"] = max(steps)
+    ok = all(bool(c[1]) for c in checks)
     return ok, dict(checks=checks, stats=st, dim=dim, lo=lo, hi=hi)
 
 

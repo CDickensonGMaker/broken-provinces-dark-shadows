@@ -96,7 +96,7 @@ void fragment() {
 	// Debug mode: show solid red quads to verify rendering
 	if (debug_mode) {
 		ALBEDO = vec3(1.0, 0.0, 0.0);
-		ALPHA = 1.0;
+		// no ALPHA write - keeps the opaque pipeline (engine audit 2026-08-18)
 	} else {
 		int current_frame;
 		bool is_dead_soldier = v_is_dead > 0.5;
@@ -155,6 +155,7 @@ void fragment() {
 		} else {
 			ALBEDO = tex_color.rgb;
 		}
-		ALPHA = 1.0;  // Force opaque for visible pixels
+		// no ALPHA write - discard already handles cutout; writing ALPHA forced
+		// thousands of quads onto the transparent depth-sorted pipeline (audit 2026-08-18)
 	}
 }

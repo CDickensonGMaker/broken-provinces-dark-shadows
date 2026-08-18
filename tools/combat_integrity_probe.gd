@@ -262,6 +262,36 @@ func _diagnostic_snapshot(scene: Node) -> void:
 	_say("  [DIAG-MAP] rvo_agents=%d regions=%d" % [
 		NavigationServer3D.map_get_agents(world_map).size(),
 		NavigationServer3D.map_get_regions(world_map).size()])
+	# GROUNDING (his top bug): worst soldier-feet-to-ground gap across sampled
+	# regiments. Feet = instance world Y - half sprite height. Target < 0.5m.
+	var worst_gap := 0.0
+	var worst_reg := ""
+	var terrain_node: Node = scene.get_node_or_null("BattleTerrain")
+	var terrain: Node = terrain_node.get_node_or_null("BiomeTerrain") if terrain_node else null
+	if terrain == null and terrain_node:
+		for child in terrain_node.get_children():
+			if child.has_method("get_height_at"):
+				terrain = child
+				break
+	if terrain:
+		for reg in _live_regiments(scene):
+			var overlay: Node = reg.get("sprite_overlay")
+			if overlay == null or overlay.get("_soldier_positions") == null:
+				continue
+			var positions: Array = overlay._soldier_positions
+			var alive: PackedFloat32Array = overlay._soldier_alive
+			var half_h: float = overlay.sprite_scale.y * 0.5
+			for i in mini(positions.size(), alive.size()):
+				if alive[i] < 0.5:
+					continue
+				var world: Vector3 = overlay.global_transform * positions[i]
+				var gap: float = absf((world.y - half_h) - terrain.get_height_at(world))
+				if gap > worst_gap:
+					worst_gap = gap
+					worst_reg = _name_of(reg)
+		_say("  [DIAG-GROUND] worst soldier-feet gap = %.2fm (%s)  [target < 0.5]" % [
+			worst_gap, worst_reg])
+
 	var regs := _live_regiments(scene)
 	for i in mini(3, regs.size()):
 		var reg := regs[i]

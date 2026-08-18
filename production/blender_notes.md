@@ -79,8 +79,32 @@ Built values (verified by fresh re-import of the written GLB):
 | file | tris | verts | AABB min | AABB max |
 |---|---|---|---|---|
 | bridge_wood_a | 444 | 888 | -9.000, -3.000, -3.500 | 9.000, 3.000, 2.200 |
-| bridge_wood_b | 756 | 1512 | -9.000, -3.000, -3.500 | 9.000, 3.000, 2.610 |
+| bridge_wood_b | 740 | 1332 | -9.000, -3.000, -3.500 | 9.000, 3.000, 2.696 |
 | bridge_wood_c | 744 | 1488 | -12.000, -3.000, -3.500 | 12.000, 3.000, 2.250 |
+
+### OWNER RULING 2026-08-18: low-poly is not stepped-blocky
+
+The first `bridge_wood_b` built its arch as seven flat plank slabs at stepped heights and
+was **rejected**: *"isn't good as a bridge at all... make a solid object that bends over the
+bridge instead of just staggered rectangles."* A and C were accepted as-is.
+
+The standing rule that came out of it: **a curved form is ONE continuous solid whose
+vertices are shared along the curve, never a chain of independent boxes.** Quantising a
+curve into offset rectangles is not a PSX signature, it is just a broken curve — the era's
+own assets bent their geometry and simply used few segments.
+
+`Builder.strip(nodes, y0, y1, thick, mat_side, mat_top)` is the tool for this. It lofts a
+rectangular cross-section along sampled curve points, sharing ring vertices between
+segments, with vertical end caps so the X extents stay exact. `mat_top` accepts a
+callable(segment_index), so **plank tone can alternate along a run without cutting the
+geometry** — that is how B keeps its board read on a single unbroken surface. It is also
+cheaper than boxes: B's deck is 14 segments of smooth arc for 116 tris where 7 separate
+slabs cost 84, and the whole model dropped 1512 verts to 1332 at the same tri count.
+
+`arc_z(x)` / `arc_nodes(n)` give the true circular arc (R = (h²+s²)/2h). Deck, stringers
+and rails all sample the SAME function, so they cannot drift apart.
+
+### Checks
 
 `build_bridges.py` re-runs from an empty scene and self-verifies. Its checks — keep them,
 extend them, do not delete them:
@@ -90,6 +114,12 @@ origin centred in X and Y to 0.02 m · object transform identity · no n-gons ·
 verts · **Y-mirror symmetry of the raw vertex set** (catches an off-by-one in any
 `for s in (-1, 1)` loop, which no extents check can see) · no zero-area polys ·
 3 materials all used · buried coincident face-pair count reported.
+
+Plus, for `bridge_wood_b`, the guard for the ruling above: **57 rays dropped onto the deck
+centreline** must all hit, must sit on `arc_z` within 0.02 m, must show no vertical step
+above 0.05 m between adjacent samples, and must crest at 1.80. The rejected stepped build
+showed ~0.20 m jumps here; the delivered one measures 0.0032 m arc error and a 0.0400 m max
+step, which is the arc's own slope. Any future curved asset gets the same ray-sweep guard.
 
 ## Reference used for the bridges
 

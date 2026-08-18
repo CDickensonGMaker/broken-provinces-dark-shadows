@@ -997,6 +997,10 @@ func set_state(new_state: State):
 			)
 
 
+# Routing threat-scan throttle (see _process_route)
+var _route_enemy_scan_timer: float = 0.0
+var _route_nearest_enemy: Node = null
+
 # Disengage cooldown tracking
 var _disengage_cooldown: float = 0.0
 const DISENGAGE_COOLDOWN_DURATION: float = 3.0
@@ -1505,8 +1509,15 @@ func _process_route(delta: float):
 		var broken_ratio: float = unit_morale.get_broken_ratio()
 		is_shattered = broken_ratio >= MoraleConstants.UNIT_SHATTERED_RATIO
 
-	# Find nearest enemy
-	var nearest_enemy = _find_nearest_enemy()
+	# Find nearest enemy — throttled: this ran EVERY physics frame per routing
+	# regiment, and on empty long-range results fell through to the 1000m
+	# spatial query. The threat picture of a fleeing unit doesn't change 60
+	# times a second (engine audit 2026-08-18).
+	_route_enemy_scan_timer -= get_physics_process_delta_time()
+	if _route_enemy_scan_timer <= 0.0 or not is_instance_valid(_route_nearest_enemy):
+		_route_enemy_scan_timer = 0.5
+		_route_nearest_enemy = _find_nearest_enemy()
+	var nearest_enemy = _route_nearest_enemy
 	var enemy_distance: float = INF
 	if nearest_enemy:
 		enemy_distance = global_position.distance_to(nearest_enemy.global_position)

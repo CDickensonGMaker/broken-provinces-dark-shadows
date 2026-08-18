@@ -22,6 +22,7 @@ func _ready() -> void:
 	# Apply theme
 	theme = DarkShadowsTheme.create_theme()
 
+	_setup_custom_cursor()
 	_setup_ui()
 	_connect_signals()
 
@@ -29,6 +30,24 @@ func _ready() -> void:
 	modulate.a = 0
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, 0.5)
+
+
+## Sword cursor (ported from Catacombs, same universe). Input cursors are
+## GLOBAL — setting them once here covers every scene. Hotspot (4,4) is the
+## sword TIP; a wrong hotspot is exactly what makes clicks land away from the
+## visible cursor, so if his eye still sees an offset, this pair of numbers is
+## the knob.
+func _setup_custom_cursor() -> void:
+	var sword_path := "res://assets/ui/custom_cursor.png"
+	if ResourceLoader.exists(sword_path):
+		var sword: Texture2D = load(sword_path)
+		if sword:
+			Input.set_custom_mouse_cursor(sword, Input.CURSOR_ARROW, Vector2(4, 4))
+	var hand_path := "res://assets/ui/menu_cursor.png"
+	if ResourceLoader.exists(hand_path):
+		var hand: Texture2D = load(hand_path)
+		if hand:
+			Input.set_custom_mouse_cursor(hand, Input.CURSOR_POINTING_HAND, Vector2(4, 4))
 
 
 func _setup_ui() -> void:

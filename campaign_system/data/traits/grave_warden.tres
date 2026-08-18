@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "grave_warden"
+trait_name = "Grave Warden"
+description = "He fights the dead as a duty owed to them, not a war against them."
+category = 2
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+hatred_attack_bonus = 0.14
+hatred_targets = Array[String](["Undead", "Skeleton", "Revenant"])

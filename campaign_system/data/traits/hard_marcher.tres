@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "hard_marcher"
+trait_name = "Hard Marcher"
+description = "His columns arrive able to fight, which is rarer than it should be."
+category = 3
+conflicts_with = Array[String]([])
+unlock_battles = 2
+unlock_kills = 20
+is_unlockable = true
+has_subchoices = false
+army_stamina_mod = 0.06

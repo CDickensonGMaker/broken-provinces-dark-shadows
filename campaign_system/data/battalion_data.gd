@@ -58,7 +58,16 @@ func spend_movement(amount: float) -> void:
 
 
 func refresh_movement() -> void:
-	movement_points = max_movement_points
+	## The general's army_speed_mod is applied here, at the start of each turn.
+	## Before this, army_speed_mod was a dead export: traits advertised faster
+	## marching and nothing ever read the value, so "+5% march speed" was pure
+	## flavour text. BattalionData is only ever constructed for the player's
+	## armies (CampaignManager and faction select), so the player general's
+	## modifier is the right one; is_active() is false when no profile exists.
+	var speed_mod: float = 0.0
+	if BattleModifiers and BattleModifiers.is_active():
+		speed_mod = BattleModifiers.get_army_speed_mod(true)
+	movement_points = max_movement_points * (1.0 + speed_mod)
 
 
 func apply_battle_casualties(casualty_report: Dictionary) -> void:

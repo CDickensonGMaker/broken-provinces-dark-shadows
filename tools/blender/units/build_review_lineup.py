@@ -12,6 +12,10 @@ Re-runnable from an empty scene.  Sources:
   lizardmen\\lizardmen_units.blend         lz_spearman
   D:\\Projects\\Asset COllector\\mounts\\bp_mounts.blend   horse, undead_horse
 
+STATUS 2026-08-18: written but NOT RUN by its author.  Scope was narrowed to the mounts
+mid-task and the lineup + live-window update were handed to another agent, so this is an
+untested stage: verify the appended object names and the framing before trusting it.
+
 Run:  blender -b --factory-startup --python build_review_lineup.py
 """
 import bpy, os, sys, math

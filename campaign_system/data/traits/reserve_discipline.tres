@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "reserve_discipline"
+trait_name = "Reserve Discipline"
+description = "He always keeps something back, and it always arrives at the worst possible moment for the enemy."
+category = 1
+conflicts_with = Array[String](["reserves_master"])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+melee_attack_mod = 0.05
+rally_success_mod = 0.05

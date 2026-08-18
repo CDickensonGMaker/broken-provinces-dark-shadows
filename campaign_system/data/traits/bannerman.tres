@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "bannerman"
+trait_name = "Bannerman"
+description = "He keeps the colours high and forward, where every man can find them through the smoke."
+category = 0
+conflicts_with = Array[String]([])
+unlock_battles = 2
+unlock_kills = 20
+is_unlockable = true
+has_subchoices = false
+morale_aura_bonus = 2.0
+rout_threshold_mod = 0.03

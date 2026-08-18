@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "hammer_and_anvil"
+trait_name = "Hammer and Anvil"
+description = "Pin them with the line, break them with the horse. Old, simple, and still working."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = true
+subchoice_names = Array[String](["The Hammer", "The Anvil"])
+subchoice_descriptions = Array[String](["Heavier charge impact", "Steadier holding line"])
+melee_attack_mod = 0.06
+charge_bonus_mod = 0.06
+subchoice_modifiers = [{"charge_bonus_mod": 0.08}, {"melee_defense_mod": 0.08, "rout_threshold_mod": 0.04}]

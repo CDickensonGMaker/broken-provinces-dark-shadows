@@ -900,6 +900,13 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 			if hatred_bonus > 0.0:
 				final_casualties = int(float(final_casualties) * (1.0 + hatred_bonus))
 
+			# A grudge shakes the hated foe as well as bleeding it.
+			if hatred_calculator:
+				var hate_morale: float = hatred_calculator.get_hatred_morale_bonus(
+					att.is_player_controlled, def)
+				if hate_morale > 0.0:
+					MoraleSystem.apply_morale_damage(def, hate_morale, "hated_foe")
+
 		# Apply difficulty profile damage multiplier (BattleDebug agent calibration)
 		final_casualties = _apply_difficulty_damage(final_casualties, att.is_player_controlled)
 

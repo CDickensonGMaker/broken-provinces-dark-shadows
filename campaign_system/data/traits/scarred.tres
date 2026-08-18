@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "scarred"
+trait_name = "Scarred"
+description = "The men can see exactly what he has already survived."
+category = 4
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+rout_threshold_mod = 0.07
+morale_aura_bonus = 2.0

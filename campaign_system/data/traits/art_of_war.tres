@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "art_of_war"
+trait_name = "The Art of War"
+description = "Battle as a craft rather than a brawl. He has written some of it down."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 14
+unlock_kills = 400
+is_unlockable = true
+has_subchoices = false
+melee_attack_mod = 0.1
+charge_bonus_mod = 0.1
+morale_aura_bonus = 3.0

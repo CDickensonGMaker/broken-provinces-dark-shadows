@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "dragonward"
+trait_name = "Dragonward"
+description = "He has stood under wings and not run. Very few men can say it truthfully."
+category = 2
+conflicts_with = Array[String]([])
+unlock_battles = 9
+unlock_kills = 200
+is_unlockable = true
+has_subchoices = false
+hatred_attack_bonus = 0.2
+hatred_targets = Array[String](["Dragon", "Monster"])

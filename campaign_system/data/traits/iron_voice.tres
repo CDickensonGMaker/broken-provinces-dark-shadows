@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "iron_voice"
+trait_name = "Iron Voice"
+description = "Orders cut through panic like a blade. Broken companies reform on the sound of him."
+category = 0
+conflicts_with = Array[String]([])
+unlock_battles = 9
+unlock_kills = 200
+is_unlockable = true
+has_subchoices = false
+rally_success_mod = 0.12
+morale_aura_bonus = 3.0

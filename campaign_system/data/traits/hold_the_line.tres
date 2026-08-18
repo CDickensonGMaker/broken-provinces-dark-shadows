@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "hold_the_line"
+trait_name = "Hold the Line"
+description = "He has held ground he had no business holding, and the men remember which ground it was."
+category = 0
+conflicts_with = Array[String]([])
+unlock_battles = 9
+unlock_kills = 200
+is_unlockable = true
+has_subchoices = false
+rout_threshold_mod = 0.12
+melee_defense_mod = 0.04

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "arrow_storm"
+trait_name = "Arrow Storm"
+description = "Sustained, disciplined, unending shooting. The sky goes dark on his order."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 9
+unlock_kills = 200
+is_unlockable = true
+has_subchoices = false
+ranged_attack_mod = 0.14

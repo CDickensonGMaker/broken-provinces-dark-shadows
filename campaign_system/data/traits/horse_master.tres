@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "horse_master"
+trait_name = "Horse Master"
+description = "His mounts are fresh when the enemy's are blown. That is the entire trick."
+category = 3
+conflicts_with = Array[String](["cavalry_commander"])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+charge_bonus_mod = 0.08
+army_speed_mod = 0.05

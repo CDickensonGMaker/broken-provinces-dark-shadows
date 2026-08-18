@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "showman"
+trait_name = "Showman"
+description = "Plumes, white horse, front of the line. It works, and it makes him a target."
+category = 4
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+morale_aura_bonus = 5.0
+melee_defense_mod = -0.04

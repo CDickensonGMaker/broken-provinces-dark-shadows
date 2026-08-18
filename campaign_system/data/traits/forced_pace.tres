@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "forced_pace"
+trait_name = "Forced Pace"
+description = "He arrives days early with an army that needs a day to recover."
+category = 3
+conflicts_with = Array[String](["forced_march"])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+army_speed_mod = 0.12
+army_stamina_mod = -0.06

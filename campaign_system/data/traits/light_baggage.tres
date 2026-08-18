@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "light_baggage"
+trait_name = "Light Baggage"
+description = "He leaves the comforts behind. The army moves faster and complains louder."
+category = 3
+conflicts_with = Array[String]([])
+unlock_battles = 2
+unlock_kills = 20
+is_unlockable = true
+has_subchoices = false
+army_speed_mod = 0.06
+army_stamina_mod = -0.03

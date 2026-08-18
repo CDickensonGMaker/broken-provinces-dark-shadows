@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "dawn_assault"
+trait_name = "Dawn Assault"
+description = "The hour when sentries blink and officers are still finding their boots."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+charge_bonus_mod = 0.09
+melee_attack_mod = 0.04

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "grand_tactician"
+trait_name = "Grand Tactician"
+description = "He sees the whole board and the next three moves on it."
+category = 1
+conflicts_with = Array[String](["tactical_genius"])
+unlock_battles = 14
+unlock_kills = 400
+is_unlockable = true
+has_subchoices = false
+melee_attack_mod = 0.08
+melee_defense_mod = 0.08
+ranged_attack_mod = 0.08

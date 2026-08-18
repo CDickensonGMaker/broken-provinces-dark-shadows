@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "hill_fighter"
+trait_name = "Hill Fighter"
+description = "Slopes that exhaust other armies are where he chooses to spend the day."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+melee_defense_mod = 0.06
+army_stamina_mod = 0.06

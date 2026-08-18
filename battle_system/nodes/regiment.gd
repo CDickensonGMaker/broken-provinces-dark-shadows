@@ -332,6 +332,12 @@ func _setup_stamina():
 	# Apply armor weight fatigue penalty (Stainless Steel pattern)
 	if data:
 		stamina.setup_from_regiment_data(data)
+	# A general's army_stamina_mod resists fatigue: +0.15 means troops drain at
+	# 85% of the normal rate. Clamped so a stacked set of traits cannot make an
+	# army tireless.
+	if BattleModifiers and BattleModifiers.is_active():
+		var stamina_mod: float = BattleModifiers.get_army_stamina_mod(is_player_controlled)
+		stamina.drain_multiplier = clampf(1.0 - stamina_mod, 0.4, 1.6)
 
 
 func _setup_mana():
@@ -1604,8 +1610,15 @@ func _process_rally(delta: float) -> void:
 	if sprite_overlay and sprite_overlay.has_method("advance_rally_phase"):
 		sprite_overlay.advance_rally_phase(current_morale)
 
-	# Check if we've rallied enough to return to IDLE
-	if current_morale >= MoraleConstants.RALLY_SUCCESS_THRESHOLD:
+	# Check if we've rallied enough to return to IDLE.
+	# A general's rally_success_mod LOWERS the morale needed to reform — it was
+	# a dead export until now (traits promised easier rallying and nothing read
+	# it). Positive mod = easier: an inspiring commander gets broken units back
+	# into the line sooner.
+	var rally_needed: float = MoraleConstants.RALLY_SUCCESS_THRESHOLD
+	if BattleModifiers and BattleModifiers.is_active():
+		rally_needed -= BattleModifiers.get_rally_success_mod(is_player_controlled) * 100.0
+	if current_morale >= rally_needed:
 		# Complete rally reformation if still in progress
 		if sprite_overlay and sprite_overlay.has_method("complete_rally_reformation"):
 			sprite_overlay.complete_rally_reformation()

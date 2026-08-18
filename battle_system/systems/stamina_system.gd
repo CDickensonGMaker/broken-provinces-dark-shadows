@@ -86,6 +86,11 @@ var is_in_combat: bool = false  # Set by regiment when ENGAGING
 # Armor weight multiplier (heavy armor = faster fatigue drain)
 # Light (0-3): 1.0x, Medium (4-7): 1.25x, Heavy (8+): 1.5x
 var armor_fatigue_multiplier: float = 1.0
+## External drain scale, set by the owning regiment from the general's
+## army_stamina_mod. 1.0 = normal; below 1.0 = troops tire more slowly.
+## army_stamina_mod was a dead export before this — traits promised fatigue
+## resistance and nothing read the value.
+var drain_multiplier: float = 1.0
 
 signal stamina_changed(new_value: float, max_value: float)
 signal exhausted()
@@ -110,10 +115,12 @@ func update(delta: float) -> void:
 			current_stamina = minf(current_stamina + WALK_RECOVERY_RATE * recovery_mult * delta, MAX_STAMINA)
 		MovementMode.RUNNING:
 			# Heavy armor drains stamina faster (Stainless Steel pattern)
-			current_stamina = maxf(current_stamina - RUN_DRAIN_RATE * armor_fatigue_multiplier * delta, 0.0)
+			current_stamina = maxf(current_stamina
+				- RUN_DRAIN_RATE * armor_fatigue_multiplier * drain_multiplier * delta, 0.0)
 		MovementMode.CHARGING:
 			# Heavy armor drains stamina faster during charges
-			current_stamina = maxf(current_stamina - CHARGE_DRAIN_RATE * armor_fatigue_multiplier * delta, 0.0)
+			current_stamina = maxf(current_stamina
+				- CHARGE_DRAIN_RATE * armor_fatigue_multiplier * drain_multiplier * delta, 0.0)
 
 	# Check for fatigue state change (TotalWarSimulator)
 	var _old_state: FatigueState = fatigue_state

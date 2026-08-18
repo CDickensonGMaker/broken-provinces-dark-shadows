@@ -40,6 +40,21 @@ func get_hatred_bonus(is_player: bool, target: Node) -> float:
 	return BattleModifiers.get_hatred_attack_bonus(is_player, race_type)
 
 
+## Extra morale pressure a hated foe suffers when this army lands a blow on it.
+## hatred_morale_bonus was a dead export — human_hatred advertised it and
+## nothing ever read the value — so a grudge cost the enemy blood but never
+## nerve, which is backwards for a Warhammer-style hatred rule.
+func get_hatred_morale_bonus(is_player: bool, target: Node) -> float:
+	if not BattleModifiers or not BattleModifiers.is_active():
+		return 0.0
+
+	var race_type: String = detect_race_type(target)
+	if race_type.is_empty():
+		return 0.0
+
+	return BattleModifiers.get_hatred_morale_bonus(is_player, race_type)
+
+
 ## The race/faction taxonomy id of a regiment, from its DATA.
 ## Returns "" when the regiment declares no race and its faction is unknown.
 func detect_race_type(regiment: Node) -> String:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "field_kitchens"
+trait_name = "Field Kitchens"
+description = "Hot food before a fight. It sounds trivial until you have gone without."
+category = 3
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+army_stamina_mod = 0.1
+morale_aura_bonus = 2.0

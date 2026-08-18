@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "living_legend"
+trait_name = "Living Legend"
+description = "Enemy recruits have grown up on stories of him. It shows when the lines close."
+category = 4
+conflicts_with = Array[String]([])
+unlock_battles = 14
+unlock_kills = 400
+is_unlockable = true
+has_subchoices = false
+morale_aura_bonus = 10.0
+rout_threshold_mod = 0.08

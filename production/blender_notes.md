@@ -213,3 +213,76 @@ where sockets must stay black, use a **levels stretch** instead so the dark end 
 Both undead heads were **1.117 W / 1.153 D / 1.108 H** vs the human (the MediEvil oversize
 rule). He ruled that too big. Scaled 0.91 about the neck joint → **1.008–1.05**; the shrunken
 0.6 neck carries the ratio instead. Applied to skeleton AND revenant together.
+
+---
+
+## 2026-08-18 — mounts pass 6 + undead torso, and a WARNING about concurrent edits
+
+**Scope note.** This agent began with the whole review-lineup defect list and was narrowed
+mid-task to the MOUNTS ONLY, after a parallel agent was spawned for the humanoids. Work on
+the humanoids had already been completed and SAVED before the narrowing. Anything the other
+agent does must be reconciled against the following, which is already on disk:
+
+| file | what was already changed, and when |
+|---|---|
+| `assets\textures\units\ud_units_sheet.png` | level-lifted (lift 0.10, gamma 0.70). `.orig` beside it is the pristine copy, recovered bit-identically from REVIEW_LINEUP.blend's packed image. |
+| `assets\textures\units\hd_units_sheet.png` | level-lifted (lift 0.06, gamma 0.78), same `.orig` arrangement. |
+| `assets\textures\units\human_units_sheet.png` | arm + hand + neck skin islands painted into free space at px (40,700)-(136,744) and (150,700)-(182,724). |
+| `undead_army\undead_army_units.blend` | skeleton AND revenant: torso ring schedule, D/W, sternum, torso-front UV re-projection. Saved. |
+| `horde\horde_units.blend` | sheet reloaded + repacked. Saved. |
+| `human_empire\human_empire_units.blend` | 70 degenerate-UV polys re-mapped to real cylindrical islands. Saved. |
+
+**Tools written (all re-runnable, `tools\blender\units\`):**
+`lift_unit_sheets.py` (PIL) · `paint_human_arm_islands.py` (PIL) · `fix_human_arms.py` ·
+`fix_undead_ribcage.py` · `build_review_lineup.py` (**written, NOT run** — untested).
+All are idempotent; re-running them converges rather than compounding.
+
+### Measured numbers, so nobody re-derives them
+
+Body-texel mean luminance (area-weighted, sRGB, sampling each poly's UV centroid AND its
+corners; `HEAD` = z>1.55, `ARM` = |x|>0.24):
+
+| unit | BODY before | BODY after | frac(L<40) before → after |
+|---|---|---|---|
+| human (accepted benchmark) | 133.5 | 133.5 (untouched) | 0.12 |
+| skeleton | 84.5 | **141.9** | 0.27 → **0.00** |
+| revenant | 86.9 | **143.5** | 0.26 → **0.00** |
+| orc | 96.7 | **134.1** | 0.10 → **0.00** |
+| lizard | 139.0 | untouched — already above the human | 0.03 |
+
+Undead torso, half-width in X (metres), against `skeleton-and-gore-craft` §9:
+
+| | before | after | gate |
+|---|---|---|---|
+| pelvis | 0.1600 | 0.1575 | pelvis/thorax 1.00–1.15 → **1.05** |
+| waist | 0.0883 | 0.0519 | waist/thorax ≤ 0.35 → **0.346** |
+| thorax low | 0.1350 | 0.1500 | must be the WIDEST ring → yes |
+| thorax up | 0.1699 | 0.1125 | up/low ≤ 0.80 → **0.750** |
+| chest D/W | 0.651 | **0.700** | 0.70 ± 0.10 |
+| sternum lead | +48.5 mm | **+29.9 mm** | 10–20% of depth → **0.142** |
+
+**The instruction that had to be overruled by measurement.** A mid-task brief said the
+ribcage is widest HIGH and narrows downward. The skill's reference measurements (two
+independent models, agreeing) say the opposite: the bony thorax is widest ~25% up from the
+thorax bottom and tapers to 39% at the inlet. Built to the measurement. A living male chest
+IS widest high, at the pectoral line — inverting that taper is half the reason a shrunken
+human donor reads as a woman.
+
+**Do not rebuild the undead limbs.** 169/263 verts already carry the approved shrink
+schedule; the reference shaft/joint ratio is 0.487 against Caleb's 0.50/0.90. His eye was
+right. A span-based comparison (max−min) cannot see radial thinning and will tell you the
+skeleton is identical to the human — that is `psx-npc-pipeline` FAILURE MODE 2, and it was
+asserted out loud during this session on exactly this mesh.
+
+### Still open on the humanoids (handed over, not done)
+
+- `hd_units_sheet.png` is the FULL three-army master (lizard | undead | orc-goblin columns),
+  not a horde sheet. It carries a pasted orc face patch sitting inside the LIZARD face atlas
+  region. Any future horde unit reaching for a face by position gets a lizard. The safe fix
+  is to RELOCATE the patch to free space and translate the orc's face UVs by the same delta
+  (pure translation, measurable), then restore the overwritten lizard cells from the master —
+  NOT to rebuild the sheet, which breaks the orc's approved face.
+- Lizard bone spear measures 2.57 m against the armory's 2.25 m footman's-spear convention.
+- Orc tusk size and the skeleton crown diamond artifact remain Caleb's taste calls.
+- The undead torso cell is 35×37 px stretched over the whole front; it is legible but mushy.
+  That is the source cell's resolution, not the mapping.

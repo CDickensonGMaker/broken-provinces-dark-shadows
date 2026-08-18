@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "grand_logistician"
+trait_name = "Grand Logistician"
+description = "Armies are moved, not marched. He is one of the few who truly understands the difference."
+category = 3
+conflicts_with = Array[String](["logistics_expert"])
+unlock_battles = 14
+unlock_kills = 400
+is_unlockable = true
+has_subchoices = false
+army_speed_mod = 0.12
+army_stamina_mod = 0.15

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "veterans_favour"
+trait_name = "Veterans' Favour"
+description = "The old hands vouch for him, and the young ones take their cue from the old hands."
+category = 0
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+rally_success_mod = 0.06
+morale_aura_bonus = 2.0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "eye_for_high_ground"
+trait_name = "Eye for High Ground"
+description = "He reads a valley the way other men read a page, and he is always uphill."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 2
+unlock_kills = 20
+is_unlockable = true
+has_subchoices = false
+melee_defense_mod = 0.04
+ranged_attack_mod = 0.03

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GeneralTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_system/data/general_trait.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "murderous_volley"
+trait_name = "Murderous Volley"
+description = "He holds fire until it is almost too late, and then it is far too late."
+category = 1
+conflicts_with = Array[String]([])
+unlock_battles = 5
+unlock_kills = 80
+is_unlockable = true
+has_subchoices = false
+ranged_attack_mod = 0.1

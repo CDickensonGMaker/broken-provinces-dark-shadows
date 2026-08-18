@@ -250,10 +250,43 @@ func _ready() -> void:
 	if BattleSignals:
 		if not BattleSignals.regiment_dead.is_connected(_on_regiment_dead):
 			BattleSignals.regiment_dead.connect(_on_regiment_dead)
+		# Credit whoever actually broke a unit. VeterancySystem.on_routed_enemy()
+		# existed with zero call sites, so breaking an enemy — the decisive act
+		# in a Total War-style fight — earned nothing.
+		if not BattleSignals.regiment_routing.is_connected(_on_regiment_routing_for_xp):
+			BattleSignals.regiment_routing.connect(_on_regiment_routing_for_xp)
 
 	# Only tick while a battle scene is loaded
 	set_process(false)
 	BattleSignals.battle_scope_changed.connect(_on_battle_scope_changed)
+
+
+## Award "broke an enemy" experience to whoever was in contact with the unit
+## that just routed. The rout signal does not name a breaker, so the melee
+## registry is the authority on who was actually fighting it — that is also the
+## honest answer: the regiments locked with it did the breaking, not whoever
+## happened to land the last arrow.
+func _on_regiment_routing_for_xp(routed: Node) -> void:
+	if not is_instance_valid(routed):
+		return
+	var credited: Array = []
+	for m in active_melees:
+		if not (m is Dictionary) or m.is_empty():
+			continue
+		var att = m.get("attacker")
+		var def = m.get("defender")
+		var breaker: Node = null
+		if att == routed:
+			breaker = def
+		elif def == routed:
+			breaker = att
+		if breaker == null or not is_instance_valid(breaker):
+			continue
+		if breaker in credited:
+			continue  # one award per breaker per rout
+		credited.append(breaker)
+		if breaker.get("veterancy") != null:
+			breaker.veterancy.on_routed_enemy()
 
 
 func _on_battle_scope_changed(active: bool) -> void:
@@ -515,6 +548,13 @@ func begin_melee(attacker: Regiment, defender: Regiment) -> bool:
 
 			# Emit charge impact signal
 			BattleSignals.charge_impact.emit(attacker, defender, was_braced and is_frontal_charge)
+
+			# Tally the charge for veterancy. "Survived" cannot be judged at the
+			# moment of impact, so the count is banked here and paid out at
+			# battle end to regiments still standing (see
+			# BattleManager._award_survival_experience).
+			defender.set_meta("charges_received",
+				int(defender.get_meta("charges_received", 0)) + 1)
 
 			# Play charge impact audio
 			if combat_audio:

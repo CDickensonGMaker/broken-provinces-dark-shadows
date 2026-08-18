@@ -369,6 +369,25 @@ func _regiments_ready_for_command() -> bool:
 	return true
 
 
+## Every player regiment that walks off the field has learned something.
+## Only survivors count — a wiped regiment has nobody left to carry the lesson.
+func _award_survival_experience() -> void:
+	for regiment in get_tree().get_nodes_in_group("player_regiments"):
+		if not is_instance_valid(regiment) or not regiment.veterancy:
+			continue
+		if regiment.state == Regiment.State.DEAD or regiment.current_soldiers <= 0:
+			continue
+		regiment.veterancy.on_battle_survived()
+
+		# Charges banked by CombatManager at impact are paid out here, because
+		# "survived a charge" can only be judged once the regiment is still
+		# standing at the end. Capped so a unit repeatedly hit by one harassing
+		# cavalry wing cannot farm it.
+		var charges_held: int = mini(int(regiment.get_meta("charges_received", 0)), 3)
+		for i in charges_held:
+			regiment.veterancy.on_charge_survived()
+
+
 func _on_regiment_dead(_regiment: Regiment):
 	_check_battle_end()
 
@@ -579,6 +598,12 @@ func _gather_casualty_report() -> Dictionary:
 		"player_unit_stats": {},
 		"enemy_unit_stats": {}
 	}
+
+	# Award survival experience BEFORE the report is read, so it carries home.
+	# VeterancySystem.on_battle_survived() was written but had ZERO call sites:
+	# kills were the only way any unit earned XP, so a regiment that held a
+	# bridge all battle, broke a charge and came home intact earned NOTHING.
+	_award_survival_experience()
 
 	# Gather player regiment stats
 	for regiment in get_tree().get_nodes_in_group("player_regiments"):

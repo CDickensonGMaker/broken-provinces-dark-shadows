@@ -151,14 +151,39 @@ func apply_replenishment(rate: float) -> void:
 
 		if actual > 0:
 			regiment.current_soldiers += actual
+			_dilute_veterancy(regiment, actual)
 
-			# Experience loss for replenished units (Napoleon TW)
-			# Fresh recruits replacing veterans
-			var replenish_ratio: float = float(actual) / float(regiment.max_soldiers)
-			if replenish_ratio > 0.3 and regiment.has_meta("veterancy_level"):
-				var vet_level: int = regiment.get_meta("veterancy_level")
-				if vet_level > 0:
-					regiment.set_meta("veterancy_level", vet_level - 1)
+
+## Fresh recruits water down a veteran regiment — the Napoleon: Total War rule.
+##
+## THIS USED TO BE A NO-OP. The old code decremented the "veterancy_level" meta
+## only, but a regiment seeds its next battle from "veterancy_xp"
+## (Regiment._setup_veterancy) and VeterancySystem recomputes the level from
+## that XP. The demoted level was therefore overwritten by the untouched XP the
+## instant the next battle loaded, so veterancy was a ONE-WAY RATCHET: every
+## regiment that survived long enough climbed to Elite and could never fall
+## back, which removes the whole reason to protect a veteran unit.
+##
+## XP now scales by the share of the regiment that is new blood, which is also
+## truer than a flat one-level drop: topping up four men costs a veteran
+## regiment almost nothing, while rebuilding it from a remnant costs most of
+## its experience.
+func _dilute_veterancy(regiment: Resource, replacements: int) -> void:
+	if not regiment.has_meta("veterancy_xp"):
+		return
+	var carried_xp: int = int(regiment.get_meta("veterancy_xp", 0))
+	if carried_xp <= 0:
+		return
+
+	# Share of the post-replenishment unit that has never seen a fight.
+	var strength: int = maxi(1, regiment.current_soldiers)
+	var green_ratio: float = clampf(float(replacements) / float(strength), 0.0, 1.0)
+	if green_ratio <= 0.05:
+		return  # a handful of replacements is not a dilution
+
+	var kept_xp: int = int(round(float(carried_xp) * (1.0 - green_ratio)))
+	regiment.set_meta("veterancy_xp", kept_xp)
+	regiment.set_meta("veterancy_level", VeterancySystem.level_for_xp(kept_xp))
 
 
 func apply_attrition(damage_percent: float) -> int:

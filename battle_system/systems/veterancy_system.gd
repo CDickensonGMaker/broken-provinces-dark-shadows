@@ -100,18 +100,23 @@ func on_routed_enemy() -> void:
 	add_xp(XP_FOR_ROUTING_ENEMY)
 
 
-func _check_level_up() -> void:
-	var new_level: Level = current_level
+## The level a given XP total earns. XP is the single source of truth —
+## anything that stores a level alongside it (campaign metadata, saves) must
+## derive it through here, or the two drift apart. That drift is exactly what
+## made replenishment dilution a no-op: the campaign lowered a stored LEVEL
+## while the XP it is recomputed from stayed untouched.
+static func level_for_xp(xp: int) -> Level:
+	if xp >= XP_THRESHOLDS[Level.ELITE]:
+		return Level.ELITE
+	elif xp >= XP_THRESHOLDS[Level.VETERAN]:
+		return Level.VETERAN
+	elif xp >= XP_THRESHOLDS[Level.BLOODED]:
+		return Level.BLOODED
+	return Level.FRESH
 
-	# Check from highest to lowest
-	if current_xp >= XP_THRESHOLDS[Level.ELITE]:
-		new_level = Level.ELITE
-	elif current_xp >= XP_THRESHOLDS[Level.VETERAN]:
-		new_level = Level.VETERAN
-	elif current_xp >= XP_THRESHOLDS[Level.BLOODED]:
-		new_level = Level.BLOODED
-	else:
-		new_level = Level.FRESH
+
+func _check_level_up() -> void:
+	var new_level: Level = level_for_xp(current_xp)
 
 	if new_level != current_level:
 		var old_level: Level = current_level

@@ -139,6 +139,24 @@ lizard clips → Ninja family · orc has only `Orc Idle` natively → Mutant pac
 archery set with arms re-posed to mouth level. Catalog quirk: searching `magic` returns
 nothing; the mage pack is only reachable via `spell`.
 
+## HIS VERDICT ON THE LINEUP — 8/18
+**"all the other basics for each model looks great"** → all five humanoids (human spearman,
+revenant, skeleton warrior, orc bruiser, lizardman) are **ACCEPTED**. No new humanoid work;
+only the value-lift and the human's flat-texel forearms remain.
+**"horses undead and alive could do a better rework"** → mounts REJECTED, rework in flight:
+- *"the real horse is flat as hell and looks awkward"* — the cow→horse deformation produced a
+  slab-sided animal. Donor change AUTHORISED: pull a real low-poly CC0 horse (plain HTTP,
+  headless — never the Sketchfab MCP, it imports into his live window), judge candidates on the
+  SIDE-VIEW silhouette (neck arc, chest depth, croup slope, slim jointed legs).
+- *"undead horses need to look like skeletons"* — painted ribs are not enough on a quadruped.
+  A humanoid's silhouette carries the read; a horse's silhouette is a horse either way, so the
+  skeletal read must be GEOMETRY: bone-shaft legs with knobby joints (the approved skeleton
+  warrior's 0.50 shaft / 0.90 joint profile), belly hollowed UP to leave a visible gap between
+  ribcage and spine (the hanging-spine void is the strongest cue), head reshaped to an equine
+  SKULL with a real socket, few wide rib hoops, texture last.
+Contract to preserve through the rework: 28-bone rig, 5 clips, rider seat (0.000,+0.071,+1.513),
+atlas rows 5/6/7 reserved for wolf/boar/drake, origin at ground centre, forward −Y up +Z.
+
 ## Sheets (all delivered, D:\Projects\Asset COllector\)
 `unit skin sheets humans.png` · `other armies textures.png` (lizard/horde columns) ·
 `undead specific.png` (beats shared for undead) · **`all skin sheets.png` (8/18 11:45 —

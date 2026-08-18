@@ -105,15 +105,8 @@ static func get_ranged_matchup(shooter_type: UnitType.Type, target_type: UnitTyp
 	return shooter_matchups[target_type]
 
 
-## Check if a regiment is a spear-type unit (halberd, pike, spear, lance).
-## These units receive bonus damage against cavalry.
+## Check if a regiment is an anti-cavalry (spear/pike/halberd class) unit.
+## Data-declared on RegimentData — the old name-substring sniff ("halb"/"pike"/
+## "spear"/"lance") tied the engine to one roster's naming (2026-08-17).
 static func is_spear_unit(data: RegimentData) -> bool:
-	if data == null or data.regiment_name.is_empty():
-		return false
-	var name_lower: String = data.regiment_name.to_lower()
-	return (
-		name_lower.contains("halb") or
-		name_lower.contains("pike") or
-		name_lower.contains("spear") or
-		name_lower.contains("lance")
-	)
+	return data != null and data.anti_cavalry

@@ -402,9 +402,8 @@ func _matches_type_filter(data: RegimentData, type_filter: String) -> bool:
 			# Any unit with ranged capability
 			return data.unit_type == UnitType.Type.RANGED or data.ballistic_skill > 0
 		"Spear":
-			# Units with spear/halberd/pike/lance weapons (check name)
-			var name_lower: String = data.regiment_name.to_lower()
-			return "halb" in name_lower or "pike" in name_lower or "spear" in name_lower or "lance" in name_lower or "polearm" in name_lower
+			# Anti-cavalry class is data-declared (no name sniffing; 2026-08-17)
+			return data.anti_cavalry
 		"Cavalry":
 			return data.unit_type == UnitType.Type.CAVALRY
 		"Artillery":

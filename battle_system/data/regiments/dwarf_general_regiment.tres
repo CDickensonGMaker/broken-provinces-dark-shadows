@@ -1,17 +1,28 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_ix7jf"]
 [ext_resource type="Resource" path="res://assets/sprites/units/dwwar_atlas.tres" id="2"]
+[ext_resource type="Resource" path="res://battle_system/data/spells/ancestral_might.tres" id="2_pjwxr"]
+[ext_resource type="Resource" path="res://battle_system/data/spells/fireball.tres" id="3_yjegi"]
 
 [resource]
 script = ExtResource("1")
 regiment_name = "Dwarf Thane"
 unit_type = 4
 faction = "dwarf"
+race = "dwarf"
+anti_cavalry = false
+is_large = false
+granted_spells = Array[ExtResource("1_ix7jf")]([ExtResource("2_pjwxr"), ExtResource("3_yjegi")])
 personality = 1
+fire_mode = 0
+is_elite = false
+discipline = 10
 attack = 22
 defense = 28
 weapon_skill = 24
+ballistic_skill = 0
 strength = 14
 armor = 15
 max_soldiers = 1
@@ -20,10 +31,33 @@ base_morale = 100.0
 morale_save = 1
 walk_speed = 1.8
 run_speed = 2.5
+charge_speed = 3.5
 charge_speed_distance = 12.0
 charge_bonus = 12
 mass = 2.5
 turn_rate = 2.5
+weapon_class = 0
+max_ammo = 0
+current_ammo = 0
+range_distance = 0.0
+breath_cooldown = 8.0
+default_round_type = 0
+has_aura = false
+aura_radius = 25.0
+aura_morale_bonus = 5.0
+aura_casualty_resistance = 0.5
+aura_threshold_bonus = 0.05
 faction_color = Color(0.6, 0.5, 0.2, 1)
 sprite_front_direction = 4
 sprite_atlas = ExtResource("2")
+artillery_model_scale = Vector3(0.5, 0.5, 0.5)
+artillery_pieces_count = 4
+artillery_model_direction = 0
+artillery_spacing = 5.0
+hero_trait = 0
+causes_fear = false
+causes_terror = false
+immune_to_psychology = false
+is_stubborn = false
+is_frenzied = false
+hates_faction = ""

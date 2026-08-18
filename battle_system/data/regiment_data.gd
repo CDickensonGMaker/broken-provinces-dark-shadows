@@ -48,6 +48,13 @@ enum WeaponClass {
 @export var unit_type: UnitType.Type = UnitType.Type.INFANTRY
 @export var faction: String = "neutral"  # empire, dwarf, greenskin, undead, skaven, woodelf, neutral
 
+# Taxonomy the engine reads INSTEAD of sniffing regiment names (2026-08-17
+# de-Warhammer pass — name matching now lives only in tools/migrate_taxonomy.gd):
+@export var race: String = ""            ## Hatred/trait taxonomy id (e.g. "human", "orc"). Empty = use faction.
+@export var anti_cavalry: bool = false   ## Spear/pike/halberd class — bonus vs cavalry
+@export var is_large: bool = false       ## Large target (monsters, war machines) for AI ammo choice
+@export var granted_spells: Array[SpellData] = []  ## Spells granted on spawn (generals/heroes)
+
 # Unit personality and behavior
 @export var personality: Personality = Personality.NORMAL
 @export var fire_mode: FireMode = FireMode.VOLLEY  # Only matters for ranged units
@@ -137,12 +144,11 @@ enum WeaponClass {
 @export var hates_faction: String = ""      ## Re-roll failed hits vs this faction (e.g., "greenskin")
 
 # --- HERO TRAIT WEAKNESS CONSTANTS ---
-# NOTE: FEARLESS maps to MONSTER (value 5) - requires MONSTER to be added to UnitType.Type
 const TRAIT_WEAKNESS_MAP := {
 	HeroTrait.ARROGANT: UnitType.Type.INFANTRY,
 	HeroTrait.IMPATIENT: UnitType.Type.RANGED,
 	HeroTrait.GROUNDED: UnitType.Type.CAVALRY,
-	HeroTrait.FEARLESS: 5,  # UnitType.Type.MONSTER (pending addition to UnitType)
+	HeroTrait.FEARLESS: UnitType.Type.MONSTER,
 	HeroTrait.DUELIST: UnitType.Type.ARTILLERY,
 }
 

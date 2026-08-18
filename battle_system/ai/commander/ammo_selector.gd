@@ -109,22 +109,12 @@ static func _get_available_rounds(attacker: Regiment) -> Array:
 
 
 ## Check if target is a large unit (monster, war machine, etc.)
+## Data-declared (RegimentData.is_large) — the old keyword list ("giant",
+## "dragon", "treeman"...) hard-wired one roster's naming (2026-08-17).
 static func _is_large_target(target: Regiment) -> bool:
 	if not target.data:
 		return false
-
-	# Check unit type for large units
-	if target.data.unit_type == UnitType.Type.MONSTER:
-		return true
-
-	# Check for special large unit keywords in name
-	var name_lower: String = target.data.regiment_name.to_lower() if target.data.regiment_name else ""
-	var large_keywords: Array[String] = ["giant", "dragon", "treeman", "troll", "ogre", "mammoth", "hydra"]
-	for keyword in large_keywords:
-		if keyword in name_lower:
-			return true
-
-	return false
+	return target.data.unit_type == UnitType.Type.MONSTER or target.data.is_large
 
 
 ## Debug utility: Get ammo selection reasoning for display.

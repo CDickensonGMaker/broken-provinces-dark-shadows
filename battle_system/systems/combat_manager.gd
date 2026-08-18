@@ -368,24 +368,13 @@ func _get_projectile_config(regiment: Regiment) -> Dictionary:
 
 	var wc: int = regiment.data.weapon_class
 	if wc == RegimentData.WeaponClass.NONE:
-		# Legacy fallback: detect from unit_type for unmigrated regiments
-		if regiment.data.unit_type == UnitType.Type.ARTILLERY:
-			wc = RegimentData.WeaponClass.MORTAR  # Best guess
-		elif regiment.data.ballistic_skill > 0:
-			# Check unit name for weapon hints
-			var unit_name: String = regiment.data.regiment_name.to_lower() if regiment.data.regiment_name else ""
-			if "crossbow" in unit_name or "xbow" in unit_name:
-				wc = RegimentData.WeaponClass.CROSSBOW
-			elif "handgun" in unit_name or "thunder" in unit_name or "engr" in unit_name:
-				wc = RegimentData.WeaponClass.HANDGUN
-			elif "dragon" in unit_name or "wyvern" in unit_name:
-				wc = RegimentData.WeaponClass.BREATH_FIRE
-			elif "wizard" in unit_name or "mage" in unit_name or "wiz" in unit_name:
-				wc = RegimentData.WeaponClass.MAGIC_MISSILE
-			else:
-				wc = RegimentData.WeaponClass.BOW
-		else:
-			wc = RegimentData.WeaponClass.BOW
+		# Every ranged .tres must DECLARE its weapon_class — the old fallback
+		# inferred it from name substrings ("thunder"->HANDGUN, "dragon"->
+		# BREATH_FIRE), silently wiring one roster's naming into the engine.
+		# tools/migrate_taxonomy.gd audits the content for violators (2026-08-17).
+		if regiment.data.ballistic_skill > 0 or regiment.data.max_ammo > 0:
+			push_error("RegimentData '%s' is ranged but declares no weapon_class — defaulting to BOW; fix the .tres" % regiment.data.regiment_name)
+		wc = RegimentData.WeaponClass.BOW
 
 	# Check if regiment has non-STANDARD round type (artillery only)
 	var round_type: int = regiment.current_round_type if regiment else 0

@@ -428,52 +428,14 @@ func _setup_firing():
 
 
 func _assign_general_spells():
-	## Assign spells to general based on faction color.
-	## Empire (blue): Hold the Line, Healing Light
-	## Dwarf (gold): Ancestral Might
-	## Orc (green): WAAAGH!
-	## Undead (purple): Dread Aura
-	var spells_to_add: Array[SpellData] = []
-
-	# Determine faction by color
-	var faction_color: Color = data.faction_color
-	var empire_color := Color(0.2, 0.4, 0.8, 1)
-	var dwarf_color := Color(0.6, 0.5, 0.2, 1)
-	var orc_color := Color(0.2, 0.5, 0.2, 1)
-	var undead_color := Color(0.3, 0.1, 0.4, 1)
-
-	if faction_color.is_equal_approx(empire_color):
-		# Empire General
-		var hold_line = load("res://battle_system/data/spells/hold_the_line.tres")
-		var healing = load("res://battle_system/data/spells/healing_light.tres")
-		if hold_line:
-			spells_to_add.append(hold_line)
-		if healing:
-			spells_to_add.append(healing)
-	elif faction_color.is_equal_approx(dwarf_color):
-		# Dwarf Thane
-		var ancestral = load("res://battle_system/data/spells/ancestral_might.tres")
-		if ancestral:
-			spells_to_add.append(ancestral)
-	elif faction_color.is_equal_approx(orc_color):
-		# Orc Warboss
-		var waaagh = load("res://battle_system/data/spells/waaagh.tres")
-		if waaagh:
-			spells_to_add.append(waaagh)
-	elif faction_color.is_equal_approx(undead_color):
-		# Vampire Lord
-		var dread = load("res://battle_system/data/spells/dread_aura.tres")
-		if dread:
-			spells_to_add.append(dread)
-
-	# Add fireball to all generals as universal spell
-	var fireball = load("res://battle_system/data/spells/fireball.tres")
-	if fireball:
-		spells_to_add.append(fireball)
-
-	# Assign spells to ability manager
-	if abilities and spells_to_add.size() > 0:
-		abilities.setup_spells(spells_to_add)
+	## Assign the spells this regiment's DATA grants (generals/heroes).
+	## The old version dispatched by comparing faction_color to four hard-coded
+	## RGB literals and load()ing Warhammer spell paths — faction identity as a
+	## float comparison inside the core Regiment node (removed 2026-08-17).
+	## granted_spells is authored per .tres; tools/migrate_taxonomy.gd filled it
+	## for the existing roster.
+	if abilities and data and data.granted_spells.size() > 0:
+		abilities.setup_spells(data.granted_spells)
 
 
 func _setup_sprite_overlay():

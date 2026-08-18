@@ -142,6 +142,8 @@ var _wetness: PackedFloat32Array = PackedFloat32Array()
 ## Bridge roots (one per crossing), freed on regenerate. The deck StaticBody3D under
 ## each is on layer 1 + "navigation_geometry" so every bake sees it.
 var _bridge_nodes: Array[Node3D] = []
+## Cached heightmap texture for GPU ground snapping; cleared on regenerate.
+var _height_texture: ImageTexture = null
 
 
 func _ready() -> void:
@@ -1063,6 +1065,32 @@ func get_zone_at(world_pos: Vector3) -> int:
 		world_pos.x, world_pos.z, engine.seed_value if engine else 0)
 
 
+## Heightmap as a FORMAT_RF texture for GPU ground snapping (unit_sprite.gdshader).
+## Built lazily from the SAME storage.data get_height_at() reads, so the render
+## snap and every sim query agree by construction. All heightmap edits happen
+## during generation, so a battle-long cache is safe; regenerate() clears it.
+func get_height_texture() -> Texture2D:
+	if not _is_ready or storage == null or storage.data.is_empty():
+		return null
+	if _height_texture == null:
+		var img := Image.create_from_data(_cells, _cells, false, Image.FORMAT_RF,
+			storage.data.to_byte_array())
+		_height_texture = ImageTexture.create_from_image(img)
+	return _height_texture
+
+
+## Shader params paired with get_height_texture() — one dict so callers can't
+## mix cell counts or scales from different systems. base_y stays 0 to match
+## get_height_at(), which reads world XZ directly (terrain lives at origin).
+func get_height_shader_params() -> Dictionary:
+	return {
+		"terrain_size": terrain_size,
+		"terrain_cells": float(_cells),
+		"terrain_height_scale": _effective_height_scale(),
+		"terrain_base_y": 0.0,
+	}
+
+
 func get_height_at(world_pos: Vector3) -> float:
 	if storage == null or storage.data.is_empty():
 		return 0.0
@@ -1129,6 +1157,7 @@ func regenerate(new_seed: int = -1) -> void:
 		if is_instance_valid(bridge):
 			bridge.queue_free()
 	_bridge_nodes.clear()
+	_height_texture = null
 
 	await get_tree().process_frame
 	_generate_terrain()

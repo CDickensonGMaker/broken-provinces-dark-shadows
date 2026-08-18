@@ -68,6 +68,13 @@ const TERRAIN_UPDATE_INTERVAL: float = 0.1  # Update terrain positions 10x/sec
 var _soldier_target_heights: PackedFloat32Array  # Target Y positions from terrain
 var _soldier_current_heights: PackedFloat32Array  # Current interpolated Y positions
 var _heights_initialized: bool = false
+
+# GPU ground snap (FIX_THE_GAME Phase 1.1): when the terrain provides its
+# heightmap as a texture, the vertex shader owns every soldier's Y and the CPU
+# height path becomes sim-only bookkeeping. Armed once per formation; terrains
+# without a heightmap (Blender raycast maps) keep the CPU path.
+var _ground_snap_armed: bool = false
+var _ground_snap_checked: bool = false
 const SOLDIER_HEIGHT_LERP_SPEED: float = 15.0  # Higher = snappier, lower = smoother
 const SOLDIER_HEIGHT_SNAP_THRESHOLD: float = 2.0  # Instant snap if difference > this
 
@@ -256,9 +263,10 @@ func _process(delta: float):
 	if _terrain_update_timer >= terrain_interval:
 		_terrain_update_timer = 0.0
 		_update_soldier_terrain_positions()
-	else:
+	elif not _ground_snap_armed:
 		# Between resamples the ROOT keeps moving on slopes — keep the block
 		# glued to its smoothed world ground every frame (arithmetic only).
+		# With the GPU snap armed the shader owns Y and this churn is waste.
 		_apply_ground_heights()
 
 	# Update sprite directions when camera rotates
@@ -1342,6 +1350,9 @@ func _update_soldier_terrain_positions():
 	if not terrain:
 		return
 
+	if not _ground_snap_checked:
+		_try_arm_ground_snap(terrain)
+
 	var delta: float = get_process_delta_time()
 
 	for i in max_soldiers:
@@ -1367,7 +1378,33 @@ func _update_soldier_terrain_positions():
 						SOLDIER_HEIGHT_LERP_SPEED * delta)
 
 	_heights_initialized = true
-	_apply_ground_heights()
+	if not _ground_snap_armed:
+		_apply_ground_heights()
+
+
+## Hand the soldier Y axis to the vertex shader when the terrain can supply its
+## heightmap. The shader samples the exact bilinear surface get_height_at()
+## reads, so the feet sit ON the ground regardless of how far the CPU smoothing
+## trails the moving root — the terminal fix for HIS oldest bug ("units
+## floating above the terrain", still 3.4m mid-march after the CPU-side fix).
+func _try_arm_ground_snap(terrain: Node) -> void:
+	if _material == null:
+		return
+	if not terrain.has_method("get_height_texture"):
+		_ground_snap_checked = true  # raycast terrains keep the CPU path
+		return
+	var tex: Texture2D = terrain.get_height_texture()
+	if tex == null:
+		return  # terrain still generating — retry on the next resample tick
+	var params: Dictionary = terrain.get_height_shader_params()
+	for key in params:
+		_material.set_shader_parameter(key, params[key])
+	_material.set_shader_parameter("terrain_heightmap", tex)
+	_material.set_shader_parameter("ground_anchor_offset",
+		sprite_scale.y * 0.5 + height_offset)
+	_material.set_shader_parameter("ground_snap_enabled", true)
+	_ground_snap_checked = true
+	_ground_snap_armed = true
 
 
 func _apply_ground_heights() -> void:

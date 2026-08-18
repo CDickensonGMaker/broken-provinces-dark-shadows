@@ -35,6 +35,22 @@ uniform float chroma_threshold : hint_range(0.0, 1.0) = 0.15;
 // Debug: set to true to show solid red quads
 uniform bool debug_mode = false;
 
+// --- GPU ground snap (FIX_THE_GAME Phase 1.1) ---
+// When armed, each instance's world Y is replaced with the terrain height
+// sampled from the same heightmap the terrain mesh was built from, so render
+// height is IDENTICAL to the ground by construction — the CPU smoothing path
+// can lag the moving root by metres on slopes and this cannot. Default OFF:
+// the shader is shared by CorpseField and the atlas tools, which position
+// their quads absolutely.
+uniform bool ground_snap_enabled = false;
+uniform sampler2D terrain_heightmap : hint_default_black, filter_linear, repeat_disable;
+uniform vec2 terrain_size = vec2(200.0, 200.0);
+uniform float terrain_cells = 129.0;
+uniform float terrain_height_scale = 15.0;
+uniform float terrain_base_y = 0.0;
+// Half sprite height (+ any deliberate lift) — puts the feet on the ground.
+uniform float ground_anchor_offset = 1.5;
+
 // Per-instance custom_data layout:
 // custom_data.r = animation time offset (0-1 for stagger)
 // custom_data.g = direction index (0-7 for 8 directions)
@@ -80,6 +96,19 @@ void vertex() {
 
 	// Get instance world position and apply offset
 	vec4 world_pos = MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0);
+
+	if (ground_snap_enabled) {
+		// Same bilinear sample as BiomeTerrain.get_height_at(): normalize XZ
+		// over the map, scale to (cells-1) cell space, then shift half a texel
+		// so texel CENTERS land on cell corners — filter_linear then does the
+		// identical interpolation. World height decodes as (v - 0.5) * scale.
+		vec2 norm = clamp((world_pos.xz + terrain_size * 0.5) / terrain_size, 0.0, 1.0);
+		vec2 uv = (norm * (terrain_cells - 1.0) + 0.5) / terrain_cells;
+		float h = textureLod(terrain_heightmap, uv, 0.0).r;
+		float ground_y = terrain_base_y + (h - 0.5) * terrain_height_scale;
+		world_pos.y = ground_y + (is_corpse ? 0.1 : ground_anchor_offset);
+	}
+
 	world_pos.xyz += world_offset;
 
 	// Transform to clip space

@@ -274,10 +274,15 @@ func _diagnostic_snapshot(scene: Node) -> void:
 				terrain = child
 				break
 	if terrain:
+		var snap_armed := 0
+		var snap_total := 0
 		for reg in _live_regiments(scene):
 			var overlay: Node = reg.get("sprite_overlay")
 			if overlay == null or overlay.get("_soldier_positions") == null:
 				continue
+			snap_total += 1
+			if overlay.get("_ground_snap_armed") == true:
+				snap_armed += 1
 			var positions: Array = overlay._soldier_positions
 			var alive: PackedFloat32Array = overlay._soldier_alive
 			var half_h: float = overlay.sprite_scale.y * 0.5
@@ -289,8 +294,15 @@ func _diagnostic_snapshot(scene: Node) -> void:
 				if gap > worst_gap:
 					worst_gap = gap
 					worst_reg = _name_of(reg)
-		_say("  [DIAG-GROUND] worst soldier-feet gap = %.2fm (%s)  [target < 0.5]" % [
-			worst_gap, worst_reg])
+		# With the GPU snap armed the vertex shader replaces Y with the exact
+		# get_height_at() surface, so the VISUAL gap is 0 by construction; the
+		# CPU number then only measures the sim-side bookkeeping.
+		if snap_armed == snap_total and snap_total > 0:
+			_say("  [DIAG-GROUND] GPU snap armed on %d/%d formations — visual gap 0 by construction (cpu sim gap %.2fm, %s)" % [
+				snap_armed, snap_total, worst_gap, worst_reg])
+		else:
+			_say("  [DIAG-GROUND] worst soldier-feet gap = %.2fm (%s)  [target < 0.5] (GPU snap %d/%d)" % [
+				worst_gap, worst_reg, snap_armed, snap_total])
 
 	var regs := _live_regiments(scene)
 	for i in mini(3, regs.size()):

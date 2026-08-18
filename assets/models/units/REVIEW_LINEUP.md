@@ -1,94 +1,124 @@
-# REVIEW LINEUP — all five units together
+# INFANTRY REVIEW — all five units
 
-`REVIEW_LINEUP.blend` beside this file. Durable render:
-`D:\Projects\BP_RTS_Dark_Shadows\production\review_lineup.png`
+**Look at `D:\Projects\BP_RTS_Dark_Shadows\production\infantry_check.png` first.**
+Front row, three-quarter row, then the same five figures at 96 / 64 / 44 px — the
+squint test. It is rendered from each race's **current** blend by
+`tools\blender\units\render_infantry_check.py`; re-run that after any change
+rather than trusting an older image.
 
-Everything here is an **appended copy**. No source blend was moved or modified to build it.
-The file is rebuilt by re-running the append script — do not hand-edit it, edit the race
-blends and rebuild.
-
-Row runs left to right, 1.5 m apart, all facing −Y, **every figure's feet measured at
-z = −0.000**. Both mounts stand behind the row at y = +2.6.
+`REVIEW_LINEUP.blend` beside this file is an **appended snapshot** and is now
+stale — it predates the torso, value, UV and gear work below. Rebuild it from
+the race blends before using it for anything.
 
 ## The row
 
 | # | Figure | Tris | Armature scale | Texture sheet | Weapon | Rig |
 |---|---|---|---|---|---|---|
-| 1 | human spearman | **608** | 1.00 | `human_units_sheet.png` 1228×819 | `human/spear.glb` (50 tris, 2.25 m) | 41 bones |
-| 2 | half-rotted revenant | **518** | 1.00 | `ud_units_sheet.png` 1228×819 | `undead/rusted_sword.glb` (84) | 41 bones |
-| 3 | skeleton warrior | **518** | 1.00 | `ud_units_sheet.png` 1228×819 | `undead/rusted_sword.glb` (84) | 41 bones |
-| 4 | orc bruiser | **524** | **1.05** | `hd_units_sheet.png` 1228×819 | `horde/choppa.glb` (84) | 41 bones |
-| 5 | lizardman spearman | **577** | 1.00 | `lz_units_sheet.png` **1228×1024** | `lizard/bone_spear.glb` (84, 2.57 m) | **45 bones** (41 + 4 tail) |
+| 1 | human spearman | **608** | 1.00 | `human_units_sheet.png` 1228×819 | spear, 2.25 m | 41 bones |
+| 2 | skeleton warrior | **518** | 1.00 | `ud_units_sheet.png` 1228×819 | rusted sword (84) | 41 bones |
+| 3 | half-rotted revenant | **518** | 1.00 | `ud_units_sheet.png` 1228×819 | rusted sword (84) | 41 bones |
+| 4 | orc bruiser | **524** | **1.05** | `hd_units_sheet.png` **1228×903** | choppa (84) | 41 bones |
+| 5 | lizardman spearman | **577** | 1.00 | `lz_units_sheet.png` 1228×1024 | bone spear, **2.25 m** | **45 bones** |
 
-Breakdown: body is **434 tris on every race** (the shared blueprint). Additions are
-human helm 124 · orc tusks 6 · lizard snout 24 + tail 35.
+Body is 434 tris on every race (the shared blueprint). Additions: human helm 124 ·
+orc tusks 6 · lizard snout 24 + tail 35.
 
-Mounts: `horse` **796 tris** / `mount_atlas_horse` 256×512 · `undead_horse` **796 tris** /
-`mount_atlas_undead` 256×512. Both 28-bone rigs, rider seat at (0.000, +0.071, +1.513).
+**All five pass the full gate suite** — 95 checks, `ROSTER GATE: PASS`:
 
-Every weapon's grip was fitted by measurement, not by eye: **hand-to-weapon-axis distance is
-0.0000 m on all five**.
+```
+blender -b --factory-startup --python tools\blender\units\build_unit.py -- gates-all
+```
 
-## OPEN ITEMS FOR CALEB'S EYE
+## What changed in this pass
 
-Carried forward from earlier builds:
+### The undead torso — "boobs, not rib cages" (Caleb)
 
-1. **Human's forearms and hands are still one flat orange texel.** Measured: 92 polys on the
-   human body carry degenerate single-pixel UVs. Most visible defect in the row — his bare
-   arms read as smooth plastic against his textured tunic. (The lizardman's equivalent 92 were
-   fixed; the human's were left alone so his file stays untouched.)
-2. **Orc tusk size** — 6 tris, currently very small; barely reads at RTS distance.
-3. **Skeleton crown diamond.**
-4. **Horse head slightly bovine.**
-5. **Undead-horse rib chevron at the neck** — the zig-zag reads as banding rather than ribs.
+Measured on `ud_skeleton_body`, body space, before → after:
 
-## FIXED THIS SESSION (all three were the same defect class)
+| quantity | before | after | gate |
+|---|---|---|---|
+| front midline vs flanks, upper chest | **−5.1 mm** (flanks ahead of the sternum) | **+25.0 mm** | ≥ 0 |
+| front midline vs flanks, lower chest | +3.4 mm | **+20.0 mm** | ≥ 0 |
+| widest thorax ring, height up the band | **74.9 %** | **32.5 %** | 25 ± 10 % |
+| upper chest width | 0.3091 (100 % of max — widest at the top) | **0.2070** (73.9 %) | ≤ 90 % |
+| waist width | 0.1038 | **0.0880** | waist/thorax ≤ 0.35 → **0.314** |
+| pelvis / thorax | 1.019 | **1.082** | 1.00–1.15 |
+| D/W at the widest ring | 0.764 | **0.707** | 0.70 ± 0.10 |
 
-All three heads failed for one reason: **a frontal portrait cell stretched over a 3D skull by
-bbox-fit, instead of features placed where they belong.** All three were fixed the same way —
-classify head polys by POLYGON NORMAL, then project each group planar onto the part of the
-cell that feature actually occupies.
+Two off-centre forward maxima *is* the breast read. The fix pulls the flanking
+chest verts **back** so the sternum leads, inverts the taper so the ribcage is
+widest low, and deepens the waist pinch — ribcage bulge → waist pinch → pelvis
+flare, the double flare a living body does not have because flesh fills it.
+Applied identically to the skeleton and the revenant (the revenant's rot is in
+its limbs and hips, so its torso and the skeleton's are deliberately the same
+shape). 32 verts moved, max 71.2 mm. Fingerprint and UV hash unchanged.
 
-- **Lizardman face** — the first pass projected the whole frontal atlas cell over the
-  crocodilian wedge and smeared into nothing. Rebuilt as feature islands in a purpose-made
-  head layout: laterally-placed gold slit eye high on the skull, a mouth line running the
-  **full length** of the wedge's side, nostrils at the tip, belly scutes under the jaw, crest
-  fan on the skull top. Now legible from side, 3/4 and at RTS distance.
-- **Orc eyes** — root cause found and it was not a weak cell. `hd_units_sheet.png` carries the
-  **LIZARD** face atlas, not the orc one, plus a hand-pasted orc patch that straddled two
-  atlas rows, so the eyes never landed on front-facing geometry. Caleb was right that the
-  right faces already exist: the ORC & GOBLIN 100-face atlas in `other armies textures.png`.
-  All 90 cells were ranked by measured eye contrast; **r5c3 won** (face p85 minus eye p10 =
-  89.4, eye floor 2.4 — near-black sockets). It was pasted in at 2×, level-stretched
-  (mean 33.6 → 68.9 with the sockets held at 1.6), and **recoloured to his measured skin tone**
-  (arms are 60/72/38 green; the face was tan) per the tone-match law. Ears, brow, sockets and
-  tusks now read at RTS distance.
-- **Undead skull** — also not a weak cell; `ud_units_sheet.png`'s cell is an excellent classic
-  skull with black sockets, nasal cavity and teeth. The island was stretched into horizontal
-  bands so the sockets smeared into a stripe. Re-projected by facing. **Head size** also
-  brought down: both undead heads measured **1.117 W / 1.153 D / 1.108 H** versus the human;
-  scaled by 0.91 about the neck joint to land at **1.008–1.05**, letting the shrunken neck
-  carry the ratio. Applied identically to skeleton and revenant so the undead line stays
-  consistent. Both still 263/262/958/34.
+The targets are **absolute body-space coordinates**, so re-running the builder
+cannot double-pinch the waist.
 
-## Still open
+### Value
 
-6. **Bone spear is 2.57 m** against the recipe's 2.25 m convention — armory asset, unedited.
-7. **Sheet sizes**: four race sheets at 1.88–2.15 MB each. Over the 1 MB texture-budget law
-   if any of these ever export to GLB. Debt is shared across all four races, not new here.
-8. **Weapons bring their own materials** (`wpn_*`), so an armed figure is 2–4 materials, not 1.
-9. **`hd_units_sheet.png` still carries the lizard face atlas** rather than the orc one. The
-   orc's own head no longer depends on it, but any future horde unit that reaches for a face
-   cell on that sheet will get a lizard. Worth a clean rebuild of that sheet.
-10. Lizardman front-on: the snout is foreshortened and the wedge does not show — inherent to
-    the view, not a defect.
+Body-texel luminance, area-weighted, head polys excluded, measured on the image
+**packed in the blend**:
 
-## Scene notes
+| figure | mean | spread | frac below L40 |
+|---|---|---|---|
+| human spearman (benchmark) | 152.0 | 159.1 | 0.054 |
+| skeleton warrior | 156.1 | 130.7 | 0.000 |
+| revenant | 160.0 | 130.1 | 0.000 |
+| orc bruiser | **139.3** | 115.8 | 0.000 |
+| lizardman | 152.4 | 121.1 | 0.028 |
 
-- Rigs, lights, camera and the glTF `Icosphere` bone-display furniture are hidden, so the
-  viewport shows only the shipping set.
-- No `.00x` name collisions. Two genuine near-duplicates were caught and handled: the two
-  mount materials were briefly merged by a base-colour test that ignored their image nodes —
-  which would have put the live horse's hide on the undead horse — and are now split as
-  `mount_mat_horse` / `mount_mat_undead`.
-- Ground plane and a single sun key so it renders sanely in Workbench/solid shading.
+No figure collapses to a featureless silhouette at 44 px. The orc is the darkest
+of the five and the one to watch.
+
+### Other fixes
+
+* **The human's forearm UV rebuild had landed in one file only.** The
+  `he_spearman_body` copies inside the undead, horde and lizardman blends still
+  carried **70 degenerate polys each**; all three are now synced (248 loops
+  updated per file, 0 degenerate). This is the RECON VC/NVA divergence class and
+  `gates-all` now catches it.
+* **The orc face patch is off the lizard face atlas.** `hd_units_sheet.png` is the
+  full three-army master and its lizard atlas had an orc face pasted at 2× across
+  cells (40–119, 584–635), plus an orphan one-cell paste at (134–170, 555–577)
+  that nothing sampled. The canvas was **extended 819 → 903 px** (the lizard-sheet
+  precedent: extend, never re-flow), the patch moved to y 828, the lizard cells
+  restored, and the orc's face UVs translated by exactly the same delta — the orc
+  renders **pixel-identical** before and after. The orc's own face atlas is the
+  right third of that sheet, x 820–1210, y 484–700.
+* **Skeleton crown diamond fixed.** The 6 upward-facing skull polys were sampling
+  the seam at the top of the pasted skull cell; re-projected by polygon normal
+  onto the smooth cranium at (56, 594)–(70, 601). Both undead heads.
+* **Orc tusks enlarged** — 1.75× longer, 1.9× thicker. They now read at 96 px.
+* **Bone spear trimmed 2.570 → 2.250 m** to the armory convention, scaled along
+  its own axis about the grip so no XY coordinate moved (verified: the world XY
+  of all 148 verts is bit-identical before and after).
+
+## OPEN — for Caleb's eye
+
+1. **The undead torso silhouette is a judgement call.** It now meets every
+   measured skeletal target, but a hard waist pinch under a flared pelvis reads
+   *hourglass* in a front silhouette. If it still reads female to you, the lever
+   is a **shallower waist** (raise waist/thorax from 0.314 toward 0.35) at the
+   cost of the skeletal double-flare. Say which you want and it is a one-line
+   change.
+2. **Head sides are horizontally banded** on the skull and the orc — the head UV
+   islands carry the front and top well and the side is stretched bands. Visible
+   in the side views of both. Next head pass should classify and project the
+   side of the cranium as its own island.
+3. **Undead sheet contrast.** The value lift raised the mean but compressed the
+   contrast ratio to 2.29:1 on body texels; the skeleton craft reference wants
+   ≥ 5:1 for bone that must survive a shrink. It reads at 44 px today, so this is
+   a "could be better", not a defect.
+4. **Texture budget.** All four race sheets are 1.85–2.11 MB. Nothing exports to
+   GLB yet so it is advisory, but every one of them blocks a GLB export the day
+   one exists. `gates-all` warns now and blocks the moment a config sets
+   `"exports_glb": true`.
+5. **Grip metric disagreement.** The earlier lineup reported hand-to-weapon-axis
+   0.0000 m on all five. Measuring the hand bone midpoint against the shaft's
+   median XY gives **27.6 mm** on the bone spear. Unchanged by the trim — but the
+   two measurements are not measuring the same thing and one of them should be
+   retired.
+6. Horse head slightly bovine; undead-horse rib chevron at the neck. Mounts are
+   another agent's.

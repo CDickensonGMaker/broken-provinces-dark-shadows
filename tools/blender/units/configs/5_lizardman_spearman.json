@@ -1,0 +1,18 @@
+{
+  "name": "lizardman_spearman",
+  "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+  "body": "lz_spearman_body",
+  "armature": "PSXRig_lizard",
+  "material": "lz_units_mat",
+  "sheet": "assets/textures/units/lz_units_sheet.png",
+  "bones": 45,
+  "armature_scale": 1.0,
+  "xspan_preserved": true,
+  "skeletal_torso": false,
+  "luminance_ref": 152.0,
+  "exports_glb": false,
+  "x_offset": 1.5,
+  "extra_meshes": ["lz_spearman_snout", "lz_spearman_tail"],
+  "weapons": {"lz_spearman_spear": 2.25},
+  "notes": "45 bones = 41 + tail_01..04, clean names with NO mixamorig prefix so Mixamo clips stay drop-in. Additive race parts (snout 24 tris, tail 35 tris) are their own objects so the body keeps 263/262/958/34. Sheet is 1228x1024 - the canvas was EXTENDED downward so every original cell keeps its pixel coordinates."
+}

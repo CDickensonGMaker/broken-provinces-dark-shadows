@@ -1,0 +1,17 @@
+{
+  "name": "orc_bruiser",
+  "blend": "assets/models/units/horde/horde_units.blend",
+  "body": "or_bruiser_body",
+  "armature": "PSXRig_orc",
+  "material": "hd_units_mat",
+  "sheet": "assets/textures/units/hd_units_sheet.png",
+  "bones": 41,
+  "armature_scale": 1.05,
+  "xspan_preserved": false,
+  "skeletal_torso": false,
+  "luminance_ref": 152.0,
+  "exports_glb": false,
+  "x_offset": 1.5,
+  "extra_meshes": ["or_bruiser_tusks"],
+  "notes": "Width+hunch race treatment, armature 1.05. Posture was baked (pose -> bake mesh -> Apply Pose as Rest Pose): rest-bone rotation delivers +1.7 deg of a +16.3 deg lean. Its sheet is the full three-army master; the orc's OWN face atlas is the right third (x 820-1210, y 484-700). The orc's texture footprint is exactly two rects: body (44-115, 271-355) and face (40-119, y 828-879 in the new bottom strip)."
+}

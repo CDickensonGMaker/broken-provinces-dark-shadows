@@ -1,0 +1,604 @@
+"""Broken Provinces PSX unit library -- the measured laws, the reusable ops and
+the numeric gates, in one importable place.
+
+Every constant here was MEASURED, not remembered.  Sources:
+  production/UNIT_BUILD_RECIPE.md          (donor facts, traps, tone-match law,
+                                            fingerprint law, hunch law)
+  production/blender_notes.md              (per-race sheet grids, conventions)
+  ~/.claude/skills/skeleton-and-gore-craft  (skeletal torso proportions)
+  ~/.claude/skills/psx-npc-pipeline         (failure modes, acceptance gates)
+
+Nothing in this file opens or touches a live Blender window.
+"""
+import hashlib
+import json
+import os
+
+import bpy
+from mathutils import Matrix, Vector
+
+# ---------------------------------------------------------------- LAWS -----
+
+#: verts / polys / loops / vertex-groups.  Invariant across EVERY race.
+#: A count that drifts is a bug; a position that moves is the design.
+FINGERPRINT = (263, 262, 958, 34)
+
+#: raw T-pose arm span of the donor body, on axes the race treatment did not scale
+XSPAN = 1.6111
+XSPAN_TOL = 0.0005
+
+#: no embedded image over 1 MB in a shipped GLB (Caleb, 2026-08-18)
+TEXTURE_BUDGET_BYTES = 1_000_000
+
+#: bones.  41 everywhere except races that ADD clean non-mixamorig bones.
+BONES_BASE = 41
+
+#: Mixamo Hips translation is in the source rig's centimetres
+MIXAMO_HIPS_RESCALE = 0.010022
+
+#: Blender 5 default view transform crushes flat PSX textures -- always render Standard
+RENDER_VIEW_TRANSFORM = 'Standard'
+
+#: skeletal torso ring targets, body space, for the 1.80 m body.  See
+#: skeleton-and-gore-craft 2.1/2.2.  vert -> (x, y, z), None = leave alone.
+SKELETAL_TORSO_TARGETS = {
+    6:  (+0.1515, None, None),  33: (-0.1515, None, None),
+    7:  (+0.0711, None, None),  34: (-0.0711, None, None),
+    5:  (+0.0705, None, None),  32: (-0.0705, None, None),
+    25: (None,    +0.0555, None),
+    4:  (+0.0315, +0.0359, None),  29: (-0.0315, +0.0359, None),
+    3:  (+0.0440, -0.0134, None),  28: (-0.0440, -0.0134, None),
+    2:  (+0.0321, -0.0526, None),  27: (-0.0321, -0.0526, None),
+    26: (None,    -0.0685, None),
+    35: (None,    +0.0777, 1.2726),
+    10: (+0.1400, +0.0577, 1.2726),  39: (-0.1400, +0.0577, 1.2726),
+    115: (-0.1400, +0.0468, 1.2726),
+    8:  (+0.1145, -0.0900, 1.2972),  37: (-0.1145, -0.0900, 1.2972),
+    113: (-0.1145, -0.0762, 1.2972),
+    36: (None,    -0.1203, 1.2964),
+    40: (None,    +0.0750, None),
+    12: (+0.1035, +0.0500, None),  43: (-0.1035, +0.0500, None),
+    102: (+0.1035, +0.0372, None), 117: (-0.1035, +0.0372, None),
+    11: (+0.1035, -0.0600, None),  42: (-0.1035, -0.0600, None),
+    101: (+0.1035, -0.0489, None), 116: (-0.1035, -0.0489, None),
+    41: (None,    -0.0800, None),
+}
+
+#: torso ring membership, by vertex index, on the shared blueprint body.
+TORSO_RINGS = {
+    "pelvis":      dict(front=[30], fflank=[7, 34], side=[6, 33], bflank=[5, 32], back=[31]),
+    "waist":       dict(front=[25], fflank=[4, 29], side=[3, 28], bflank=[2, 27], back=[26]),
+    "chest_lower": dict(front=[35], fflank=[10, 39], side=[], bflank=[8, 37], back=[36]),
+    "chest_upper": dict(front=[40], fflank=[12, 43], side=[], bflank=[11, 42], back=[41]),
+}
+#: near-coincident duplicate partners (UV/shading seam splits).  Move together
+#: or the shoulder cap tears away from the torso.
+DUP_PAIRS = [(9, 100), (11, 101), (12, 102), (37, 113),
+             (38, 114), (39, 115), (42, 116), (43, 117)]
+
+#: limb schedule approved by Caleb for the skeleton warrior, validated against
+#: the reference models' 0.487 shaft/joint ratio.
+LIMB_SCHEDULE = dict(forearm_shaft=0.50, forearm_joint=0.90,
+                     shin_shaft=0.50, shin_knee=0.92, femur=0.55)
+
+WEAPON_LENGTH_CONVENTION = {"spear": 2.25}
+
+
+# ------------------------------------------------------------ MEASURE ------
+
+def fingerprint(obj):
+    me = obj.data
+    return (len(me.vertices), len(me.polygons), len(me.loops), len(obj.vertex_groups))
+
+
+def vhash(obj):
+    """Per-index vertex hash.  NEVER compare bodies by span -- psx-npc-pipeline
+    FAILURE MODE 2: a smear moves interior verts while the extremes stay pinned."""
+    h = hashlib.md5()
+    for v in obj.data.vertices:
+        h.update(f"{v.co.x:.6f},{v.co.y:.6f},{v.co.z:.6f};".encode())
+    return h.hexdigest()[:8]
+
+
+def uvhash(obj):
+    h = hashlib.md5()
+    for l in obj.data.uv_layers[0].data:
+        h.update(f"{l.uv.x:.6f},{l.uv.y:.6f};".encode())
+    return h.hexdigest()[:8]
+
+
+def raw_xspan(obj):
+    xs = [v.co.x for v in obj.data.vertices]
+    return max(xs) - min(xs)
+
+
+def degenerate_uv_polys(obj):
+    """Polys whose whole UV island collapses to a point -- they sample whatever
+    texel sits under it (recipe trap 2).  Must be 0 on a finished unit."""
+    lay = obj.data.uv_layers[0].data
+    n = 0
+    for p in obj.data.polygons:
+        uvs = [lay[li].uv for li in p.loop_indices]
+        if (max(u.x for u in uvs) - min(u.x for u in uvs) < 1e-6 and
+                max(u.y for u in uvs) - min(u.y for u in uvs) < 1e-6):
+            n += 1
+    return n
+
+
+def weight_report(obj, arm):
+    bones = {b.name for b in arm.data.bones}
+    groups = {g.name for g in obj.vertex_groups}
+    sums = [sum(g.weight for g in v.groups) for v in obj.data.vertices]
+    return dict(min_sum=min(sums), max_sum=max(sums),
+                unweighted=sum(1 for s in sums if s < 1e-6),
+                orphan_groups=sorted(groups - bones))
+
+
+def body_space(obj, i):
+    sc = obj.scale
+    v = obj.data.vertices[i].co
+    return (v.x * sc.x, v.y * sc.y, v.z * sc.z)
+
+
+def torso_stats(obj):
+    out = {}
+    for name, r in TORSO_RINGS.items():
+        allv = r["front"] + r["fflank"] + r["side"] + r["bflank"] + r["back"]
+        P = [body_space(obj, i) for i in allv]
+        cf = max(body_space(obj, i)[1] for i in r["front"])
+        ff = max(body_space(obj, i)[1] for i in r["fflank"])
+        out[name] = dict(W=2 * max(abs(p[0]) for p in P),
+                         D=max(p[1] for p in P) - min(p[1] for p in P),
+                         z=sum(p[2] for p in P) / len(P),
+                         midline=cf - ff)
+    return out
+
+
+def torso_gate(obj):
+    """skeleton-and-gore-craft section 9.  Returns (ok, rows, stats)."""
+    s = torso_stats(obj)
+    thorax = max(s["chest_lower"]["W"], s["chest_upper"]["W"])
+    widest = "chest_lower" if s["chest_lower"]["W"] >= s["chest_upper"]["W"] else "chest_upper"
+    frac = (s[widest]["z"] - s["waist"]["z"]) / (1.501 - s["waist"]["z"])
+    dw = s[widest]["D"] / s[widest]["W"]
+    rows = [
+        ("front-midline chest_lower >= 0", s["chest_lower"]["midline"] >= 0,
+         f"{s['chest_lower']['midline']*1000:+.1f} mm"),
+        ("front-midline chest_upper >= 0", s["chest_upper"]["midline"] >= 0,
+         f"{s['chest_upper']['midline']*1000:+.1f} mm"),
+        ("widest ring 25% +-10% up thorax", 0.15 <= frac <= 0.35, f"{frac*100:.1f}%"),
+        ("top ring <= 90% of max width", s["chest_upper"]["W"] <= 0.90 * thorax,
+         f"{s['chest_upper']['W']/thorax*100:.1f}%"),
+        ("waist/thorax <= 0.35", s["waist"]["W"] / thorax <= 0.35,
+         f"{s['waist']['W']/thorax:.3f}"),
+        ("pelvis/thorax 1.00-1.15", 1.00 <= s["pelvis"]["W"] / thorax <= 1.15,
+         f"{s['pelvis']['W']/thorax:.3f}"),
+        ("D/W 0.70 +-0.10 at widest", 0.60 <= dw <= 0.80, f"{dw:.3f}"),
+    ]
+    return all(r[1] for r in rows), rows, s
+
+
+def sheet_luminance(obj, exclude_above_z=1.56, grid=6):
+    """Area-weighted luminance of the texels the mesh actually samples, using
+    the image PACKED IN THE BLEND (which is what renders -- not whatever sits on
+    disk).  Head polys excluded by default: heads already read, bodies are the
+    ones that collapse to blobs at RTS distance."""
+    import numpy as np
+    img = None
+    for m in obj.data.materials:
+        if not m:
+            continue
+        for n in m.node_tree.nodes:
+            if n.type == 'TEX_IMAGE' and n.image:
+                img = n.image
+    if img is None:
+        return None
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, :3]
+    px = np.where(px <= 0.0031308, px * 12.92,
+                  1.055 * np.power(np.clip(px, 0, None), 1 / 2.4) - 0.055) * 255.0
+    lum = (px * np.array([0.2126, 0.7152, 0.0722], np.float32)).sum(2)  # row 0 = BOTTOM
+    lay = obj.data.uv_layers[0].data
+    vals, wts = [], []
+    for p in obj.data.polygons:
+        if sum(obj.data.vertices[v].co.z for v in p.vertices) / len(p.vertices) >= exclude_above_z:
+            continue
+        uvs = [lay[li].uv for li in p.loop_indices]
+        samples = []
+        for k in range(1, len(uvs) - 1):
+            a, b, c = uvs[0], uvs[k], uvs[k + 1]
+            for i in range(grid + 1):
+                for j in range(grid + 1 - i):
+                    u, v = i / grid, j / grid
+                    t = 1 - u - v
+                    x = a.x * t + b.x * u + c.x * v
+                    y = a.y * t + b.y * u + c.y * v
+                    samples.append(lum[min(h - 1, max(0, int(y * h))),
+                                       min(w - 1, max(0, int(x * w)))])
+        for s in samples:
+            vals.append(float(s))
+            wts.append(p.area / len(samples))
+    vals, wts = np.array(vals), np.array(wts)
+    o = np.argsort(vals)
+    v, wt = vals[o], wts[o]
+    cw = np.cumsum(wt) / wt.sum()
+    q = lambda t: float(v[np.searchsorted(cw, t)])
+    p5, p95 = q(0.05), q(0.95)
+    return dict(image=img.name, mean=float((v * wt).sum() / wt.sum()),
+                p5=p5, p50=q(0.50), p95=p95, spread=p95 - p5,
+                contrast=(p95 / 255 + 0.05) / (p5 / 255 + 0.05),
+                frac_below_40=float(wt[v < 40].sum() / wt.sum()))
+
+
+# ----------------------------------------------------------------- OPS -----
+
+def strip_hitchhikers(keep_images=()):
+    """Recipe section 1: the donor arrives carrying 73 actions, us_grunt_mat,
+    face_atlas_mat/v5 and ref_factions.  None of it belongs in a BP unit."""
+    for a in list(bpy.data.actions):
+        if a.users == 0 or not a.use_fake_user:
+            bpy.data.actions.remove(a)
+    for m in list(bpy.data.materials):
+        if m.name in ("us_grunt_mat", "face_atlas_mat"):
+            bpy.data.materials.remove(m)
+    for i in list(bpy.data.images):
+        if i.name in ("face_atlas_v5", "ref_factions") and i.name not in keep_images:
+            bpy.data.images.remove(i)
+
+
+def duplicate_unit(src_body, src_arm, new_body, new_arm, x_offset=0.0):
+    """Recipe section 4 step 1: DUPLICATE A FINISHED UNIT, never rebuild from the
+    donor.  Variants are placed by moving the ARMATURE OBJECT -- rig placement is
+    an object transform and vertex data must never learn where the rig stands
+    (psx-npc-pipeline FAILURE MODE 1, the asset-killer)."""
+    arm = src_arm.copy()
+    arm.data = src_arm.data.copy()
+    arm.name = new_arm
+    arm.data.name = new_arm + "_data"
+    bpy.context.scene.collection.objects.link(arm)
+    body = src_body.copy()
+    body.data = src_body.data.copy()
+    body.name = new_body
+    body.data.name = new_body + "_mesh"
+    bpy.context.scene.collection.objects.link(body)
+    body.parent = arm
+    body.matrix_parent_inverse = src_body.matrix_parent_inverse.copy()
+    for mod in body.modifiers:
+        if mod.type == 'ARMATURE':
+            mod.object = arm
+    arm.location.x = x_offset
+    return body, arm
+
+
+def scale_region(obj, arm, schedule, min_weight=0.5):
+    """Per-vertex-group radial loop scale -- the race treatment.
+
+    `schedule` maps a bone/vertex-group name to a single float (uniform radial)
+    or to a [shaft, joint] pair, where `joint` applies to the members nearest
+    each end of the bone and `shaft` to the middle.  Reference skeletons measure
+    shaft/joint = 0.49; Caleb's approved warrior is 0.50/0.90.
+
+    The scale is applied PERPENDICULAR TO THE BONE AXIS, taken from the rest
+    bone itself.  Scaling in a fixed X/Y plane instead is correct for a leg and
+    silently tears an arm apart, because the donor's arms run along +/-X and the
+    hand belongs to a different group that does not move with them.
+
+    Radial scaling moves INTERIOR verts while the extremes stay pinned, so
+    verify it with vhash / per-index comparison, never with a span
+    (psx-npc-pipeline FAILURE MODE 2)."""
+    gi = {g.name: g.index for g in obj.vertex_groups}
+    moved = {}
+    for gname, f in schedule.items():
+        if gname not in gi:
+            raise KeyError(f"{obj.name}: no vertex group {gname!r}")
+        bone = arm.data.bones.get(gname)
+        if bone is None:
+            raise KeyError(f"{arm.name}: no bone {gname!r} for group {gname!r}")
+        idx = gi[gname]
+        members = [v for v in obj.data.vertices
+                   if any(g.group == idx and g.weight > min_weight for g in v.groups)]
+        if not members:
+            continue
+        # Bone data is ARMATURE-local; vertex data is BODY-local, and the body
+        # carries its own non-uniform scale (1, 1.13, 1) and a parent inverse.
+        # Mixing the two spaces shears every limb it touches.
+        M = obj.matrix_world.inverted() @ arm.matrix_world
+        head = M @ bone.head_local
+        axis = (M.to_3x3() @ (bone.tail_local - bone.head_local)).normalized()
+        shaft, joint = (f, f) if isinstance(f, (int, float)) else (f[0], f[1])
+        ts = [(v.co - head).dot(axis) for v in members]
+        t0, t1 = min(ts), max(ts)
+        span = (t1 - t0) or 1.0
+        for v, t in zip(members, ts):
+            # 0 at either end (a joint), 1 in the middle (the shaft)
+            u = 1.0 - abs((t - t0) / span - 0.5) * 2.0
+            s = joint + (shaft - joint) * u
+            # blend by the vertex's own weight so the scale FADES OUT across the
+            # group boundary.  A hard weight>threshold membership makes the
+            # boundary ring move while its neighbour ring does not, and the limb
+            # tears -- visible instantly in a render, invisible in a span check.
+            wgt = max(g.weight for g in v.groups if g.group == idx)
+            se = 1.0 + (s - 1.0) * wgt
+            radial = (v.co - head) - axis * t
+            v.co = head + axis * t + radial * se
+        moved[gname] = len(members)
+    obj.data.update()
+    return moved
+
+
+def apply_vertex_targets(obj, targets):
+    """Absolute body-space targets.  Absolute, therefore IDEMPOTENT: re-running
+    the builder cannot double-apply a waist pinch.  Never express a race
+    treatment as a relative scale of whatever happens to be in the file."""
+    sc = obj.scale
+    before = {i: obj.data.vertices[i].co.copy() for i in targets}
+    for i, (tx, ty, tz) in targets.items():
+        v = obj.data.vertices[i]
+        if tx is not None:
+            v.co.x = tx / sc.x
+        if ty is not None:
+            v.co.y = ty / sc.y
+        if tz is not None:
+            v.co.z = tz / sc.z
+    obj.data.update()
+    return max((obj.data.vertices[i].co - before[i]).length for i in targets)
+
+
+def bake_posture(body, arm, pose):
+    """THE HUNCH LAW (recipe section 3a, measured on the orc gate).
+
+    Rest-bone rotation delivers +1.7 degrees of an intended lean; pose -> bake
+    mesh -> Apply Pose as Rest Pose delivers +16.3, because deformation is
+    `pose @ rest^-1` and changing the rest CONJUGATES the clip instead of adding
+    to it.  `pose` maps bone name -> (axis, radians)."""
+    assert arm.data.pose_position == 'POSE', "rig must be on POSE to bake a posture"
+    for bname, (axis, ang) in pose.items():
+        pb = arm.pose.bones[bname]
+        assert pb.rotation_mode == 'QUATERNION', (
+            f"{bname} is on {pb.rotation_mode}: setting a Mixamo bone to XYZ makes "
+            "every quaternion channel a silent no-op (recipe section 3a)")
+        pb.rotation_quaternion = (
+            pb.rotation_quaternion @ Matrix.Rotation(ang, 4, axis).to_quaternion())
+    dg = bpy.context.evaluated_depsgraph_get()
+    baked = bpy.data.meshes.new_from_object(body.evaluated_get(dg))
+    old = body.data
+    body.data = baked
+    bpy.data.meshes.remove(old)
+    bpy.context.view_layer.objects.active = arm
+    arm.select_set(True)
+    bpy.ops.object.mode_set(mode='POSE')
+    bpy.ops.pose.armature_apply(selected=False)
+    bpy.ops.object.mode_set(mode='OBJECT')
+
+
+def make_material(name, image_path, pack=True):
+    """One material, one image, nearest filtering, spec 0.  Packed AND on disk --
+    a packed-only image with an empty filepath exists nowhere but inside the
+    .blend (psx-npc-pipeline FAILURE MODE 6)."""
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    img = bpy.data.images.load(image_path, check_existing=True)
+    img.name = os.path.splitext(os.path.basename(image_path))[0]
+    tex.image = img
+    tex.interpolation = 'Closest'
+    bsdf.inputs["Roughness"].default_value = 1.0
+    bsdf.inputs["Metallic"].default_value = 0.0
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.0
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    if pack:
+        img.pack()
+    return mat, img
+
+
+def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None):
+    """Rebuild a UV island by POLYGON-NORMAL classification, then planar-project
+    each facing group into its part of the cell.
+
+    This is the house method for every race (blender_notes 2026-08-18) and it
+    exists because a bbox refit of the donor's US layout is what made the first
+    pass 'read crazy' -- corners landed on the sheet's black background.
+    Classify by the POLYGON normal, never by its vertices' positions: a rear
+    polygon's edge verts sit forward of the form's midpoint and take
+    front-facing coordinates with them.
+
+    `cell_px` is (x0, y0, x1, y1) measured in PIXELS with PIL's top-left origin;
+    it is converted here with V flipped from image rows (recipe trap 4)."""
+    W, H = image_size
+    x0, y0, x1, y1 = cell_px
+    u0, u1 = x0 / W, x1 / W
+    v0, v1 = 1 - y1 / H, 1 - y0 / H
+    lay = obj.data.uv_layers[0].data
+    groups = {}
+    for pi in poly_indices:
+        n = obj.data.polygons[pi].normal
+        a = max(("x", "y", "z"), key=lambda c: abs(getattr(n, c)))
+        sign = "+" if getattr(n, a) >= 0 else "-"
+        groups.setdefault(a + sign, []).append(pi)
+    axis_map = axis_map or {}
+    for key, polys in groups.items():
+        # planar project on the two axes that are not the facing axis
+        a = key[0]
+        pu, pv = {"x": ("y", "z"), "y": ("x", "z"), "z": ("x", "y")}[a]
+        pu, pv = axis_map.get(key, (pu, pv))
+        pts = [(getattr(obj.data.vertices[v].co, pu), getattr(obj.data.vertices[v].co, pv))
+               for pi in polys for v in obj.data.polygons[pi].vertices]
+        mnu, mxu = min(p[0] for p in pts), max(p[0] for p in pts)
+        mnv, mxv = min(p[1] for p in pts), max(p[1] for p in pts)
+        du = (mxu - mnu) or 1.0
+        dv = (mxv - mnv) or 1.0
+        for pi in polys:
+            p = obj.data.polygons[pi]
+            for li, vi in zip(p.loop_indices, p.vertices):
+                co = obj.data.vertices[vi].co
+                fu = (getattr(co, pu) - mnu) / du
+                fv = (getattr(co, pv) - mnv) / dv
+                lay[li].uv = (u0 + fu * (u1 - u0), v0 + fv * (v1 - v0))
+    return {k: len(v) for k, v in groups.items()}
+
+
+def repoint_polys(obj, poly_indices, uv_px, image_size):
+    """TONE-MATCH LAW (Caleb, 2026-08-18): exposed body-surface tone must match
+    the unit's face-cell tone -- skin<->skin, bone<->bone, green<->green,
+    scale<->scale.  Point the named polys at a deliberate texel and VERIFY by
+    measurement; do not eyeball it."""
+    W, H = image_size
+    u, v = uv_px[0] / W, 1 - uv_px[1] / H
+    lay = obj.data.uv_layers[0].data
+    for pi in poly_indices:
+        for li in obj.data.polygons[pi].loop_indices:
+            lay[li].uv = (u, v)
+
+
+def bone_parent_by_matrix(obj, arm, bone_name, world=None):
+    """`bpy.ops.object.parent_set` poll-fails over the MCP bridge even under a
+    full temp_override, so bone-parent by matrix instead (recipe trap 1).  No
+    armature modifier on bone-parented gear -- that makes FAILURE MODE 7
+    (double transform) impossible rather than merely unlikely."""
+    world = world or obj.matrix_world.copy()
+    pb = arm.pose.bones[bone_name]
+    obj.parent = arm
+    obj.parent_type = 'BONE'
+    obj.parent_bone = bone_name
+    obj.matrix_parent_inverse = Matrix.Identity(4)
+    obj.matrix_basis = ((arm.matrix_world @ pb.matrix
+                         @ Matrix.Translation((0, pb.bone.length, 0))).inverted() @ world)
+    for m in list(obj.modifiers):
+        if m.type == 'ARMATURE':
+            obj.modifiers.remove(m)
+
+
+def set_weapon_length(obj, target_len, grip_world=None):
+    """Scale a weapon along its own long axis to the armory convention, pivoting
+    on the GRIP so the fitted hand-to-weapon-axis distance stays 0.0000 m."""
+    # obj.dimensions is the LOCAL bounding box times the object scale -- it is
+    # already local-axis-aligned, so argmax gives the long LOCAL axis directly.
+    # (Reading it as a world axis and then back-solving through matrix_world
+    # picks the wrong axis on any rotated prop, and scales the cross-section by
+    # the length ratio instead of the length.)
+    co = [v.co for v in obj.data.vertices]
+
+    def span(i):
+        return (max(c[i] for c in co) - min(c[i] for c in co)) * abs(obj.scale[i])
+
+    lax = max(range(3), key=span)          # long axis, in the object's OWN space
+    cur = span(lax)
+    f = target_len / cur                   # a pure ratio -- scale-independent
+    lo, hi = min(c[lax] for c in co), max(c[lax] for c in co)
+    if grip_world is None:
+        pivot = lo + (hi - lo) * 0.44      # footman's grip, measured
+    else:
+        pivot = (obj.matrix_world.inverted() @ grip_world)[lax]
+    for c in co:
+        c[lax] = pivot + (c[lax] - pivot) * f
+    obj.data.update()
+    # obj.dimensions is CACHED from the evaluated depsgraph and does NOT update
+    # when you write vertex coordinates -- re-measure from the raw verts or the
+    # assertion silently checks the pre-edit shape.
+    got = (max(v.co[lax] for v in obj.data.vertices)
+           - min(v.co[lax] for v in obj.data.vertices)) * abs(obj.scale[lax])
+    assert abs(got - target_len) < 1e-3, f"{obj.name}: wanted {target_len}, got {got:.4f}"
+    return cur, target_len, f
+
+
+# --------------------------------------------------------------- GATES -----
+
+def run_gates(cfg, verbose=True):
+    """Every law in one place.  Returns (ok, rows)."""
+    rows = []
+
+    def chk(name, passed, val):
+        rows.append((name, bool(passed), str(val)))
+
+    body = bpy.data.objects[cfg["body"]]
+    arm = bpy.data.objects[cfg["armature"]]
+
+    fp = fingerprint(body)
+    chk("fingerprint 263/262/958/34", fp == FINGERPRINT, fp)
+    if cfg.get("xspan_preserved", True):
+        chk("raw X span == 1.6111 (T-pose arm span)",
+            abs(raw_xspan(body) - XSPAN) < XSPAN_TOL, f"{raw_xspan(body):.4f}")
+    else:
+        chk("raw X span (race-scaled, informational)", True,
+            f"{raw_xspan(body):.4f}  ref {XSPAN}")
+    chk("no degenerate UV polys", degenerate_uv_polys(body) == 0, degenerate_uv_polys(body))
+
+    w = weight_report(body, arm)
+    chk("weight sums == 1.000", abs(w["min_sum"] - 1) < 1e-4 and abs(w["max_sum"] - 1) < 1e-4,
+        f"{w['min_sum']:.4f}-{w['max_sum']:.4f}")
+    chk("0 unweighted verts", w["unweighted"] == 0, w["unweighted"])
+    chk("0 orphan vertex groups", not w["orphan_groups"], w["orphan_groups"] or "none")
+
+    nb = len(arm.data.bones)
+    chk(f"bones == {cfg.get('bones', BONES_BASE)}", nb == cfg.get("bones", BONES_BASE), nb)
+    chk("rig on POSE", arm.data.pose_position == 'POSE', arm.data.pose_position)
+
+    chk("no .001 name collisions",
+        not [o.name for o in bpy.data.objects if o.name[-4:-3] == "." and o.name[-3:].isdigit()],
+        [o.name for o in bpy.data.objects if o.name[-4:-3] == "." and o.name[-3:].isdigit()] or "none")
+
+    for m in body.data.materials:
+        if not m:
+            continue
+        for n in m.node_tree.nodes:
+            if n.type == 'TEX_IMAGE' and n.image:
+                chk(f"{n.image.name}: nearest filtering", n.interpolation == 'Closest',
+                    n.interpolation)
+                chk(f"{n.image.name}: packed", n.image.packed_file is not None,
+                    bool(n.image.packed_file))
+                chk(f"{n.image.name}: on disk",
+                    bool(n.image.filepath) and os.path.exists(bpy.path.abspath(n.image.filepath)),
+                    n.image.filepath or "<none>")
+                if os.path.exists(bpy.path.abspath(n.image.filepath or "")):
+                    sz = os.path.getsize(bpy.path.abspath(n.image.filepath))
+                    # Texture budget law: HARD once the unit exports to GLB.  These
+                    # race sheets are 1.9-2.2 MB masters and every one of them is
+                    # over.  Advisory until an export exists, then it is a blocker.
+                    if cfg.get("exports_glb"):
+                        chk(f"{n.image.name}: <=1MB for GLB export", sz <= TEXTURE_BUDGET_BYTES,
+                            f"{sz/1e6:.2f} MB")
+                    elif sz > TEXTURE_BUDGET_BYTES and verbose:
+                        print(f"  [WARN] {n.image.name} is {sz/1e6:.2f} MB -- over the 1 MB "
+                              f"texture budget. Blocks GLB export; shrink at source first.")
+
+    lum = sheet_luminance(body)
+    if lum:
+        ref = cfg.get("luminance_ref", 85.0)
+        chk("body texels not a dark blob (mean >= ref-15)", lum["mean"] >= ref - 15,
+            f"mean {lum['mean']:.1f} vs ref {ref:.1f}")
+        chk("body has a light AND a dark region (spread >= 60)", lum["spread"] >= 60,
+            f"{lum['spread']:.1f}")
+        chk("frac of body texels below L40 <= 0.15", lum["frac_below_40"] <= 0.15,
+            f"{lum['frac_below_40']:.3f}")
+
+    if cfg.get("skeletal_torso"):
+        ok, trows, _ = torso_gate(body)
+        rows.extend(("torso: " + n, p, v) for n, p, v in trows)
+
+    for wname, wlen in cfg.get("weapons", {}).items():
+        o = bpy.data.objects.get(wname)
+        if not o:
+            chk(f"weapon {wname} present", False, "MISSING")
+            continue
+        L = max(o.dimensions)
+        chk(f"{wname} length {wlen} m", abs(L - wlen) < 0.02, f"{L:.3f} m")
+        chk(f"{wname} bone-parented", o.parent_type == 'BONE' and o.parent == arm,
+            f"{o.parent_type}/{o.parent_bone}")
+        chk(f"{wname} no armature modifier", not any(m.type == 'ARMATURE' for m in o.modifiers),
+            len([m for m in o.modifiers if m.type == 'ARMATURE']))
+
+    if verbose:
+        for n, p, v in rows:
+            print(f"  [{'PASS' if p else 'FAIL'}] {n:44s} {v}")
+    return all(r[1] for r in rows), rows
+
+
+def load_config(path):
+    with open(path) as f:
+        return json.load(f)

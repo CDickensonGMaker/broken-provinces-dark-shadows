@@ -286,3 +286,79 @@ asserted out loud during this session on exactly this mesh.
 - Orc tusk size and the skeleton crown diamond artifact remain Caleb's taste calls.
 - The undead torso cell is 35×37 px stretched over the whole front; it is legible but mushy.
   That is the source cell's resolution, not the mapping.
+
+## 2026-08-18 — the unit pipeline became a script (`tools/blender/units/`)
+
+Read `tools/blender/units/README.md` before touching any unit. Units 1–5 were
+exploration; everything after runs through `build_unit.py`.
+
+* `unit_lib.py` — the measured laws, the reusable ops, the gate suite. Import it;
+  never copy its numbers into a new script.
+* `build_unit.py -- gates-all` — 95 checks across the five shipped units. **Run
+  it after any change to a unit blend, a sheet, or a tool in that folder.**
+  Currently `ROSTER GATE: PASS`.
+* `build_unit.py -- build <cfg>` derives a NEW unit from an approved sibling
+  (recipe §4 step 1) and **refuses to save if a gate fails**.
+* `render_infantry_check.py` → `production/infantry_check.png`, the five-figure
+  comparison plus the 96/64/44 px squint test.
+* `sync_uv.py` — pushes one blend's UV layer onto same-named copies elsewhere.
+* `fix_undead_ribcage.py` is **SUPERSEDED, do not re-run** — its band-based ring
+  membership disagrees with `unit_lib.SKELETAL_TORSO_TARGETS` and it takes no
+  filepath on `save_mainfile`.
+
+### Lessons that cost real time this session
+
+1. **A race treatment must be an ABSOLUTE target table, not a relative scale.**
+   Two agents each applied "pinch the waist" to the same file. Because the second
+   pass wrote absolute body-space coordinates it converged instead of compounding;
+   a `×0.85` would have halved the waist twice with no way to tell from the file.
+   `SKELETAL_TORSO_TARGETS` is the pattern.
+2. **Blender 5 renders through AgX by default and it crushes flat PSX textures by
+   about a stop.** A first look at the skeleton through AgX said "this figure is
+   a near-black blob"; the packed sheet actually measured mean L 156 against the
+   human's 152. Always set `view_transform = 'Standard'` before judging a value
+   pass. `unit_lib.RENDER_VIEW_TRANSFORM` exists so nobody forgets.
+3. **Measure the image PACKED IN THE BLEND, not the file on disk.** There are two
+   copies of every sheet (`assets/textures/units/` and
+   `assets/models/units/textures/`) and they were not identical. What renders is
+   the packed one.
+4. **`obj.dimensions` is the LOCAL bounding box × object scale, not world**, and
+   it is **cached from the evaluated depsgraph** — it does not update when you
+   write vertex coordinates. Reading it as a world axis scaled a spear's
+   cross-section by 56× and the assertion that should have caught it re-measured
+   the stale value and passed. Re-measure from raw verts.
+5. **Bone data is armature-local; vertex data is body-local**, and these bodies
+   carry a non-uniform (1, 1.13, 1) object scale plus a parent inverse. Mixing
+   the two spaces in a radial limb scale sheared every limb it touched — obvious
+   in one render, invisible to every span check.
+6. **A hard `weight > 0.5` group membership tears a limb** at the group boundary:
+   the boundary ring moves and its neighbour does not. Blend the scale by the
+   vertex's own weight so it fades out across the seam.
+7. **Every race blend carries its own copy of `he_spearman_body`.** Fixing the
+   human in `human_empire_units.blend` left three stale copies with 70 degenerate
+   UV polys each. Fix a shared body once and `sync_uv.py` the copies, or gate for
+   it — this is the RECON VC/NVA divergence class.
+8. **`ortho_scale` applies to the LARGER pixel dimension.** A 420×760 portrait
+   frame at ortho 2.10 shows 1.16 m of width and cuts the hands off a 1.611 m
+   T-pose.
+9. `Image.save()` on a path ending `.orig` raises `unknown file extension` —
+   pass `format="PNG"` explicitly.
+
+### Sheet facts established
+
+* `hd_units_sheet.png` is the **full three-army master** (LIZARD | UNDEAD | ORC &
+  GOBLIN, each with its own 100-face atlas). That is correct, not a defect. The
+  ORC face atlas is the **right third: x 820–1210, y 484–700**. Reach there, not
+  into the left third.
+* The per-race unit sheets are all copies of one master with race-specific pastes
+  and a per-race value lift. `hd_units_sheet.png.orig` and `lz_units_sheet.png`
+  are bit-identical outside the three orc pastes, which is what made the lizard
+  cells recoverable.
+* The value lift is a **pure per-channel LUT**, solvable from `<sheet>.orig` →
+  `<sheet>`, so restored pixels can be pushed to the right brightness exactly.
+* **Never source pixels from `D:\Projects\Asset COllector\` to patch a unit
+  copy.** The unit sheets were re-composited; the master's legend text lands
+  across the figures' chests. Respect the `.orig` guard.
+* `hd_units_sheet.png` is now **1228×903** (extended downward, y 828–879 holds the
+  orc face patch). Every original cell keeps its pixel coordinates — same
+  precedent as the lizard sheet's 819 → 1024.

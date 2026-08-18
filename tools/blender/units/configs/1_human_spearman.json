@@ -1,0 +1,17 @@
+{
+  "name": "human_spearman",
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman",
+  "material": "he_units_mat",
+  "sheet": "assets/textures/units/human_units_sheet.png",
+  "bones": 41,
+  "armature_scale": 1.0,
+  "xspan_preserved": true,
+  "skeletal_torso": false,
+  "luminance_ref": 152.0,
+  "exports_glb": false,
+  "extra_meshes": ["he_spearman_helm", "he_spearman_spear"],
+  "weapons": {"he_spearman_spear": 2.25},
+  "notes": "The blueprint. 608 tris (434 body + 124 kettle helm + 50 spear). Its UV layout is the source of truth every other race's he_spearman_body copy is synced against - see tools/blender/units/sync_uv.py."
+}

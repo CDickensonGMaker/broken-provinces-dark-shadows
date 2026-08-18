@@ -1,0 +1,21 @@
+{
+  "name": "undead_skeleton",
+  "blend": "assets/models/units/undead_army/undead_army_units.blend",
+  "body": "ud_skeleton_body",
+  "armature": "PSXRig_skeleton",
+  "material": "ud_units_mat",
+  "sheet": "assets/textures/units/ud_units_sheet.png",
+  "bones": 41,
+  "armature_scale": 1.0,
+  "xspan_preserved": true,
+  "skeletal_torso": true,
+  "luminance_ref": 152.0,
+  "exports_glb": false,
+  "derive_from": {
+    "blend": "assets/models/units/human_empire/human_empire_units.blend",
+    "body": "he_spearman_body",
+    "armature": "PSXRig_spearman"
+  },
+  "x_offset": 1.5,
+  "notes": "Skeletal torso targets are ABSOLUTE (unit_lib.SKELETAL_TORSO_TARGETS) and therefore idempotent - a second run cannot double-pinch the waist. Limb schedule per LIMB_SCHEDULE. Do NOT rebuild this figure from the human donor: 205 of 263 verts carry approved limb work."
+}

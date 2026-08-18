@@ -1,4 +1,11 @@
-"""BP undead - Caleb 2026-08-18: "they almost read more as women with boobs than rib cages".
+"""SUPERSEDED 2026-08-18 - DO NOT RE-RUN.  The torso schedule now lives in
+`unit_lib.SKELETAL_TORSO_TARGETS` as an explicit per-vertex absolute table and
+`build_unit.py -- verify` gates it.  This band-based field pass and that table
+disagree about ring membership, so re-running this will undo the delivered
+shape.  Kept for its measurement notes and its UV reasoning only.  Note also
+that its `save_mainfile` call takes no filepath.
+
+BP undead - Caleb 2026-08-18: "they almost read more as women with boobs than rib cages".
 
 Built to the numeric gates in `skeleton-and-gore-craft` SKILL.md sections 2.1, 4 and 9, which
 are measured off eleven downloaded reference skeletons rather than remembered anatomy.

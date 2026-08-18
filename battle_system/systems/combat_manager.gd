@@ -818,9 +818,10 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 	# standing in contact doing nothing.
 	#
 	# One tick IS one complete attack cycle, so every tick resolves a strike.
-	# MELEE_DAMAGE_SCALE was halved (0.4 -> 0.2) in the same change so the
-	# damage RATE he tuned by eye is preserved: same attrition per second,
-	# delivered steadily instead of in stuttering every-other-tick bursts.
+	# MELEE_DAMAGE_SCALE was re-tuned in the same change (0.4 -> 0.13, see the
+	# constant) so the damage RATE stays in the researched band: the same
+	# attrition per second, delivered steadily instead of in stuttering
+	# every-other-tick bursts.
 	var att_can_strike: bool = true
 	var def_can_strike: bool = true
 

@@ -1,0 +1,16 @@
+{
+  "name": "undead_revenant",
+  "blend": "assets/models/units/undead_army/undead_army_units.blend",
+  "body": "ud_revenant_body",
+  "armature": "PSXRig_revenant",
+  "material": "ud_units_mat",
+  "sheet": "assets/textures/units/ud_units_sheet.png",
+  "bones": 41,
+  "armature_scale": 1.0,
+  "xspan_preserved": true,
+  "skeletal_torso": true,
+  "luminance_ref": 152.0,
+  "exports_glb": false,
+  "x_offset": 3.0,
+  "notes": "Half-rotted: 32 verts differ from the skeleton, all in the limbs and hips - right arm and left hip/leg keep fleshed bulk (diagonal rot). The torso is deliberately IDENTICAL to the skeleton's so the corrected barrel reads on the bare side."
+}

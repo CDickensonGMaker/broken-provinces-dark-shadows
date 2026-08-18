@@ -1,301 +1,285 @@
-# Devil's Advocate + Systems — Independent Sight
-**Council of 2026-08-18 · Four-race PSX character plan · FINAL (repo-measured + web-researched)**
+# DEVIL'S ADVOCATE — "reusable engine from a triple-A company"
 
-I did not read the other architects. Everything below is measured from this repo or researched.
-Format per challenge: EVIDENCE → SACRIFICE → CHEAPEST MITIGATION.
-
----
-
-## Challenge 0 (found, not assigned): the battle layer does not render 3D men AT ALL today
-
-**Evidence (measured):**
-- `battle_system/nodes/regiment.tscn` line 12: `use_sprite_soldiers = true` — the DEFAULT.
-- `battle_system/units/sprite_formation.gd`: the shipping soldier renderer is a MultiMesh of
-  billboarded 2D sprites, 1 draw call per regiment, 8 directions, LOD tiers already built in.
-- The 3D-soldier path (`soldier_formation.gd`) lives in `archive/units/` — it was retired.
-- Current sprite content is EXTRACTED SHADOW OF THE HORNED RAT ART: `tools/generate_atlas.py`
-  reads `sothr_sprites_output/`, CLAUDE.md says the compass "matches the SotHR extractor
-  output", and `assets/sprites/units/` holds ~40+ atlases named blackorc, biguns, boarboyz,
-  azgu... That is Games Workshop / Mindscape copyrighted art. It can never ship.
-
-**What this means:** the "possible future 3D→2D sprite render" in the briefing is backwards.
-The sprite path is not a maybe — it is the ONLY renderer the battle layer has, and its current
-content is legally unshippable placeholder. The 3D character line's first paying customer is
-the sprite atlas replacement, not an in-engine 3D battle layer that does not currently exist.
-A four-race 3D plan that treats sprite output as an afterthought has the priority inverted.
-
-**Sacrifice if ignored:** months of 3D character work that the engine cannot display in a
-battle, while ripped GW sprites keep the project unshippable.
-
-**Cheapest mitigation:** make the sprite-render target a DAY-ONE contract, not a shadow. The
-existing atlas spec is tiny and fully measured (see Challenge 3): 8 directions × 13 frames
-(idle 1, walk 9, attack 2, dead 1) at 64×128, magenta-keyed. One Blender turntable-render
-script satisfies it for every unit forever. Build it against the FIRST human template unit
-this week, while the blend is one unit big.
+Everything below was verified against the repo on 2026-08-18. Counts are mine,
+not quoted from other docs.
 
 ---
 
-## Challenge 1: the shared-rig bet — one skeleton cannot secretly become five
+## 0. The one number that frames this whole council
 
-**Evidence:**
-- Constraint 1 bans bone renames and demands Mixamo drop-in on PSXRig (41 bones).
-- The race features requested are exactly the ones that break naive retargeting: changed rest
-  poses (orc hunch, goblin proportions), scaled skeletons (0.7 goblin), and appended bones
-  (tail). Mixamo clips are baked FK curves authored against the Mixamo rest pose.
-- Researched artifact classes (MoCap Online retargeting guide; UNAmedia UE5-Mixamo docs;
-  Yelzkizi Mixamo→MetaHuman): **foot sliding is the canonical artifact** of rotation-only
-  retargeting onto changed leg length/hip height; **arm/hand clipping scales with torso width
-  vs arm length** (bulked chest + human arms = hands in the chest on crossed/reach poses);
-  rest-pose mismatch compounds into raised/twisted shoulders. Mixamo clips are FK bakes with
-  **no IK — nothing self-corrects**: two-hand grips drift when shoulder width changes, and a
-  hunched rest shifts effective hip height while the root track still keys the original.
-  Industry consensus: fix at authoring time (per-race re-bake / additive offset pose), never
-  at runtime.
-- **Precedent — Total War: Warhammer ships shared skeletons per SILHOUETTE FAMILY, not per
-  race**: `hu1` (humanoid01) serves male humans across factions, `hu1b` human+elf females,
-  and modders bind beastmen onto hu1 variants; genuinely different silhouettes (skaven,
-  lizard, ogre) get their own skeleton + anim set (tw-modding animation tables). One
-  41-bone rig for human/orc/skeleton/lizard IS the industry-validated pattern — the tail is
-  the only structural divergence, and TW would have put the raptor/wolf/horse on separate
-  skeletons without blinking.
-- Precedent already ruled 8/2: "goblin = rest-pose hunch" — i.e., the plan already commits to
-  edited rest poses under unedited animation curves.
+- 230 GDScript files, **84,082 lines**, 536 `.tres`, 33 battle maps, 6 editor
+  addons, 31 autoloads.
+- First commit **2026-05-02**. 56 commits. **Nothing has shipped.**
+- Repo on disk: **2.7 GB**, of which `.git` is **840 MB**, and 817 of the 2,619
+  tracked files are the *Free Fantasy SFX Pack* (451 MB) — a repo that by pillar
+  5 can never be pushed anyway.
 
-**Where it bites, ranked by certainty:**
-1. **Goblin (0.7 scale + big head):** foot sliding and floating are near-certain if scale is
-   applied at the armature object or a root-bone level while root-motion/hip translation
-   curves stay authored for 1.0-scale legs. Hip Y translation in every Mixamo clip is in
-   full-size units.
-2. **Orc hunch as rest-pose edit:** every Mixamo clip's spine curves are absolute-ish FK
-   rotations; adding hunch in rest means clips either un-hunch him (additive cancellation)
-   or double-hunch depending on how the clip was baked onto the rig. He will read hunched in
-   T-pose and human in motion — the worst outcome, because the race read was the whole point.
-3. **Two-hand weapon grips:** hands are animated in FK; widen the chest/shoulders and the
-   off-hand drifts off the musket/pike. Humans + 3 races × every two-handed pose multiplies
-   this. RECONgame solved grips per-weapon with sockets and hand-authored corrections — that
-   labor is invisible in this plan.
-4. **Lizardman snout/tail:** least dangerous for retargeting (head geometry doesn't move
-   bones) — the danger is Challenge 2.
-
-**Sacrifice named:** "one rig, free animations" is real ONLY for geometry-level edits under an
-unchanged rest pose and scale (skeleton race: delete/thin geometry — genuinely free; lizard
-head: free). Goblin scale and orc hunch each buy a per-race animation-correction pass. The
-plan sacrifices either race silhouette in motion, or the "zero animation work" promise. Both
-cannot be kept.
-
-**Cheapest mitigation:**
-- Decide hunch and scale in the CLIP DOMAIN, not the rest pose, OR accept per-race clip
-  re-bakes: run the Mixamo clip through the edited rig once in Blender, bake, eyeball, fix,
-  export — a per-race clip library instead of one shared library. At RTS distance and PSX
-  register, 6–10 clips per race is the honest budget. Budget it; don't discover it.
-- Gate: before ANY race roster starts, one vertical-slice test — goblin-scaled rig + walk +
-  attack, rendered at gameplay camera distance. If feet slide at that distance, nobody cares;
-  if they do, the fix is known before 20 units exist. The RTS camera is the cheapest
-  mitigation of all: measure whether the artifact is even visible at 80–150m LOD distances
-  (`sprite_formation.gd` LOD tiers) before paying to fix it.
+Three and a half months, 84k lines, no build in anyone's hands. The query asks
+how to make this *more* like an engine. The honest first question is whether the
+engine framing is what produced the 84k lines with nothing at the end of them.
 
 ---
 
-## Challenge 2: added bones (tail) — who animates them, and does the pipeline forgive them
+## 1. "Reusable engine" is the most seductive procrastination available here
 
-**Evidence:**
-- PSXRig contract: 41 bones, `mixamorig_*`, renames banned. A tail is bones 42–45+ with
-  necessarily NON-mixamorig names (or worse, fake-mixamorig names that collide with future
-  retarget tooling).
-- Godot 4.x GLB import: researched — **glTF joints with no animation tracks simply hold rest
-  TRS**; an unkeyed tail imports cleanly and sits at rest during clips that lack tracks.
-  The import path is safe. The RETARGET path is not: BoneMap retargeting has documented
-  data-loss bugs (godot#96153 position tracks dropped, #59150 Mixamo finger tracks), the
-  rest fixer does not correct child bones of rotated mapped bones (godot#76891 — a tail
-  parented under a fixed hip can come out mis-oriented), retarget can silently strip
-  unmapped-bone tracks, and 4.3+ importers rename/sanitize `mixamorig:` names
-  (godot#106073). **Because all races share ONE literal rig with identical bone names, the
-  correct move is to skip BoneMap/retarget in Godot entirely** — bake everything in Blender,
-  drop clips on by name. Any plan step that says "retarget in Godot" imports a bug class
-  for zero benefit.
-- Mixamo round-trip hazard: re-uploading a tailed rig to Mixamo strips/ignores unknown bones;
-  Mixamo clips downloaded fresh will NEVER contain tail tracks. The tail is animated by
-  nobody unless someone is assigned.
+The strongest case against the engine goal is not philosophical. It is that
+**this repo already contains a large, finished, unused engine, and it did not
+help.** Grep found, in five minutes:
 
-**Sacrifice named:** a rigid dead tail reads WORSE than no tail — it reads as a broken export,
-not a lizard. So the tail silently grows an animation owner: either hand-keyed sway layered
-onto every clip (N clips × maintenance), or a runtime solution.
+| Thing | Size | Consumers |
+|---|---|---|
+| `battle_system/systems/los_system.gd` (autoload `LOSSystem`) | 259 lines | **ZERO.** Only reference in the entire repo is its own header comment and the autoload line in `project.godot`. |
+| `battle_system/effects/ambient_battlefield.gd` (autoload `AmbientBattlefield`) | 175 lines | **ZERO.** |
+| `campaign_system/systems/building_manager.gd` (autoload `BuildingManager`) | 296 lines | **ONE**, and it is null-guarded: `contract_manager.gd:295`. |
 
-**Cheapest mitigation:** do NOT key the tail in clips at all. Godot 4.7 has jiggle/wiggle
-physics options, but the truly cheap answer at PSX register is a 3–4 bone tail with a tiny
-`SkeletonModifier3D`/script sine sway (one script, all lizard units, zero clip maintenance)
-— OR, if the sprite path wins (Challenge 0), key ONE idle/walk sway in Blender on the render
-rig only, because sprites bake the tail for free. This is a place where the sprite pivot
-actively SAVES work. Name the tail bones a clean non-mixamorig prefix (`tail_01..`) so no
-tool ever tries to retarget them.
+A Line-of-Sight system is loaded into memory in every single battle and **not one
+line of code asks it anything**. That is defect #10, #11 and #12 of the same
+shape as the briefing's nine — and they are *still live right now*, in a session
+whose entire premise is that nine of them were just fixed.
 
----
+This matters more than the nine. The nine were found by a day of hunting. These
+three were found by `grep -rn NAME . | wc -l`. The class of bug the Council is
+about to build infrastructure against is **already detectable with a one-line
+shell command that nobody runs.**
 
-## Challenge 3: unit-count reality — 3D skinned men at these regiment sizes is not a plan, it's a wish
+Behind them, the same shape at larger scale:
 
-**Evidence (all measured in this repo):**
-- Regiment sizes: `max_soldiers = 32` (empsword) to `40` (skelwar, gobarch); SpriteFormation
-  caps at 100. A 20v20-regiment battle ≈ 1,300 men; 40v40 ≈ 2,600–3,200 men on field.
-- COMBAT_LEDGER FINAL (8/18): 40v40 is **sub-realtime HEADLESS** — no rendering at all —
-  "median 125s in a 90-game-second window." The CPU budget is already overdrawn by AI/physics
-  before one vertex is skinned.
-- The sprite path costs 1 draw call and zero skinning per regiment. 3,200 individually
-  skinned Skeleton3D characters is CPU-bound on animation, not GPU-bound on tris. Researched
-  numbers: **~50–100 fully animated Skeleton3D characters is the community "safe" figure;
-  ~300 ran at 36fps** on midrange hardware (Godot forum crowd thread); on an RX 7700 XT /
-  Ryzen 7 7700, **1,000 minimal skeletons ≈ 100fps and 10,000 <10fps with CPU AND GPU
-  underutilized** — the engine's own skeleton pipeline is the bottleneck, main-thread, and
-  threading it is still an open proposal (godot#99194, #74540, godot-proposals#11814).
-  At 400 tris, tri count is irrelevant; skeleton count dominates. The community escape hatch
-  for true regiments is **VAT (vertex animation textures) in a MultiMesh** — bake clips to
-  textures, one draw call, tens of thousands of instances (godotshaders VAT,
-  AnimatedMultimeshInstance3D addon) — i.e., real engineering that must be funded explicitly
-  if in-engine 3D regiments are the goal.
-- Precedent again: **Medieval 2 / Rome 1 shipped exactly the sprite fallback** — distant
-  units swap to sprites pre-rendered FROM the 3D models; the 1.2 patch shipped the sprite
-  generator and modders regenerate sheets per unit (TWC sprite-generation tutorials). The
-  known pain is the 3D→2D pop at the swap distance — which this project dodges entirely if
-  sprites are the ONLY battle representation.
-- "Tri budgets are style, not perf" is a RECONgame ruling for a 50-man cap game. This game
-  fields 60× that. It does not transfer.
+- **The settlement/building layer**: `building_manager.gd` (296) +
+  `settlement_panel.gd` (313) + `settlement_renderer.gd` (288) +
+  `settlement_data.gd` (200) + `building_data.gd` (174) = **1,271 lines**.
+  `WIP/implementation_status.md` marks it `data ✅ / reachable ❌ — "the audit's
+  illusion layer"`. Built, documented as unreachable, still in the tree.
+- **The 3D campaign map**: `campaign_map_3d.gd` (705) + `campaign_terrain_3d.gd`
+  (519) + `fog_of_war_3d.gd` (375) + `map_battalion_3d.gd` (297) +
+  `map_enemy_army_3d.gd` (206) + `campaign_camera_3d.gd` (181) = **2,283 lines**
+  with exactly **one** reference anywhere. Status doc: *"3D map orphaned."* Note
+  it is a full parallel of a 2D stack that also exists (`campaign_map.gd` 631,
+  `fog_of_war.gd` 307, `map_battalion.gd` 128, `campaign_camera.gd` 83).
+- **Dead scene scripts with zero references, not even a `.tscn`**:
+  `scenes/battle_scene_city.gd`, `battle_scene_siege.gd`,
+  `battle_scene_village.gd`, `scenes/sprite_test_controller.gd`.
+- **Test-bed controllers**: `unit_zoo_controller.gd` (3,476 — the single largest
+  file in the project), `artillery_test_controller.gd` (2,137),
+  `spell_test_controller.gd` (1,259). **6,872 lines of scaffolding — larger than
+  any shipping system in the game.** `regiment.gd`, the heart of the sim, is 2,548.
+- **Editor addons**: 8,165 lines across six plugins
+  (`campaign_map_editor` 2,071, `battle_scene_editor` 1,581, `sky_3d` 2,536,
+  `dynamic_weather` 823, `model_viewer` 796, `battle_map_viewer` 358).
+- **Sprite pipeline tooling**: `sprite_atlas_definer.gd` (1,359) +
+  `atlas_calibrator.gd` (775) + `formation_viewer.gd` (859) + three generators —
+  all serving a 2D art path that pillar 3 says **is not decided yet.**
 
-**Sacrifice named:** if the plan is "in-engine 3D regiments," it must ALSO buy an
-impostor/vertex-animation-texture/LOD system that does not exist and is real engineering.
-Nobody has costed that. If the plan is sprites (the engine's actual architecture), 3D perf
-is irrelevant and the models only ever need to look right FROM 8 CAMERA ANGLES AT 64×128.
+Add it up: **roughly 20,000 lines — about a quarter of the codebase — is
+tooling, orphans, duplicated visual stacks, and layers the project's own status
+doc marks unreachable.** Every one of those lines was written in "engine" mode.
+None is in a battle anyone has played.
 
-**Cheapest mitigation:** rule the fence NOW, before three rosters are built to the wrong
-target. My recommendation as systems voice: **sprites are the battle renderer; 3D models are
-the sprite SOURCE plus close-up uses (unit cards, campaign map, zoom cinematics, unit zoo).**
-That is also what the codebase already believes. Every downstream question (polycount
-discipline, texture filtering, tail animation, retarget artifacts) gets cheaper under that
-ruling — a foot slide that never survives 64×128 rasterization costs nothing.
+**The adversarial reading:** "reusable engine" has been the operating mode since
+May, and its measured output is a codebase where a quarter of the work has no
+consumer and where an entire LOS system can sit unused in the autoload list
+without anyone noticing. Making the engine goal *more* explicit is prescribing
+more of the medicine that produced the symptom.
+
+**Where I concede.** The pillar is not wrong in kind. The two-tier movement
+architecture is genuinely right (per `FIX_THE_GAME_PLAN`'s three studies), the
+data layer is genuinely done (536 `.tres`, "byte-identical numbers"), and the
+campaign loop genuinely closes (28/28 probe). This is *not* a prototype needing a
+rewrite. The correction is not "abandon the engine goal" — it is **"the engine is
+already ahead of the game; stop widening it and start closing it."** Everything
+that follows is in service of that.
 
 ---
 
-## Challenge 4: scope arithmetic — the honest model count and the honest calendar
+## 2. The obvious recommendations that will cost more than they return
 
-**Evidence (counted, not estimated):**
-- Live regiment data: **67 .tres files** (25 more parked in `_unused/`). By race:
-  human/mercenary ≈ 36, horde (orc+goblin) ≈ 14, lizardman ≈ 9, undead ≈ 5–7, plus shared
-  monsters (giant, troll, dragon, wyvern, fen behemoth).
-- Mounts in data: horse (multiple), raptor, wolf, tusker, skeletal horse (barrow/grave
-  knights), packpony, sheep. Each is a NON-HUMANOID rig with zero Mixamo support — every
-  mount is hand animation.
-- Monsters (troll, giant, behemoth, dragon, wyvern, stone hurler) are off the humanoid base
-  entirely — hidden scope the four-race framing doesn't even mention.
-- Build rate observed: `human_empire_units.blend` created TODAY 11:12, one template unit in
-  progress, 93KB. First of its line. The briefing's human roster is 11 units.
-- Honest count if "model the data roster": ~45–55 humanoid variants + ~7 mount species +
-  ~6 monsters + 2 greenskin body types + generals/heroes ≈ **70+ distinct models**, before
-  one animation correction pass.
+The other four architects will recommend some subset of: a test suite, CI,
+data-driven everything, an ECS pass, editor tooling, a theme system. Ranked by
+how badly each would hurt a team of one.
 
-**The arithmetic:** even at an optimistic settled rate of 1 unit variant/day once the
-template exists (today's unit is day one of learning that rate), 70 models is 3+ months of
-pure character work — for a project whose ENGINE hit first-ever-charge YESTERDAY. Mounts and
-monsters are not "variants"; each is a from-scratch rig+anim project (see RECONgame: the
-Huey was a campaign, not a task).
+**A comprehensive unit-test suite — REFUSE.** This project already has
+`tests/test_melee_resolver.gd` (190), `test_ai_general_brain.gd` (577),
+`test_full_game_loop.gd` (571) — **1,338 lines of tests that caught exactly zero
+of the twelve defects.** They could not have. Every one of the nine was a
+*missing call*, and a unit test of a function you never call passes beautifully.
+Adding more tests of this shape buys maintenance cost and false confidence.
+Sacrificed if you skip it: nothing you currently have.
 
-**Sacrifice named:** either the roster shrinks or the ship date is fiction. There is no
-third option; "we'll go fast" is not a mechanism.
+**CI — REFUSE, for now.** One developer, one machine, no collaborators, and a
+repo that is 2.7 GB and forbidden from being pushed. There is no remote to run CI
+against. This is infrastructure for a coordination problem you do not have.
 
-**Cheapest mitigation — the 80% read per race (my cut list):**
-- **Undead (cheapest race, do FIRST):** skeleton warrior, skeleton archer, skeletal knight.
-  3 models; the warrior/archer share a body. Bone-on-black reads at any distance.
-- **Horde:** orc melee (bruiser), goblin melee, goblin archer, wolf rider. 4 models, 2 bodies.
-- **Lizardman:** spear, hunter/skirmisher, raptor rider. 3 models, 1 body + raptor.
-- **Defer:** all monsters, all artillery crews beyond human, second cavalry tiers, generals
-  (re-dress a line trooper), fanatics/specials. Cross-race total: **~10 bodies-worth of work
-  covers 80% of the battlefield read.** Everything else re-dresses those bodies via the
-  texture sheet — which is the entire point of the sheet.
+**ECS / architecture rewrite — REFUSE, hard.** The one thing all three research
+studies in `production/research/` agree on is *"the architecture is right; the
+ingredients are miswired."* An ECS pass would rewrite the correct part and
+preserve the wiring problem in a new idiom.
 
----
+**More editor tooling — REFUSE.** 8,165 lines of addons already exist. The
+project's problem is not authoring speed.
 
-## Challenge 5: the shared texture sheet — DELIVERED mid-council, and better than assumed; the gaps move
+**A ThemePack / asset-path indirection layer (Wave 2) — DEFER.** ~45 hard-coded
+paths abstracted into a resource, for a game with *one* theme, whose visual
+target (2D sprite vs PSX 3D) is explicitly undecided. You would be designing the
+abstraction blind. Hard-coded paths cost one afternoon to swap when a second
+theme actually exists; the abstraction costs a week now and will be wrong.
 
-**Evidence (I read the delivered file: `D:\Projects\Asset COllector\other armies textures.png`,
-1228×819, ~2.1MB):** it is NOT one merged sheet fighting over 16 sets. It is three full
-per-race columns (Lizard Men / Undead / Orc&Goblin), EACH with 16 named clothing sets ×
-~6 colorways × vest/pants/sleeves/extra rows, per-race helmet/shoulder/belt rows, a per-race
-10×10 face atlas (lizard faces / skulls / orc-goblin faces), and a per-race 25-cell child
-faces block. The convergence failure I was going to name is dead. What remains:
+**Data-driven "everything" (Wave 2 enums→resources) — PARTIAL.** Abilities and
+matchups: already done and worth it. Formation profiles and archetypes: fine.
+But note the trap the nine defects prove — **making a value data-driven does not
+make it consumed.** The briefing's own row nine: *13 exported trait modifiers,
+~half with no consumer.* Data-driving a system is how you *create* dead links,
+not how you catch them. Every new exported field is a new unpulled thread.
 
-**Gap A — no BODY SKIN material anywhere on the sheet.** Every visible cell is clothing,
-heads, or gear. The briefing's race features are body features: lizard scale hide on bare
-arms/legs and the TAIL, skeleton bare-bone limbs and the ribs-showing read, orc/goblin green
-skin under the vests. Faces exist; bodies do not. Under the PSX "painted detail over
-geometry" law, ribs-showing is primarily a TEXTURE feature — and the sheet has no cell to
-paint it from. Every race line stalls at the exact feature the briefing asked for.
-
-**Gap B — no mount or creature cells.** Wolf, raptor, tusker/boar, skeletal horse, packpony:
-zero texture real estate. The mount texture question lands with the mount donor question
-(Challenge 6) — same batch session.
-
-**Gap C — no tail/snout strips.** The tail is skinned geometry needing its own UV strip;
-snout tops likewise unless the face atlas cells are designed to wrap a muzzle (at ~35px/face
-they are portraits, not unwraps).
-
-**Gap D — resolution + the 1MB export law.** 1228px across three races = ~409px per race
-column; individual clothing cells land around 20–35px. Probably FINE at PSX register — but
-the sheet is 2.1MB as one PNG. The texture-budget law (no embedded image >1MB, one .blend/
-GLB per race family) means each race blend must embed its OWN CROPPED column, not the master
-sheet. Three races embedding the full sheet = 3× 2.1MB violations and tripled VRAM for
-texels two of the races never sample.
-
-**Sacrifice named:** without a skin/tail/mount region ruling, builders will improvise skin
-into unused colorway cells or spare corners — and the moment Caleb revises the sheet, every
-improvised UV silently breaks (the human sheet is "the source of truth" pattern exists for
-exactly this reason — see recon grunt-UV law).
-
-**Cheapest mitigation:**
-1. Caleb adds one SKIN STRIP per race column (scale hide + tail strip / bone + rib-cage
-   paint / orc green + goblin green as two colorways of one strip) — a fourth row-block in
-   the existing grid language, an hour of his painting, unblocks all three lines.
-2. Decree the crop contract NOW: each race .blend embeds only its own column crop at fixed
-   pixel bounds (write the crop rects into the decree); master sheet lives in Asset
-   Collector and is never embedded. UVs are authored against the CROP, so a master-sheet
-   reshuffle right of the crop line costs nothing.
-3. Mount textures ride the mount-donor batch session (Challenge 6), not this sheet.
+**What I would actually spend the money on** is in section 3.
 
 ---
 
-## Challenge 6: no-procedural-geometry law vs shapes with no donor
+## 3. The nine dead links do NOT teach "build testing infrastructure"
 
-**Evidence:** the law says duplicate/transplant known-good meshes; new shapes with no donor
-get flagged to Caleb. Shapes in this plan with NO donor in the RECON stack: tail, snout,
-tusks, oversized goblin cranium, raptor, wolf, tusker, skeletal horse, rib-cage-as-surface.
-The human base (us_base_v3) donates torsos and limbs only.
+They teach one thing: **the project has no way to notice a thing that is never
+called.** That is not a testing problem. Testing checks that code you invoke
+behaves. This is code nobody invokes.
 
-**Sacrifice named:** three architects will each hit the flag wall in week one and either stall
-awaiting Caleb (serialized bottleneck, three queues into one man) or quietly bend the law
-(worse — the law exists because generated geometry has burned this pipeline before).
+Hard evidence for how cheap the real fix is:
 
-**Cheapest mitigation:** pre-authorize the donor hunt as part of THIS decree instead of 15
-future interrupts: one batch session where Caleb sources/approves donor meshes — a CC0/paid
-low-poly quadruped for horse→wolf/raptor/tusker edits, a low-poly skull/skeleton donor, a
-generic tail/snout donor (or he sculpts a 30-minute canonical tail+snout+tusk kit himself,
-once, into a `donor_parts.blend` all three lines pull from). One flag, one session, three
-unblocked lines. The skeletal horse = the approved horse donor with the undead treatment,
-same as skeleton = human treatment.
+- **`assert(` appears 0 times in 84,082 lines of `battle_system` +
+  `campaign_system`.** Zero. There is not one executable claim about the world
+  anywhere in the sim.
+- `print(` appears **620 times**; `push_error`/`push_warning` **87**. The project
+  narrates constantly and asserts never — which is exactly the failure mode of
+  the general-traits row: *"results only `print()`ed."*
+- I found three more dead autoloads with `grep | wc -l`.
+
+Three interventions, in cost order, all cheaper than a test suite and all
+catching the actual bug class:
+
+1. **A dead-link grep, run as a script, ~40 lines of Python.** For every
+   `class_name`, autoload, `signal`, and `func unlock_*/gain_*/apply_*`, count
+   references outside its own file. Zero → print it. Run it weekly. This would
+   have caught: `unlock_trait()` never called, the three XP sources with no call
+   sites, the unconsumed trait modifiers, LOSSystem, AmbientBattlefield,
+   BuildingManager. **Six of the twelve, plus three still-live ones, for one
+   afternoon of work.**
+2. **Asserts and range-guards on the reachability of state, not the correctness
+   of math.** `assert(MAX_TRAITS > STARTING_TRAITS)` kills row four. An assert
+   that each of the 4 commander ranks and 4 XP sources is reached at least once
+   per stress battle kills rows one and five. This is the *"something that fails
+   loudly"* the briefing asks for — and it is one line each, not a framework.
+3. **A per-battle coverage counter in the existing probes.** You already have
+   `combat_integrity_probe`, `battle_map_boot_probe`, `campaign_loop_probe`,
+   `run_stress_test`. They are the right instrument. Add one dictionary that
+   increments a counter every time a named system does its job, dump it at the
+   end, and **fail the probe on any zero**. Artillery firing zero shots, two of
+   four ranks at zero, one unit card lit instead of four — all of that is a zero
+   in a table. Marginal cost: maybe 200 lines inside probes that already run.
+
+That is the whole answer to the briefing's central question, and it is roughly
+three days. Anything more expensive than this that claims to address the nine
+dead links is the Council rationalising a rewrite.
 
 ---
 
-## THE THREE THE ARBITER MUST NOT IGNORE
+## 4. The multi-era ambition — what specifically breaks
 
-1. **Rule the renderer fence before one roster is built (Challenges 0+3).** The engine's only
-   soldier renderer is sprite MultiMesh, its current sprites are unshippable ripped GW art,
-   and 40v40 is sub-realtime with no rendering at all. If the decree does not say "sprites
-   are the battle renderer, 3D is the source + close-ups" (or fund an impostor system
-   explicitly), the whole character program is aimed at a display path that cannot field it.
-2. **The zero-animation-work promise is false for goblin scale and orc hunch (Challenge 1).**
-   Rest-pose and scale edits under unedited Mixamo curves produce un-hunched orcs and
-   foot-sliding goblins. Budget a per-race clip re-bake pass or move those traits into
-   clip-domain/geometry — decide now, in the decree, not in week three.
-3. **Scope: 70+ models is the real number; ~10 bodies is the real MVP (Challenge 4).** Mounts
-   and monsters are separate rig projects the four-race framing hides. Decree the cut list
-   per race and park the rest, or the calendar is fiction.
+Pillar 4 asks one engine to carry medieval fantasy → WW1/WW2/modern → a
+real-time Combat Mission. Naming precisely what breaks:
 
-Honorable mention, one line each: the delivered sheet has NO body-skin cells — the briefing's
-race features literally cannot be painted yet (Challenge 5, one hour of Caleb's brush fixes
-it); and no plan step may say "retarget in Godot" — identical bone names make Blender-side
-baking free and Godot BoneMap is a documented bug class (Challenge 2).
+**Time and space scale is not a theme, it is the simulation.** Medieval melee is
+a 40-man block at 20m contact; Combat Mission is a squad at 800m, with the
+*absence* of contact as the primary state. `sprite_formation.gd` (1,810 lines)
+and the whole slot-solver assume the block. Combat Mission's core loop —
+suppression, spotting, cover states, sub-squad dispersion — is a different sim,
+not a different `.tres`.
+
+**Fire semantics.** `FirePattern.CONTINUOUS` already exists with branches in five
+places in `regiment_firing.gd` and one in `combat_manager.gd:1753` — and the
+status doc marks it *"dormant by design; no weapon sets it until an era pack
+does."* **This is the multi-era tax already being paid, in advance, in the
+hottest code path in the game.** Six live branches in the firing loop that no
+weapon in the shipping game can ever take. Multiply that by scatter, suppression,
+LOS, cover, indirect fire, morale-under-fire, and you get a combat resolver where
+half the branches serve hypothetical games.
+
+**The bigger cost is the one nobody will name: it makes the fantasy game worse.**
+Fear/terror/frenzy/hatred are queued in Wave 2 to become *"an optional module flag
+path, not baked fields"* — i.e. the four psychological systems that make the
+*actual first game* distinctive get abstracted into a flag so a WW2 game that
+does not exist can turn them off. Every era-neutrality decision is a small tax on
+the specificity of game #1. Total War Warhammer is good *because* the engine bent
+to fantasy, not despite it.
+
+**And the honest risk assessment:** an engine that serves fantasy + WW2 + Combat
+Mission is what a 40-person studio builds over five years with three shipping
+titles funding the generalisation. Generalising from **zero** shipped games is
+guessing at the axes of variation. You will generalise along the wrong ones and
+still rewrite.
+
+**Cheaper equivalent:** keep the *code hygiene* that makes reuse possible — the
+engine/content folder split, killing the six name-sniffing sites, no GW strings —
+because those are cheap and are just "don't write bad code." **Refuse everything
+whose only justification is a future era.** Delete the CONTINUOUS branches until
+a weapon sets the flag; the git history keeps them.
+
+---
+
+## 5. CUT or DEFER — the specific list
+
+**CUT now** (delete; git history is the archive — do not "keep it, it might be
+useful"):
+
+1. `battle_system/systems/los_system.gd` + its autoload line — 259 lines, zero
+   consumers, loaded into every battle.
+2. `battle_system/effects/ambient_battlefield.gd` + autoload — 175 lines, zero
+   consumers.
+3. `scenes/battle_scene_city.gd`, `battle_scene_siege.gd`,
+   `battle_scene_village.gd`, `scenes/sprite_test_controller.gd` — zero refs, no
+   scene files.
+4. The `FirePattern.CONTINUOUS` branches (6 sites) until a weapon sets the flag.
+5. `archive/` (7 scripts, 2.5 MB) — it is duplicating what git already stores.
+
+**DEFER — freeze, do not improve, do not delete:**
+
+6. **The entire 3D campaign map stack — 2,283 lines, orphaned.** The 2D map is
+   the live one. Do not port it, do not maintain it, do not let the 2D/3D
+   duplication grow to `fog_of_war` #3.
+7. **The settlement/building layer — 1,271 lines, unreachable.** The status doc
+   already calls it an illusion layer. Either wire `settlement_panel` this week
+   or accept it is campaign-phase work and stop touching it.
+8. **`BuildingManager` autoload** — demote from autoload until it has more than
+   one null-guarded caller.
+9. **All sprite-atlas tooling** (~3,000 lines) — frozen until the 2D-vs-3D ruling
+   lands. Building more of it *is* pre-deciding the ruling.
+10. **Wave 2's ThemePack, and Waves 5/6 (terrain water/bridges, towns 9→51
+    buildings)** — these are content-production waves wearing engine clothes.
+11. **Editor addons** — no new plugin work. 8,165 lines is already more tool than
+    a solo dev needs.
+12. **The 33 battle maps.** Thirty-three maps for a game whose first battle
+    nobody outside this room has played. Pick five, prove those, ignore the rest.
+
+**The one thing to CUT that is not code:** the *plan surface itself.*
+`production/` and `WIP/` hold **ENGINE_100_BACKLOG (6 waves)**,
+**FIX_THE_GAME_PLAN (129 lines, phases 1–3+)**, **CORE_FEEL_PLAN (workstreams
+A–F)**, `OVERNIGHT_PLAN`, `REFACTOR_PLAN_2026-08-01`, `TERRAIN_PORT_PLAN`,
+`AUDIT_2026-08-01_full`, plus 13 WIP docs including a 632-line UI plan marked
+complete in May and a 1,056-line bible. **Four simultaneously-live master plans,
+none of which is finished, all of which the same one person must execute.** That
+is not a documentation problem; it is the scope-expansion pattern made visible.
+Collapse them to one file with one ordered list. That is worth more than any
+architecture change on this page.
+
+---
+
+## 6. What I would say if the Summoner only reads one paragraph
+
+Do not build engine infrastructure. Build the three-day defect net (dead-link
+grep, asserts on reachability, zero-counters in the probes you already have),
+delete the ~4,000 lines with no consumers, freeze the 2D/3D duplication and the
+sprite tooling until the visual ruling lands, and then **spend every remaining
+hour making one medieval fantasy battle feel good enough that someone who is not
+you will play it twice.** The engine's reusability is not proven by abstraction
+layers. It is proven by a second game — and you have not finished the first.
+
+**What this sacrifices, named honestly:** if the WW2/Combat Mission ambition is
+real and near, some of the deferred abstraction work will be redone later at
+higher cost, and the deleted CONTINUOUS branches will be retyped. That is a real
+price. It is smaller than the price of a fourth month of 84k-line engine work
+with nothing playable at the end of it.

@@ -295,12 +295,6 @@ func get_firing_state() -> FiringState:
 	## AIMING = raising weapon, acquiring target (2 seconds before fire)
 	## RELOADING = reloading weapon after firing
 	if not weapon_def:
-		# Debug: Log missing weapon_def
-		if regiment and regiment.data and Engine.get_process_frames() % 120 == 0:
-			print("[FIRING STATE] %s: weapon_def is NULL, weapon_class=%d" % [
-				regiment.data.regiment_name if regiment.data else "?",
-				weapon_class
-			])
 		return FiringState.IDLE
 
 	var reload_time: float = _get_reload_time()
@@ -342,18 +336,6 @@ func get_firing_state() -> FiringState:
 			result = FiringState.RELOADING
 		else:
 			result = FiringState.AIMING
-
-	# Debug: Log state for ranged units (every 2 seconds)
-	if regiment and regiment.data and Engine.get_process_frames() % 120 == 0:
-		var state_names = ["IDLE", "AIMING", "SHOOTING", "RELOADING"]
-		print("[FIRING STATE] %s: state=%s, time_remain=%.1f, shooting_timer=%.1f, fired=%s, pattern=%d" % [
-			regiment.data.regiment_name,
-			state_names[result],
-			time_remaining,
-			_shooting_timer,
-			str(_has_fired_first_shot),
-			weapon_def.fire_pattern
-		])
 
 	return result
 

@@ -520,6 +520,11 @@ func _check_auto_engagement() -> void:
 		return  # Can't engage while routing
 	if current_stance == Stance.WITHDRAWING:
 		return  # Withdrawing units don't engage
+	# A charge in progress must not be overwritten: re-issuing ATTACK_MOVE here
+	# every commander tick reset current_order mid-approach, so no AI charge
+	# ever arrived at contact still being a CHARGE (found 2026-08-17).
+	if regiment.current_order == OrderType.Type.CHARGE:
+		return
 
 	# Determine engagement radius based on stance
 	var engage_radius: float = 0.0

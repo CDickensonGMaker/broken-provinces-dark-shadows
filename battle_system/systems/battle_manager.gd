@@ -172,8 +172,13 @@ func _setup_enemy_general() -> void:
 	# Create GeneralAI for enemy faction (1)
 	_enemy_general_ai = GeneralAI.new(1)  # faction 1 = enemy
 
-	# Read objective from battle_data; default to defender for skirmish.
-	var enemy_obj_type: int = BattleObjectiveClass.Type.HOLD_GROUND
+	# Read objective from battle_data. Skirmish default is ANNIHILATE — per
+	# battle_objective.gd's own doc, "a normal field battle for both sides is
+	# ANNIHILATE". The old HOLD_GROUND default scored defensive plays +45 and
+	# assault -40, so every non-campaign enemy army just stood there — a large
+	# part of the reported "battles feel dead" (2026-08-17). Campaign sieges
+	# still pass HOLD_GROUND explicitly via battle_data.
+	var enemy_obj_type: int = BattleObjectiveClass.Type.ANNIHILATE
 	var time_limit: float = -1.0
 	if BattleTransition and BattleTransition.battle_data.has("enemy_objective_type"):
 		enemy_obj_type = BattleTransition.battle_data["enemy_objective_type"]
@@ -209,12 +214,19 @@ func _setup_enemy_general() -> void:
 	# Register with AIAutoload
 	AIAutoload.register_general_ai(_enemy_general_ai, 1)
 
-	# Link all enemy regiments to the GeneralAI
+	# Link all enemy regiments to the GeneralAI. A regiment whose ai_controller
+	# hasn't been created yet (the 0.6s terrain-snap delay can outlast this 1.0s
+	# one-shot) gets one created HERE instead of being silently skipped forever —
+	# the old snapshot left late regiments standing still for the whole battle.
 	var linked_count: int = 0
 	var no_ai_count: int = 0
 	for regiment in enemy_regiments:
-		# Regiment uses ai_controller property (not commander_ai)
-		if regiment and "ai_controller" in regiment and regiment.ai_controller:
+		if not is_instance_valid(regiment) or not "ai_controller" in regiment:
+			no_ai_count += 1
+			continue
+		if not regiment.ai_controller and regiment.has_method("_setup_ai_controller"):
+			regiment._setup_ai_controller()
+		if regiment.ai_controller:
 			_enemy_general_ai.register_commander(regiment, regiment.ai_controller)
 			linked_count += 1
 		else:

@@ -9,21 +9,21 @@ Status legend: [ ] todo · [~] in progress · [x] done · [!] blocked/needs-his-
 ## PHASE A — BOOT ON 4.7, BATTLES LAUNCHABLE (1–7)
 1. [x] Flip stress_test_mode/auto_start_battle defaults to false; explicit true on battle_scene.tscn + 2 stress maps
 2. [x] Battle rig runtime injection (camera/HUD/selection/light/env/over-screen) in battle_scene.gd — un-breaks all 31 bare maps
-3. [ ] project.godot features → 4.7; headless `--import` cache build with the 4.7 binary
-4. [ ] Archive the two corrupt pre-refactor scenes (prototype_battle.tscn, 2d_map_battle_scene.tscn → archive/scenes/)
-5. [ ] Fix shipped debug value: cannon reload 2.0 → 15.0 (weapon_class_data.gd:298)
-6. [ ] blender_map_terrain.gd fresh-NavigationMesh law violation (no-op setter trap)
-7. [ ] Boot probe: battle_map_boot_probe across all 33 maps on 4.7; fix all fallout; SAFETY COMMIT A
+3. [x] project.godot features → 4.7; headless `--import` cache build with the 4.7 binary (one parse error found+fixed: settlement_panel type inference)
+4. [x] Archive the two corrupt pre-refactor scenes (prototype_battle.tscn, 2d_map_battle_scene.tscn → archive/scenes/)
+5. [x] Fix shipped debug value: cannon reload 2.0 → 15.0 (weapon_class_data.gd:298)
+6. [x] blender_map_terrain.gd fresh-NavigationMesh law violation (no-op setter trap)
+7. [x] Boot probe: 33 maps, 0 failures on 4.7; SAFETY COMMIT A = eee09eb
 
 ## PHASE B — COMBAT TRUTH AT SCALE (8–15) ← his playtest report drives this
-8. [ ] Build `tools/combat_integrity_probe.gd`: headless battles at 5v5 / 20v20 / 40v40; measure per regiment: time-to-first-engagement, adjacent-idle pairs (enemy inside melee reach but zero combat ticks N seconds), per-pair damage events, melee-resolve latency, [PERF_WARN] counts, routing sanity
-9. [ ] Reproduce his defect: identify WHICH interaction fails at scale (melee pairing? ranged target starvation? charges whiffing? arrival deadlock?) — evidence before fixes
-10. [ ] Fix defect class: melee engagement pairing (MeleeArea overlap vs spatial hash disagreement at scale)
-11. [ ] Fix defect class: combat tick starvation (bucket budget vs regiment count; stagger fairness)
-12. [ ] Fix defect class: navigation congestion/arrival (units never reaching contact; ALSO wire _add_to_navigation_group so buildings enter the bake — units currently path through buildings)
-13. [ ] Charge/knockback correctness pass (the 8/1 newly-reachable scatter — first honest exercise)
-14. [ ] Sleep-on-empty race guard (battle scope signal vs spawn timing under the terrain port)
-15. [ ] Re-run probe at all three scales; before/after numbers recorded in production/COMBAT_LEDGER.md; SAFETY COMMIT B
+8. [x] Build `tools/combat_integrity_probe.gd` (+ .tscn); one process per size (autoload state doesn't reset between battles — recorded)
+9. [x] Reproduced + root-caused: NINE defects, see production/COMBAT_LEDGER.md (headliner: melee bucket starvation, framerate-dependent zero-damage melees; plus HOLD_GROUND skirmish default, no player GeneralAI, stance enum mismatch, dead AI charges, deployment fake-ENGAGING freeze, General-poisoned nearest-enemy, print storm, one-shot AI linking)
+10. [x] Fixed: begin_melee returns bool + 3 gated call sites; General type filter on enemy queries
+11. [x] Fixed: bucket advance moved inside the resolve interval (THE zero-damage-melee bug)
+12. [~] Nav congestion: stress spawn now scales to terrain_size (armies were spawning off-map); buildings-into-bake (_add_to_navigation_group) still TODO
+13. [x] AI charges live again (CHARGE_RANGE 15→35, was inside contact radius); knockback now reachable — HIS EYE still owes the scatter verdict
+14. [~] Sleep-race: enemy AI link now creates missing controllers; reinforcement-time linking still open (step 31)
+15. [~] Round-3 probe running; numbers land in COMBAT_LEDGER.md; then SAFETY COMMIT B
 
 ## PHASE C — DE-WARHAMMER THE ENGINE CODE (16–24)
 16. [ ] Delete hatred_calculator name-substring race table → data-driven hates_faction path only

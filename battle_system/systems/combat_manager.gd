@@ -437,20 +437,23 @@ func _visual_type_to_enum(visual_type: String) -> int:
 		"cannonball": result = 7    # CANNONBALL (3D model)
 		"catapult_stone": result = 8  # CATAPULT_STONE (3D model)
 		_: result = 0
-	print("[COMBAT] visual_type '%s' -> ProjectileType %d" % [visual_type, result])  # DEBUG
 	return result
 
 ## Start a melee combat between two regiments
-func begin_melee(attacker: Regiment, defender: Regiment) -> void:
+## Returns whether the pair is (now) a live melee. Callers MUST NOT set
+## ENGAGING state on a false return — doing so froze regiments in fake
+## engagements no system ever resolved (found 2026-08-17). A duplicate pair
+## returns true: those regiments are genuinely fighting.
+func begin_melee(attacker: Regiment, defender: Regiment) -> bool:
 	# Don't start combat during deployment phase
 	if DeploymentManager and DeploymentManager.is_deployment_phase():
-		return
+		return false
 
-	# Check not already in this melee pair
+	# Check not already in this melee pair (.get — entries can be {} mid-sweep)
 	for m in active_melees:
-		if (m["attacker"] == attacker and m["defender"] == defender) or \
-		   (m["attacker"] == defender and m["defender"] == attacker):
-			return
+		if (m.get("attacker") == attacker and m.get("defender") == defender) or \
+		   (m.get("attacker") == defender and m.get("defender") == attacker):
+			return true
 
 	# Handle charge impact at moment of contact
 	var charge_negated: bool = false
@@ -522,12 +525,12 @@ func begin_melee(attacker: Regiment, defender: Regiment) -> void:
 	_apply_psychology_on_engagement(attacker, defender)
 	_apply_psychology_on_engagement(defender, attacker)
 
-	# DEBUG: Confirm melee added
-	print("[MELEE BEGIN] %s vs %s added to active_melees (total: %d)" % [
-		attacker.data.regiment_name if attacker.data else attacker.name,
-		defender.data.regiment_name if defender.data else defender.name,
-		active_melees.size()
-	])
+	if DebugFlags and DebugFlags.combat:
+		print("[MELEE BEGIN] %s vs %s added to active_melees (total: %d)" % [
+			attacker.data.regiment_name if attacker.data else attacker.name,
+			defender.data.regiment_name if defender.data else defender.name,
+			active_melees.size()
+		])
 
 	# Emit signal
 	combat_started.emit(attacker, defender, "melee")
@@ -536,12 +539,16 @@ func begin_melee(attacker: Regiment, defender: Regiment) -> void:
 	if combat_audio:
 		var clash_pos: Vector3 = (attacker.global_position + defender.global_position) * 0.5
 		combat_audio.play_melee_clash(clash_pos)
+	return true
 
-## End a melee combat pair
+## End a melee combat pair (.get — reachable mid-sweep with {} entries via
+## set_state → disengage_regiment while the resolve filter hasn't run yet)
 func end_melee(regiment_a: Regiment, regiment_b: Regiment) -> void:
 	active_melees = active_melees.filter(func(m: Dictionary) -> bool:
-		return not ((m["attacker"] == regiment_a and m["defender"] == regiment_b) or
-		            (m["attacker"] == regiment_b and m["defender"] == regiment_a))
+		if m.is_empty():
+			return false
+		return not ((m.get("attacker") == regiment_a and m.get("defender") == regiment_b) or
+		            (m.get("attacker") == regiment_b and m.get("defender") == regiment_a))
 	)
 
 
@@ -780,14 +787,14 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 		formation_charge_mod
 	)
 
-	# DEBUG: Trace melee tick results
-	print("[MELEE TICK] %s vs %s: att_hit=%s att_cas=%d def_hit=%s def_cas=%d (att_strike=%s def_strike=%s)" % [
-		att.data.regiment_name if att.data else att.name,
-		def.data.regiment_name if def.data else def.name,
-		result.attacker.hit, result.attacker.casualties,
-		result.defender_counter.hit, result.defender_counter.casualties,
-		att_can_strike, def_can_strike
-	])
+	if debug_combat:
+		print("[MELEE TICK] %s vs %s: att_hit=%s att_cas=%d def_hit=%s def_cas=%d (att_strike=%s def_strike=%s)" % [
+			att.data.regiment_name if att.data else att.name,
+			def.data.regiment_name if def.data else def.name,
+			result.attacker.hit, result.attacker.casualties,
+			result.defender_counter.hit, result.defender_counter.casualties,
+			att_can_strike, def_can_strike
+		])
 
 	# Apply high ground morale modifier
 	casualty_processor.apply_height_morale_modifier(att, def, melee_resolver.HEIGHT_ADVANTAGE_THRESHOLD)
@@ -883,8 +890,10 @@ func _resolve_melee_tick(melee: Dictionary) -> void:
 			melee["att_phase_timer"] = 0.0  # Reset for next wind-up
 	else:
 		if debug_combat:
+			# debug_info carries {step, to_hit, ...} — there is no "attacker" key;
+			# the old access crashed every logged miss (found 2026-08-17).
 			print("[COMBAT] %s MISSED %s (%.0f%% hit chance)" % [
-				att.name, def.name, result.debug_info.attacker.hit_chance * 100.0
+				att.name, def.name, float(result.debug_info.get("to_hit", 0.0)) * 100.0
 			])
 		# Missed attack still triggers recovery
 		melee["att_in_recovery"] = true
@@ -987,14 +996,18 @@ func _calculate_casualties(attack: int, defense: int, strength: int) -> int:
 ## Update charge timers
 func _update_charge_timers(delta: float) -> void:
 	for m in active_melees:
-		if not m["charge_applied"]:
-			m["charge_timer"] += delta
+		if m.is_empty():
+			continue
+		if not m.get("charge_applied", true):
+			m["charge_timer"] = m.get("charge_timer", 0.0) + delta
 
 
 ## Check if a regiment is currently engaged in melee combat
+## (.get everywhere — the resolve sweep leaves {} entries mid-frame and death
+## signals can re-enter these helpers before the filter runs; 2026-08-17)
 func _is_target_in_melee(target: Regiment) -> bool:
 	for m in active_melees:
-		if m["attacker"] == target or m["defender"] == target:
+		if m.get("attacker") == target or m.get("defender") == target:
 			return true
 	return false
 
@@ -1003,28 +1016,23 @@ func _is_target_in_melee(target: Regiment) -> bool:
 ## Used for friendly fire calculations
 func _get_friendly_in_melee_with(target: Regiment, attacker_is_player: bool) -> Regiment:
 	for m in active_melees:
+		if m.is_empty():
+			continue
 		# If target is the defender, the attacker might be our friendly
-		if m["defender"] == target:
-			var potential_friendly: Regiment = m["attacker"]
-			if potential_friendly.is_player_controlled == attacker_is_player:
+		if m.get("defender") == target:
+			var potential_friendly: Regiment = m.get("attacker")
+			if is_instance_valid(potential_friendly) and potential_friendly.is_player_controlled == attacker_is_player:
 				return potential_friendly
 		# If target is the attacker, the defender might be our friendly
-		elif m["attacker"] == target:
-			var potential_friendly: Regiment = m["defender"]
-			if potential_friendly.is_player_controlled == attacker_is_player:
+		elif m.get("attacker") == target:
+			var potential_friendly: Regiment = m.get("defender")
+			if is_instance_valid(potential_friendly) and potential_friendly.is_player_controlled == attacker_is_player:
 				return potential_friendly
 	return null
 
 
 ## Fire ranged attack
 func fire_ranged(attacker: Regiment, target: Regiment) -> void:
-	# ALWAYS print for debugging arrow issues
-	print("[RANGED] fire_ranged: %s -> %s (ammo=%d, BS=%d)" % [
-		attacker.data.regiment_name if attacker.data else "?",
-		target.data.regiment_name if target and target.data else "?",
-		attacker.current_ammo,
-		attacker.data.ballistic_skill if attacker.data else 0
-	])
 	if debug_combat:
 		print("[CombatManager] fire_ranged called: %s -> %s (ammo=%d, BS=%d)" % [
 			attacker.data.regiment_name, target.data.regiment_name,
@@ -1101,12 +1109,12 @@ func fire_ranged(attacker: Regiment, target: Regiment) -> void:
 ## Each soldier fires independently, creating N projectiles with slight position offsets.
 ## Uses weapon class data for projectile configuration.
 func fire_ranged_multi(attacker: Regiment, target: Regiment, shot_count: int) -> void:
-	# ALWAYS print for debugging arrow issues
-	print("[RANGED] fire_ranged_multi: %s -> %s, shots=%d" % [
-		attacker.data.regiment_name if attacker.data else "?",
-		target.data.regiment_name if target and target.data else "?",
-		shot_count
-	])
+	if debug_combat:
+		print("[RANGED] fire_ranged_multi: %s -> %s, shots=%d" % [
+			attacker.data.regiment_name if attacker.data else "?",
+			target.data.regiment_name if target and target.data else "?",
+			shot_count
+		])
 	# DEBUG: Trace artillery firing
 	var is_artillery: bool = attacker.data and attacker.data.unit_type == UnitType.Type.ARTILLERY
 	if is_artillery:
@@ -2025,15 +2033,20 @@ func _process(delta: float) -> void:
 		_cover_cache_timer = 0.0
 		_cached_cover_objects = get_tree().get_nodes_in_group("cover_objects")
 
-	# Advance bucket every frame so each melee gets serviced at the correct rate
-	_update_bucket = (_update_bucket + 1) % BUCKET_COUNT
-
 	# Staggered combat resolution - process one bucket per tick interval
 	# Each melee is resolved once every MELEE_TICK_RATE seconds
+	#
+	# The bucket MUST advance in lockstep with the resolve interval, never per
+	# frame: advanced per-frame, the bucket seen at resolve time is
+	# (frames_per_interval % BUCKET_COUNT) — at 48fps that cycles 0,2,0,2 and
+	# every odd-indexed melee pair NEVER resolves. Units stand in contact playing
+	# attack animations and dealing zero damage, framerate-dependent, which is
+	# exactly the reported "units don't interact at scale" defect (2026-08-17).
 	melee_timer += delta
 	var bucket_interval: float = MELEE_TICK_RATE / float(BUCKET_COUNT)
 	if melee_timer >= bucket_interval:
 		melee_timer -= bucket_interval  # Subtract, don't reset, to avoid drift
+		_update_bucket = (_update_bucket + 1) % BUCKET_COUNT
 		var start_time := Time.get_ticks_usec()
 		_resolve_all_melees()
 		var elapsed := (Time.get_ticks_usec() - start_time) / 1000.0

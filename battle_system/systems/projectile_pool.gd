@@ -144,6 +144,37 @@ func spawn(
 	return projectile
 
 
+## Hand out a raw pooled projectile for callers that configure and activate it
+## themselves (fire_artillery_at_position). Same bookkeeping as spawn(): counted
+## active, tree-parented, returned via the projectile's own return path.
+## This method was CALLED but never existed — every position-fired artillery
+## shell crashed with "Nonexistent function 'get_projectile'" (found 2026-08-17).
+func get_projectile() -> Node:
+	if _active.size() >= MAX_ACTIVE:
+		_stats["max_active_reached"] += 1
+		return null
+
+	var projectile: Node = null
+	if _pool.size() > 0:
+		projectile = _pool.pop_back()
+	else:
+		_stats["pool_misses"] += 1
+		projectile = _create_projectile()
+		if not projectile:
+			return null
+
+	if not projectile.is_inside_tree():
+		var tree := get_tree()
+		if tree and tree.current_scene:
+			tree.current_scene.add_child(projectile)
+		else:
+			add_child(projectile)
+
+	_active.append(projectile)
+	_stats["spawned_total"] += 1
+	return projectile
+
+
 ## Spawn with full configuration for different projectile types
 ## Handles both WeaponClassData and SpellData config formats for unified projectiles.
 func spawn_configured(

@@ -54,5 +54,9 @@
 - BUILDING_MODELS 9 → 51; objective-aware placement (landmark per named CapturePoint, wall rings)
 - Merge placement: BP spatial half + CoG towns-JSON data half; roads + door-facing; kill y=0 hardcode
 
+## Found during Phase B (8/17 night)
+- **Stress spawn constants were sandbox-absolute:** ±320m start lines put both armies 230m off-map on any map smaller than 1200m — zero movement, zero combat. FIXED: spawn grid scales with terrain_size. On the 1200 sandbox itself, armies start 640m apart = ~6 min of walking before contact — likely a large share of his "units don't interact on large maps" experience. Consider a closer default engagement distance ruling (HIS call: is a long approach march wanted?).
+- **Battle autoloads don't reset between battles in one process:** a second battle in the same session refuses to start (DeploymentManager/BattleManager state persists after a battle that didn't end in victory). Probe works around it (one process per battle). MUST be fixed for the campaign loop (campaign → battle → campaign → battle). Backlog item for the campaign phase; root-cause in BattleManager.is_battle_active / DeploymentManager phase state.
+
 ## Deferred (post-100%)
 Grand campaign loop wiring (the 7 fixes, analysis/game_designer.md §MVL), imperial era pack, WW1/WW2/modern packs, sprite/3D art production, repo shrink/history rewrite.

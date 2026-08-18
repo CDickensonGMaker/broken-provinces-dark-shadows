@@ -153,11 +153,6 @@ func _await_terrain() -> void:
 func _ready():
 	_ensure_battle_rig()
 
-	# Enable combat debug for stress testing
-	if CombatManager:
-		CombatManager.debug_combat = true
-		print("[BattleScene] Combat debug ENABLED")
-
 	# Add freeze debugger for stress testing
 	if stress_test_mode:
 		var freeze_debugger_script = load("res://battle_system/debug/freeze_debugger.gd")
@@ -223,6 +218,11 @@ func _ready():
 			if is_instance_valid(self) and DeploymentManager:
 				print("[STRESS TEST] Calling DeploymentManager.start_battle()")
 				DeploymentManager.start_battle()
+				# AI vs AI: BattleManager only builds a GeneralAI for the enemy
+				# faction. Without one for faction 0 the player army is a statue
+				# and an unattended battle can never happen. 1.5s delay lands
+				# after BattleManager's own 1.0s enemy setup.
+				get_tree().create_timer(1.5).timeout.connect(_setup_player_general_ai)
 
 
 func _setup_from_campaign() -> void:
@@ -410,14 +410,18 @@ func _setup_stress_test() -> void:
 
 	# Calculate grid layout - ROWS go across (Z direction), units side by side (X direction)
 	# 10 units per row = front line of melee, then archers, then cavalry/artillery
-	# Scaled 4x for 1200x1200 map (was 300x300)
+	#
+	# The reference constants are authored for the 1200x1200 sandbox. They MUST scale
+	# with the actual map: on a 180m map the raw +/-320 start lines put both armies
+	# 230m OUTSIDE the terrain (off the navmesh - nothing can move, nothing fights).
 	var units_per_row: int = 10
-	var row_spacing: float = 40.0  # X spacing between rows (depth from front to back)
-	var col_spacing: float = 20.0  # Z spacing between units in same row (side by side)
+	var spawn_scale: float = _stress_spawn_scale()
+	var row_spacing: float = 40.0 * spawn_scale  # X spacing between rows (depth)
+	var col_spacing: float = 20.0 * spawn_scale  # Z spacing between units in a row
 
-	# Spawn player units on LEFT side - scaled for 1200x1200 map
-	var player_start_x: float = -320.0   # Was -80 (4x scale)
-	var player_start_z: float = -90.0    # Centered vertically (10 units * 20 spacing = 180 wide)
+	# Spawn player units on LEFT side
+	var player_start_x: float = -320.0 * spawn_scale
+	var player_start_z: float = -90.0 * spawn_scale
 
 	for i in range(stress_test_units_per_side):
 		var row: int = i / units_per_row   # 0 = front line, 1 = second line, etc.
@@ -456,11 +460,52 @@ func _setup_stress_test() -> void:
 	])
 
 
+var _player_general_ai: GeneralAI = null
+
+
+## Stress/auto battles are AI vs AI: give the player faction (0) the same
+## GeneralAI treatment BattleManager gives the enemy (1). Mirrors the pattern
+## proven in unit_zoo_controller.gd.
+func _setup_player_general_ai() -> void:
+	if not is_instance_valid(self) or _player_general_ai != null:
+		return
+	_player_general_ai = GeneralAI.new(0)
+	var linked: int = 0
+	for regiment in player_regiments:
+		if not is_instance_valid(regiment):
+			continue
+		if not regiment.ai_controller:
+			regiment._setup_ai_controller()
+		if regiment.ai_controller:
+			_player_general_ai.register_commander(regiment, regiment.ai_controller)
+			linked += 1
+	AIAutoload.register_general_ai(_player_general_ai, 0)
+	print("[STRESS TEST] Player GeneralAI activated: %d regiments linked" % linked)
+	if linked > 0:
+		_player_general_ai.tick()
+
+
+func _exit_tree() -> void:
+	if _player_general_ai != null and AIAutoload:
+		AIAutoload.unregister_general_ai(0)
+		_player_general_ai = null
+
+
+## Reference spawn constants assume a 1200m-wide map; scale them down for smaller
+## fields so both armies land ON the terrain with room to close. Never scale up.
+func _stress_spawn_scale() -> float:
+	var map_width := 1200.0
+	var terrain := get_node_or_null("BattleTerrain")
+	if terrain != null and "terrain_size" in terrain:
+		map_width = terrain.terrain_size.x
+	return clampf(map_width / 1200.0, 0.05, 1.0)
+
+
 func _spawn_enemy_units_normal(regiment_resources: Array, units_per_row: int, col_spacing: float, row_spacing: float) -> void:
 	## Spawn enemy units on the right side (normal battle layout)
-	## Scaled for 1200x1200 map
-	var enemy_start_x: float = 320.0   # Was 80 (4x scale)
-	var enemy_start_z: float = -90.0   # Centered vertically (matches player)
+	var spawn_scale: float = _stress_spawn_scale()
+	var enemy_start_x: float = 320.0 * spawn_scale
+	var enemy_start_z: float = -90.0 * spawn_scale
 
 	for i in range(stress_test_units_per_side):
 		var row: int = i / units_per_row   # 0 = front line, 1 = second line, etc.

@@ -141,9 +141,12 @@ func query_radius(center: Vector3, radius: float, faction_filter: int = -1, type
 
 
 func query_radius_enemies(center: Vector3, radius: float, my_faction: int) -> Array[Node]:
-	## Find enemies within radius.
+	## Find enemy REGIMENTS within radius. Type-filtered: callers treat results
+	## as regiments (.state, .data) — an unfiltered query could hand back a
+	## General, which made _find_nearest_enemy report "no enemy nearby" while an
+	## enemy stood 5m away (found 2026-08-17).
 	var enemy_faction: int = 1 if my_faction == 0 else 0
-	return query_radius(center, radius, enemy_faction)
+	return query_radius(center, radius, enemy_faction, EntityType.REGIMENT)
 
 
 func query_radius_allies(center: Vector3, radius: float, my_faction: int) -> Array[Node]:
@@ -170,9 +173,9 @@ func query_nearest(center: Vector3, max_radius: float, faction_filter: int = -1,
 
 
 func query_nearest_enemy(center: Vector3, max_radius: float, my_faction: int) -> Node:
-	## Find nearest enemy within radius.
+	## Find nearest enemy REGIMENT within radius (see query_radius_enemies).
 	var enemy_faction: int = 1 if my_faction == 0 else 0
-	return query_nearest(center, max_radius, enemy_faction)
+	return query_nearest(center, max_radius, enemy_faction, EntityType.REGIMENT)
 
 
 func query_cell(cell_key: Vector2i) -> Array:

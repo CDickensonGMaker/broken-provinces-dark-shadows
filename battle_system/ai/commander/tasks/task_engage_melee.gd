@@ -8,7 +8,12 @@ var commander: CommanderAI
 # COMBAT FIX: Reduced from 7.0 to 5.0 to ensure MeleeArea collision (radius 6.0) has already
 # triggered before AI engages. This prevents units from "engaging" at 14-25m visual distance.
 const MELEE_RANGE: float = 5.0  # Must be INSIDE MeleeArea overlap (2*6.0=12m center-to-center)
-const CHARGE_RANGE: float = 15.0
+# Charges must BEGIN far enough out to accumulate MIN_CHARGE_DISTANCE (10m)
+# before the MeleeAreas overlap (12-16m centre-to-centre depending on scene).
+# At the old 15.0 the charge started already inside contact range, so
+# has_valid_charge() was false on every AI charge and charge impact/knockback
+# were dead code in AI play (found 2026-08-17).
+const CHARGE_RANGE: float = 35.0
 const DEFENSIVE_ENGAGE_RANGE: float = 18.0  # Auto-engage enemies within this range when DEFENSIVE
 
 func _init(p_commander: CommanderAI) -> void:
@@ -47,15 +52,13 @@ func tick(_delta: float) -> Status:
 	if regiment.state == Regiment.State.ENGAGING:
 		return Status.RUNNING
 
-	# In melee range - stop movement and engage
+	# In melee range - register the melee FIRST, and only flip states if the
+	# CombatManager accepted it. Setting ENGAGING before a begin_melee that
+	# no-ops (deployment phase, invalid pair) froze both regiments in a fake
+	# engagement no system would ever resolve (found 2026-08-17).
 	if distance <= MELEE_RANGE:
-		# DEBUG: Log exact engagement trigger distance
-		print("[ENGAGE DEBUG] %s engaging %s at dist=%.2fm (MELEE_RANGE=%.1f)" % [
-			regiment.data.regiment_name if regiment.data else regiment.name,
-			target.data.regiment_name if target.data else target.name,
-			distance, MELEE_RANGE
-		])
-		# Stop movement immediately before engaging
+		if not CombatManager.begin_melee(regiment, target):
+			return Status.FAILURE
 		regiment.leader.stop_movement()
 		regiment.set_state(Regiment.State.ENGAGING)
 		# Also stop the target if they're an enemy
@@ -63,8 +66,6 @@ func tick(_delta: float) -> Status:
 			target.leader.stop_movement()
 			if target.state != Regiment.State.ENGAGING:
 				target.set_state(Regiment.State.ENGAGING)
-		# Begin melee combat
-		CombatManager.begin_melee(regiment, target)
 		return Status.RUNNING
 
 	# DEFENSIVE STANCE - hold position, only engage if enemy comes close
@@ -81,20 +82,18 @@ func tick(_delta: float) -> Status:
 			return Status.FAILURE
 
 	# In charge range - charge! (only for non-DEFENSIVE stances)
+	# Initiate ONCE: re-issuing every BT tick reset charge_start_position each
+	# 2s, so accumulated charge distance never reached the 10m validity minimum
+	# and no AI charge ever counted (found 2026-08-17).
 	if distance <= CHARGE_RANGE and regiment.data.charge_bonus > 0:
-		_initiate_charge(target)
+		if regiment.current_order != OrderType.Type.CHARGE:
+			_initiate_charge(target)
 		return Status.RUNNING
 
 	# Need to get closer - re-issue move if stopped but still outside melee range
 	# Previously only checked != MARCHING, causing deadlock when infantry
 	# reached destination (state -> IDLE) but was still outside MELEE_RANGE
 	if regiment.state == Regiment.State.IDLE:
-		# DEBUG: Show distance when unit needs to move closer
-		print("[ENGAGE DEBUG] %s too far from %s (dist=%.2fm > MELEE=%.1f), issuing move" % [
-			regiment.data.regiment_name if regiment.data else regiment.name,
-			target.data.regiment_name if target.data else target.name,
-			distance, MELEE_RANGE
-		])
 		commander.issue_move_order(target.global_position)
 	return Status.RUNNING
 

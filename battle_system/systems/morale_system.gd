@@ -116,6 +116,17 @@ func apply_morale_damage(regiment: Regiment, amount: float, source: String = "")
 			regiment.name, old_morale, regiment.current_morale, amount, source
 		])
 
+	# ROUTING AUTHORITY: when the regiment runs per-soldier morale, UnitMorale
+	# owns rout/rally — it has real hysteresis (rout at 50% broken, rally below
+	# 25%). This legacy average-threshold check has none, and since
+	# current_morale is DERIVED from the per-soldier average, it re-routed
+	# units the instant UnitMorale rallied them: a rout/rally oscillation
+	# emitting ~20 regiment_routing signals per regiment per battle
+	# (measured 1,836 at 40v40, 2026-08-17). Threshold-rout only applies to
+	# regiments without per-soldier morale.
+	if regiment.unit_morale:
+		return
+
 	# Calculate effective rout threshold with trait modifiers
 	var effective_rout_threshold: float = ROUTE_THRESHOLD
 	if BattleModifiers and BattleModifiers.is_active():

@@ -1,0 +1,1982 @@
+[
+ {
+  "file": "MAGE_guildglb.glb",
+  "src_meshes": 32,
+  "dst_meshes": 1,
+  "src_tris": 72,
+  "dst_tris": 72,
+  "tri_pct": 0.0,
+  "src_verts": 146,
+  "dst_verts": 146,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 31,
+  "dst_slots": 3,
+  "mats_remapped": 21,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1809252,
+  "shipped": true
+ },
+ {
+  "file": "Mercenary_guild.glb",
+  "src_meshes": 32,
+  "dst_meshes": 1,
+  "src_tris": 72,
+  "dst_tris": 72,
+  "tri_pct": 0.0,
+  "src_verts": 146,
+  "dst_verts": 146,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 31,
+  "dst_slots": 3,
+  "mats_remapped": 21,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1809256,
+  "shipped": true
+ },
+ {
+  "file": "adventure_guildglb.glb",
+  "src_meshes": 32,
+  "dst_meshes": 1,
+  "src_tris": 72,
+  "dst_tris": 72,
+  "tri_pct": 0.0,
+  "src_verts": 146,
+  "dst_verts": 146,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 31,
+  "dst_slots": 3,
+  "mats_remapped": 21,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1809264,
+  "shipped": true
+ },
+ {
+  "file": "bank.glb",
+  "src_meshes": 61,
+  "dst_meshes": 1,
+  "src_tris": 152,
+  "dst_tris": 152,
+  "tri_pct": 0.0,
+  "src_verts": 314,
+  "dst_verts": 314,
+  "src_materials": 2,
+  "dst_materials": 2,
+  "src_slots": 57,
+  "dst_slots": 3,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.0,
+    -2.299999952316284,
+    0.0
+   ],
+   [
+    11.0,
+    9.0,
+    11.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.0,
+    -2.299999952316284,
+    0.0
+   ],
+   [
+    11.0,
+    9.0,
+    11.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1073772,
+  "shipped": true
+ },
+ {
+  "file": "blacksmith.glb",
+  "src_meshes": 64,
+  "dst_meshes": 1,
+  "src_tris": 166,
+  "dst_tris": 166,
+  "tri_pct": 0.0,
+  "src_verts": 334,
+  "dst_verts": 334,
+  "src_materials": 3,
+  "dst_materials": 3,
+  "src_slots": 60,
+  "dst_slots": 4,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -0.800000011920929,
+    -0.800000011920929,
+    0.0
+   ],
+   [
+    10.800000190734863,
+    8.800000190734863,
+    9.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -0.800000011920929,
+    -0.800000011920929,
+    0.0
+   ],
+   [
+    10.800000190734863,
+    8.800000190734863,
+    9.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 3501700,
+  "shipped": true
+ },
+ {
+  "file": "castle_keep.glb",
+  "src_meshes": 202,
+  "dst_meshes": 1,
+  "src_tris": 583,
+  "dst_tris": 583,
+  "tri_pct": 0.0,
+  "src_verts": 1197,
+  "dst_verts": 1197,
+  "src_materials": 3,
+  "dst_materials": 1,
+  "src_slots": 181,
+  "dst_slots": 2,
+  "mats_remapped": 2,
+  "aabb_delta": 2e-06,
+  "src_aabb": [
+   [
+    -1.0,
+    -24.729337692260742,
+    -15.0
+   ],
+   [
+    61.0,
+    50.56101608276367,
+    33.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.0,
+    -24.72933578491211,
+    -15.0
+   ],
+   [
+    61.0,
+    50.56101608276367,
+    33.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 236804,
+  "shipped": true
+ },
+ {
+  "file": "chapel.glb",
+  "src_meshes": 57,
+  "dst_meshes": 1,
+  "src_tris": 128,
+  "dst_tris": 128,
+  "tri_pct": 0.0,
+  "src_verts": 262,
+  "dst_verts": 262,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 55,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -0.6000000238418579,
+    -2.909727096557617,
+    0.0
+   ],
+   [
+    8.600000381469727,
+    12.136327743530273,
+    14.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -0.6000000238418579,
+    -2.909727096557617,
+    0.0
+   ],
+   [
+    8.600000381469727,
+    12.136327743530273,
+    14.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 204092,
+  "shipped": true
+ },
+ {
+  "file": "cottage.glb",
+  "src_meshes": 7,
+  "dst_meshes": 1,
+  "src_tris": 42,
+  "dst_tris": 42,
+  "tri_pct": 0.0,
+  "src_verts": 86,
+  "dst_verts": 86,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 6,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -2.5,
+    -2.5,
+    0.0
+   ],
+   [
+    4.0,
+    4.0,
+    4.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -2.5,
+    -2.5,
+    0.0
+   ],
+   [
+    4.0,
+    4.0,
+    4.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 197828,
+  "shipped": true
+ },
+ {
+  "file": "farm.glb",
+  "src_meshes": 77,
+  "dst_meshes": 1,
+  "src_tris": 162,
+  "dst_tris": 162,
+  "tri_pct": 0.0,
+  "src_verts": 326,
+  "dst_verts": 326,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 76,
+  "dst_slots": 3,
+  "mats_remapped": 1,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -3.075000047683716,
+    -1.5,
+    0.0
+   ],
+   [
+    12.800000190734863,
+    8.800000190734863,
+    6.5
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -3.075000047683716,
+    -1.5,
+    0.0
+   ],
+   [
+    12.800000190734863,
+    8.800000190734863,
+    6.5
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 2688092,
+  "shipped": true
+ },
+ {
+  "file": "gallows.glb",
+  "src_meshes": 14,
+  "dst_meshes": 1,
+  "src_tris": 228,
+  "dst_tris": 228,
+  "tri_pct": 0.0,
+  "src_verts": 452,
+  "dst_verts": 452,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 10,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.5,
+    -1.7579056024551392,
+    0.0
+   ],
+   [
+    1.5,
+    1.5,
+    4.150000095367432
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.5,
+    -1.7579057216644287,
+    0.0
+   ],
+   [
+    1.5,
+    1.5,
+    4.150000095367432
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 362868,
+  "shipped": true
+ },
+ {
+  "file": "gate_house.glb",
+  "src_meshes": 10,
+  "dst_meshes": 1,
+  "src_tris": 1308,
+  "dst_tris": 1308,
+  "tri_pct": 0.0,
+  "src_verts": 2179,
+  "dst_verts": 2235,
+  "src_materials": 11,
+  "dst_materials": 3,
+  "src_slots": 11,
+  "dst_slots": 4,
+  "mats_remapped": 8,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -3.299999952316284,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    3.299999952316284,
+    1.2000000476837158,
+    2.5999999046325684
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -3.299999952316284,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    3.299999952316284,
+    1.2000000476837158,
+    2.5999999046325684
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 98520,
+  "shipped": true
+ },
+ {
+  "file": "guard_house_wall.glb",
+  "src_meshes": 21,
+  "dst_meshes": 1,
+  "src_tris": 1372,
+  "dst_tris": 1372,
+  "tri_pct": 0.0,
+  "src_verts": 2385,
+  "dst_verts": 2394,
+  "src_materials": 39,
+  "dst_materials": 5,
+  "src_slots": 46,
+  "dst_slots": 6,
+  "mats_remapped": 41,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    7.75,
+    4.0,
+    4.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    7.75,
+    4.0,
+    4.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 113820,
+  "shipped": true
+ },
+ {
+  "file": "guard_tower.glb",
+  "src_meshes": 8,
+  "dst_meshes": 1,
+  "src_tris": 110,
+  "dst_tris": 110,
+  "tri_pct": 0.0,
+  "src_verts": 216,
+  "dst_verts": 216,
+  "src_materials": 3,
+  "dst_materials": 3,
+  "src_slots": 7,
+  "dst_slots": 4,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -2.0,
+    -2.0,
+    -0.0019858479499816895
+   ],
+   [
+    2.0,
+    2.0,
+    8.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -2.0,
+    -2.0,
+    -0.0019858479499816895
+   ],
+   [
+    2.0,
+    2.0,
+    8.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1170508,
+  "shipped": true
+ },
+ {
+  "file": "guild_adventure.glb",
+  "src_meshes": 32,
+  "dst_meshes": 1,
+  "src_tris": 72,
+  "dst_tris": 72,
+  "tri_pct": 0.0,
+  "src_verts": 146,
+  "dst_verts": 146,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 31,
+  "dst_slots": 3,
+  "mats_remapped": 21,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1809256,
+  "shipped": true
+ },
+ {
+  "file": "house_large.glb",
+  "src_meshes": 50,
+  "dst_meshes": 1,
+  "src_tris": 95,
+  "dst_tris": 95,
+  "tri_pct": 0.0,
+  "src_verts": 205,
+  "dst_verts": 205,
+  "src_materials": 2,
+  "dst_materials": 1,
+  "src_slots": 49,
+  "dst_slots": 2,
+  "mats_remapped": 12,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -5.320000171661377,
+    -6.400000095367432,
+    0.0
+   ],
+   [
+    6.0,
+    6.0,
+    7.5
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -5.320000171661377,
+    -6.400000095367432,
+    0.0
+   ],
+   [
+    6.0,
+    6.0,
+    7.5
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 202012,
+  "shipped": true
+ },
+ {
+  "file": "house_large_cluster.glb",
+  "src_meshes": 97,
+  "dst_meshes": 1,
+  "src_tris": 164,
+  "dst_tris": 164,
+  "tri_pct": 0.0,
+  "src_verts": 358,
+  "dst_verts": 358,
+  "src_materials": 4,
+  "dst_materials": 1,
+  "src_slots": 97,
+  "dst_slots": 1,
+  "mats_remapped": 61,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -5.320000171661377,
+    -7.781859397888184,
+    0.0
+   ],
+   [
+    14.656363487243652,
+    4.199999809265137,
+    7.5
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -5.320000171661377,
+    -7.781859397888184,
+    0.0
+   ],
+   [
+    14.656363487243652,
+    4.199999809265137,
+    7.5
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 206740,
+  "shipped": true
+ },
+ {
+  "file": "house_medium.glb",
+  "src_meshes": 26,
+  "dst_meshes": 1,
+  "src_tris": 58,
+  "dst_tris": 58,
+  "tri_pct": 0.0,
+  "src_verts": 120,
+  "dst_verts": 120,
+  "src_materials": 2,
+  "dst_materials": 1,
+  "src_slots": 25,
+  "dst_slots": 2,
+  "mats_remapped": 1,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -4.199999809265137,
+    -3.200000047683716,
+    0.0
+   ],
+   [
+    6.699999809265137,
+    5.0,
+    5.199999809265137
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -4.199999809265137,
+    -3.200000047683716,
+    0.0
+   ],
+   [
+    6.699999809265137,
+    5.0,
+    5.199999809265137
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 199080,
+  "shipped": true
+ },
+ {
+  "file": "house_medium_cluster.glb",
+  "src_meshes": 75,
+  "dst_meshes": 1,
+  "src_tris": 138,
+  "dst_tris": 138,
+  "tri_pct": 0.0,
+  "src_verts": 288,
+  "dst_verts": 288,
+  "src_materials": 6,
+  "dst_materials": 1,
+  "src_slots": 75,
+  "dst_slots": 1,
+  "mats_remapped": 51,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -10.748720169067383,
+    -10.068750381469727,
+    0.0
+   ],
+   [
+    17.851806640625,
+    3.576180934906006,
+    5.199999809265137
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -10.748720169067383,
+    -10.068750381469727,
+    0.0
+   ],
+   [
+    17.851806640625,
+    3.576180934906006,
+    5.199999809265137
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 204356,
+  "shipped": true
+ },
+ {
+  "file": "house_small.glb",
+  "src_meshes": 15,
+  "dst_meshes": 1,
+  "src_tris": 46,
+  "dst_tris": 46,
+  "tri_pct": 0.0,
+  "src_verts": 94,
+  "dst_verts": 94,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 14,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -3.200000047683716,
+    -3.4000000953674316,
+    0.0
+   ],
+   [
+    4.0,
+    4.0,
+    5.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -3.200000047683716,
+    -3.4000000953674316,
+    0.0
+   ],
+   [
+    4.0,
+    4.0,
+    5.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 198172,
+  "shipped": true
+ },
+ {
+  "file": "house_small_cluster.glb",
+  "src_meshes": 42,
+  "dst_meshes": 1,
+  "src_tris": 102,
+  "dst_tris": 102,
+  "tri_pct": 0.0,
+  "src_verts": 210,
+  "dst_verts": 210,
+  "src_materials": 3,
+  "dst_materials": 1,
+  "src_slots": 42,
+  "dst_slots": 1,
+  "mats_remapped": 28,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -8.808126449584961,
+    -3.4000000953674316,
+    -0.013392925262451172
+   ],
+   [
+    8.171496391296387,
+    10.943439483642578,
+    4.800000190734863
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -8.808126449584961,
+    -3.4000000953674316,
+    -0.013392925262451172
+   ],
+   [
+    8.171496391296387,
+    10.943439483642578,
+    4.800000190734863
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 201664,
+  "shipped": true
+ },
+ {
+  "file": "hovel.glb",
+  "src_meshes": 7,
+  "dst_meshes": 1,
+  "src_tris": 42,
+  "dst_tris": 42,
+  "tri_pct": 0.0,
+  "src_verts": 86,
+  "dst_verts": 86,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 6,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -2.299999952316284,
+    -2.299999952316284,
+    0.0
+   ],
+   [
+    3.0,
+    3.0,
+    3.200000047683716
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -2.299999952316284,
+    -2.299999952316284,
+    0.0
+   ],
+   [
+    3.0,
+    3.0,
+    3.200000047683716
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 197860,
+  "shipped": true
+ },
+ {
+  "file": "manor.glb",
+  "src_meshes": 62,
+  "dst_meshes": 1,
+  "src_tris": 138,
+  "dst_tris": 138,
+  "tri_pct": 0.0,
+  "src_verts": 292,
+  "dst_verts": 292,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 59,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -10.0,
+    -6.0,
+    0.0
+   ],
+   [
+    15.79903793334961,
+    12.800000190734863,
+    12.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -10.0,
+    -6.0,
+    0.0
+   ],
+   [
+    15.79903793334961,
+    12.800000190734863,
+    12.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 205108,
+  "shipped": true
+ },
+ {
+  "file": "manor_cluster.glb",
+  "src_meshes": 118,
+  "dst_meshes": 1,
+  "src_tris": 204,
+  "dst_tris": 204,
+  "tri_pct": 0.0,
+  "src_verts": 440,
+  "dst_verts": 440,
+  "src_materials": 2,
+  "dst_materials": 1,
+  "src_slots": 118,
+  "dst_slots": 1,
+  "mats_remapped": 59,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -16.87451934814453,
+    -2.0,
+    0.0
+   ],
+   [
+    15.79903793334961,
+    12.800000190734863,
+    9.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -16.87451934814453,
+    -2.0,
+    0.0
+   ],
+   [
+    15.79903793334961,
+    12.800000190734863,
+    9.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 209652,
+  "shipped": true
+ },
+ {
+  "file": "market_stall.glb",
+  "src_meshes": 93,
+  "dst_meshes": 1,
+  "src_tris": 218,
+  "dst_tris": 218,
+  "tri_pct": 0.0,
+  "src_verts": 436,
+  "dst_verts": 436,
+  "src_materials": 2,
+  "dst_materials": 2,
+  "src_slots": 91,
+  "dst_slots": 3,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -2.0,
+    -1.5,
+    0.0
+   ],
+   [
+    4.609165668487549,
+    3.5,
+    3.2036092281341553
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -2.0,
+    -1.5,
+    0.0
+   ],
+   [
+    4.609165668487549,
+    3.5,
+    3.2036092281341553
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 2269424,
+  "shipped": true
+ },
+ {
+  "file": "market_stall_threeinarow.glb",
+  "src_meshes": 273,
+  "dst_meshes": 1,
+  "src_tris": 582,
+  "dst_tris": 582,
+  "tri_pct": 0.0,
+  "src_verts": 1164,
+  "dst_verts": 1164,
+  "src_materials": 6,
+  "dst_materials": 2,
+  "src_slots": 273,
+  "dst_slots": 2,
+  "mats_remapped": 182,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -6.932381629943848,
+    -0.538838803768158,
+    0.0
+   ],
+   [
+    10.543182373046875,
+    3.5,
+    3.2036092281341553
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -6.932381629943848,
+    -0.538838803768158,
+    0.0
+   ],
+   [
+    10.543182373046875,
+    3.5,
+    3.2036092281341553
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 2294352,
+  "shipped": true
+ },
+ {
+  "file": "shop.glb",
+  "src_meshes": 49,
+  "dst_meshes": 1,
+  "src_tris": 136,
+  "dst_tris": 136,
+  "tri_pct": 0.0,
+  "src_verts": 274,
+  "dst_verts": 274,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 45,
+  "dst_slots": 3,
+  "mats_remapped": 1,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.100000023841858,
+    -1.100000023841858,
+    0.0
+   ],
+   [
+    8.100000381469727,
+    4.599999904632568,
+    8.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.100000023841858,
+    -1.100000023841858,
+    0.0
+   ],
+   [
+    8.100000381469727,
+    4.599999904632568,
+    8.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 2263756,
+  "shipped": true
+ },
+ {
+  "file": "temple_death.glb",
+  "src_meshes": 73,
+  "dst_meshes": 1,
+  "src_tris": 152,
+  "dst_tris": 152,
+  "tri_pct": 0.0,
+  "src_verts": 308,
+  "dst_verts": 308,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 68,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -7.5,
+    -8.0,
+    -0.21331417560577393
+   ],
+   [
+    7.5,
+    6.5,
+    16.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -7.5,
+    -8.0,
+    -0.21331417560577393
+   ],
+   [
+    7.5,
+    6.5,
+    16.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 205620,
+  "shipped": true
+ },
+ {
+  "file": "temple_harvest.glb",
+  "src_meshes": 73,
+  "dst_meshes": 1,
+  "src_tris": 152,
+  "dst_tris": 152,
+  "tri_pct": 0.0,
+  "src_verts": 308,
+  "dst_verts": 308,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 68,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -7.5,
+    -8.0,
+    -0.21331417560577393
+   ],
+   [
+    7.5,
+    6.5,
+    16.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -7.5,
+    -8.0,
+    -0.21331417560577393
+   ],
+   [
+    7.5,
+    6.5,
+    16.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 205624,
+  "shipped": true
+ },
+ {
+  "file": "temple_time.glb",
+  "src_meshes": 73,
+  "dst_meshes": 1,
+  "src_tris": 152,
+  "dst_tris": 152,
+  "tri_pct": 0.0,
+  "src_verts": 308,
+  "dst_verts": 308,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 68,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -7.5,
+    -8.0,
+    -0.21331417560577393
+   ],
+   [
+    7.5,
+    6.5,
+    16.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -7.5,
+    -8.0,
+    -0.21331417560577393
+   ],
+   [
+    7.5,
+    6.5,
+    16.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 205616,
+  "shipped": true
+ },
+ {
+  "file": "thieves_guild.glb",
+  "src_meshes": 32,
+  "dst_meshes": 1,
+  "src_tris": 72,
+  "dst_tris": 72,
+  "tri_pct": 0.0,
+  "src_verts": 146,
+  "dst_verts": 146,
+  "src_materials": 3,
+  "dst_materials": 2,
+  "src_slots": 31,
+  "dst_slots": 3,
+  "mats_remapped": 21,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -6.300000190734863,
+    -5.675549030303955,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    5.300000190734863,
+    13.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 1809252,
+  "shipped": true
+ },
+ {
+  "file": "town_hall.glb",
+  "src_meshes": 37,
+  "dst_meshes": 1,
+  "src_tris": 88,
+  "dst_tris": 88,
+  "tri_pct": 0.0,
+  "src_verts": 182,
+  "dst_verts": 182,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 35,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -8.5,
+    -5.0,
+    0.0
+   ],
+   [
+    8.5,
+    4.0,
+    16.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -8.5,
+    -5.0,
+    0.0
+   ],
+   [
+    8.5,
+    4.0,
+    16.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 201172,
+  "shipped": true
+ },
+ {
+  "file": "wall_large.glb",
+  "src_meshes": 90,
+  "dst_meshes": 1,
+  "src_tris": 1016,
+  "dst_tris": 1016,
+  "tri_pct": 0.0,
+  "src_verts": 1800,
+  "dst_verts": 1800,
+  "src_materials": 26,
+  "dst_materials": 3,
+  "src_slots": 104,
+  "dst_slots": 4,
+  "mats_remapped": 101,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    14.951478958129883,
+    1.0,
+    2.5999999046325684
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    14.951478958129883,
+    1.0,
+    2.5999999046325684
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 82708,
+  "shipped": true
+ },
+ {
+  "file": "wall_large_tower.glb",
+  "src_meshes": 27,
+  "dst_meshes": 1,
+  "src_tris": 1572,
+  "dst_tris": 1572,
+  "tri_pct": 0.0,
+  "src_verts": 2726,
+  "dst_verts": 2758,
+  "src_materials": 30,
+  "dst_materials": 3,
+  "src_slots": 44,
+  "dst_slots": 4,
+  "mats_remapped": 33,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -3.489997386932373,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    13.470680236816406,
+    1.2000000476837158,
+    4.222142696380615
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -3.489997386932373,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    13.470680236816406,
+    1.2000000476837158,
+    4.222142696380615
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 116888,
+  "shipped": true
+ },
+ {
+  "file": "wall_large_tower_L.glb",
+  "src_meshes": 28,
+  "dst_meshes": 1,
+  "src_tris": 1584,
+  "dst_tris": 1584,
+  "tri_pct": 0.0,
+  "src_verts": 2750,
+  "dst_verts": 2825,
+  "src_materials": 30,
+  "dst_materials": 3,
+  "src_slots": 44,
+  "dst_slots": 4,
+  "mats_remapped": 33,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -3.5500998497009277,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    8.892157554626465,
+    4.222142696380615
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -3.5500998497009277,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    8.892157554626465,
+    4.222142696380615
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 119124,
+  "shipped": true
+ },
+ {
+  "file": "wall_large_tower_Uglb.glb",
+  "src_meshes": 56,
+  "dst_meshes": 1,
+  "src_tris": 3168,
+  "dst_tris": 3168,
+  "tri_pct": 0.0,
+  "src_verts": 5500,
+  "dst_verts": 5681,
+  "src_materials": 60,
+  "dst_materials": 3,
+  "src_slots": 88,
+  "dst_slots": 4,
+  "mats_remapped": 77,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -3.8399977684020996,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    18.325693130493164,
+    4.222142696380615
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -3.8399977684020996,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    6.300000190734863,
+    18.325693130493164,
+    4.222142696380615
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 220052,
+  "shipped": true
+ },
+ {
+  "file": "wall_medium.glb",
+  "src_meshes": 45,
+  "dst_meshes": 1,
+  "src_tris": 508,
+  "dst_tris": 508,
+  "tri_pct": 0.0,
+  "src_verts": 900,
+  "dst_verts": 900,
+  "src_materials": 13,
+  "dst_materials": 3,
+  "src_slots": 52,
+  "dst_slots": 4,
+  "mats_remapped": 49,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    7.0,
+    1.0,
+    2.5999999046325684
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    7.0,
+    1.0,
+    2.5999999046325684
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 50788,
+  "shipped": true
+ },
+ {
+  "file": "wall_small.glb",
+  "src_meshes": 2,
+  "dst_meshes": 1,
+  "src_tris": 116,
+  "dst_tris": 116,
+  "tri_pct": 0.0,
+  "src_verts": 203,
+  "dst_verts": 203,
+  "src_materials": 3,
+  "dst_materials": 3,
+  "src_slots": 3,
+  "dst_slots": 4,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0,
+    2.0
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0,
+    2.0
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 26072,
+  "shipped": true
+ },
+ {
+  "file": "warehouse.glb",
+  "src_meshes": 191,
+  "dst_meshes": 1,
+  "src_tris": 410,
+  "dst_tris": 410,
+  "tri_pct": 0.0,
+  "src_verts": 822,
+  "dst_verts": 822,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 188,
+  "dst_slots": 2,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -4.074999809265137,
+    -1.5,
+    0.0
+   ],
+   [
+    15.0,
+    11.0,
+    7.5
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -4.074999809265137,
+    -1.5,
+    0.0
+   ],
+   [
+    15.0,
+    11.0,
+    7.5
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 223692,
+  "shipped": true
+ },
+ {
+  "file": "warehouse_cluster.glb",
+  "src_meshes": 564,
+  "dst_meshes": 1,
+  "src_tris": 1122,
+  "dst_tris": 1122,
+  "tri_pct": 0.0,
+  "src_verts": 2250,
+  "dst_verts": 2250,
+  "src_materials": 3,
+  "dst_materials": 1,
+  "src_slots": 564,
+  "dst_slots": 1,
+  "mats_remapped": 376,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -4.074999809265137,
+    -1.5,
+    0.0
+   ],
+   [
+    35.90268325805664,
+    26.942852020263672,
+    7.5
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -4.074999809265137,
+    -1.5,
+    0.0
+   ],
+   [
+    35.90268325805664,
+    26.942852020263672,
+    7.5
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 273100,
+  "shipped": true
+ },
+ {
+  "file": "watch_tower.glb",
+  "src_meshes": 4,
+  "dst_meshes": 1,
+  "src_tris": 668,
+  "dst_tris": 668,
+  "tri_pct": 0.0,
+  "src_verts": 1102,
+  "dst_verts": 1126,
+  "src_materials": 6,
+  "dst_materials": 2,
+  "src_slots": 6,
+  "dst_slots": 3,
+  "mats_remapped": 4,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.2000000476837158,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    1.2000000476837158,
+    1.2000000476837158,
+    4.599999904632568
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.2000000476837158,
+    -1.2000000476837158,
+    0.0
+   ],
+   [
+    1.2000000476837158,
+    1.2000000476837158,
+    4.599999904632568
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 53220,
+  "shipped": true
+ },
+ {
+  "file": "weapon stall.glb",
+  "src_meshes": 27,
+  "dst_meshes": 1,
+  "src_tris": 1340,
+  "dst_tris": 1340,
+  "tri_pct": 0.0,
+  "src_verts": 2568,
+  "dst_verts": 2708,
+  "src_materials": 3,
+  "dst_materials": 3,
+  "src_slots": 27,
+  "dst_slots": 3,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -2.0999999046325684,
+    -0.800000011920929,
+    0.0
+   ],
+   [
+    1.7000000476837158,
+    0.800000011920929,
+    2.6499998569488525
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -2.0999999046325684,
+    -0.800000011920929,
+    0.0
+   ],
+   [
+    1.7000000476837158,
+    0.800000011920929,
+    2.6499998569488525
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 300672,
+  "shipped": true
+ },
+ {
+  "file": "weapons_merchant_stall.glb",
+  "src_meshes": 29,
+  "dst_meshes": 1,
+  "src_tris": 1588,
+  "dst_tris": 1588,
+  "tri_pct": 0.0,
+  "src_verts": 2952,
+  "dst_verts": 3232,
+  "src_materials": 3,
+  "dst_materials": 3,
+  "src_slots": 29,
+  "dst_slots": 3,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -2.0999999046325684,
+    -0.800000011920929,
+    0.0
+   ],
+   [
+    1.7000000476837158,
+    0.800000011920929,
+    2.6499998569488525
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -2.0999999046325684,
+    -0.800000011920929,
+    0.0
+   ],
+   [
+    1.7000000476837158,
+    0.800000011920929,
+    2.6499998569488525
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 318956,
+  "shipped": true
+ },
+ {
+  "file": "windmill.glb",
+  "src_meshes": 4,
+  "dst_meshes": 1,
+  "src_tris": 108,
+  "dst_tris": 108,
+  "tri_pct": 0.0,
+  "src_verts": 208,
+  "dst_verts": 208,
+  "src_materials": 1,
+  "dst_materials": 1,
+  "src_slots": 4,
+  "dst_slots": 1,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -4.8934245109558105,
+    -2.9507205486297607,
+    -5.292176723480225
+   ],
+   [
+    2.601907253265381,
+    3.449687957763672,
+    6.70782470703125
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -4.8934245109558105,
+    -2.9507205486297607,
+    -5.292176723480225
+   ],
+   [
+    2.601907253265381,
+    3.449687957763672,
+    6.70782470703125
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 215092,
+  "shipped": true
+ },
+ {
+  "file": "wooden_outpost_tower.glb",
+  "src_meshes": 24,
+  "dst_meshes": 1,
+  "src_tris": 280,
+  "dst_tris": 280,
+  "tri_pct": 0.0,
+  "src_verts": 564,
+  "dst_verts": 564,
+  "src_materials": 2,
+  "dst_materials": 2,
+  "src_slots": 14,
+  "dst_slots": 3,
+  "mats_remapped": 0,
+  "aabb_delta": 0.0,
+  "src_aabb": [
+   [
+    -1.75,
+    -1.75,
+    0.0
+   ],
+   [
+    1.75,
+    1.75,
+    8.63394832611084
+   ]
+  ],
+  "dst_aabb": [
+   [
+    -1.75,
+    -1.75,
+    0.0
+   ],
+   [
+    1.75,
+    1.75,
+    8.63394832611084
+   ]
+  ],
+  "joined_objects": 1,
+  "ok": true,
+  "fails": [],
+  "dst_bytes": 543088,
+  "shipped": true
+ }
+]

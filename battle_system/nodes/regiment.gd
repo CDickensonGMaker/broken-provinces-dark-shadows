@@ -749,6 +749,10 @@ func _setup_unit_morale():
 func _setup_ai_controller():
 	## Initialize AI controller for this regiment.
 	ai_controller = CommanderAI.new(self, null)
+	# Sync the AI to the regiment's actual stance. CommanderAI constructs at
+	# DEFENSIVE (15m auto-engage) while regiments default to AGGRESSIVE (100m) —
+	# without this sync every AI regiment fights with the wrong doctrine.
+	ai_controller.set_stance(_map_stance_to_ai_stance(current_stance) as CommanderAI.Stance)
 
 
 func enable_ai_assist(enabled: bool):
@@ -1051,6 +1055,13 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 	if is_position_locked and order in [OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE, OrderType.Type.CHARGE]:
 		return  # Ignore movement orders when locked
 
+	# Routing units are beyond command — they flee until they rally. Ordering
+	# them flipped state back to MARCHING every AI tick and the morale check
+	# immediately re-routed them: a rout/march oscillation emitting thousands
+	# of regiment_routing signals per battle (found 2026-08-17).
+	if state == State.ROUTING and order in [OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE, OrderType.Type.CHARGE]:
+		return
+
 	# Player-controlled units CAN disengage from melee (with roll)
 	# AI units stay locked in combat until it resolves
 	if state == State.ENGAGING and order in [OrderType.Type.MOVE, OrderType.Type.ATTACK_MOVE, OrderType.Type.CHARGE]:
@@ -1076,12 +1087,11 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 		# SET THE TARGET on AI controller so behavior tree can fire at it
 		if ai_controller and target is Node:
 			ai_controller.set_target(target)
-			print("[REGIMENT] Artillery %s: ATTACK_MOVE -> stationary fire, target=%s" % [
-				data.regiment_name if data else name,
-				target.data.regiment_name if target is Node and target.data else str(target)
-			])
-		else:
-			print("[REGIMENT] Artillery %s: ATTACK_MOVE but no valid target" % (data.regiment_name if data else name))
+			if DebugFlags and DebugFlags.combat:
+				print("[REGIMENT] Artillery %s: ATTACK_MOVE -> stationary fire, target=%s" % [
+					data.regiment_name if data else name,
+					target.data.regiment_name if target is Node and target.data else str(target)
+				])
 		return
 
 	match order:
@@ -1551,22 +1561,28 @@ func _find_current_combat_target() -> Regiment:
 	if not CombatManager:
 		return null
 	for melee in CombatManager.active_melees:
-		if melee.attacker == self:
+		# The resolve sweep marks finished pairs as {} in place and filters at the
+		# end — a death signal fired mid-sweep can land here with empty entries
+		# still present. .get() instead of key access, or this crashes (2026-08-17).
+		if melee.is_empty():
+			continue
+		if melee.get("attacker") == self:
 			# Check if defender is still valid (not freed)
-			if is_instance_valid(melee.defender):
-				return melee.defender
-		if melee.defender == self:
+			if is_instance_valid(melee.get("defender")):
+				return melee.get("defender")
+		if melee.get("defender") == self:
 			# Check if attacker is still valid (not freed)
-			if is_instance_valid(melee.attacker):
-				return melee.attacker
+			if is_instance_valid(melee.get("attacker")):
+				return melee.get("attacker")
 	# No active melee found - return null so caller can handle appropriately
 	return null
 
 
 func _on_melee_area_contact(area: Area3D) -> void:
 	## Simple stop-and-engage handler. NO teleport — soft separation happens in _process_engage.
-	var my_name = data.regiment_name if data else name
-	print("[MELEE DEBUG] %s: _on_melee_area_contact triggered with area=%s, my_pos=%s, area_pos=%s" % [my_name, area.name if area else "null", melee_area.global_position if melee_area else "null", area.global_position if area else "null"])
+	## NOTE: fires for EVERY overlap including friendlies (mask 2 sees allies), so
+	## nothing may print unconditionally here — at 80 regiments an unconditional
+	## print in this handler is a per-physics-tick stall (found 2026-08-17).
 	if not is_instance_valid(area):
 		return
 
@@ -1579,10 +1595,8 @@ func _on_melee_area_contact(area: Area3D) -> void:
 		other = _find_regiment_from_node(area)
 
 	if not is_instance_valid(other) or other == self:
-		print("[MELEE DEBUG] %s: area parent is not valid regiment (parent=%s)" % [my_name, area.get_parent().name if area and area.get_parent() else "null"])
 		return
 	if other.state == State.DEAD or state == State.DEAD:
-		print("[MELEE DEBUG] %s: Contact with %s blocked - one is DEAD" % [data.regiment_name if data else name, other.data.regiment_name if other.data else other.name])
 		return
 	if other.is_player_controlled == is_player_controlled:
 		return  # Same faction — no engagement
@@ -1594,25 +1608,33 @@ func _on_melee_area_contact(area: Area3D) -> void:
 	var other_cooldown: int = other.get_meta("disengage_cooldown", 0)
 	var now: int = Time.get_ticks_msec()
 	if (now - my_cooldown) < DISENGAGE_COOLDOWN_MS or (now - other_cooldown) < DISENGAGE_COOLDOWN_MS:
-		print("[MELEE DEBUG] %s: Contact with %s blocked - disengage cooldown" % [data.regiment_name if data else name, other.data.regiment_name if other.data else other.name])
 		return  # Still in cooldown, don't re-engage
 
 	# Already engaged with this exact unit? Bail — don't re-trigger.
 	if state == State.ENGAGING and _find_current_combat_target() == other:
 		return
 
-	# Lower instance ID owns engagement-start to avoid double-processing.
-	if get_instance_id() > other.get_instance_id():
-		return
+	# Engagement-start ownership: normally the lower instance ID, to avoid
+	# double-processing — but a CHARGING side must be begin_melee's ATTACKER
+	# or its impact damage/knockback are silently dropped (charge logic only
+	# reads attacker.current_order; found 2026-08-17).
+	var i_am_charging: bool = current_order == OrderType.Type.CHARGE
+	var other_charging: bool = other.current_order == OrderType.Type.CHARGE
+	if i_am_charging == other_charging:
+		if get_instance_id() > other.get_instance_id():
+			return
+	elif other_charging:
+		return  # the charger's own handler starts this melee
 
-	print("[MELEE DEBUG] %s: Starting melee with %s" % [data.regiment_name if data else name, other.data.regiment_name if other.data else other.name])
+	# Start combat — charge impact logic runs inside begin_melee. Only flip to
+	# ENGAGING if the melee was accepted: setting it after a refused begin_melee
+	# (deployment phase) froze both regiments in a fake engagement forever.
+	if not CombatManager.begin_melee(self, other):
+		return
 
 	# Stop both units where they actually are. No teleport.
 	leader.stop_movement()
 	other.leader.stop_movement()
-
-	# Start combat — charge impact logic runs inside begin_melee
-	CombatManager.begin_melee(self, other)
 	set_state(State.ENGAGING)
 	other.set_state(State.ENGAGING)
 
@@ -1681,18 +1703,22 @@ func _poll_melee_overlaps() -> void:
 		if state == State.ENGAGING and _find_current_combat_target() == other:
 			continue
 
-		# Lower instance ID owns engagement-start
-		if get_instance_id() > other.get_instance_id():
+		# Engagement-start ownership (charger preferred — see area handler)
+		var i_am_charging: bool = current_order == OrderType.Type.CHARGE
+		var other_charging: bool = other.current_order == OrderType.Type.CHARGE
+		if i_am_charging == other_charging:
+			if get_instance_id() > other.get_instance_id():
+				continue
+		elif other_charging:
 			continue
 
-		print("[MELEE POLL] %s: Detected overlap with %s via polling fallback" % [
-			data.regiment_name if data else name,
-			other.data.regiment_name if other.data else other.name])
+		# Only flip to ENGAGING if the melee was accepted (see area handler).
+		if not CombatManager.begin_melee(self, other):
+			continue
 
 		# Stop both units and start combat
 		leader.stop_movement()
 		other.leader.stop_movement()
-		CombatManager.begin_melee(self, other)
 		set_state(State.ENGAGING)
 		other.set_state(State.ENGAGING)
 		return  # Only process one engagement per tick
@@ -1818,19 +1844,25 @@ func set_stance(stance: StanceType.Type, target: Regiment = null):
 func _map_stance_to_ai_stance(stance: StanceType.Type) -> int:
 	## Map Regiment stance to CommanderAI stance enum.
 	## Returns int to avoid circular reference with CommanderAI class.
+	##
+	## CommanderAI.Stance is {DEFENSIVE = 0, AGGRESSIVE = 1, WITHDRAWING = 2} —
+	## nothing else. The old mapping returned values from a different enum:
+	## AGGRESSIVE sent 2 (= WITHDRAWING, the AI refuses to fight) and SKIRMISH
+	## sent 4 (out of range). Every HUD stance click silently broke that
+	## regiment's AI (found 2026-08-17 chasing "units don't interact").
 	match stance:
 		StanceType.Type.AGGRESSIVE:
-			return 2  # CommanderAI.Stance.AGGRESSIVE
+			return 1  # CommanderAI.Stance.AGGRESSIVE
 		StanceType.Type.DEFENSIVE:
-			return 1  # CommanderAI.Stance.DEFENSIVE
+			return 0  # CommanderAI.Stance.DEFENSIVE
 		StanceType.Type.HOLD_GROUND:
-			return 0  # CommanderAI.Stance.PASSIVE
+			return 0  # CommanderAI.Stance.DEFENSIVE (hold handled by order)
 		StanceType.Type.SKIRMISH:
-			return 4  # CommanderAI.Stance.SKIRMISH
+			return 1  # CommanderAI.Stance.AGGRESSIVE (kiting lives in the BT)
 		StanceType.Type.GUARD:
-			return 1  # CommanderAI.Stance.DEFENSIVE (guard handled separately)
+			return 0  # CommanderAI.Stance.DEFENSIVE (guard handled separately)
 		_:
-			return 2  # Default AGGRESSIVE
+			return 1  # Default AGGRESSIVE
 
 
 func get_stance_name() -> String:

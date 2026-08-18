@@ -1110,6 +1110,12 @@ func _connect_signals():
 	if BattleSignals:
 		if not BattleSignals.regiment_selected.is_connected(_on_regiment_selected):
 			BattleSignals.regiment_selected.connect(_on_regiment_selected)
+		# Deselection was never wired: cards could light up but never go dark,
+		# so the bar disagreed with the battlefield (his report 2026-08-18).
+		if not BattleSignals.regiment_deselected.is_connected(_on_regiment_deselected):
+			BattleSignals.regiment_deselected.connect(_on_regiment_deselected)
+		if not BattleSignals.selection_cleared.is_connected(_on_selection_cleared):
+			BattleSignals.selection_cleared.connect(_on_selection_cleared)
 		if not BattleSignals.regiment_dead.is_connected(_on_regiment_dead):
 			BattleSignals.regiment_dead.connect(_on_regiment_dead)
 		if not BattleSignals.deployment_ended.is_connected(_on_deployment_ended):
@@ -1268,15 +1274,38 @@ func _remove_unit_card(regiment: Regiment):
 		unit_cards.erase(regiment)
 
 
+## Anchor for shift range-select on the card bar (TW/file-manager grammar).
+var _card_range_anchor: Regiment = null
+
+
 func _on_card_clicked(regiment: Regiment):
 	if SelectionManager:
 		SelectionManager.select_regiment(regiment)
+	_card_range_anchor = regiment
 
 
 func _on_card_shift_clicked(regiment: Regiment):
-	# Add to selection without clearing existing selection
-	if SelectionManager:
+	## Shift-click selects the RANGE of cards between the anchor and this one,
+	## the way every list UI behaves. With no anchor it degrades to "add one".
+	if not SelectionManager:
+		return
+	if _card_range_anchor == null or not is_instance_valid(_card_range_anchor):
 		SelectionManager.add_to_selection(regiment)
+		_card_range_anchor = regiment
+		return
+
+	var order: Array = _card_display_order()
+	var from_idx: int = order.find(_card_range_anchor)
+	var to_idx: int = order.find(regiment)
+	if from_idx < 0 or to_idx < 0:
+		SelectionManager.add_to_selection(regiment)
+		return
+	if from_idx > to_idx:
+		var swap: int = from_idx
+		from_idx = to_idx
+		to_idx = swap
+	for i in range(from_idx, to_idx + 1):
+		SelectionManager.add_to_selection(order[i])
 
 
 func _on_card_ctrl_clicked(regiment: Regiment):
@@ -1286,6 +1315,21 @@ func _on_card_ctrl_clicked(regiment: Regiment):
 			SelectionManager._remove_from_selection(regiment)
 		else:
 			SelectionManager.add_to_selection(regiment)
+	_card_range_anchor = regiment
+
+
+## Regiments in the order their cards actually sit on the bar — the only
+## ordering a range-select may use, since the dictionary's order is not the
+## visual one.
+func _card_display_order() -> Array:
+	var order: Array = []
+	if not unit_card_container:
+		return order
+	for child in unit_card_container.get_children():
+		var reg: Variant = child.get("regiment")
+		if reg != null and is_instance_valid(reg):
+			order.append(reg)
+	return order
 
 
 func _on_tide_changed(_old_value: float, new_value: float):
@@ -1337,8 +1381,29 @@ func _on_regiment_selected(regiment: Regiment):
 	_update_command_bar_abilities()
 	_update_run_button_state()
 
+	_sync_card_selection()
+
+
+func _on_regiment_deselected(_regiment: Regiment) -> void:
+	_sync_card_selection()
+
+
+func _on_selection_cleared() -> void:
+	current_selected_regiment = null
+	_update_selected_unit_panel(null)
+	_sync_card_selection()
+
+
+## Mirror the WHOLE selection onto the card bar.
+## This used to be `set_selected(reg == regiment)` — only one card could ever
+## read as selected, so ctrl-clicking or box-dragging five regiments lit up
+## exactly one card and the bar lied about what was under command. The
+## SelectionManager array is the single source of truth (his ruling: the card
+## bar must behave like Total War's).
+func _sync_card_selection() -> void:
+	var selected: Array = SelectionManager.selected_regiments if SelectionManager else []
 	for reg in unit_cards:
-		unit_cards[reg].set_selected(reg == regiment)
+		unit_cards[reg].set_selected(reg in selected)
 
 
 func _update_selected_unit_panel(regiment: Regiment):

@@ -378,6 +378,10 @@ func _remove_from_selection(regiment: Regiment):
 	var idx: int = selected_regiments.find(regiment)
 	if idx >= 0:
 		selected_regiments.remove_at(idx)
+		# The ring was never cleared here (only in clear_selection), so a
+		# ctrl-click-deselected regiment kept glowing on the field forever.
+		if is_instance_valid(regiment) and regiment.has_method("set_selected_visual"):
+			regiment.set_selected_visual(false)
 		BattleSignals.regiment_deselected.emit(regiment)
 
 

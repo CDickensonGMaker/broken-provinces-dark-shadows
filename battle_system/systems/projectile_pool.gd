@@ -326,7 +326,18 @@ func get_available_count() -> int:
 
 ## Process function to clean up invalid projectiles
 func _process(_delta: float) -> void:
-	# Periodically clean up any invalid references
-	_active = _active.filter(func(p: Node) -> bool:
-		return is_instance_valid(p)
-	)
+	## Drop freed projectiles from the active list.
+	##
+	## This was `_active = _active.filter(func(p: Node) -> bool: ...)`, which
+	## threw TWICE per frame in every battle (the long-standing
+	## "Array -> Array[Node]" teardown spam, traced here 2026-08-18):
+	##   1. a freed instance arrives as a bare Object, so binding the lambda
+	##      parameter as `Node` fails outright — "Cannot convert argument 1
+	##      from Object to Object" — and filter() aborts;
+	##   2. Array.filter() returns an UNTYPED Array, which Godot 4.7's
+	##      stricter typed-array rules refuse to assign back to Array[Node].
+	## Reverse in-place removal has neither problem, allocates nothing, and
+	## touches only the entries that actually died.
+	for i in range(_active.size() - 1, -1, -1):
+		if not is_instance_valid(_active[i]):
+			_active.remove_at(i)

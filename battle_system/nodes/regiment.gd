@@ -1117,21 +1117,35 @@ func give_order(order: OrderType.Type, target: Variant = null, append: bool = fa
 	current_order = order
 	BattleSignals.order_given.emit(self, order, target)
 
-	# ARTILLERY SPECIAL CASE: Artillery never moves to engage
-	# For ATTACK_MOVE, set target on AI controller and let behavior tree handle firing
+	# ARTILLERY DOCTRINE (HIS RULING 2026-08-18: "artillery moves and fires").
+	# Artillery is a REDEPLOYABLE gun, not a turret: it marches to a firing
+	# position like any other regiment and it shoots. What stays special is
+	# that it never CLOSES to melee — an ATTACK_MOVE aimed at an enemy unit
+	# means "range that target and open fire from where you can reach", so we
+	# hand the target to the AI and let the firing tree work while movement
+	# proceeds normally. The old branch hard-stopped the guns on every
+	# attack order, which is why they sat mute all battle.
 	var is_artillery: bool = data and data.unit_type == UnitType.Type.ARTILLERY
-	if is_artillery and order == OrderType.Type.ATTACK_MOVE:
-		# Don't move - artillery is stationary. AI controller will handle firing.
-		leader.stop_movement()
-		set_state(State.IDLE)
-		# SET THE TARGET on AI controller so behavior tree can fire at it
-		if ai_controller and target is Node:
+	if is_artillery and order == OrderType.Type.ATTACK_MOVE and target is Node:
+		if ai_controller:
 			ai_controller.set_target(target)
-			if DebugFlags and DebugFlags.combat:
-				print("[REGIMENT] Artillery %s: ATTACK_MOVE -> stationary fire, target=%s" % [
-					data.regiment_name if data else name,
-					target.data.regiment_name if target is Node and target.data else str(target)
-				])
+		# Already in range? Stand and shoot. Out of range? Limber up and close
+		# to the edge of our envelope, then the firing tree takes over.
+		var gun_range: float = data.range_distance if data else 100.0
+		var to_target: float = global_position.distance_to(target.global_position)
+		if to_target <= gun_range:
+			leader.stop_movement()
+			set_state(State.IDLE)
+		else:
+			var approach: Vector3 = target.global_position \
+				+ (global_position - target.global_position).normalized() * (gun_range * 0.85)
+			leader.move_to(approach)
+			leader.set_move_mode(RegimentLeader.MoveMode.WALK)
+			set_state(State.MARCHING)
+		if DebugFlags and DebugFlags.combat:
+			print("[REGIMENT] Artillery %s: ATTACK_MOVE dist=%.0f range=%.0f -> %s" % [
+				data.regiment_name if data else name, to_target, gun_range,
+				"FIRE" if to_target <= gun_range else "REPOSITION"])
 		return
 
 	match order:

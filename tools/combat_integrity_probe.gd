@@ -66,6 +66,7 @@ func _parse_args() -> void:
 				DebugFlags.ai_general = on
 				DebugFlags.ai_commander = on
 				DebugFlags.movement = on
+				DebugFlags.ai_firing = on
 
 
 func _say(line: String) -> void:

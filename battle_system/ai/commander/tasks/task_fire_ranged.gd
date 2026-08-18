@@ -90,12 +90,11 @@ func tick(delta: float) -> Status:
 			regiment.data.range_distance if regiment.data else 0
 		])
 
-	# ARTILLERY FIX: Artillery should NEVER move. If it's marching (e.g. from ATTACK_MOVE order), stop it immediately.
-	if is_artillery and regiment.state == Regiment.State.MARCHING:
-		if debug_firing:
-			print("[ARTILLERY DEBUG] %s: STOPPING - was marching, now idle" % (regiment.data.regiment_name if regiment.data else "?"))
-		regiment.leader.stop_movement()
-		regiment.set_state(Regiment.State.IDLE)
+	# HIS RULING 2026-08-18: "artillery moves and fires". The old code force-
+	# stopped every marching gun here, which cancelled the very repositioning
+	# that would have brought a target into range — guns froze out of range
+	# and never fired a shot all battle. Marching artillery is now left alone;
+	# the in-range branch below halts it to shoot.
 
 	# Check for approaching enemies - ranged units kite away if too close
 	var is_ranged_unit: bool = regiment.data and regiment.data.unit_type == UnitType.Type.RANGED
@@ -121,18 +120,17 @@ func tick(delta: float) -> Status:
 
 	# If out of range, move to just within max range (fire ASAP from max distance)
 	if distance > range_dist:
-		# ARTILLERY STAYS PUT: Artillery never moves to engage - waits for targets to enter range
+		# Artillery keeps facing the target while it limbers up, and it uses a
+		# deeper standoff (85% of range) than skirmishers do: a gun that walks
+		# to 95% of its envelope gets overrun the moment the enemy advances.
 		if is_artillery:
-			# Face target even when out of range (important for crew sprite direction)
 			var aim_direction: Vector3 = (target.global_position - regiment.global_position).normalized()
 			aim_direction.y = 0
 			if aim_direction.length_squared() > 0.01:
 				regiment.set_facing_direction(aim_direction)
-			# Stay in place and wait - target is out of range
-			return Status.RUNNING
 
-		# Fire from near max range (95%) - prioritize shooting over closing distance
-		var optimal_range: float = range_dist * 0.95
+		# Fire from near max range - prioritize shooting over closing distance
+		var optimal_range: float = range_dist * (0.85 if is_artillery else 0.95)
 		var dir_to_target: Vector3 = (target.global_position - regiment.global_position).normalized()
 		var fire_position: Vector3 = target.global_position - dir_to_target * optimal_range
 

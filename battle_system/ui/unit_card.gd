@@ -261,21 +261,28 @@ func _setup_ui():
 	vbox.add_child(soldier_count_label)
 
 	# Health bar - visible
+	# PASS, not the ProgressBar default STOP: the bars covered the bottom
+	# half of every card and ATE the clicks — the reason ctrl-clicking the
+	# unit bar "didn't interact like Total War" (his report 2026-08-18).
+	# PASS keeps tooltips working while the card's _gui_input gets the click.
 	health_bar = ProgressBar.new()
 	health_bar.custom_minimum_size = Vector2(74, 6)
 	health_bar.show_percentage = false
 	health_bar.max_value = 100
+	health_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	vbox.add_child(health_bar)
 
 	# === MORALE BAR WITH THRESHOLDS (Task 4) ===
 	morale_bar_container = Control.new()
 	morale_bar_container.custom_minimum_size = Vector2(74, 6)
+	morale_bar_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	vbox.add_child(morale_bar_container)
 
 	morale_bar = ProgressBar.new()
 	morale_bar.set_anchors_preset(Control.PRESET_FULL_RECT)
 	morale_bar.show_percentage = false
 	morale_bar.max_value = 100
+	morale_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	var morale_style = StyleBoxFlat.new()
 	morale_style.bg_color = COLOR_MORALE_STEADY
 	morale_bar.add_theme_stylebox_override("fill", morale_style)
@@ -314,6 +321,7 @@ func _setup_ui():
 	ammo_bar.custom_minimum_size = Vector2(74, 5)
 	ammo_bar.show_percentage = false
 	ammo_bar.max_value = 100
+	ammo_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	var ammo_bar_style = StyleBoxFlat.new()
 	ammo_bar_style.bg_color = Color(0.3, 0.7, 0.9)
 	ammo_bar.add_theme_stylebox_override("fill", ammo_bar_style)
@@ -359,6 +367,7 @@ func _setup_ui():
 	artillery_reload_bar.show_percentage = false
 	artillery_reload_bar.min_value = 0
 	artillery_reload_bar.max_value = 100
+	artillery_reload_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	artillery_reload_bar.value = 80  # Artillery starts 80% loaded
 	var reload_bar_style = StyleBoxFlat.new()
 	reload_bar_style.bg_color = COLOR_STATUS_AIMING  # Orange when reloading
@@ -1253,21 +1262,28 @@ func _on_mouse_exited():
 
 
 func _gui_input(event: InputEvent):
-	if event is InputEventMouseButton:
-		if event.pressed:
-			if event.button_index == MOUSE_BUTTON_LEFT:
-				# Ctrl+click for toggle selection
-				if Input.is_key_pressed(KEY_CTRL):
-					card_ctrl_clicked.emit(regiment)
-				# Shift+click for add to selection
-				elif Input.is_key_pressed(KEY_SHIFT):
-					card_shift_clicked.emit(regiment)
-				else:
-					card_clicked.emit(regiment)
-					# Center camera on the regiment when card is clicked
-					_center_camera_on_regiment()
-			elif event.button_index == MOUSE_BUTTON_RIGHT:
-				card_right_clicked.emit(regiment)
+	# Total War card grammar (his ruling 2026-08-18): plain click = select
+	# ONLY this unit, ctrl-click = toggle in/out of selection, shift-click =
+	# range-select from the last clicked card, double-click = jump the camera.
+	# Modifiers read from the EVENT (not Input polling — the event is the
+	# truth at click time), and every click is consumed so it never falls
+	# through to the battlefield behind the bar.
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.ctrl_pressed:
+				card_ctrl_clicked.emit(regiment)
+			elif event.shift_pressed:
+				card_shift_clicked.emit(regiment)
+			elif event.double_click:
+				# TW: double-click zooms to the unit (single click no longer
+				# yanks the camera — that was fighting the player).
+				card_clicked.emit(regiment)
+				_center_camera_on_regiment()
+			else:
+				card_clicked.emit(regiment)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			card_right_clicked.emit(regiment)
+		accept_event()
 
 
 func _center_camera_on_regiment():

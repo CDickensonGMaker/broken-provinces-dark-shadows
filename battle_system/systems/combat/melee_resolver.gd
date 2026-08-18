@@ -325,15 +325,24 @@ func resolve_bidirectional_melee(
 	var att_total_casualties: int = 0
 	var att_any_hit: bool = false
 
-	# Get attacker stats
-	var att_ws: int = attacker.data.weapon_skill if attacker.data else 10
-	var att_ws_mod: float = attacker.get_attack_modifier() if attacker.has_method("get_attack_modifier") else 1.0
-	att_ws = int(float(att_ws) * att_ws_mod)
+	# Get attacker stats.
+	#
+	# Every modifier is gathered as a FLOAT and applied once at the end.
+	# This used to truncate to int after each step —
+	#     att_ws = int(att_ws * unit_mod); att_ws = int(att_ws * terrain);
+	#     att_ws = int(att_ws * matchup)
+	# — and int() always rounds DOWN, so each step silently shaved a fraction
+	# off. With three modifiers slightly below 1.0 a weapon skill of 10 landed
+	# on 7 where the true product is 7.29, and the losses compound against
+	# exactly the units already at a disadvantage. Weapon skill feeds a
+	# THRESHOLD table, so a single point lost can drop a unit a whole band
+	# (e.g. 0.50 to 0.33 to-hit).
+	var att_ws_base: float = float(attacker.data.weapon_skill) if attacker.data else 10.0
+	var att_ws_scale: float = attacker.get_attack_modifier() if attacker.has_method("get_attack_modifier") else 1.0
 
 	# Apply terrain attack modifier (uphill penalty)
 	if tree:
-		var terrain_attack_mod: float = TerrainCombatModifiersScript.get_total_attack_modifier(tree, attacker, defender, false)
-		att_ws = int(float(att_ws) * terrain_attack_mod)
+		att_ws_scale *= TerrainCombatModifiersScript.get_total_attack_modifier(tree, attacker, defender, false)
 
 	# Apply unit type matchup bonus (rock-paper-scissors system)
 	var matchup_bonus: float = MatchupCalculatorScript.get_melee_matchup(attacker.data.unit_type, defender.data.unit_type)
@@ -342,7 +351,9 @@ func resolve_bidirectional_melee(
 	# Apply hero trait weakness penalty (heroes have personal weaknesses)
 	if attacker.data.unit_type == UnitType.Type.GENERAL:
 		matchup_bonus *= attacker.data.get_weakness_penalty_vs(defender.data.unit_type)
-	att_ws = int(float(att_ws) * matchup_bonus)
+	att_ws_scale *= matchup_bonus
+
+	var att_ws: int = int(round(att_ws_base * att_ws_scale))
 
 	var att_strength: int = attacker.data.strength if attacker.data else 3
 	# BUG #3 FIX: Save base strength before charge bonus for damage-per-wound calculation.
@@ -363,13 +374,14 @@ func resolve_bidirectional_melee(
 			att_ws += effective_charge_bonus / 2
 			att_strength += effective_charge_bonus / 2
 
-	# Get defender stats with terrain defense bonus
-	var def_ws: int = defender.data.weapon_skill if defender.data else 10
+	# Get defender stats with terrain defense bonus (single truncation, as above)
+	var def_ws_base: float = float(defender.data.weapon_skill) if defender.data else 10.0
 	var def_ws_mod: float = defender.get_defense_modifier() if defender.has_method("get_defense_modifier") else 1.0
-	def_ws = int(float(def_ws) * def_ws_mod * terrain_defense_mod) + get_slope_ws_bonus(defender, attacker)
-	var def_defense: int = defender.data.defense if defender.data else 10
+	var def_ws: int = int(round(def_ws_base * def_ws_mod * terrain_defense_mod)) \
+		+ get_slope_ws_bonus(defender, attacker)
+	var def_defense_base: float = float(defender.data.defense) if defender.data else 10.0
 	# Terrain adds effective defense (forest, cover, etc.)
-	def_defense = int(float(def_defense) * terrain_defense_mod)
+	var def_defense: int = int(round(def_defense_base * terrain_defense_mod))
 	var def_armor: int = defender.data.armor if defender.data else 0
 	var def_formation_bonus: float = get_formation_armor_bonus(defender)
 
@@ -451,10 +463,9 @@ func resolve_bidirectional_melee(
 		disorder_attack_mult = 0.65   # 35% counter-attack reduction from flank
 		disorder_matchup_mult = 0.6   # spear-vs-cav advantage halved
 
-	# Get defender attack stats (they attack back)
-	var def_att_ws: int = defender.data.weapon_skill if defender.data else 10
-	var def_att_mod: float = defender.get_attack_modifier() if defender.has_method("get_attack_modifier") else 1.0
-	def_att_ws = int(float(def_att_ws) * def_att_mod)
+	# Get defender attack stats (they attack back) — single truncation, as above
+	var def_att_base: float = float(defender.data.weapon_skill) if defender.data else 10.0
+	var def_att_scale: float = defender.get_attack_modifier() if defender.has_method("get_attack_modifier") else 1.0
 
 	# Apply unit type matchup bonus for counter-attack (defender attacking attacker)
 	var counter_matchup: float = MatchupCalculatorScript.get_melee_matchup(defender.data.unit_type, attacker.data.unit_type)
@@ -465,14 +476,16 @@ func resolve_bidirectional_melee(
 		counter_matchup *= defender.data.get_weakness_penalty_vs(attacker.data.unit_type)
 	# FLANKING FIX: apply disorder to matchup before it's baked into def_att_ws
 	counter_matchup *= disorder_matchup_mult
-	def_att_ws = int(float(def_att_ws) * counter_matchup)
+	def_att_scale *= counter_matchup
+	var def_att_ws: int = int(round(def_att_base * def_att_scale))
 
 	var def_strength: int = defender.data.strength if defender.data else 3
 
 	# Get attacker's defensive stats (as counter-attack target)
-	var att_def_ws: int = attacker.data.weapon_skill if attacker.data else 10
+	var att_def_base: float = float(attacker.data.weapon_skill) if attacker.data else 10.0
 	var att_def_mod: float = attacker.get_defense_modifier() if attacker.has_method("get_defense_modifier") else 1.0
-	att_def_ws = int(float(att_def_ws) * att_def_mod) + get_slope_ws_bonus(attacker, defender)
+	var att_def_ws: int = int(round(att_def_base * att_def_mod)) \
+		+ get_slope_ws_bonus(attacker, defender)
 	var att_defense: int = attacker.data.defense if attacker.data else 10
 	var att_armor: int = attacker.data.armor if attacker.data else 0
 	var att_formation_bonus: float = get_formation_armor_bonus(attacker)

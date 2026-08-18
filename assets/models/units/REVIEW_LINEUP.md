@@ -42,21 +42,46 @@ Carried forward from earlier builds:
 4. **Horse head slightly bovine.**
 5. **Undead-horse rib chevron at the neck** — the zig-zag reads as banding rather than ribs.
 
-New, from this review pass:
+## FIXED THIS SESSION (all three were the same defect class)
 
-6. **Orc has no eyes** (Caleb, this session). Confirmed at RTS distance — his face is an
-   undifferentiated green mass. Fix queued.
-7. **Undead heads read as smooth pale blobs, not skulls** (Caleb, this session). Confirmed at
-   RTS distance on BOTH the revenant and the skeleton: no black eye sockets, no nasal cavity,
-   no teeth row. Head also reads oversized. Fix queued.
-8. **Lizardman's snout paint** was rebuilt this session into feature islands (lateral gold
-   slit eye, full-length mouth line, nostrils, belly scutes under the jaw) after the first
-   frontal-portrait projection failed to read. Now legible from side, 3/4 and at RTS distance.
-   Front-on the snout is foreshortened and the wedge does not show — inherent to the view.
-9. **Bone spear is 2.57 m** against the recipe's 2.25 m convention — armory asset, unedited.
-10. **Sheet sizes**: four race sheets at 1.88–2.15 MB each. Over the 1 MB texture-budget law
-    if any of these ever export to GLB. Debt is shared across all four races, not new here.
-11. **Weapons bring their own materials** (`wpn_*`), so an armed figure is 2–4 materials, not 1.
+All three heads failed for one reason: **a frontal portrait cell stretched over a 3D skull by
+bbox-fit, instead of features placed where they belong.** All three were fixed the same way —
+classify head polys by POLYGON NORMAL, then project each group planar onto the part of the
+cell that feature actually occupies.
+
+- **Lizardman face** — the first pass projected the whole frontal atlas cell over the
+  crocodilian wedge and smeared into nothing. Rebuilt as feature islands in a purpose-made
+  head layout: laterally-placed gold slit eye high on the skull, a mouth line running the
+  **full length** of the wedge's side, nostrils at the tip, belly scutes under the jaw, crest
+  fan on the skull top. Now legible from side, 3/4 and at RTS distance.
+- **Orc eyes** — root cause found and it was not a weak cell. `hd_units_sheet.png` carries the
+  **LIZARD** face atlas, not the orc one, plus a hand-pasted orc patch that straddled two
+  atlas rows, so the eyes never landed on front-facing geometry. Caleb was right that the
+  right faces already exist: the ORC & GOBLIN 100-face atlas in `other armies textures.png`.
+  All 90 cells were ranked by measured eye contrast; **r5c3 won** (face p85 minus eye p10 =
+  89.4, eye floor 2.4 — near-black sockets). It was pasted in at 2×, level-stretched
+  (mean 33.6 → 68.9 with the sockets held at 1.6), and **recoloured to his measured skin tone**
+  (arms are 60/72/38 green; the face was tan) per the tone-match law. Ears, brow, sockets and
+  tusks now read at RTS distance.
+- **Undead skull** — also not a weak cell; `ud_units_sheet.png`'s cell is an excellent classic
+  skull with black sockets, nasal cavity and teeth. The island was stretched into horizontal
+  bands so the sockets smeared into a stripe. Re-projected by facing. **Head size** also
+  brought down: both undead heads measured **1.117 W / 1.153 D / 1.108 H** versus the human;
+  scaled by 0.91 about the neck joint to land at **1.008–1.05**, letting the shrunken neck
+  carry the ratio. Applied identically to skeleton and revenant so the undead line stays
+  consistent. Both still 263/262/958/34.
+
+## Still open
+
+6. **Bone spear is 2.57 m** against the recipe's 2.25 m convention — armory asset, unedited.
+7. **Sheet sizes**: four race sheets at 1.88–2.15 MB each. Over the 1 MB texture-budget law
+   if any of these ever export to GLB. Debt is shared across all four races, not new here.
+8. **Weapons bring their own materials** (`wpn_*`), so an armed figure is 2–4 materials, not 1.
+9. **`hd_units_sheet.png` still carries the lizard face atlas** rather than the orc one. The
+   orc's own head no longer depends on it, but any future horde unit that reaches for a face
+   cell on that sheet will get a lizard. Worth a clean rebuild of that sheet.
+10. Lizardman front-on: the snout is foreshortened and the wedge does not show — inherent to
+    the view, not a defect.
 
 ## Scene notes
 

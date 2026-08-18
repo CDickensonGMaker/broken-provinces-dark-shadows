@@ -164,3 +164,52 @@ the wolf, boar and fen drake, which are meant to derive from the horse.
 * Open soft spots, in priority order: the head is slab-sided and reads bovine head-on; chest
   depth is 0.71 m against a real ~0.78 m; the undead's ribs chevron where the barrel meets
   the neck (worth a UV tweak before the drake reuses the layout).
+
+## 2026-08-18 — race proof #4 (lizardman) + REVIEW_LINEUP
+
+### New files
+- `assets/models/units/lizardmen/lizardmen_units.blend` (+ `README.md`, 5 renders)
+- `assets/models/units/REVIEW_LINEUP.blend` (+ `REVIEW_LINEUP.md`)
+- `production/review_lineup.png`
+- `assets/textures/units/lz_units_sheet.png` — **1228×1024**, the only race sheet that is not
+  1228×819. The canvas was EXTENDED downward so every original lizard cell keeps its pixel
+  coordinates; the new strip lives at y 828–903.
+
+### Conventions established here
+- **Additive race parts go on their own mesh object**, so the body keeps 263/262/958/34.
+  Lizard: `lz_spearman_snout` (16v/13p/24t, rigid 100% `mixamorig:Head`) and
+  `lz_spearman_tail` (21v/20p/35t). The invariant did NOT have to bend.
+- **Extra bones use clean names with NO `mixamorig` prefix** (`tail_01..04` under
+  `mixamorig:Hips`). Mixamo clips key only `mixamorig:*`, so they stay drop-in and the
+  additions hold rest. Lizard rig is 45 bones; every other race is 41.
+- **Per-race sway clips** key only the added bones (`CLIP_tail_sway`, 48 frames @ 24 fps,
+  `use_fake_user=True`, action unassigned and pose zeroed so the file opens at rest).
+- **Head UVs are built by polygon-normal classification, never bbox-fit.** This is now the
+  house method for all four races — see the lesson entry; it fixed the lizard, orc and undead
+  heads in one pass.
+- **Weapons are bone-parented by matrix** (recipe §2) and verified by measuring
+  hand-to-weapon-axis distance; the gate is **0.0000 m** and all five figures meet it.
+
+### Sheets — known-bad, do not trust blindly
+- **`hd_units_sheet.png` (HORDE) contains the LIZARD face atlas**, not the orc one, plus a
+  hand-pasted orc patch that straddled two atlas rows. The orc bruiser's head has been moved
+  onto a proper orc face pasted at (44,588)–(118,636) from `other armies textures.png` cell
+  r5c3 of the ORC & GOBLIN atlas. **Any future horde unit reaching for a face cell on that
+  sheet will get a lizard.** The sheet wants a clean rebuild.
+- Face atlases labelled "100 FACES (10×10)" are actually **9 rows × 10** — recipe §2 trap 4
+  (sheet labels lie) confirmed again on the lizard atlas.
+- Lizard atlas grid, measured: x0=23, pitch 37.1; y0=484, pitch 23.6; 9 rows.
+  Orc atlas grid: x0=836, pitch 37.1; y0=487, pitch 23.6.
+- `all skin sheets.png` §2 LIZARD SCALE HIDE grid: rows 61/146/229/312/395/477 (+~75 tall);
+  columns dorsal 250–302, belly 308–357, tail 368–393, crest 412–473.
+
+### Colour/value gate worth automating
+Race cells measured **28–48 mean luminance against the shipped human's 85–104** and rendered as
+a black blob. Every new race sheet should be checked against the human's cell luminance and
+lifted by a solved per-cell **gamma** (not a multiply — a multiply blows highlights). For faces
+where sockets must stay black, use a **levels stretch** instead so the dark end is preserved.
+
+### Undead stature correction (Caleb, this session)
+Both undead heads were **1.117 W / 1.153 D / 1.108 H** vs the human (the MediEvil oversize
+rule). He ruled that too big. Scaled 0.91 about the neck joint → **1.008–1.05**; the shrunken
+0.6 neck carries the ratio instead. Applied to skeleton AND revenant together.

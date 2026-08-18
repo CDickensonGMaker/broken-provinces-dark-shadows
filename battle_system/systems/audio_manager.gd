@@ -849,7 +849,13 @@ func _on_regiment_selected(_regiment):
 	play_order_acknowledgment("select")
 
 
-func _on_order_given(_regiment, order, _target):
+func _on_order_given(regiment, order, _target):
+	# Player orders only. order_given also fires for every AI re-order — with
+	# the drum acks now on disk, acking those would be a constant drumline.
+	# player_command_active is set before the signal for human-issued orders.
+	if regiment == null or not regiment.is_player_controlled \
+			or not regiment.get("player_command_active"):
+		return
 	match order:
 		OrderTypeScript.Type.MOVE, OrderTypeScript.Type.ATTACK_MOVE:
 			play_order_acknowledgment("move")

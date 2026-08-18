@@ -43,9 +43,107 @@ const MAX_FILES_PER_REGIMENT: int = 20  # Cap for very wide formations
 const FORMATION_SCALE_MULTIPLIER: float = 2.5  # How aggressively drag affects width
 
 
+# Destination pulse markers (FIX_THE_GAME Phase 1.2 — instant order ack).
+# A ring that stamps down at every ordered destination and fades: the same-frame
+# visual "yes sir" the reference games pair with the ack bark. Green = move,
+# red = attack. Pooled; each has its OWN material so fades don't sync.
+var _pulse_markers: Array[MeshInstance3D] = []
+var _pulse_next: int = 0
+const PULSE_POOL_SIZE: int = 12
+const PULSE_DURATION: float = 0.7
+const PULSE_COLOR_MOVE := Color(0.25, 1.0, 0.35, 0.85)
+const PULSE_COLOR_ATTACK := Color(1.0, 0.3, 0.25, 0.85)
+
+# Contextual attack cursor: with units selected, hovering an enemy swaps the
+# cursor to the cross shape (CursorSetup binds the atlas art per shape).
+var _hover_check_timer: float = 0.0
+const HOVER_CHECK_INTERVAL: float = 0.07
+var _cursor_is_attack: bool = false
+
+
 func _ready():
 	_create_preview_line()
 	_create_ghost_markers()
+	_create_pulse_markers()
+
+
+func _process(delta: float) -> void:
+	_hover_check_timer += delta
+	if _hover_check_timer < HOVER_CHECK_INTERVAL:
+		return
+	_hover_check_timer = 0.0
+	_update_context_cursor()
+
+
+func _update_context_cursor() -> void:
+	var want_attack: bool = false
+	if SelectionManager and not SelectionManager.selected_regiments.is_empty() \
+			and _is_mouse_in_battle_viewport():
+		var hovered_ui := get_viewport().gui_get_hovered_control()
+		if hovered_ui == null or hovered_ui.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+			want_attack = _raycast_enemy(get_viewport().get_mouse_position()) != null
+	if want_attack != _cursor_is_attack:
+		_cursor_is_attack = want_attack
+		Input.set_default_cursor_shape(
+			Input.CURSOR_CROSS if want_attack else Input.CURSOR_ARROW)
+
+
+func _create_pulse_markers() -> void:
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.85
+	ring.outer_radius = 1.1
+	ring.rings = 24
+	ring.ring_segments = 6
+	for i in PULSE_POOL_SIZE:
+		var marker := MeshInstance3D.new()
+		marker.mesh = ring
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.no_depth_test = true
+		marker.material_override = mat
+		marker.visible = false
+		add_child(marker)
+		_pulse_markers.append(marker)
+
+
+## Stamp a fading ring at an ordered destination — same frame as the click.
+func _flash_destination(pos: Vector3, attack: bool = false) -> void:
+	if _pulse_markers.is_empty():
+		return
+	var marker := _pulse_markers[_pulse_next]
+	_pulse_next = (_pulse_next + 1) % PULSE_POOL_SIZE
+	var ground := pos
+	ground.y = TerrainHelperScript.get_height_at(get_tree(), pos) + 0.25
+	marker.global_position = ground
+	var color := PULSE_COLOR_ATTACK if attack else PULSE_COLOR_MOVE
+	var mat := marker.material_override as StandardMaterial3D
+	mat.albedo_color = color
+	marker.scale = Vector3.ONE * 1.6
+	marker.visible = true
+	var tween := marker.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(marker, "scale", Vector3.ONE * 0.65, PULSE_DURATION) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(mat, "albedo_color:a", 0.0, PULSE_DURATION) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(func(): marker.visible = false)
+
+
+## Instant front-rank turn toward a new destination — the ≤0.25s motion ack.
+## Only when the regiment can actually take the order (idle/marching); the
+## march logic re-asserts facing as it moves, so a premature turn never lies
+## for more than a frame.
+func _ack_face_toward(regiment: Regiment, target_pos: Vector3) -> void:
+	if not is_instance_valid(regiment):
+		return
+	if regiment.state != Regiment.State.IDLE and regiment.state != Regiment.State.MARCHING:
+		return
+	var dir: Vector3 = target_pos - regiment.global_position
+	dir.y = 0.0
+	if dir.length_squared() < 1.0:
+		return
+	_face_regiment(regiment, dir.normalized())
 
 
 func _create_preview_line():
@@ -479,9 +577,11 @@ func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 	var enemy_target: Regiment = _raycast_enemy(screen_pos)
 
 	if enemy_target:
+		_flash_destination(enemy_target.global_position, true)
 		for regiment in SelectionManager.selected_regiments:
 			if is_instance_valid(regiment):
 				_issue_attack_order(regiment, enemy_target)
+				_ack_face_toward(regiment, enemy_target.global_position)
 		return
 
 	# Fallback to normal move order
@@ -520,6 +620,8 @@ func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 			# Double-click = run, single-click = walk
 			regiment.set_movement_group(move_group)
 			regiment.give_order(OrderType.Type.MOVE, target_pos, append, run, true)
+			_flash_destination(target_pos)
+			_ack_face_toward(regiment, target_pos)
 
 
 func _apply_formation(center: Vector3, facing: Vector3, width: float):
@@ -579,6 +681,8 @@ func _apply_formation(center: Vector3, facing: Vector3, width: float):
 			var append: bool = Input.is_key_pressed(KEY_SHIFT)
 			regiment.set_movement_group(move_group)
 			regiment.give_order(OrderType.Type.MOVE, target_pos, append, false, true)
+			_flash_destination(target_pos)
+			_ack_face_toward(regiment, target_pos)
 
 		BattleSignals.formation_applied.emit(regiment, target_pos, facing, width)
 

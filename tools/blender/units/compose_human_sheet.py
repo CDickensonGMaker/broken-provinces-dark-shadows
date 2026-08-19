@@ -87,7 +87,7 @@ def lum(x):
     return (x[..., :3] * np.array([0.2126, 0.7152, 0.0722])).sum(-1)
 
 
-def lift_garment(a, rect, target_L, thr=8.0, iters=60):
+def lift_garment(a, rect, target_L, max_frac40, iters=80):
     """Raise a garment cell to the roster's value benchmark, in place, hue intact.
 
     WHY THIS IS ALLOWED, and why it is not "fixing the gate".  UNIT_BUILD_RECIPE
@@ -100,32 +100,71 @@ def lift_garment(a, rect, target_L, thr=8.0, iters=60):
     first swordsman build measured body mean L41.0 with 54.6% of its texels under
     L40 and the builder refused to save -- the gate working, not the gate wrong.
 
-    A GAMMA, not a linear gain, and the threshold is L>8, not L>25.  Both were
-    forced by measurement.  A linear gain to a painted (L>25) mean of 96.2 got the
-    swordsman from body mean L41.0 to L71.7 and still failed: it lifted the
-    tabard's lit face while leaving the near-black mail sleeves and the cell's
-    inter-thumbnail gaps exactly where they were, and the body's flank and sleeve
-    polys sample precisely those.  The gate that caught it is the frac-below-L40
-    one -- 0.238 against a 0.202 ceiling -- which is the gate that reads shadow
-    area rather than average brightness, and averages are what a linear gain
-    moves.  Gamma lifts the shadows hardest, which is the actual complaint, and
-    at L>8 the mask includes them.  Measured on the six roster cells: cell mean
-    89.0 (matching the benchmark cell measured identically) with frac<40 falling
-    from 0.32-0.57 to 0.007-0.049, better than the benchmark's own 0.158.
-    Gamma is applied per channel with one exponent, so hue ordering survives."""
+    A GAMMA, not a linear gain.  A linear gain to a cell mean of 96.2 got the
+    swordsman from body L41.0 to L71.7 and still failed: it lifted the tabard's
+    lit face and left the near-black mail sleeves where they were, and the body's
+    flank and sleeve polys sample precisely those.  The gate that caught it reads
+    SHADOW AREA (frac below L40, 0.238 against a 0.202 ceiling), and shadow area
+    is not what an average moves.  One exponent across all three channels lifts
+    the shadows hardest and leaves hue ordering intact.
+
+    JUDGED THROUGH THE ISLAND FOOTPRINT, not over the cell.  Cell statistics do
+    not predict the gate: two tabard colourways lifted to the SAME cell mean
+    (L89.0) and near-identical cell shadow fractions (0.010 and 0.018) built out
+    at body mean 77.8 / frac 0.147 and 66.3 / frac 0.272 -- one passing, one
+    failing by a mile.  What the man wears is the part of the cell his islands
+    land on, and because a variant's clothing is a pure TRANSLATION of one
+    approved wrap, that footprint is identical for every unit.
+    `probe_clothing_footprint.py` measures it once off the benchmark unit with
+    the gate's own sampling scheme; weighting a candidate cell through it
+    predicts the built body to within 2.5 L and 0.03 of shadow fraction on all
+    seven units.  So the solve targets the BENCHMARK's footprint numbers, and the
+    shadow constraint is enforced explicitly after the mean converges -- a mean
+    can be satisfied by a cell that is half blown out and half black."""
+    fp = json.load(open(os.path.join(HERE, "clothing_footprint.json")))
+    wt = np.array(fp["weights"])
     cell = a[rect[1]:rect[3], rect[0]:rect[2], :3].astype(np.float64)
-    painted = lum(cell) > thr
-    if not painted.any():
-        raise ValueError(f"garment cell {rect} is unpainted")
-    g, before = 1.0, float(lum(cell)[painted].mean())
+    assert wt.shape == cell.shape[:2], (
+        f"footprint is {wt.shape} but cell {rect} is {cell.shape[:2]}: the roster's "
+        f"garment cells must all be the same size as the benchmark's")
+    m = wt > 0
+    W = wt[m]
+
+    # GAMMA THE LUMINANCE, SCALE THE PIXEL.  Applying the exponent per channel
+    # crushes the channel RATIOS, and ratio is what saturation is: at the
+    # exponents this needs (0.35-0.63) the red tabard came out salmon and the
+    # blue one pale grey -- the roster's whole colour identity bleached, and no
+    # numeric gate would ever have said so because value was exactly on target.
+    # Scaling a pixel's RGB by ONE scalar moves V and leaves H and S untouched,
+    # so the curve is applied to the pixel's luminance and the pixel is then
+    # scaled by the ratio.  Only genuine clipping desaturates, and only at the
+    # very top of the range.
+    L0 = lum(cell)
+
+    def lifted(g):
+        tgt = 255.0 * np.clip(L0 / 255.0, 0, 1) ** g
+        k = np.where(L0 > 1e-6, tgt / np.maximum(L0, 1e-6), 1.0)
+        return np.clip(cell * k[..., None], 0, 255)
+
+    def stats(g):
+        l = lum(lifted(g))[m]
+        return float((l * W).sum() / W.sum()), float(W[l < 40].sum() / W.sum())
+
+    before = stats(1.0)
+    g = 1.0
     for _ in range(iters):
-        cur = lum(255 * np.clip(cell / 255, 0, 1) ** g)[painted].mean()
+        cur, _f = stats(g)
         if abs(cur - target_L) < 0.05:
             break
         g *= np.log(max(target_L, 1.0) / 255) / np.log(max(cur, 1.0) / 255)
-    out = 255 * np.clip(cell / 255, 0, 1) ** g
-    a[rect[1]:rect[3], rect[0]:rect[2], :3] = out
-    return g, before, float(lum(out)[painted].mean())
+    # shadow constraint: keep darkening the exponent until the footprint's shadow
+    # fraction is no worse than the benchmark's own
+    for _ in range(iters):
+        if stats(g)[1] <= max_frac40:
+            break
+        g *= 0.97
+    a[rect[1]:rect[3], rect[0]:rect[2], :3] = lifted(g)
+    return g, before, stats(g)
 
 
 def main():
@@ -171,8 +210,11 @@ def main():
     # each cell is lifted in place on this sheet copy and no two units contend
     # for one rect.  The reference unit's cell is the target and is never touched.
     ref = [g for n, _, g in units if n == "human_spearman"][0]
-    _r = a[ref[1]:ref[3], ref[0]:ref[2], :3]
-    target_L = float(lum(_r)[lum(_r) > 8.0].mean())
+    fp = json.load(open(os.path.join(HERE, "clothing_footprint.json")))
+    assert list(fp["cell"]) == list(ref), (
+        f"the footprint was measured on cell {fp['cell']} but the benchmark unit "
+        f"now wears {ref} -- re-run probe_clothing_footprint.py")
+    target_L, max_frac40 = fp["benchmark_mean"], fp["benchmark_frac40"]
     seen = {}
     for n, _, g in units:
         key = tuple(g)
@@ -180,12 +222,14 @@ def main():
                                  f"lift is applied IN PLACE, so a shared cell would "
                                  f"be lifted twice and only the last unit would be right")
         seen[key] = n
-    print(f"[garments] benchmark cell {ref} painted mean L{target_L:.1f} (human_spearman)")
+    print(f"[garments] benchmark cell {ref}: footprint mean L{target_L:.2f} "
+          f"frac<L40 {max_frac40:.3f} over {int((np.array(fp['weights'])>0).sum())} texels")
     for n, _, g in units:
         if n == "human_spearman":
             continue
-        gain, b4, af = lift_garment(a, g, target_L)
-        print(f"[garment {n:20s}] cell {g} L{b4:5.1f} -> L{af:5.1f}  gamma {gain:.3f}")
+        gam, b4, af = lift_garment(a, g, target_L, max_frac40)
+        print(f"[garment {n:20s}] cell {g}  footprint L{b4[0]:5.1f}/f{b4[1]:.3f} -> "
+              f"L{af[0]:5.1f}/f{af[1]:.3f}  gamma {gam:.3f}")
 
     for name, sk, _ in units:
         face, nf, arm, ga, neck, gn = strips_for(a, sk["face_px"], sk["arm_px"], sk["neck_px"])

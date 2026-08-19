@@ -7,6 +7,23 @@ extends RefCounted
 ##
 ## Run via the shared entry point:
 ##   godot --headless --script res://tools/run_stress_test.gd -- --mode=balance
+##
+## !!! WARNING (2026-08-18): THIS TOOL SIMULATES A DIFFERENT GAME. !!!
+##
+## It re-implements the combat maths with its OWN copy of the to-hit tables
+## (line 29 onward) rather than calling MeleeResolver. That copy has diverged
+## from the shipping resolver, so any balance conclusion drawn here is a
+## conclusion about a game that does not exist. It is the third copy of those
+## tables in the project (the others: combat/melee_resolver.gd, which is live,
+## and data/battle_constants.gd, which nothing reads).
+##
+## For real numbers use tools/combat_integrity_probe.gd — it measures the
+## ACTUAL combat by listening to BattleSignals, so it cannot drift from the
+## game by construction.
+##
+## Awaiting Caleb's ruling: fix this to call MeleeResolver, or delete it and
+## keep the integrity probe as the single instrument. Do not trust its output
+## until then.
 
 # =============================================================================
 # CONFIGURATION

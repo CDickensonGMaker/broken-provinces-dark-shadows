@@ -34,11 +34,28 @@ import sys
 
 import numpy as np
 import bpy
-from PIL import Image
+
+# Pillow lives in tools/blender/pylibs, not Blender's extensions .local -- the
+# extension system garbage-collects anything it did not install itself and Pillow
+# vanished twice mid-session from there.  unit_lib puts it on sys.path.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import unit_lib as _L                                            # noqa: F401,E402
+from PIL import Image                                            # noqa: E402
 
 ARGV = sys.argv[sys.argv.index("--") + 1:]
 DRY = "--dry" in ARGV
-ARGV = [a for a in ARGV if a != "--dry"]
+# `--keep x0,y0,x1,y1` protects a rect from the mask even where nothing samples it.
+# There is one use for it and it is not decoration: the TONE-MATCH LAW is defined
+# over a WHOLE face cell against a WHOLE painted strip, and `skin_lib.tone_match`
+# solves the gain against exactly those two populations.  Blanking the unsampled
+# texels inside them changes both means and broke the gate on three roster units
+# -- and on the approved spearman, whose skin pass is signed off at a delta of
+# 0.07 -- without one rendered texel changing.  Keeping the law's own rects whole
+# costs ~4% of the canvas and leaves the sheet an order of magnitude under budget.
+KEEPI = [i for i, a in enumerate(ARGV) if a == "--keep"]
+KEEP = [tuple(int(v) for v in ARGV[i + 1].split(",")) for i in KEEPI]
+_skip = set(KEEPI) | {i + 1 for i in KEEPI}
+ARGV = [a for i, a in enumerate(ARGV) if a != "--dry" and i not in _skip]
 SHEET, BLENDS = ARGV[0], ARGV[1:]
 PAD = 2                    # texels of margin; Closest filtering needs none, this is belt+braces
 
@@ -85,8 +102,14 @@ def main():
     mask = np.zeros((h, w), bool)
     for b in BLENDS:
         coverage(mask, b, name)
-    print(f"[coverage] {mask.mean()*100:.2f}% of the canvas is sampled "
-          f"({int(mask.sum())} of {w*h} texels)")
+    sampled = int(mask.sum())
+    for r in KEEP:
+        mask[r[1]:r[3], r[0]:r[2]] = True
+    if KEEP:
+        print(f"[keep] {len(KEEP)} protected rects add "
+              f"{int(mask.sum()) - sampled} texels the mesh does not sample")
+    print(f"[coverage] {mask.mean()*100:.2f}% of the canvas is kept "
+          f"({int(mask.sum())} of {w*h} texels; {sampled} sampled)")
     assert mask.any(), "nothing samples this sheet -- refusing to blank it"
 
     rgb = a[:, :, :3].copy()

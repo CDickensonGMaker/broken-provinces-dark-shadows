@@ -30,6 +30,8 @@ OUT = os.path.join(HERE, "human_sheet_cells.json")
 
 #: the shipped spearman's rects -- calibration targets, never inputs
 #: the shipped spearman's islands must fall INSIDE the cells the detector finds
+BENCH_CELL = "set8_cw0"
+
 SPEARMAN_INSIDE = {"set8_cw0": [(47, 270, 83, 311), (44, 314, 85, 356)],
                    "face_r0_c0": [(49, 591, 76, 622)]}
 
@@ -128,6 +130,21 @@ def main():
               f"  h={band_span[bi][1]-band_span[bi][0]}")
         for i, (x0, x1) in enumerate(gcols):
             cells[f"set{bi*4 + i//5}_cw{i%5}"] = [x0, band_span[bi][0], x1, band_span[bi][1]]
+
+    # EVERY GARMENT CELL IS THE BENCHMARK'S SIZE, anchored at its own origin.
+    # The detector legitimately measures 49x91 in band 2 and 50x89 in band 3 (the
+    # long-robe bands are drawn 2 px shorter and the panel splits round
+    # differently), and that is a real 1-2 px difference in the ART.  But a
+    # variant's garment is a pure TRANSLATION of one approved wrap and the value
+    # pass weights every candidate through ONE measured island footprint, so a
+    # cell of a different shape is not comparable and not usable -- the composer
+    # would refuse it.  Anchoring on the origin keeps the vest registered exactly
+    # and spends the difference at the hem, 2 px down an 86 px stack.
+    bw = cells[BENCH_CELL][2] - cells[BENCH_CELL][0]
+    bh = cells[BENCH_CELL][3] - cells[BENCH_CELL][1]
+    for k in [k for k in cells if k.startswith("set")]:
+        cells[k] = [cells[k][0], cells[k][1], cells[k][0] + bw, cells[k][1] + bh]
+    print(f"[garments] all cells normalised to the benchmark {BENCH_CELL} {bw}x{bh}")
 
     # ------------------------------------------------------- face atlas ----
     # Adjacent faces TOUCH, so run-splitting cannot find the columns -- it returned

@@ -110,6 +110,11 @@ func _create_starting_battalion():
 	archers.max_ammo = 24
 	archers.current_ammo = 24
 	archers.range_distance = 40.0
+	# A RANGED unit with no weapon_class makes CombatManager push_error and fall
+	# back to BOW on every shot (combat_manager.gd:438). These are the STARTING
+	# army — the first regiments a new campaign ever fields were malformed, and
+	# it only surfaced when contract generation happened to roster them.
+	archers.weapon_class = RegimentData.WeaponClass.BOW
 	archers.set_meta("upkeep_cost", 18)
 
 	battalion.regiments = [swordsmen, spearmen, archers]

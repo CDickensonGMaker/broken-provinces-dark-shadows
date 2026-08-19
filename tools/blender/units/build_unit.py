@@ -65,6 +65,26 @@ def cmd_build(cfg_path):
     bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, src["blend"]))
     print(f"=== BUILD {cfg['name']} from {src['body']} in {src['blend']}")
 
+    # A build must be re-runnable against the FAMILY FILE it writes into, so any
+    # previous attempt at this unit is removed first.  Without it Blender renames
+    # the second `he_swordsman_body` to `he_swordsman_body.001`, the `.00x` gate
+    # fires, and the half-built corpse of the failed attempt stays in the blend
+    # and in the roster render.
+    stale = ([cfg["body"], cfg["armature"]]
+             + ([cfg["helm"]["name"]] if cfg.get("helm") else [])
+             + [g["name"] for g in cfg.get("gear_import", [])]
+             + [g["name"] for g in cfg.get("gear", [])])
+    gone = [n for n in stale if n in bpy.data.objects]
+    for n in gone:
+        o = bpy.data.objects[n]
+        d = o.data
+        bpy.data.objects.remove(o, do_unlink=True)
+        if d is not None and d.users == 0:
+            (bpy.data.meshes if isinstance(d, bpy.types.Mesh)
+             else bpy.data.armatures).remove(d)
+    if gone:
+        print(f"  replaced prior build: removed {gone}")
+
     parent_body = bpy.data.objects[src["body"]]
     parent_arm = bpy.data.objects[src["armature"]]
     fp = L.fingerprint(parent_body)

@@ -56,7 +56,12 @@ func _run() -> void:
 	if contracts.is_empty():
 		return _finish()
 
-	if not await _fight_contract_battle(_pick_single_battle_contract(contracts), 1):
+	var pick1 = _pick_single_battle_contract(contracts)
+	if pick1 == null:
+		_say("  [SKIP] all offered contracts are multi-battle (CAPTURE_TERRITORY); "
+			+ "single-battle payout assertions do not apply this run")
+		return _finish()
+	if not await _fight_contract_battle(pick1, 1):
 		return _finish()
 
 	# --- 8. Round two: the loop LOOPS ---
@@ -64,7 +69,11 @@ func _run() -> void:
 	_check(contracts2.size() > 0, "contracts still on offer after battle 1 (%d)" % contracts2.size())
 	if contracts2.is_empty():
 		return _finish()
-	if not await _fight_contract_battle(_pick_single_battle_contract(contracts2), 2):
+	var pick2 = _pick_single_battle_contract(contracts2)
+	if pick2 == null:
+		_say("  [SKIP] round two offered only multi-battle contracts")
+		return _finish()
+	if not await _fight_contract_battle(pick2, 2):
 		return _finish()
 
 	_finish()
@@ -73,11 +82,19 @@ func _run() -> void:
 ## CAPTURE_TERRITORY contracts deliberately stay active and unpaid across
 ## multiple battles — the single-battle payout assertions only hold for
 ## one-battle objectives.
+##
+## Returns null when the offer sheet contains ONLY multi-battle contracts.
+## The old fallback was `return contracts[0]`, which handed back a
+## CAPTURE_TERRITORY contract anyway and then asserted a single-battle payout
+## against it. Contract generation is random, so roughly one run in three
+## failed with "paid exactly once: 3000 -> 3000" — the game behaving CORRECTLY
+## (territory contracts pay only when the last settlement falls) being reported
+## as a defect. A gate that cries wolf gets bypassed, so this now skips instead.
 func _pick_single_battle_contract(contracts: Array):
 	for c in contracts:
 		if c.objective_type != ContractData.ObjectiveType.CAPTURE_TERRITORY:
 			return c
-	return contracts[0]
+	return null
 
 
 ## Accept + march + boot + force-win + return; all loop assertions inside.

@@ -557,3 +557,50 @@ thorax), not lateral flattening.
   `tools/blender/units/README.md`. All three of these races are now under 60 KB.
 * **`or_bruiser_tusks` is deliberately asymmetric** (123.5 mm vs 114.3 mm, splay
   12.3° vs 10.0°). Never run a symmetry pass on it.
+
+## 2026-08-18 night · HUMAN EMPIRE ROSTER — conventions the next three races inherit
+
+Seven units in `human_empire_units.blend`, `gates-all` PASS across all four race blends.
+Full record: `assets/models/units/human_empire/README.md` §0 and §7.
+
+* **A roster variant is a UV TRANSLATION, never a re-unwrap.** Face, clothing, arm and neck
+  islands each move as a pure pixel translation of the approved wrap. The five named rects
+  partition the body exactly — 42 + 150 + 62 + 8 = 262 polys — and `probe_uv_partition.py` proves
+  it. An unclaimed poly means the variant is still wearing part of the blueprint's coat.
+* **`vhash` is identical on every unit of a race; `uvhash` is what varies.** Human roster: all
+  seven at `e1409081`. Record both per unit; a `vhash` that moves is a bug.
+* **Every unit gets its OWN painted skin strip.** Only 3 of the human atlas's 259 faces sit within
+  2/channel of the blueprint's, so a shared strip forces either identical men or a broken
+  TONE-MATCH LAW. A strip is 4 224 texels — cheap, and the mask discards the surroundings.
+* **Face cells need a warmth floor, R−B ≥ 55.** `face_tone` takes the brighter warm half of a
+  cell; on a white-bearded face that half IS the beard, and arms gain-matched to it come out
+  ashen. Measured norm across the human atlas is R−B ≈ 62.
+* **Garment cells are value-lifted per unit into the unit's own sheet copy** (the master in
+  `Asset COllector` is never written). Only 8 of 40 cells in the useful bands clear the dark-blob
+  gate unaided and all eight are cream — obeying the sheet means a monochrome army, and
+  UNIT_BUILD_RECIPE §4b says the sheet is a palette, not a constraint. Lift by
+  **gamma-on-luminance, scale-the-pixel** (a per-channel gamma desaturates), targeted through
+  `clothing_footprint.json`, with the shadow fraction constrained explicitly.
+* **Two units may not share a garment cell** — the lift is in place and would be applied twice.
+  The composer asserts it.
+* **Roster layout pitch is 2.2 m** on the armature object's X. The T-pose span is 1.611 m and a
+  shield reaches x +0.913.
+* **Weapons come from `Asset COllector\armory\exports\<race>\` unchanged**, flat-coloured, zero
+  embedded images, lengths asserted against the armory manifest and never rescaled. House
+  placement: rotate +90° about X to stand the weapon through the hand as the approved spear does.
+  Exception: a crossbow stood up reads as a crucifix — carry it level, muzzle forward (−Y).
+* **Helmets are vertex edits of one kettle donor** (`unit_lib.edit_helm`): `skirt`, `brim_scale`,
+  `brim_sweep`, `crown_raise`, `comb`, `nasal`. 124 tris in, 124 tris out, every op absolute in
+  the donor's coordinates so a re-run cannot double-apply. The coif skirt MUST be azimuth-scaled
+  or it closes over the face.
+* **`shrink_unit_sheet.py --keep <rect>`** exempts the TONE-MATCH LAW's own rects from the mask.
+  Without it the gate swings by up to 3.4/channel with nothing rendered having changed. Human
+  sheet: 21 rects, 3 087 texels, 0.3 % of the canvas, final size 0.144 MB.
+* **Pillow now lives in `tools/blender/pylibs`**, not Blender's extensions `.local` — the
+  extension system sweeps that path and Pillow vanished twice mid-session. `unit_lib` adds it to
+  `sys.path`, so importing `unit_lib` first is enough.
+* **`build` removes a previous attempt at the same unit before deriving**, so it is re-runnable
+  against the family file it writes into instead of leaving `.001` corpses in the blend.
+* **Roster render is 40° azimuth / 20° ELEVATION.** At elevation 0 every flat prop is edge-on: the
+  crossbow rendered as a single line and the shield as an outline. 20° is also roughly the angle
+  the RTS camera looks down at these men.

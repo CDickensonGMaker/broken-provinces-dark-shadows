@@ -13,9 +13,23 @@ Nothing in this file opens or touches a live Blender window.
 import hashlib
 import json
 import os
+import sys
 
 import bpy
 from mathutils import Matrix, Vector
+
+#: PILLOW, and why it is HERE and not in Blender's own user site-packages.
+#: The documented fix (2026-08-18) was to pip --target Blender's extensions
+#: `.local` path.  That path is GARBAGE-COLLECTED BY THE EXTENSION SYSTEM: it
+#: moves anything it did not install itself into `.local/.~stale~`, so Pillow
+#: disappeared twice in one session, mid-roster, with `No module named 'PIL'`
+#: from scripts that had imported it successfully minutes earlier.  Installing
+#: into a project directory Blender does not manage, and putting that directory
+#: on sys.path from the one module every unit script imports, ends it.
+#:   blender's python -m pip install --target tools/blender/pylibs pillow
+PYLIBS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pylibs")
+if os.path.isdir(PYLIBS) and PYLIBS not in sys.path:
+    sys.path.append(PYLIBS)
 
 # ---------------------------------------------------------------- LAWS -----
 
@@ -286,13 +300,51 @@ def packed_rgb(img):
     return (np.clip(px, 0, 1) * 255.0)[::-1]
 
 
+def sampled_mask(obj, rect_px, image_size, pad=0):
+    """Boolean mask of the texels inside `rect_px` that `obj` actually samples.
+
+    Same poly-UV-bbox fill `shrink_unit_sheet.py` uses for coverage, so the two
+    agree by construction."""
+    import numpy as np
+    W, H = image_size
+    x0, y0, x1, y1 = rect_px
+    m = np.zeros((y1 - y0, x1 - x0), bool)
+    lay = obj.data.uv_layers[0].data
+    for p in obj.data.polygons:
+        uv = [lay[li].uv for li in p.loop_indices]
+        a0 = int(np.floor(min(u.x for u in uv) * W)) - pad
+        a1 = int(np.ceil(max(u.x for u in uv) * W)) + pad
+        b0 = int(np.floor((1 - max(u.y for u in uv)) * H)) - pad
+        b1 = int(np.ceil((1 - min(u.y for u in uv)) * H)) + pad
+        if a1 <= x0 or a0 >= x1 or b1 <= y0 or b0 >= y1:
+            continue
+        m[max(0, b0 - y0):max(0, b1 - y0), max(0, a0 - x0):max(0, a1 - x0)] = True
+    return m
+
+
 def tone_report(cfg):
-    """TONE-MATCH LAW (Caleb 2026-08-18), measured on the packed sheet.
+    """TONE-MATCH LAW (Caleb 2026-08-18), measured on the packed sheet, over the
+    texels the MESH SAMPLES.
 
     Exposed skin must carry the unit's OWN face-cell tone.  Every roster variant
     gets its own painted arm and neck strip precisely so the face can vary: the
     atlas holds 259 faces but only THREE sit within 2/channel of the spearman's,
-    so a shared strip would have forced six near-identical men or a broken law."""
+    so a shared strip would have forced six near-identical men or a broken law.
+
+    MEASURED OVER WHOLE RECTS, and the alternatives were tried and rejected.
+    This gate passed every unit at build time (max delta 0.14-0.52) and then
+    failed three of them after `shrink_unit_sheet.py` ran -- deltas 2.21, 3.39,
+    3.40 -- with not one texel the model samples having changed: blanking the
+    UNSAMPLED texels to black moves a percentile-based face tone and an L>25 arm
+    mean in different directions.  The obvious repair, restricting both sides to
+    the texels the mesh samples, is mask-invariant but measures a DIFFERENT
+    quantity from the one `skin_lib.tone_match` solves for, and it duly failed
+    the approved spearman at 2.93 -- a figure whose skin pass is signed off at
+    0.07.  A gate the accepted benchmark fails is a mis-calibrated gate.
+    So the law keeps its original definition -- whole face cell against whole
+    strip -- and `shrink_unit_sheet.py --keep` is told to leave those rects
+    intact, which costs about 4% of the canvas and keeps the sheet at 0.16 MB
+    against a 1 MB budget."""
     import numpy as np
     import skin_lib as S
     skin = cfg.get("skin")
@@ -755,11 +807,23 @@ def edit_helm(obj, ops, verbose=True):
             if kind == "skirt":
                 # The flared brim becomes a mail coif / neck skirt: pulled in to
                 # the crown radius and dropped below the jaw.
+                #
+                # OPEN AT THE FRONT.  Dropping the whole ring evenly turned the
+                # helm into a balaclava -- the coif reached world z 1.628 and the
+                # face island spans 1.559-1.785, so it covered two thirds of the
+                # man's face and the first render came back with a featureless
+                # black head.  A real coif hangs at the back and sides and is cut
+                # away over the face, so the drop is scaled by azimuth: 0 at the
+                # front (-Y is the front, `BODY_FRONT_AXIS`), full at the back.
+                # The front rim then sits at the donor's z=0, world 1.678, which
+                # is the brow line -- where a nasal helm's rim actually sits.
                 if z <= op.get("z_max", HELM_BRIM_Z) and r > 1e-6:
                     f = 1.0 - z / op.get("z_max", HELM_BRIM_Z)      # 1 at the rim
+                    az = ((y / r) + 1.0) * 0.5                      # 0 front, 1 back
+                    f *= az ** op.get("front_open", 0.7)
                     rt = op["r_target"] + (r - op["r_target"]) * op.get("keep", 0.12)
                     v.co.x, v.co.y = x * rt / r, y * rt / r
-                    v.co.z = z + (op["z_bottom"] - 0.0) * f
+                    v.co.z = z + op["z_bottom"] * f
                     touched += 1
             elif kind == "brim_scale":
                 if z <= op.get("z_max", HELM_BRIM_Z):
@@ -872,6 +936,13 @@ def bone_parent_by_matrix(obj, arm, bone_name, world=None):
     full temp_override, so bone-parent by matrix instead (recipe trap 1).  No
     armature modifier on bone-parented gear -- that makes FAILURE MODE 7
     (double transform) impossible rather than merely unlikely."""
+    # `arm.matrix_world` is CACHED and does not reflect a freshly written
+    # `arm.location` until the view layer is evaluated.  A roster variant sets
+    # arm.location.x to stand the man at his place in the row, and without this
+    # line the parent inverse is computed against an IDENTITY armature matrix:
+    # the swordsman's helm landed at x=4.4 while his head was at x=2.2, exactly
+    # double the offset, and every numeric gate passed.  The render caught it.
+    bpy.context.view_layer.update()
     world = world or obj.matrix_world.copy()
     pb = arm.pose.bones[bone_name]
     obj.parent = arm

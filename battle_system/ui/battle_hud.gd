@@ -1484,6 +1484,17 @@ func _add_stat_line_colored(label_text: String, value_text: String, value_color:
 
 
 func _create_stance_buttons():
+	## GUARD is deliberately absent, and this is the reason.
+	##
+	## Unlike the other four, GUARD is not a toggle — it protects a SPECIFIC
+	## unit (`regiment.gd:1899` stores guard_target; the stance is meaningless
+	## without one). It therefore needs a click-a-friendly-unit interaction that
+	## does not exist yet. A button that sets a targetless GUARD would be a dead
+	## control, which is worse than an absent one.
+	##
+	## Formations derive their bar from the enum (see _create_formation_buttons)
+	## precisely because they have no such requirement. Stances cannot until
+	## GUARD has its targeting flow.
 	var stances: Array = [
 		StanceType.Type.AGGRESSIVE,
 		StanceType.Type.DEFENSIVE,
@@ -1506,12 +1517,19 @@ func _create_stance_buttons():
 
 
 func _create_formation_buttons():
-	var formations: Array = [
-		FormationType.Type.LINE,
-		FormationType.Type.COLUMN,
-		FormationType.Type.WEDGE,
-		FormationType.Type.SQUARE,
-	]
+	## Driven by the FormationType enum itself, not a hand-written list.
+	##
+	## The list used to name 4 of the 7 formations. LOOSE and SCHILTRON have
+	## live, tuned combat consumers — LOOSE spreads men and cuts missile
+	## casualties (melee_resolver.gd, artillery_targeting.gd), SCHILTRON is the
+	## anti-cavalry brace — and NO BUTTON ANYWHERE, so content that was built,
+	## balanced and paid for was simply unreachable by the player.
+	##
+	## Deriving the bar from the enum means adding a formation adds its button.
+	## The assertion below is the UI half of the reachability gate: a formation
+	## that exists in the sim but cannot be ordered is a defect, and it now says
+	## so out loud instead of hiding.
+	var formations: Array = FormationType.Type.values()
 
 	for formation in formations:
 		var btn: Button = Button.new()
@@ -1525,6 +1543,12 @@ func _create_formation_buttons():
 		btn.pressed.connect(_on_formation_button_pressed.bind(formation))
 		formation_container.add_child(btn)
 		formation_buttons[formation] = btn
+
+	# Every formation the sim knows about must be orderable.
+	for formation in FormationType.Type.values():
+		assert(formation_buttons.has(formation),
+			"Formation %s exists in the sim but has no button — unreachable content."
+			% FormationType.get_formation_name(formation))
 
 
 func _on_stance_button_pressed(stance: StanceType.Type):

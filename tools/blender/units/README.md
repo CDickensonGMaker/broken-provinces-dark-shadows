@@ -27,6 +27,11 @@ Never attach to Caleb's live window. Never save a `.blend1` (every script sets
 | `shrink_unit_sheet.py` | brings a sheet under the 1 MB budget **without moving a single UV** -- see below |
 | `repack_sheet.py` | reload a sheet from disk and re-pack it into a blend; the PACKED image is what renders |
 | `dump_unit_spec.py` | everything a roster builder needs to clone a unit: hashes, counts, gear parenting, material wiring |
+| `build_human_sheet_cells.py` | plain CPython. Measures the human master's grid -> `human_sheet_cells.json` (16 sets x 5 colourways, 7 x 37 faces, each face's skin tone). Calibrated against the shipped spearman's own rects; refuses to write if it cannot rediscover them |
+| `compose_human_sheet.py` | plain CPython. Rebuilds the whole human sheet from the READ-ONLY master: one gain-matched skin strip per unit + a value lift per garment cell. Refuses to write unless it reproduces the approved spearman's strips |
+| `probe_clothing_footprint.py` | the area-weighted texel footprint the clothing islands cast on a garment cell -> `clothing_footprint.json`. This is what lets a sheet pass be judged BEFORE a build |
+| `render_roster.py` | a whole race's roster in a row from the CONFIGS: 3/4 (40 az, 20 el) over front, plus the 44 px squint strip |
+| `dump_roster_facts.py` | every number a roster README has to state, measured off the shipped blend |
 | `apply_skin_human.py` / `apply_skin_orc.py` / `apply_skin_lizard.py` | repaint one unit's islands from `all skin sheets.png` **under an unchanged UV wrap** |
 | `fix_orc_tusks.py` | roots the tusks in the PAINTED mouth and asserts where they emerge |
 | `fix_orc_head_sides.py` | re-projects the 12 banded head-side polys onto a square-density patch |
@@ -39,6 +44,9 @@ Never attach to Caleb's live window. Never save a `.blend1` (every script sets
 | `probe_island_layout.py` | **is an island a cylinder or a two-sided planar projection, and which way round?** Prints each poly's world azimuth against its u. This is the probe that stops you folding a painted chest onto a flank -- the orc's torso puts front-facing poly 30 and back-facing poly 31 on the SAME texels. |
 | `probe_texel_to_world.py` | maps a sheet PIXEL back to the world position that samples it, by barycentric inversion of the UV triangles |
 | `probe_head_render_map.py` | renders a head under a CALIBRATED ortho front camera so any painted feature converts back to world (x, z) by arithmetic. Use this, not UV inversion, to find a painted mouth: the face island is a trapezoid and the art does not fill it symmetrically. |
+| `probe_uv_partition.py` | which named sheet rect every body poly samples from, and WHICH POLYS ARE UNCLAIMED. A roster variant retargets islands by translation, so the partition has to be exhaustive; an unclaimed poly keeps pointing at the parent unit's cell and the variant silently wears half the blueprint's coat |
+| `probe_clothing_footprint.py` | the area-weighted texel footprint the clothing islands cast on a garment cell |
+| `probe_human_blend.py` / `probe_rig_hold.py` | read-only surveys: what is in a race blend, and where the hands and head actually are for gear placement |
 | `probe_body_uv.py` | quick per-region summary (mean, contrast, unique colours) of what each anatomical region wears |
 
 `unit_lib.py` holds the measured constants, the reusable ops and the gate suite.
@@ -198,3 +206,50 @@ anyway. Full pre-mask copies are in `production/skin_pass/sheet_backups/`.
    now iterates against the clipped result; if it still cannot converge, the
    target is too bright for the art, and that is worth knowing rather than
    papering over.
+
+## Building a whole race roster (the human wave, 2026-08-18)
+
+Six variants off one approved blueprint, all config-driven. What a roster config adds on top of
+the race-treatment keys:
+
+| key | what it does |
+|---|---|
+| `cell_table` | a generated `*_sheet_cells.json`; every `*_cell` name in the config is resolved to a pixel rect in `load_config`, so `verify` and `build` cannot disagree about where a cell is |
+| `garment_cell` | which set/colourway this unit wears. The composer refuses two units on one cell -- the value lift is applied IN PLACE and a shared cell would be lifted twice |
+| `skin` | `face_cell` + this unit's OWN `arm_px` / `neck_px` strip rects |
+| `uv_retarget` | islands moved as pure PIXEL TRANSLATIONS of the approved wrap: face, clothing, arm, neck. Selection is by *where the UVs currently are*, so a second run is a no-op instead of a double move |
+| `helm` | duplicate-and-edit of the kettle donor: `skirt` / `brim_scale` / `brim_sweep` / `crown_raise` / `comb` / `nasal`. Vertex moves only, so 124 tris in and 124 tris out |
+| `gear_import` | an armory GLB, placed by world matrix, bone-parented, length asserted against the armory's own manifest |
+
+The five named rects **partition the body exactly** -- 42 face + 150 clothing + 62 arm + 8 neck =
+262 polys (`probe_uv_partition.py`). That is what makes retargeting by rect safe: an unclaimed
+poly would silently keep pointing at the parent unit's cell and the variant would wear half the
+blueprint's coat.
+
+### Five things this wave paid for
+
+1. **`arm.matrix_world` is cached.** A variant sets `arm.location.x` to stand the man in the row;
+   `matrix_world` does not reflect it until the view layer is evaluated, so the parent inverse for
+   bone-parented gear was computed against an identity armature. The swordsman's helm landed at
+   x 4.4 with his head at x 2.2 -- exactly double -- and **every numeric gate passed**. Only the
+   render caught it. `bone_parent_by_matrix` now calls `bpy.context.view_layer.update()` first.
+2. **Cell statistics do not predict the value gate.** Two garment cells lifted to an identical
+   cell mean and near-identical cell shadow fraction built out at body mean 77.8 (pass) and 67.3
+   (fail). The gate measures the texels the MESH samples, so the sheet pass has to weight
+   candidates through that same footprint -- `probe_clothing_footprint.py`. It then predicts the
+   built body to within 2.5 L and 0.03 of shadow fraction on all seven units.
+3. **A per-channel gamma is a desaturator.** Value landed exactly on target and the roster's
+   colours bleached -- red tabard to salmon, blue to pale grey. Gamma the LUMINANCE and scale the
+   PIXEL by the ratio: one scalar per pixel moves V and leaves H and S alone. No number could
+   have reported this; the render did.
+4. **A mask changes what a whole-rect measurement means.** `shrink_unit_sheet.py` blanks
+   unsampled texels, and the TONE-MATCH gate -- defined over a whole face cell against a whole
+   painted strip -- swung by up to 3.4/channel with not one rendered texel changed. The
+   mask-invariant repair (restrict to sampled texels) measures a different quantity and failed the
+   approved benchmark at 2.93. Answer: `--keep` those rects out of the mask. 21 rects, 3 087
+   texels, 0.3 % of the canvas.
+5. **Pillow disappears from Blender's user site-packages.** The extension system garbage-collects
+   anything it did not install into `.local`, sweeping it into `.local/.~stale~`; Pillow vanished
+   twice in one session mid-roster. It now lives in `tools/blender/pylibs` and `unit_lib` puts
+   that on `sys.path`, so nothing Blender manages can take it away:
+   `blender's python -m pip install --target tools/blender/pylibs pillow`

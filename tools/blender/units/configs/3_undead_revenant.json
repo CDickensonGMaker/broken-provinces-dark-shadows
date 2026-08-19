@@ -10,7 +10,7 @@
   "armature_scale": 1.0,
   "xspan_preserved": true,
   "skeletal_torso": true,
-  "luminance_ref": 152.0,
+  "luminance_ref": 89.1,
   "exports_glb": false,
   "x_offset": 3.0,
   "notes": "CUT FROM THE ROSTER by Caleb 2026-08-18: 'drop the revenant... just skeleton lord guy looks good.' The figure read as the same unit as the skeleton at battlefield distance, and he solved it by deleting one rather than differentiating it. FOSSIL LAW: it stays in the blend, unused, out of every lineup, render and export - we stop feeding work, we do not destroy it. It keeps the OLD 1228x819 undead garment sheet (ud_units_sheet_legacy.png) and the ud_units_mat material, because its UVs address that layout; the skeleton moved to the compact 256x256 bone atlas. This config stays in configs/ ON PURPOSE so gates-all keeps proving the cut unit was not broken by the skeleton's retexture. Half-rotted design, for the record: 32 verts differ from the skeleton, all in the limbs and hips - right arm and left hip/leg keep fleshed bulk (diagonal rot)."

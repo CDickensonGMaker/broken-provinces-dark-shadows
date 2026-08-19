@@ -1,0 +1,157 @@
+{
+ "name": "human_sword_shield",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "body": "he_sword_shield_body",
+ "armature": "PSXRig_sword_shield",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 4.4,
+ "garment_cell": "set11_cw3",
+ "skin": {
+  "face_cell": "face_r1_c12",
+  "arm_px": [
+   340,
+   752,
+   436,
+   796
+  ],
+  "neck_px": [
+   438,
+   752,
+   470,
+   776
+  ]
+ },
+ "uv_retarget": [
+  {
+   "name": "face",
+   "from_px": [
+    49,
+    591,
+    76,
+    622
+   ],
+   "to_cell": "face_r1_c12"
+  },
+  {
+   "name": "clothing",
+   "from_px": [
+    43,
+    268,
+    92,
+    359
+   ],
+   "to_cell": "set11_cw3"
+  },
+  {
+   "name": "arm",
+   "from_px": [
+    40,
+    700,
+    136,
+    744
+   ],
+   "to_px": [
+    340,
+    752,
+    436,
+    796
+   ]
+  },
+  {
+   "name": "neck",
+   "from_px": [
+    150,
+    700,
+    182,
+    724
+   ],
+   "to_px": [
+    438,
+    752,
+    470,
+    776
+   ]
+  }
+ ],
+ "helm": {
+  "name": "he_sword_shield_helm",
+  "from_object": "he_spearman_helm",
+  "kind": "nasal_coif",
+  "bone": "mixamorig:Head",
+  "world": [
+   0.0,
+   -0.02,
+   1.678
+  ],
+  "ops": [
+   {
+    "op": "skirt",
+    "z_max": 0.045,
+    "r_target": 0.098,
+    "z_bottom": -0.05,
+    "keep": 0.1
+   },
+   {
+    "op": "crown_raise",
+    "z_min": 0.045,
+    "factor": 1.2
+   },
+   {
+    "op": "nasal",
+    "z_max": 0.0,
+    "x_max": 0.03,
+    "y_min": 0.055,
+    "y_to": -0.105,
+    "z_to": -0.085
+   }
+  ]
+ },
+ "gear_import": [
+  {
+   "name": "he_sword_shield_sword",
+   "glb": "human\\arming_sword.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 0.99
+  },
+  {
+   "name": "he_sword_shield_shield",
+   "glb": "human\\heater_shield.glb",
+   "bone": "mixamorig:LeftForeArm",
+   "location": [
+    0.6384,
+    -0.03,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    180
+   ],
+   "length": 0.7033
+  }
+ ],
+ "notes": "Shield rides the LEFT forearm, boss forward (-Y).  Blue tabard so the two tabard units read apart at 44 px."
+}

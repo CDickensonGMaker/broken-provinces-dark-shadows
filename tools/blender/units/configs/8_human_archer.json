@@ -1,0 +1,128 @@
+{
+ "name": "human_archer",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "body": "he_archer_body",
+ "armature": "PSXRig_archer",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 6.6,
+ "garment_cell": "set10_cw2",
+ "skin": {
+  "face_cell": "face_r1_c17",
+  "arm_px": [
+   480,
+   752,
+   576,
+   796
+  ],
+  "neck_px": [
+   578,
+   752,
+   610,
+   776
+  ]
+ },
+ "uv_retarget": [
+  {
+   "name": "face",
+   "from_px": [
+    49,
+    591,
+    76,
+    622
+   ],
+   "to_cell": "face_r1_c17"
+  },
+  {
+   "name": "clothing",
+   "from_px": [
+    43,
+    268,
+    92,
+    359
+   ],
+   "to_cell": "set10_cw2"
+  },
+  {
+   "name": "arm",
+   "from_px": [
+    40,
+    700,
+    136,
+    744
+   ],
+   "to_px": [
+    480,
+    752,
+    576,
+    796
+   ]
+  },
+  {
+   "name": "neck",
+   "from_px": [
+    150,
+    700,
+    182,
+    724
+   ],
+   "to_px": [
+    578,
+    752,
+    610,
+    776
+   ]
+  }
+ ],
+ "helm": {
+  "name": "he_archer_helm",
+  "from_object": "he_spearman_helm",
+  "kind": "coif",
+  "bone": "mixamorig:Head",
+  "world": [
+   0.0,
+   -0.02,
+   1.678
+  ],
+  "ops": [
+   {
+    "op": "skirt",
+    "z_max": 0.045,
+    "r_target": 0.098,
+    "z_bottom": -0.05,
+    "keep": 0.1
+   }
+  ]
+ },
+ "gear_import": [
+  {
+   "name": "he_archer_longbow",
+   "glb": "human\\longbow.glb",
+   "bone": "mixamorig:LeftHand",
+   "location": [
+    0.6384,
+    0.0158,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "length": 1.85
+  }
+ ],
+ "notes": "NO BRIM: a brim fights the draw silhouette (task ruling).  Bow in the LEFT hand, centre-origin per the armory's symmetric-pole convention."
+}

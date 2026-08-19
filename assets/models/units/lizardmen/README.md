@@ -139,3 +139,86 @@ spear hand-to-shaft distance **0.0000 m** (grip 1.148 m from the butt, same as t
 4. **Sheet is 2.1 MB**, matching the other three races (1.88–2.15 MB) but over the 1 MB
    texture-budget law if these ever export to GLB. Debt is shared across all four races.
 5. Hands/fingers read busy — 50-odd tiny polys each sampling dense scale texture.
+
+---
+
+## BODY-SKINS PASS — 2026-08-18 evening
+
+Verified `build_unit.py -- verify 5_lizardman_spearman.json` **18/18 PASS**.
+Hashes after this pass: **vhash `202b014a`** · **uvhash `4089cf8a`**
+(uvhash UNCHANGED by this pass — texels were repainted under an unmoved wrap).
+
+### What changed and why
+
+His hide came from recoloured human clothing cells: smooth, no scale rows. A
+lizardman with no rows reads as a green man. **Structure, not brightness, was
+the defect** — the same conclusion the undead pass reached about the ribcage.
+
+Repainted from `all skin sheets.png` §2 LIZARD MEN SCALE HIDE. **No UV changes**;
+every rect below is an island the meshes already sample, so nothing can desync.
+
+| rect (px, PIL top-left) | size | cell | surface |
+|---|---|---|---|
+| (11,828)-(17,902) | 6×74 | **DORSAL SCALES** | torso flank |
+| (17,828)-(31,902) | 14×74 | **BELLY PLATES** | torso front/back (throat, chest, abdomen) |
+| (58,828)-(99,902) | 41×74 | DORSAL SCALES | legs + feet |
+| (106,828)-(158,903) | 52×75 | DORSAL SCALES | arms, hands, neck |
+| (403,829)-(486,853) | 83×24 | DORSAL SCALES | snout sides |
+| (403,853)-(486,873) | 83×20 | DORSAL SCALES | snout top |
+| (403,873)-(486,893) | 83×20 | **BELLY PLATES** | snout underside |
+| (488,834)-(508,846) | 20×12 | BELLY PLATES | snout front / nose |
+| (225,828)-(234,903) | 9×75 | **BELLY PLATES** | tail underside |
+| (176,828)-(187,867) | 11×39 | BELLY PLATES | tail underside, split-off island |
+| (234,828)-(239,903) | 5×75 | **TAIL STRIP** | tail sides |
+| (239,828)-(249,903) | 10×75 | TAIL STRIP | tail top |
+| (340,829)-(400,892) | — | head — **NOT TOUCHED**, asserted bit-identical | approved face |
+
+Belly plates on the throat, chest underside, snout underside and tail underside
+are the point of the exercise: they are what makes a snout and a tail read in
+profile, which is the silhouette an RTS actually shows.
+
+**No CREST geometry exists** on this unit (`lz_spearman_snout` is 13 polys, all
+muzzle; `lz_spearman_tail` is a 5×4 tube). §2 CREST/MEMBRANE is therefore
+unused and recorded here for whenever a crest is modelled.
+
+### Colourway: §2 **v6, the olive/earth family**
+
+Chosen by measurement — his approved head cell sits at (112.2, 104.0, 82.5) and
+v6 is the §2 row nearest it in hue, so the tone-match gain barely bends the
+palette (≈1.65–1.72, versus a heavy blue push for the teal v3).
+
+**An honest finding worth carrying to every race:** under a strict per-channel
+tone match the colourway choice controls *structure and local hue variation
+only* — the average hue is pinned to the head cell whatever row is used. If the
+lizardmen should read GREEN or TEAL rather than olive-tan, the head cell has to
+move too, and that is a change to an approved asset. One-line `ROW =` change in
+`apply_skin_lizard.py` plus a head recolour.
+
+### Countershading and measured result
+
+Dorsal is matched to **0.88 ×** the head tone and belly to **1.12 ×**, so the two
+read as top and underside of one animal. Both land within 2/255 of their target;
+the spread against the face is therefore ±13.5 per channel, deliberate.
+
+| | before | after |
+|---|---|---|
+| body-texel mean L | 88.6 | **100.9** |
+| fraction below L40 | 0.151 | **0.014** |
+| spread | 130.0 | 138.9 |
+| torso contrast | 2.44 | **3.64** |
+| legs | 3.50 | **3.53** |
+| arms/hands | 2.95 | **3.55** |
+| tail top | 2.96 | **3.80** |
+| tail underside | 2.50 | **3.66** |
+| snout underside | 2.47 | **3.77** |
+
+The pass asserts contrast never falls by more than 0.6 on any rect, so a
+"tone-matched" repaint cannot quietly flatten a surface.
+
+### Sheet: 2.13 MB → 0.056 MB, no UV moved
+
+`shrink_unit_sheet.py` keeps the 1228×1024 canvas and blanks every texel no mesh
+samples (1.82 % is sampled). RGBA→RGB, alpha was uniformly 255. Blend 4.43 MB →
+**0.25 MB**. Item 4 of "Open items" above is CLOSED for this race.
+Pre-mask sheet kept at
+`production/skin_pass/sheet_backups/lz_units_sheet_full_premask.png`.

@@ -396,3 +396,164 @@ distance 15.9 the row filled only 39 % of the window.
 
 Re-render the review image with the same camera: `LineupCam`, loc (−3.2, −14.0, 3.4),
 lens 40, 2200×760 → `production\review_lineup.png`.
+
+---
+
+## 2026-08-18 — UNDEAD RIBBING PASS + the instrument defect it exposed
+
+Caleb: *"we should be using the skin sheet for the skeletons and stuff."* He was right.
+
+### What changed
+* `ud_skeleton_body` now samples **painted bone**, not the clothing sheet. Source is
+  `D:\Projects\Asset COllector\all skin sheets.png` §3 UNDEAD BONE & ROT, **row 5**
+  (measured: row 5 has the highest ribcage-front contrast of the six colourways).
+* New tool `tools/blender/units/build_undead_sheet.py` composes a **256×256** atlas of
+  only the cells the unit samples. `ud_units_sheet.png` went **2,038,466 B → 96,255 B
+  (−95.3%)** and the unit is now inside the 1 MB texture law instead of blocked by it.
+  The cell table is written next to it as `ud_units_atlas.json`, so sheet and mapping
+  are generated from one source and cannot drift.
+* New command `build_unit.py -- retexture <cfg>`. `build` could not do this job: the
+  skeleton is APPROVED and `build` would re-derive it from the human donor. `retexture`
+  touches UVs and materials only and **asserts `vhash` is unchanged end to end**.
+* The **revenant is CUT**. It stays in the blend under the fossil law, parked on
+  `ud_units_sheet_legacy.png` (the old 1228×819 garment sheet, preserved on disk) with
+  the old `ud_units_mat`. Its config stays in `configs/` on purpose so `gates-all` keeps
+  proving the cut unit was not broken by the skeleton's retexture. It is out of
+  `render_infantry_check.py`.
+
+### THE INSTRUMENT WAS BROKEN — read this before trusting any older luminance number
+`sheet_luminance()` applied a linear→sRGB transfer to `image.pixels`, which for a BYTE
+image is **already sRGB** (`byte/255`). Every luminance number this pipeline printed
+before 2026-08-18 was wrong in the same direction: darks inflated, contrast crushed.
+The tell was a p5 of exactly `88.197` returned for every region on two different sheets.
+Corrected, the roster reads:
+
+| unit | mean | p5 | p95 | spread | contrast | frac<40 |
+|---|---|---|---|---|---|---|
+| human spearman (**the benchmark**) | 90.0 | 4.7 | 144.0 | 139.3 | 8.97:1 | 0.157 |
+| skeleton lord — BEFORE | 93.5 | 25.0 | 180.6 | 155.6 | **5.12:1** | 0.159 |
+| skeleton lord — AFTER | **118.6** | 25.0 | 200.6 | **175.6** | **5.31:1** | 0.335 |
+| revenant (cut) | 97.9 | 25.0 | 179.5 | 154.5 | 5.09:1 | 0.141 |
+| orc bruiser | **73.4** | 20.5 | 140.8 | 120.3 | 4.62:1 | **0.307** |
+| lizardman | 88.6 | 22.0 | 152.0 | 130.0 | 4.74:1 | 0.151 |
+
+The old "2.29:1" undead figure was an artefact of the broken transfer. **Contrast was
+never the real defect — structure was.** The chest was wearing a garment cell; now it
+wears a ribcage.
+
+`luminance_ref` is therefore recalibrated to **89.1**, the human's corrected mean, in all
+five configs, and the frac-below-L40 ceiling is derived from the benchmark's own 0.162
+rather than a made-up 0.15 (a gate the accepted benchmark fails is a mis-calibrated gate).
+
+### OPEN FOR CALEB — the orc now fails two value gates
+`orc_bruiser` measures mean **73.4** against the roster floor of 74.1, and **30.7%** of
+its body texels below L40 against a ceiling of 20.2%. This is **pre-existing and was
+always true** — it only became visible when the instrument was fixed, and its lift in
+`lift_unit_sheets.py` was tuned against the corrupted numbers. It is a one-command fix
+(re-lift `hd_units_sheet` from its `.orig` with a stronger curve) but it **brightens an
+approved unit**, so it is his call and has been left alone. `ROSTER GATE: FAIL (5 units)`
+is entirely this.
+
+### Bone texturing rules established here
+* A **bone unit** is gated by skeleton-and-gore-craft §7 (contrast ≥5:1, spread ≥110,
+  mean ≥100), not by the flesh benchmark. Set `"bone_texture": true` in the config.
+  The flesh gate is arithmetically unsatisfiable by real bone art: a painted ribcage is
+  ~50% cavity by area, so hitting a mean of 137 means lifting the cavity to ~L60 and
+  flattening the value structure — the exact grey-mannequin defect the law forbids.
+* Bone and cavity move in OPPOSITE directions, so the sheet's house lift curve is wrong
+  for bone. `build_undead_sheet.py` uses a **knee**: compress below the knee into a
+  narrow dark cavity band, gamma-lift above it into the pale.
+* Crop limb-bone cells to the **shaft**, not to the printed cell. A limb's circumference
+  is normalised across the whole cell width, so the painted black backdrop wraps the
+  upper arm and reads as a hole through the deltoid.
+* Mirrored islands (sternum, spine, pelvis) need `"symmetric_u": true`. A bbox fit put
+  the painted sternum 13% of the chest width off-centre; symmetric registration took it
+  to 0.50 px.
+
+### THE BODY FACES −Y. Measured, recorded in `unit_lib.BODY_FRONT_AXIS`.
+`LeftToeBase` is 147.0 mm along −Y of `LeftFoot` on every `us_base_v3` descendant, and
+the face island lands on −Y. So `y-` polys are the CHEST. The first ribbing pass assumed
++Y and rendered a skeleton with the spine down its chest — **no gate caught it, a render
+caught it in ten seconds**. Note `TORSO_RINGS` calls +Y "front", so `torso_gate`'s
+front-midline row is really measuring the spine ridge. Both midlines protrude on this
+figure (spine +20.0/+25.0 mm, sternum +30.3 mm) so it has never returned a wrong verdict,
+but the names are inverted and the figure is frozen, so it is flagged, not swapped.
+
+### Measured on the finished figure
+* vhash `9ac4ce3b` **unchanged** (silhouette frozen, as approved) · uvhash `4dbbec71` → `e930a874`
+* fingerprint 263/262/958/34 · weights 1.0000–1.0000 · 0 unweighted · 0 orphans · 0 degenerate UVs
+* sternum registration **0.50 px** off cell centre (1.2% of cell width; 0.5 px is the quantisation limit at 42 px)
+* rib pitch **9.80 texels = 56.7 mm** · median chest triangle height **16.07 texels** ·
+  **moiré ratio 0.610** — clear of the 0.99 that produced the horse's beat pattern
+* `retexture` re-run on the saved file leaves uvhash `e930a874` → `e930a874` (idempotent)
+
+## 2026-08-18 — HORSE SKELETON DONOR: STUDY-ONLY
+`horseskeleton.fbx` (28 anatomical parts, 13,316 tris, 105 bones, 2×2048² textures).
+**The archive contains no licence, no README and no attribution.** Under the standing
+rule that is study-only: measure it, port the proportions, do not ship its geometry.
+Its measured proportions have been written into `skeleton-and-gore-craft` §6, which had
+asked to be re-grounded the moment a real horse skeleton could be had. Headline: the old
+derived guess of thorax **W/H 0.55–0.65 was wrong — the real value is 0.845.** The
+silhouette levers are the open underline (23.9% of stature) and the loin pinch (0.267 ×
+thorax), not lateral flattening.
+
+## 2026-08-18 · Goblin unit — pipeline location and the re-entry rule
+
+- Goblin build scripts now live at **`tools/blender/units/goblin/`** (lifted out of a session
+  scratchpad, so they survive). Unit docs: `assets/models/units/horde/GOBLIN_README.md`.
+- **`goblin_units.blend` owns only the goblin.** `horde_units.blend` in the same folder is the
+  ORC and is a different owner's file. The human spearman rides along inside the goblin blend as
+  a read-only comparison donor and is gated on its vertex hash — do not edit `he_*` objects.
+- **The goblin chain restarts at `s1_build.py` or not at all.** `s6_uv_mat.py` works in the
+  donor's 1228×819 UV frame; `s6b_compact.py` then rewrites every UV into the shipped 256×128
+  frame. Re-entering at `s6`, or running `s7_spear.py` after `s6b_compact.py`, leaves part of
+  the unit in the stale frame and it samples the wrong texels. Both stages now guard on the
+  size of `gb_units_sheet` and abort with the restart instruction. Verified: full rebuild from
+  `s1` reproduces all three UV hashes and a byte-identical `gb_units_sheet.png` (sha1
+  `6076e88b…`, 25 202 B).
+- **The compact unit-sheet approach is the answer to the 1 MB texture law here.** Crop the
+  working sheet to only the cells the unit samples and translate the UVs onto the small canvas —
+  a pure per-rect translation, so texel density is unchanged. Goblin ships at **25.2 kB** where
+  the other unit sheets are 1.85–2.11 MB full-master copies that already block GLB export. Worth
+  applying to the rest of the roster.
+- **Masters in `D:\Projects\Asset COllector` are READ-ONLY.** Composite from them into a working
+  sheet in the scratchpad; never source pixels from another unit's sheet to patch one. The
+  `<sheet>.orig` guard exists because a prior pass rendered master legend text across unit
+  chests. `hd_units_sheet.png` specifically is known to contain the LIZARD face atlas plus a
+  mis-pasted orc patch — do not treat it as a source.
+- **Race hue separation is a measured contract, not a vibe.** Goblin is on §4 ORC & GOBLIN SKIN
+  **row 6** (lightest, most saturated); the orc is on a dark row of the same section. If either
+  moves rows, re-measure the separation — it was 32.0° of hue at matched luminance.
+- Useful checks now in `tools/blender/units/goblin/`: `inspect_unit_state.py` (objects, UV
+  ranges in both candidate frames, weights, collisions), `verify_spear_texels.py` (does each
+  weapon poly sample its own swatch, judged against the donor GLB's material split),
+  `sheet_stats.py` (per-region contrast, dark-pixel fraction, tone-match deltas),
+  `measure_master.py` (re-derives the master's cell grid by run-detection), `squint.py`
+  (96/64/44 px downscales plus the value spread that survives).
+
+## Body-skins conventions established 2026-08-18 (human / orc / lizardman)
+
+* **Repaint texels under an UNCHANGED wrap wherever possible.** `he_spearman_body`
+  is copied into four other race blends as a scale reference, so a UV edit in the
+  human file costs a `sync_uv.py` run into all four — one of which usually belongs
+  to another agent. Repainting improves every copy at once and cannot desync.
+* **Every unit records its TONE ROW.** Human = `all skin sheets.png` §1 v3
+  (chosen by measurement, max channel delta 1.15 against his face cell).
+  Orc = §4 v3, the greenest row (hue 54.0°); goblin is on the yellower v5/v6 so
+  the two horde bodies separate by hue. Lizardman = §2 v6, olive/earth, nearest
+  in hue to his approved head cell.
+* **Tone-match estimator: face-cell PAINTED MEAN vs body PAINTED MEAN**, like for
+  like, threshold L > 25 so the cells' black surround does not vote. The human
+  was matched to a bright-half estimator before this pass and therefore sits ~23 %
+  above his own face-cell mean — legible as lit forearms against a helmet-shaded
+  face, left alone because he is approved, but new units use the like-for-like
+  number and report both.
+* **Countershading is allowed and must be stated.** The lizardman's dorsal sits at
+  0.88× and his belly at 1.12× the head tone.
+* **Contrast may never fall.** Every skin pass asserts the repainted rect's p95/p5
+  is at least as high as what it replaced (−0.6 tolerance) — a "tone-matched"
+  repaint must not quietly flatten a surface into FAILURE MODE 8.
+* **Sheets are shrunk by BLANKING unsampled texels, never cropped** — see
+  `tools/blender/units/README.md`. All three of these races are now under 60 KB.
+* **`or_bruiser_tusks` is deliberately asymmetric** (123.5 mm vs 114.3 mm, splay
+  12.3° vs 10.0°). Never run a symmetry pass on it.

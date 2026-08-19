@@ -1,0 +1,103 @@
+{
+ "name": "human_siege_crew",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "body": "he_siege_crew_body",
+ "armature": "PSXRig_siege_crew",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 13.2,
+ "garment_cell": "set8_cw2",
+ "skin": {
+  "face_cell": "face_r3_c26",
+  "arm_px": [
+   900,
+   752,
+   996,
+   796
+  ],
+  "neck_px": [
+   998,
+   752,
+   1030,
+   776
+  ]
+ },
+ "uv_retarget": [
+  {
+   "name": "face",
+   "from_px": [
+    49,
+    591,
+    76,
+    622
+   ],
+   "to_cell": "face_r3_c26"
+  },
+  {
+   "name": "clothing",
+   "from_px": [
+    43,
+    268,
+    92,
+    359
+   ],
+   "to_cell": "set8_cw2"
+  },
+  {
+   "name": "arm",
+   "from_px": [
+    40,
+    700,
+    136,
+    744
+   ],
+   "to_px": [
+    900,
+    752,
+    996,
+    796
+   ]
+  },
+  {
+   "name": "neck",
+   "from_px": [
+    150,
+    700,
+    182,
+    724
+   ],
+   "to_px": [
+    998,
+    752,
+    1030,
+    776
+   ]
+  }
+ ],
+ "helm": {
+  "name": "he_siege_crew_helm",
+  "from_object": "he_spearman_helm",
+  "kind": "kettle",
+  "bone": "mixamorig:Head",
+  "world": [
+   0.0,
+   -0.02,
+   1.678
+  ],
+  "ops": []
+ },
+ "gear_import": [],
+ "notes": "Crews artillery: HANDS EMPTY, no weapon object at all.  Kettle hat unchanged from the donor -- RECIPE 4c puts levy, spear and siege crew on the same helm, so an edit here would be invention, not progression."
+}

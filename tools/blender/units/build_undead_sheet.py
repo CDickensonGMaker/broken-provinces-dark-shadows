@@ -90,8 +90,14 @@ CELLS = {
     "RIBCAGE_BACK":  dict(src="master", rect=(706, 398, 738, 472), dst=(48, 2), curve="bone"),
     "PELVIS":        dict(src="master", rect=(746, 410, 776, 468), dst=(84, 2), curve="bone"),
     "SKULL_CAP":     dict(src="master", rect=(781, 413, 813, 460), dst=(118, 2), curve="bone"),
-    "ARM_BONE":      dict(src="master", rect=(600, 401, 613, 472), dst=(154, 2), curve="bone"),
-    "LEG_BONE":      dict(src="master", rect=(626, 401, 640, 469), dst=(171, 2), curve="bone"),
+    # Limb cells are cropped to the SHAFT, not to the printed cell.  Measured column
+    # means across the arm cell run 5, 18, 55 ... 30, 15: the outer columns are the
+    # black backdrop the bone was painted on.  A limb poly's circumference is
+    # normalised across the full cell width, so leaving those columns in wraps pure
+    # black around the upper arm -- it rendered as a broad dark band through both
+    # deltoids and read as a hole rather than as bone.  Keep columns with mean >= 45.
+    "ARM_BONE":      dict(src="master", rect=(602, 404, 612, 471), dst=(154, 2), curve="bone"),
+    "LEG_BONE":      dict(src="master", rect=(628, 404, 639, 468), dst=(171, 2), curve="bone"),
     "IVORY":         dict(src="master", rect=(495, 400, 529, 471), dst=(189, 2), curve="bone"),
     "GREY_BONE":     dict(src="master", rect=(532, 400, 566, 471), dst=(2, 80), curve="bone"),
     # ---- §3 ROTTING FLESH (EXPOSED), row 5 -------------------------- rot ----

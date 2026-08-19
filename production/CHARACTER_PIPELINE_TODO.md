@@ -157,6 +157,60 @@ only the value-lift and the human's flat-texel forearms remain.
 Contract to preserve through the rework: 28-bone rig, 5 clips, rider seat (0.000,+0.071,+1.513),
 atlas rows 5/6/7 reserved for wolf/boar/drake, origin at ground centre, forward −Y up +Z.
 
+## PAUSED 8/18 ~19:00 at his request ("im going to leave soon but doing something else on my
+## computer... ill tell you when im ready for you to resume"). Four agents stopped mid-run.
+Where each stood at the stop, for a clean restart:
+- **Undead retexture / skeleton chest ribbing** — last words *"Saved. Now render and look."*
+  So the ribbing edit is likely ON DISK but NEVER VERIFIED BY RENDER. On resume: render first,
+  don't assume it's good. Horse donor transplant (`horseskeleton.fbx`) not started.
+- **Goblin** — stopped mid-repair of a REAL BUG it had just found: it ran step s7 after s6b, so
+  **the spear UVs are in the old frame while the body's are in the new one.** `goblin_units.blend`
+  may be inconsistent. On resume: re-run its chain in order and verify the spear texture before
+  anything else.
+- **Body skins (human/orc/lizard)** — human face row 3 matched to 1.1/255; was building the
+  pipeline module. Human skin pass not finished; orc tusk-emergence fix not started.
+- **Armour (5 tiers × 4 races)** — was at the reimport gate. Per-race tier renders for his phone
+  not produced yet.
+No stray Blender processes left running (only his own live window, PID from 10:58 AM, untouched).
+
+## LANDED 8/18 night
+- **ARMOUR: 163 pieces, 5 tiers × 5 races, 4,456 tris, 579KB total, 0 embedded images.** Every
+  plate is that race's own body surface pushed along its normals and conformed back; standoffs
+  8mm cloth → 21mm goblin ill-fitting. 163/163 pass the body gate, ≥4mm clearance from tail,
+  snout, tusks, face. Goblin fit verified against its OWN body, not scaled from the orc.
+  Per-race tier sheets at `Asset COllector\armor\race_<race>_tiers.png` — SENT TO HIS PHONE.
+  His eye: goblin t4/t5 helms swallow the head · helms weakest read generally · t1 near-naked.
+- **SKELETON LORD CHEST RIBBING: done and verified at 44px.** Ribcage front/back + pelvis +
+  limb bones from `all skin sheets.png` §3 row 5. Sternum 0.5px off centre (1.2% of chest
+  width); moiré ratio 0.610, well clear of 0.99. vhash `9ac4ce3b` UNCHANGED — approved
+  silhouette untouched. Sheet 2,038,466 → 96,013 bytes (−95.3%), now inside the 1MB law.
+  SENT TO HIS PHONE.
+- **GOBLIN: finished and PROVEN.** The UV-ordering bug was already repaired before the pause;
+  the agent re-ran the whole chain into a scratch blend and got byte-identical output
+  (sha1 `6076e88b`), so the shipped unit is provably correct-order. Sheet 25,202 B (40× under
+  the law). Tone delta worst 1.09/255. ~12× the value structure of a flat fill. Found and
+  fixed two REAL chain defects: `s6_uv_mat.py` had no entry guard (re-entry left body in the
+  compact frame while the image reverted to 1228×819 — the reported bug via a second doorway,
+  and the assert fired three stages late naming the wrong culprit), and `s6b_compact.py` wrote
+  the sheet BEFORE validating the UV remap.
+- **HORSE DONOR IS STUDY-ONLY** — `lowpoly-horse-skeleton-rigged.zip` has no licence, no README,
+  no attribution. Geometry cannot ship. It still paid for itself: measuring it OVERTURNED the
+  skill's derived guess — thorax W/H is **0.845**, not 0.55–0.65, so lateral flattening is NOT
+  the lever (it would make a fish). Real levers: **open underline = 23.9% of stature** and loin
+  pinch 0.267. Undead horse being rebuilt to these. **ASK CALEB WHERE HE GOT IT** — with a
+  licence we could ship it directly.
+
+## INSTRUMENT BUG THAT INVALIDATED PROJECT-WIDE NUMBERS
+`unit_lib.sheet_luminance()` applied linear→sRGB to `image.pixels`, which are ALREADY sRGB bytes
+on an 8-bit image. Every luminance/contrast number ever printed was wrong — darks inflated,
+contrast crushed. Fixed. Consequences: the "2.29:1 undead contrast" was fiction (really 5.12:1);
+**structure was the defect, not value**. And the ORC now FAILS two value gates (mean 73.4 vs
+floor 74.1; 30.7% of texels below L40 vs 20.2% ceiling) because his approved brightening was
+tuned against corrupted numbers — modest re-lift authorised, flagged for his eye.
+Also found: **the body faces −Y** (`LeftToeBase` 147mm along −Y of `LeftFoot`). An agent assumed
++Y and rendered a skeleton with its spine down its chest — **and every gate passed.** Only the
+render caught it. Now `unit_lib.BODY_FRONT_AXIS`.
+
 ## HIS RULINGS, 8/18 evening
 - **REVENANT CUT.** *"drop the revenant than... the other one, just skeleton lord guy looks
   good."* The half-rotted revenant leaves the roster — kept in the blend, unused (fossil law),
@@ -207,3 +261,46 @@ Sheet set identity = POSITION not printed label (labels garble) · race blends e
 sheet/crop only, ≤1MB · clips bake in Blender, never retarget in Godot · tail bones
 `tail_01..04` under mixamorig_Hips, never mixamorig-prefixed · uniform armature-object
 scale is the only legal shrink · rest pose virgin for undead; horde hunch gated by R2.
+
+## BODY-SKINS PASS — DONE 2026-08-18 evening (human, orc, lizardman)
+
+**ROSTER GATE: PASS (5 units)** — was FAIL (5 units) at the start of this pass;
+the orc was the only red one and he is fixed.
+
+| unit | verify | body mean L | frac<L40 | sheet | blend |
+|---|---|---|---|---|---|
+| human_spearman | 18/18 | 90.0 | 0.157 | 1.86 → **0.028 MB** | 1.99 → 0.16 MB |
+| orc_bruiser | 15/15 | 73.4 → **111.9** | 0.307 → **0.065** | 1.97 → **0.025 MB** | 5.20 → 1.13 MB |
+| lizardman_spearman | 18/18 | 88.6 → **100.9** | 0.151 → **0.014** | 2.13 → **0.056 MB** | 4.43 → 0.25 MB |
+
+Every sheet is now under the 1 MB texture-budget law, with **no UV moved** —
+`shrink_unit_sheet.py` blanks unsampled texels instead of cropping. Item 4 of the
+lizardmen README's open items is closed; the same debt is closed for human + horde.
+
+* **Human** — §1 ARM & HAND / TORSO FRONT row **v3** on forearms, hands and neck;
+  tone delta 0.07/255 against his face; arm contrast 1.94 → 2.87, 613 → 1586
+  unique colours. He has no other exposed skin (measured: torso, upper arm and
+  leg islands all land on clothing). **Full clone contract for the roster wave is
+  in `assets/models/units/human_empire/README.md`.**
+* **Orc** — bare-chested §4 v3 musculature + hide kilt + warpaint band; tusks
+  re-rooted at the PAINTED mouth with an emergence assertion; head-side banding
+  fixed (16.8×6.1 → 6.5×6.0 mm/texel). Details in the horde README.
+* **Lizardman** — §2 v6 olive/earth: DORSAL on back/flanks/limbs/snout top,
+  **BELLY PLATES on throat, chest, snout underside and tail underside**, TAIL
+  STRIP on the tail. Contrast up on every rect (torso 2.44 → 3.64, tail
+  underside 2.50 → 3.66). Head untouched and asserted bit-identical.
+
+### Still open, for Caleb's eye
+1. The orc reads **brighter than the human** (111.9 vs 90.0) because his own face
+   art is painted much brighter than the human's; the TONE-MATCH LAW then drags
+   the body up to it. Flagged deliberately — his eye outranks the gate.
+2. Under a strict per-channel tone match, a **colourway choice only controls
+   structure and local hue**; the average hue is pinned to the unit's head cell.
+   A green or teal lizardman needs the HEAD recoloured too.
+3. The human's **tunic and hose** are still one mushy grey-beige mass at 44 px.
+   That is the clothing sheet's problem, not the skin pass's, and it is the
+   strongest remaining win on the human.
+4. 14 human **throat polys** sample near-degenerate texels inside his face cell,
+   two of the three islands too dark for the face tone. The fix is a UV repoint
+   that must be synced into four blends including one owned by another agent —
+   deferred deliberately, recorded in the human README.

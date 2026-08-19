@@ -116,15 +116,32 @@ def face_tone(sheet_rgb, rect, pct=55, warm=True):
     return f[sel].mean(0), int(sel.sum())
 
 
-def tone_match(arr, target, thr=25):
+def tone_match(arr, target, thr=25, iters=6):
     """Scale a cell per channel so its painted mean equals `target`.
 
     Multiplicative on purpose: a gain preserves every ratio in the image, so the
     p95/p5 contrast and all the painted musculature survive untouched while the
-    tone lands on the face cell.  An additive offset would flatten it."""
-    mu = skin_mean(arr, thr)
-    g = np.array(target, np.float64) / np.maximum(mu, 1e-6)
-    return np.clip(arr * g[None, None, :], 0, 255), g
+    tone lands on the face cell.  An additive offset would flatten it.
+
+    ITERATED, because a single gain is only exact when nothing clips.  Measured
+    on the orc: a 2.4x gain toward a bright face tone drove the top of the range
+    into 255, and the mean landed 21/255 SHORT of the target while the assertion
+    said "off the face tone" -- the arithmetic was right and the fixed point was
+    not.  Converging the gain against the CLIPPED result is what makes the law
+    satisfiable; if it still cannot converge, the target is too bright for the
+    art and that is worth knowing rather than papering over.
+    """
+    t = np.array(target, np.float64)
+    g = np.ones(3)
+    out = arr
+    for _ in range(iters):
+        mu = skin_mean(out, thr)
+        step = t / np.maximum(mu, 1e-6)
+        if np.abs(mu - t).max() < 0.05:
+            break
+        g = g * step
+        out = np.clip(arr * g[None, None, :], 0, 255)
+    return out, g
 
 
 # ----------------------------------------------------------------- STRIPS ---
@@ -142,7 +159,7 @@ def _fold(u, front_at=0.25):
 
 
 def cylinder_strip(src, size, v_breaks=None, lambert=0.14, front_at=0.25,
-                   top_at=0.0, lit_thr=28, flip_v=False):
+                   top_at=0.0, lit_thr=28, flip_v=False, interior_fill=0.55):
     """Turn a painted limb cell into a (w x h) cylindrical-unwrap strip.
 
     * per-row lit-span stretch -- the cell's black surround is DROPPED, not
@@ -163,6 +180,20 @@ def cylinder_strip(src, size, v_breaks=None, lambert=0.14, front_at=0.25,
         lit = np.where(Ls[j] > lit_thr)[0]
         spans.append((float(lit[0]), float(lit[-1])) if len(lit) >= 2 else (0.0, sw - 1.0))
     spans = np.array(spans)
+    if interior_fill:
+        # A splayed hand or a spread crest has BACKGROUND HOLES inside its own
+        # lit span (the gaps between fingers).  Wrapped onto a limb those become
+        # black stripes and the hand reads as a burnt stump.  Replace an interior
+        # hole with a darkened version of its row's own colour, so the gap stays
+        # a groove instead of a void.
+        src = src.copy()
+        for j in range(sh):
+            a, b = int(spans[j][0]), int(spans[j][1])
+            row = src[j, a:b + 1]
+            m = row.mean(1) <= lit_thr
+            if m.any() and (~m).any():
+                src[j, a:b + 1][m] = row[~m].mean(0) * interior_fill
+        Ls = src.mean(2)
     # smooth the spans so a single noisy row cannot pinch the wrap
     k = np.ones(3) / 3.0
     spans = np.stack([np.convolve(spans[:, c], k, mode="same") for c in range(2)], 1)
@@ -185,6 +216,61 @@ def cylinder_strip(src, size, v_breaks=None, lambert=0.14, front_at=0.25,
         # brightest where the light hits (`top_at`, measured per limb), darkest
         # half a turn away.  Without it a folded cell reads as a flat ribbon.
         out *= (1.0 + lambert * np.cos(2 * np.pi * (u - top_at)))[None, :, None]
+    return np.clip(out, 0, 255)
+
+
+def flat_strip(src, size, v_breaks=None, lambert=0.0, lit_thr=28, interior_fill=0.55,
+               flip_u=False):
+    """Per-row lit-span stretch of a painted cell into a (w x h) strip, WITHOUT
+    the cylindrical fold.
+
+    Use this where the island is a two-sided PLANAR projection rather than a
+    cylinder -- measured on `or_bruiser_body`, the orc's torso and leg islands
+    put the front-facing and back-facing polys on the SAME texels (poly 30, front
+    normal, u 56.6-65.5; poly 31, back normal, u 56.5-65.5).  Folding a cell onto
+    that layout wraps the painted chest around a surface that has no back half,
+    and the art lands sideways.
+
+    Same lit-span logic as `cylinder_strip`: the cell's black surround is dropped
+    rather than wrapped, interior holes (finger gaps) become grooves not voids,
+    and `v_breaks` land the cell's landmarks on the model's.
+    """
+    w, h = size
+    sh, sw = src.shape[:2]
+    Ls = src.mean(2)
+    spans = []
+    for j in range(sh):
+        lit = np.where(Ls[j] > lit_thr)[0]
+        spans.append((float(lit[0]), float(lit[-1])) if len(lit) >= 2 else (0.0, sw - 1.0))
+    spans = np.array(spans)
+    if interior_fill:
+        src = src.copy()
+        for j in range(sh):
+            a, b = int(spans[j][0]), int(spans[j][1])
+            row = src[j, a:b + 1]
+            m = row.mean(1) <= lit_thr
+            if m.any() and (~m).any():
+                src[j, a:b + 1][m] = row[~m].mean(0) * interior_fill
+    k = np.ones(3) / 3.0
+    spans = np.stack([np.convolve(spans[:, c], k, mode="same") for c in range(2)], 1)
+    spans[0], spans[-1] = spans[1], spans[-2]
+
+    out = np.zeros((h, w, 3), np.float64)
+    u = (np.arange(w) + 0.5) / w
+    if flip_u:
+        u = 1.0 - u
+    for j in range(h):
+        f = (j + 0.5) / h
+        if v_breaks:
+            f = np.interp(f, [b[1] for b in v_breaks], [b[0] for b in v_breaks])
+        sy = int(np.clip(round(f * (sh - 1)), 0, sh - 1))
+        a, b = spans[sy]
+        xs = np.clip(np.round(a + u * (b - a)).astype(int), 0, sw - 1)
+        out[j] = src[sy, xs]
+    if lambert:
+        # a shallow centre-lit term so a flat projection still reads as a round
+        # limb; on a two-sided island this is the ONLY roundness cue available.
+        out *= (1.0 + lambert * np.cos(np.pi * (np.linspace(0, 1, w) - 0.5) * 2))[None, :, None]
     return np.clip(out, 0, 255)
 
 

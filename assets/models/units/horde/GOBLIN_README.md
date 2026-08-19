@@ -144,6 +144,26 @@ plus a mis-pasted orc patch.
 Tone rows (y): 1 (61,139) · 2 (147,222) · 3 (230,306) · 4 (312,388) · 5 (395,470) · **6 (477,552)**
 Columns (x): TORSO FRONT (920,974) · TORSO BACK (975,1029) · ARM & HAND (1034,1056) · LEG & FOOT (1068,1091)
 
+**Re-measured independently 2026-08-18** by luminance run-detection on the master
+(`tools/blender/units/goblin/measure_master.py`), rather than trusting the numbers above.
+Detected rows (60,139) (146,222) (229,306) (312,388) (394,470) (476,552) — **every row within
+1 px** of the recorded value. Two notes on the columns:
+
+- TORSO FRONT and TORSO BACK have **no black gutter between them**; detection sees one run
+  (920,1029). The split at 974/975 is a judgement call, not a measured edge. It is a good one —
+  both halves are torso skin — but do not treat it as measured.
+- ARM & HAND content actually **ends at x≈1050**, so the recorded crop to 1056 pulls ~6 columns
+  of mostly-black padding. Checked on the shipped sheet and it does **not** survive: the
+  recolour clamps its luminance gain at 0.18 of target and the tone solve lifts it again, so the
+  arms island measures **0.0 % pixels below luminance 25** and has no dark band. Left as-is
+  because tightening the crop would change the UVs of an approved unit for no visible gain.
+
+Row 6 confirmed **the lightest of the six** (mean luminance 83.4, against row 1's 65.3) and the
+most saturated (ARM & HAND blue channel 15.0, the lowest on the column). Note that by *hue
+angle* row 6 is 48.3°, slightly less yellow than rows 2–3 at ~54°; "yellowest" in the build
+notes means most saturated yellow-green, not the highest hue angle. Its job — a light, warm
+greenskin that separates from the orc's dark war-green — it does.
+
 **Row 6 taken for the goblin** — the yellowest of the six (ARM & HAND mean R 87.4 G 70.5 B 11.2
 against row 1's 59.4/54.8/23.7). The orc is on a dark row of the same section.
 
@@ -168,11 +188,23 @@ and the comparison is **skin pixels vs skin pixels** — eye sockets, nostrils, 
 the black padding around each master cell are excluded by a luminance percentile first.
 Comparing whole-cell means put the delta 11–12 per channel out on the first pass.
 
-| exposed surface | delta vs face-cell skin, per channel | |
-|---|---|---|
-| arms + hands | (+1.01, +1.09, +0.71) | PASS |
-| neck | (−0.41, −0.37, −0.15) | PASS |
-| bare shins + feet | (+0.28, +0.32, +0.06) | PASS |
+| exposed surface | delta vs face-cell skin, per channel | max abs | |
+|---|---|---|---|
+| arms + hands | (+1.01, +1.09, +0.71) | 1.09 | PASS |
+| neck | (−0.41, −0.37, −0.15) | 0.41 | PASS |
+| skin swatch (nose, ears, repointed polys) | (−0.15, −0.09, −0.01) | 0.15 | PASS |
+| bare shins + feet | (+0.28, +0.32, +0.06) | 0.32 | PASS |
+
+**Worst delta anywhere on exposed skin: 1.09 / 255 per channel**, against the ~2 budget.
+Re-measured 2026-08-18 straight off the shipped PNG in PIL (`sheet_stats.py`), independently of
+the build script that produced it — same numbers to two decimals.
+
+> Trap when re-measuring: the shins are the **lower part** of the breeches island, not the whole
+> of it. The knee line sits at compact y = 71 (working-frame y 336 inside old rect y[313,358]).
+> Sampling from y 79 pulls eight rows of dark breeches into the "skin" mean and reports a −9.7
+> per-channel FAIL on a sheet that is fine. The seam is visible in the data — the row
+> dark-fraction profile drops 99 % → 0 % between rows 22 and 23 — so measure it, do not eyeball
+> the knee.
 
 ### Value / internal contrast
 
@@ -181,6 +213,37 @@ Answering the "near-black muddy mass at distance" note. Mean luminance:
 top (head, arms) AND a second light region at the bottom (bare shins and feet), separated by the
 dark breeches. Squint-tested against the human and the orc at **96 / 64 / 44 px** — he does not
 collapse; the yellow-green head and the warm torso stay legible at 44 px.
+
+**Before/after, measured** (`tools/blender/units/goblin/sheet_stats.py`). The "before" is the
+failure this pass exists to escape — PSX-NPC-pipeline FAILURE MODE 8, a flat colour with a
+little noise, which reads as a grey mannequin. There was no earlier goblin sheet on disk to
+diff against, so the counterfactual is constructed explicitly: the same `GOB_GREEN`
+(124, 137, 68) as a flat fill, and again with ±6 per-channel noise, over the same pixel count.
+
+| region | painted std | flat fill std | flat + noise std | painted p5–p95 span |
+|---|---|---|---|---|
+| arms + hands | **47.81** | 0.00 | 4.06 | 145.6 |
+| bare shins + feet | **47.55** | 0.00 | 3.88 | 137.7 |
+| face | **51.98** | 0.00 | 3.96 | 137.2 |
+
+**~12× the value structure of a flat-fill-plus-noise body**, and a p5–p95 luminance span over
+half the full range on every exposed-skin region. That is the skin sheet earning its place.
+
+Per-region statistics on the shipped sheet, for drift detection:
+
+| region | mean RGB | lum | std | RMS contrast | dark (<25) | hue | sat |
+|---|---|---|---|---|---|---|---|
+| arms+hands | 108.1 115.4 44.0 | 105.1 | 47.8 | 0.455 | 0.0 % | 66.2° | 0.62 |
+| neck | 113.9 121.4 44.6 | 110.4 | 40.6 | 0.368 | 0.0 % | 65.9° | 0.63 |
+| skin swatch | 113.9 121.4 44.6 | 110.4 | 40.8 | 0.369 | 0.0 % | 65.9° | 0.63 |
+| face | 101.8 108.6 40.0 | 98.7 | 50.2 | 0.508 | 0.0 % | 66.0° | 0.63 |
+| vest | 111.0 74.2 52.5 | 82.7 | 52.1 | 0.630 | 18.9 % | 22.2° | 0.53 |
+| breeches+shins | 78.5 73.4 33.1 | 70.4 | 50.4 | 0.716 | 19.0 % | 53.3° | 0.58 |
+| spear shaft (wood) | 109.4 88.1 63.1 | 91.6 | 41.5 | 0.453 | 2.0 % | 32.4° | 0.42 |
+| spear head (iron) | 97.1 90.5 78.1 | 91.0 | 65.2 | 0.716 | 18.2 % | 39.2° | 0.20 |
+
+Every exposed-skin region is **0.0 % dark pixels** — no black padding leaked in from the master
+cells. Iron is the only near-neutral region (saturation 0.20), so it reads as metal beside skin.
 
 ### Degenerate UVs
 
@@ -197,7 +260,9 @@ reads in a static lineup where a bow does not.
 - **Bone-parented** to `mixamorig:RightHand` by field + matrix. `bpy.ops.object.parent_set`
   poll-fails over the MCP bridge (RECIPE §2); setting `parent` / `parent_type` / `parent_bone`
   plus `matrix_basis` is deterministic and works headless. **No armature modifier** (FAILURE MODE 7).
-- Shaft cross-section thickened 1.70→1.35× (length untouched) — at 0.063 m across it was a
+- Shaft cross-section thickened **1.55×** on a smoothstep ramp over local radius 0.016→0.024,
+  so only the shaft fattens (length untouched). The head (r up to 0.034) and the butt are left
+  alone — fattening those turned the point into a blob. At 0.063 m across the shaft was a
   hairline once the man is 1.33 m tall.
 - Its two GLB materials (`wpn_crude_iron`, `wpn_wood_dark`) were dropped and its polys re-UV'd
   onto the sheet's wood/iron swatches, so the whole man is **one material, one image**.
@@ -218,17 +283,103 @@ Fake-user flagged. Hips location fcurves rescaled ×0.010022 (the source rig is 
 
 Weights sum 1.0000 min and max · 0 unweighted · 0 orphan vertex groups · 0 degenerate-UV polys ·
 all UVs inside 0–1 · one material `gb_units_mat`, `Closest` interpolation, specular 0 ·
-image packed AND on disk · no `.00x` name collisions · no stray meshes · 41 bones ·
-armature scale 0.7 · pose channels identity · human donor mesh hash unchanged.
+image packed AND on disk (packed-vs-disk mean absolute difference **0.000**) · no `.00x` name
+collisions · no stray meshes · 41 bones · armature scale 0.7 · pose channels identity ·
+human donor mesh hash unchanged · sheet **25 202 B**, 40× under the 1 MB embedded-texture law.
 
-Re-run: `s5_sheet.py` (sheet) → `s1_build.py` (from the human blend) → `s2_features.py` →
-`s3_hunch.py` → `s4_clips.py` → `s6_uv_mat.py` → `s7_spear.py` → `s6b_compact.py` →
-`s9_gates.py`. Every stage is re-runnable from the one before it.
+Re-confirmed 2026-08-18 on the file as it sits on disk, by `inspect_unit_state.py` and
+`verify_spear_texels.py`, not from the build log. 63 of 63 gate keys reproduce.
+
+## Re-running the build — and the one thing you must not do
+
+Scripts live in **`tools/blender/units/goblin/`** (lifted out of the scratchpad 2026-08-18 so
+they survive the session).
+
+```
+python s5_sheet.py                       # composites _gb_work_sheet.png from the masters
+blender -b human_empire_units.blend --python s1_build.py
+blender -b goblin_units.blend --python s2_features.py     # nose + ears
+blender -b goblin_units.blend --python s3_hunch.py
+blender -b goblin_units.blend --python s4_clips.py
+blender -b goblin_units.blend --python s6_uv_mat.py       # 1228x819 working frame
+blender -b goblin_units.blend --python s7_spear.py        # MUST precede s6b
+blender -b goblin_units.blend --python s6b_compact.py     # crops to 256x128, remaps ALL UVs
+blender -b goblin_units.blend --python s9_gates.py
+```
+
+> **THE CHAIN IS NOT RE-ENTERABLE AT `s6_uv_mat.py`. It restarts at `s1_build.py` or not at
+> all.** This is the ordering bug, stated exactly. `s6` works in the donor's 1228×819 UV frame
+> and `s6b` then rewrites every UV into the shipped 256×128 frame. `s6` does **not** remap the
+> body — it only repairs degenerate polys and the face object — so running it against an
+> already-finished unit leaves the body's UVs in the compact frame while the material's image
+> becomes 1228×819. Half the man then reads the wrong texels. The same applies to running
+> `s7_spear.py` after `s6b_compact.py`: the spear's fresh UVs are authored in the 1228 frame
+> and nothing afterwards moves them, so the weapon alone samples the wrong swatch.
+>
+> Both stages now carry a **guard on the image size**, which is the cheap tell — `gb_units_sheet`
+> is absent on a fresh run, 1228×819 mid-chain, and 256×128 only once the UVs are compacted.
+> Each aborts with the restart instruction instead of producing a mixed-frame unit.
+> `s6b_compact.py` also now writes the sheet **after** the UV remap succeeds, not before, so a
+> failed run can no longer leave a new sheet on disk beside UVs that never moved onto it.
+
+### Verified end-to-end, 2026-08-18
+
+The whole chain was re-run in order from `s1_build.py` into a scratch blend and compared
+against the shipped files:
+
+| check | result |
+|---|---|
+| `gb_spearman_body` UV hash | `36ba09ee…` — **identical** to shipped |
+| `gb_spearman_face` UV hash | `55ad51a9…` — **identical** |
+| `gb_spearman_spear` UV hash | `f2c33485…` — **identical** |
+| `gb_units_sheet.png` | sha1 `6076e88b…`, 25 202 B — **byte-identical** |
+| `s9_gates.py`, 63 gate keys | 1 difference: `spear_z_extent` 2.026 → 2.027 (float rounding) |
+| `s5_sheet.py` rerun | working sheet **byte-identical**, so the sheet build is deterministic |
+
+So the shipped unit is provably the product of the chain in the correct order. Both guards were
+also confirmed to fire when deliberately mis-ordered.
+
+### Spear texture, verified explicitly
+
+`tools/blender/units/goblin/verify_spear_texels.py` re-imports `crude_spear.glb`, reads its
+**own** `wpn_crude_iron` / `wpn_wood_dark` assignment per poly index, and checks the rect each
+poly now samples on the packed sheet:
+
+```
+donor spear head  -> lands on spear head    60 polys  mean RGB [112.8 108.7  96.6]   OK
+donor spear shaft -> lands on spear shaft   24 polys  mean RGB [117.5 101.3  80.3]   OK
+VERDICT: PASS - every poly on its own swatch
+```
+
+Iron reads near-neutral (chroma spread 15.5), wood warm (40.7). Packed image vs the file on
+disk: mean absolute difference **0.000**.
+
+> Two ways this test lied before it was fixed, both worth knowing:
+> **(1)** For an 8-bit image `Image.pixels` returns **sRGB bytes scaled to 0–1**, not linear
+> light, even though `colorspace_settings.name` reads `'sRGB'`. "Correcting" it with a
+> linear→sRGB encode shifted every sample ~20/channel and reported a false packed-vs-disk
+> mismatch. Verified against a control image nobody had touched.
+> **(2)** Classifying spear polys by geometry ("the head is the far end") reported wrong-swatch
+> hits that were not real — the iron polys span the **whole** length, y −0.400 to 2.000, because
+> the binding runs down the shaft. Only the donor's own material split answers the question.
 
 ## Renders
 
-`goblin_renders/` — `gb_front` `gb_back` `gb_side` `gb_q34` `gb_head`, plus
-`lineup_trio_full` (goblin | human | orc) and the same lineup at `p96` / `p64` / `p44`.
+`goblin_renders/` — `gb_front` `gb_back` `gb_side` `gb_q34` `gb_head` at full size, each of
+front/back/head also at `_p96` / `_p64` / `_p44`, and `_squint` tiles showing the three sizes
+side by side at 4× nearest. Plus `lineup_trio_full` (goblin | human | orc) and that lineup at
+`p96` / `p64` / `p44`. Regenerate with `render.py` then `squint.py`.
+
+Value spread surviving the downscale (a grey mannequin collapses toward zero):
+
+| shot | 96 px | 64 px | 44 px |
+|---|---|---|---|
+| front, luminance std | 39.00 | 34.95 | 30.97 |
+| back, luminance std | 31.27 | 28.38 | 24.98 |
+| head, luminance std | 48.86 | 47.34 | 44.62 |
+
+At 44 px he is still three legible bands — yellow-green head, warm torso, dark breeches over
+light shins.
 
 ## Open items for Caleb's eye
 

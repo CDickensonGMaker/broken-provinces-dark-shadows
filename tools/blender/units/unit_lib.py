@@ -30,6 +30,17 @@ XSPAN_TOL = 0.0005
 #: no embedded image over 1 MB in a shipped GLB (Caleb, 2026-08-18)
 TEXTURE_BUDGET_BYTES = 1_000_000
 
+#: THE VALUE BENCHMARK, re-measured 2026-08-18 after the sRGB double-transfer defect
+#: in `sheet_luminance` was found and fixed.  Every luminance number this pipeline
+#: printed before that fix was wrong in the same direction -- dark texels inflated,
+#: contrast crushed -- so the old `luminance_ref` of 152.0 described nothing real.
+#: These are the HUMAN SPEARMAN's corrected numbers, and the human is Caleb's
+#: accepted benchmark: a gate the benchmark itself fails is a mis-calibrated gate,
+#: not a failing benchmark.
+#:   human_spearman  mean 89.1  p5 4.7  p95 144.0  spread 139.3  contrast 8.97  frac<40 0.162
+BENCH_MEAN_L = 89.1
+BENCH_FRAC_DARK = 0.162
+
 #: bones.  41 everywhere except races that ADD clean non-mixamorig bones.
 BONES_BASE = 41
 
@@ -63,6 +74,22 @@ SKELETAL_TORSO_TARGETS = {
     101: (+0.1035, -0.0489, None), 116: (-0.1035, -0.0489, None),
     41: (None,    -0.0800, None),
 }
+
+#: WHICH WAY THE BODY FACES.  MEASURED 2026-08-18 -- do not re-derive it by eye.
+#: The toes are the datum: `LeftToeBase` sits 147.0 mm along **-Y** of `LeftFoot`
+#: on every body descended from `us_base_v3`, and a render confirms the face island
+#: lands on the -Y side.  So a polygon whose normal is **y-** is on the figure's
+#: CHEST and **y+** is its BACK.  This bit the first ribbing pass: it mapped
+#: RIBCAGE FRONT onto y+ and rendered a skeleton with the spine down its chest and
+#: the sternum down its back.  A render caught it in ten seconds; no numeric gate
+#: could have, because both sides are equally valid ribcage art.
+#: NOTE `TORSO_RINGS` below uses the OPPOSITE sense -- its "front" is +Y -- and
+#: `torso_gate` inherits that, so the gate's "front-midline" row is really measuring
+#: the SPINE ridge.  Both midlines protrude on this figure, so the gate has never
+#: returned a wrong verdict; it is checking the row it did not mean to.  The figure
+#: is approved and frozen, so this is flagged here rather than silently swapped
+#: underneath a shipped unit.
+BODY_FRONT_AXIS = "-y"
 
 #: torso ring membership, by vertex index, on the shared blueprint body.
 TORSO_RINGS = {
@@ -241,6 +268,55 @@ def sheet_luminance(obj, exclude_above_z=1.56, grid=6):
                 frac_below_40=float(wt[v < 40].sum() / wt.sum()))
 
 
+def packed_rgb(img):
+    """The image PACKED IN THE BLEND as a top-left-origin HxWx3 array of BYTES.
+
+    Two traps in four lines.  (1) `image.pixels` row 0 is the BOTTOM, PIL's is the
+    top, so the array is flipped -- a rect measured in PIL coordinates against an
+    unflipped buffer measures a different part of the sheet and reports a
+    confident wrong number.  (2) For a BYTE image the buffer is ALREADY sRGB
+    (byte/255); applying a linear->sRGB transfer to it is the defect that
+    corrupted every luminance figure this pipeline printed before 2026-08-18."""
+    import numpy as np
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, :3]
+    if img.is_float:
+        px = np.where(px <= 0.0031308, px * 12.92,
+                      1.055 * np.power(np.clip(px, 0, None), 1 / 2.4) - 0.055)
+    return (np.clip(px, 0, 1) * 255.0)[::-1]
+
+
+def tone_report(cfg):
+    """TONE-MATCH LAW (Caleb 2026-08-18), measured on the packed sheet.
+
+    Exposed skin must carry the unit's OWN face-cell tone.  Every roster variant
+    gets its own painted arm and neck strip precisely so the face can vary: the
+    atlas holds 259 faces but only THREE sit within 2/channel of the spearman's,
+    so a shared strip would have forced six near-identical men or a broken law."""
+    import numpy as np
+    import skin_lib as S
+    skin = cfg.get("skin")
+    if not skin:
+        return []
+    body = bpy.data.objects[cfg["body"]]
+    img = None
+    for m in body.data.materials:
+        for n in (m.node_tree.nodes if m and m.node_tree else []):
+            if n.type == 'TEX_IMAGE' and n.image:
+                img = n.image
+    a = packed_rgb(img)
+    face, nf = S.face_tone(a, tuple(skin["face_px"]))
+    rows = []
+    for part in ("arm_px", "neck_px"):
+        r = skin[part]
+        mu = S.skin_mean(a[r[1]:r[3], r[0]:r[2]])
+        d = float(np.abs(mu - face).max())
+        rows.append((f"TONE-MATCH {part[:-3]} vs face (<2.0/ch)", d < 2.0,
+                     f"{tuple(mu.round(1))} vs face {tuple(face.round(1))} n={nf} "
+                     f"max d {d:.2f}"))
+    return rows
+
+
 # ----------------------------------------------------------------- OPS -----
 
 def strip_hitchhikers(keep_images=()):
@@ -395,6 +471,14 @@ def make_material(name, image_path, pack=True):
     tex = nt.nodes.new("ShaderNodeTexImage")
     img = bpy.data.images.load(image_path, check_existing=True)
     img.name = os.path.splitext(os.path.basename(image_path))[0]
+    # `check_existing=True` hands back the datablock ALREADY IN THE BLEND, whose
+    # PACKED pixels are whatever was packed last -- not the file that has just
+    # been recomposited on disk.  The packed copy is what renders and what every
+    # luminance and tone gate measures, so it is reloaded here rather than
+    # trusting that the two agree.
+    img.filepath = image_path
+    img.source = 'FILE'
+    img.reload()
     tex.image = img
     tex.interpolation = 'Closest'
     bsdf.inputs["Roughness"].default_value = 1.0
@@ -409,7 +493,7 @@ def make_material(name, image_path, pack=True):
 
 
 def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None,
-                         axes=None, flip_u=False, flip_v=False):
+                         axes=None, flip_u=False, flip_v=False, symmetric_u=False):
     """Rebuild a UV island by POLYGON-NORMAL classification, then planar-project
     each facing group into its part of the cell.
 
@@ -447,6 +531,17 @@ def uv_project_by_facing(obj, poly_indices, cell_px, image_size, axis_map=None,
                for pi in polys for v in obj.data.polygons[pi].vertices]
         mnu, mxu = min(p[0] for p in pts), max(p[0] for p in pts)
         mnv, mxv = min(p[1] for p in pts), max(p[1] for p in pts)
+        if symmetric_u:
+            # REGISTRATION, not fitting.  A bounding-box fit maps the group's own
+            # min/max onto the cell edges, so if the selected polys are even slightly
+            # lopsided about x=0 the body's midline does NOT land on the cell's
+            # midline.  Measured on the first chest pass: the mesh midline landed
+            # 15.04 px into a 42 px ribcage cell whose painted sternum groove sits at
+            # 20.5 px -- the sternum was painted 5.5 px (13% of the chest) off to one
+            # side, and no gate in this file would ever have said so.  Forcing the
+            # range symmetric about zero pins midline to midline.
+            m = max(abs(mnu), abs(mxu))
+            mnu, mxu = -m, m
         du = (mxu - mnu) or 1.0
         dv = (mxv - mnv) or 1.0
         for pi in polys:
@@ -497,7 +592,8 @@ def retexture(obj, atlas, islands, image_size, verbose=True):
         cell = atlas["cells"][isl["cell"]]
         uv_project_by_facing(obj, polys, cell, image_size, axes=isl.get("axes"),
                              flip_u=isl.get("flip_u", False),
-                             flip_v=isl.get("flip_v", False))
+                             flip_v=isl.get("flip_v", False),
+                             symmetric_u=isl.get("symmetric_u", False))
         total += len(polys)
         if verbose:
             print(f"    {isl['name']:18s} {len(polys):3d} polys -> {isl['cell']:14s} {cell}")
@@ -574,6 +670,201 @@ def repoint_polys(obj, poly_indices, uv_px, image_size):
     for pi in poly_indices:
         for li in obj.data.polygons[pi].loop_indices:
             lay[li].uv = (u, v)
+
+
+def polys_in_uv_rect(obj, rect_px, image_size, pad=1.5):
+    """Every poly whose WHOLE UV bbox lies inside a pixel rect.
+
+    This is how a roster variant selects an island.  Selecting by vertex group
+    instead is wrong here and quietly so: one forearm legitimately spans a sleeve
+    island on the clothing cell and a bare-skin island on the arm strip, and a
+    group query hands back both.  What a retarget needs is "everything currently
+    sampling THIS cell", which is a UV question, so it is asked in UV space.
+
+    Measured on the shipped spearman, the five named rects partition all 262 body
+    polys exactly -- 42 face + 150 clothing + 62 arm + 8 neck -- so an unclaimed
+    poly is a real finding, not a tolerance problem."""
+    W, H = image_size
+    lay = obj.data.uv_layers[0].data
+    out = []
+    for p in obj.data.polygons:
+        uv = [lay[li].uv for li in p.loop_indices]
+        bb = (min(u.x for u in uv) * W, (1 - max(u.y for u in uv)) * H,
+              max(u.x for u in uv) * W, (1 - min(u.y for u in uv)) * H)
+        if (bb[0] >= rect_px[0] - pad and bb[1] >= rect_px[1] - pad
+                and bb[2] <= rect_px[2] + pad and bb[3] <= rect_px[3] + pad):
+            out.append(p.index)
+    return out
+
+
+def retarget_uv_rect(obj, src_px, dst_px, image_size, pad=1.5):
+    """Move every poly sampling `src_px` onto `dst_px` by a pure pixel translation.
+
+    IDEMPOTENT BY MEASUREMENT, not by hope.  `translate_uv_island` is a RELATIVE
+    op and the retexture path was already bitten by it once: a second run
+    translated the skeleton's head island again, the face left its cell and the
+    figure rendered with a blank dark head, invisible to every numeric gate.  So
+    the polys are selected by where they ARE; polys already inside `dst_px` are
+    not in the selection and cannot move twice.
+
+    Returns (moved, already_there).  Moving ZERO polys raises: a retarget that
+    silently selects nothing leaves the variant wearing the parent's coat, which
+    is exactly the failure this whole partition exists to make loud."""
+    at_dst = set(polys_in_uv_rect(obj, dst_px, image_size, pad))
+    polys = [p for p in polys_in_uv_rect(obj, src_px, image_size, pad) if p not in at_dst]
+    if not polys:
+        if at_dst:
+            return 0, len(at_dst)
+        raise ValueError(f"{obj.name}: no polys sample {src_px} and none are at "
+                         f"{dst_px} -- the retarget spec does not match the mesh")
+    translate_uv_island(obj, polys, (src_px[0], src_px[1]), image_size,
+                        (dst_px[0], dst_px[1]), image_size)
+    return len(polys), len(at_dst)
+
+
+# ------------------------------------------------------------- HELMETS -----
+#: RECIPE 4c: the helmet progression is a DUPLICATE-AND-EDIT of the kettle-hat
+#: donor -- brim scaled or deleted, crown raised, nasal bar pulled from existing
+#: verts -- so the whole progression costs edits, not new models.  Every op below
+#: is expressed in the DONOR's own local coordinates and is therefore absolute:
+#: a build always starts from a fresh copy of the donor, so re-running cannot
+#: double-apply a crown raise the way a relative scale would.
+#:
+#: Donor `he_spearman_helm`, measured: 129 verts / 124 tris, local z 0.0000-0.1385,
+#: radius <= 0.1475.  The flared brim is z < 0.045 (r 0.09-0.1475); the crown is
+#: z > 0.045 at r <= 0.107; the apex cluster sits at z 0.13, r < 0.027.
+#: The body faces -Y (`BODY_FRONT_AXIS`), so the FACE side of a helm is -Y.
+HELM_BRIM_Z = 0.045
+
+
+def edit_helm(obj, ops, verbose=True):
+    """Apply the helmet-progression ops to a duplicated kettle-hat donor.
+
+    Tri count is invariant -- every op moves vertices, none adds or removes
+    geometry, so a 124-tri donor yields a 124-tri sallet, coif or morion and the
+    per-unit budget is known before the build runs."""
+    import math
+    me = obj.data
+    n0 = (len(me.vertices), len(me.polygons))
+    for op in ops:
+        kind = op["op"]
+        touched = 0
+        for v in me.vertices:
+            x, y, z = v.co
+            r = math.hypot(x, y)
+            if kind == "skirt":
+                # The flared brim becomes a mail coif / neck skirt: pulled in to
+                # the crown radius and dropped below the jaw.
+                if z <= op.get("z_max", HELM_BRIM_Z) and r > 1e-6:
+                    f = 1.0 - z / op.get("z_max", HELM_BRIM_Z)      # 1 at the rim
+                    rt = op["r_target"] + (r - op["r_target"]) * op.get("keep", 0.12)
+                    v.co.x, v.co.y = x * rt / r, y * rt / r
+                    v.co.z = z + (op["z_bottom"] - 0.0) * f
+                    touched += 1
+            elif kind == "brim_scale":
+                if z <= op.get("z_max", HELM_BRIM_Z):
+                    v.co.x, v.co.y = x * op["factor"], y * op["factor"]
+                    touched += 1
+            elif kind == "brim_sweep":
+                # morion: the brim sweeps UP fore and aft and stays low at the sides
+                if z <= op.get("z_max", HELM_BRIM_Z) and r > 1e-6:
+                    fore_aft = abs(y) / r
+                    v.co.z = z + op["lift"] * fore_aft ** op.get("power", 2.0)
+                    touched += 1
+            elif kind == "crown_raise":
+                if z >= op.get("z_min", HELM_BRIM_Z):
+                    v.co.z = op.get("z_min", HELM_BRIM_Z) + \
+                        (z - op.get("z_min", HELM_BRIM_Z)) * op["factor"]
+                    touched += 1
+            elif kind == "comb":
+                # a fore-aft crest ridge along the midline -- the morion's comb
+                if z >= op.get("z_min", 0.055) and abs(x) < op["x_width"]:
+                    v.co.z = z + op["lift"] * (1.0 - abs(x) / op["x_width"])
+                    touched += 1
+            elif kind == "nasal":
+                # the bar down the face.  -Y is the front (BODY_FRONT_AXIS).
+                if (z <= op.get("z_max", HELM_BRIM_Z) and abs(x) <= op["x_max"]
+                        and y < -op.get("y_min", 0.06)):
+                    v.co.y = op["y_to"]
+                    v.co.z = op["z_to"]
+                    touched += 1
+            else:
+                raise ValueError(f"unknown helm op {kind!r}")
+        if verbose:
+            print(f"    helm op {kind:12s} {touched:3d} verts")
+        if touched == 0:
+            raise ValueError(f"helm op {kind!r} moved no vertices -- the selector "
+                             f"does not match the donor")
+    me.update()
+    assert (len(me.vertices), len(me.polygons)) == n0, "a helm op changed the topology"
+    return n0
+
+
+# ---------------------------------------------------------------- GEAR -----
+
+def import_gear(glb_path, name, verbose=True):
+    """Import one armory GLB as a single mesh object, cleaned for a unit blend.
+
+    The armory exports were laid out in a row for its contact sheet, so every GLB
+    arrives carrying an object-level X translation (1.2 m, 3.6 m, 7.2 m ...).
+    That is a layout artefact of the LIBRARY, not the weapon, so it is baked out
+    here -- placement is decided by the unit, not inherited from a contact sheet.
+
+    Materials are de-duplicated back onto their canonical names: a second import
+    of anything sharing `wpn_wood` arrives as `wpn_wood.001`, and while the
+    `.00x` gate only watches OBJECT names, four copies of one flat material is
+    exactly the drift this pipeline exists to prevent."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb_path)
+    new = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in new if o.type == 'MESH']
+    assert len(meshes) == 1, f"{glb_path}: expected 1 mesh, got {[o.name for o in new]}"
+    obj = meshes[0]
+    for o in new:
+        if o is not obj:
+            bpy.data.objects.remove(o, do_unlink=True)
+    obj.parent = None
+    obj.matrix_world = Matrix.Identity(4)          # drop the contact-sheet offset
+    obj.name = name
+    obj.data.name = name + "_mesh"
+    for i, m in enumerate(list(obj.data.materials)):
+        if m is None:
+            continue
+        base = m.name.split(".")[0]
+        canon = bpy.data.materials.get(base)
+        if canon is not None and canon is not m:
+            obj.data.materials[i] = canon
+            if m.users == 0:
+                bpy.data.materials.remove(m)
+            m = canon
+        # Workbench TEXTURE shading falls back to the material's VIEWPORT colour
+        # for an untextured slot; the armory is deliberately texture-free, so
+        # without this every weapon renders default grey in the roster sheet.
+        for n in (m.node_tree.nodes if m.use_nodes else []):
+            if n.type == 'BSDF_PRINCIPLED':
+                m.diffuse_color = tuple(n.inputs["Base Color"].default_value)
+    if verbose:
+        print(f"    imported {name}: {len(obj.data.vertices)}v "
+              f"{sum(len(p.vertices)-2 for p in obj.data.polygons)} tris "
+              f"mats {[m.name for m in obj.data.materials]}")
+    return obj
+
+
+def place_gear(obj, arm, bone, location, rotation_deg=(0, 0, 0)):
+    """Put a piece of gear in the world and bone-parent it there.
+
+    ARMORY CONVENTION (measured off wave1, ARMORY_README section 2): business end
+    +Y, cutting edges +/-X, up +Z, origin at the natural hold point.  The unit rig
+    is a T-pose, so the house placement rotates +Y up to +Z -- the weapon stands
+    vertically through the hand exactly as the approved spearman's spear does --
+    and the blade's FLAT then faces the camera, which is the wide read at RTS
+    distance."""
+    import math
+    from mathutils import Euler
+    world = (Matrix.Translation(location)
+             @ Euler([math.radians(a) for a in rotation_deg], 'XYZ').to_matrix().to_4x4())
+    bone_parent_by_matrix(obj, arm, bone, world)
+    return world
 
 
 def bone_parent_by_matrix(obj, arm, bone_name, world=None):
@@ -716,12 +1007,42 @@ def run_gates(cfg, verbose=True):
                 f"mean {lum['mean']:.1f} vs ref {ref:.1f}")
             chk("body has a light AND a dark region (spread >= 60)", lum["spread"] >= 60,
                 f"{lum['spread']:.1f}")
-            chk("frac of body texels below L40 <= 0.15", lum["frac_below_40"] <= 0.15,
-                f"{lum['frac_below_40']:.3f}")
+            cap = BENCH_FRAC_DARK + 0.04
+            chk(f"frac of body texels below L40 <= {cap:.3f} (human {BENCH_FRAC_DARK:.3f})",
+                lum["frac_below_40"] <= cap, f"{lum['frac_below_40']:.3f}")
 
     if cfg.get("skeletal_torso"):
         ok, trows, _ = torso_gate(body)
         rows.extend(("torso: " + n, p, v) for n, p, v in trows)
+
+    rows.extend(tone_report(cfg))
+
+    for g in cfg.get("gear_import", []):
+        o = bpy.data.objects.get(g["name"])
+        if not o:
+            chk(f"gear {g['name']} present", False, "MISSING")
+            continue
+        chk(f"{g['name']} bone-parented to {g['bone'].split(':')[-1]}",
+            o.parent_type == 'BONE' and o.parent == arm and o.parent_bone == g["bone"],
+            f"{o.parent_type}/{o.parent_bone}")
+        chk(f"{g['name']} no armature modifier",
+            not any(m.type == 'ARMATURE' for m in o.modifiers),
+            len([m for m in o.modifiers if m.type == 'ARMATURE']))
+        if g.get("length"):
+            chk(f"{g['name']} armory length {g['length']} m",
+                abs(max(o.dimensions) - g["length"]) < 0.02, f"{max(o.dimensions):.4f} m")
+
+    for h in cfg.get("helm", []) if isinstance(cfg.get("helm"), list) else \
+            ([cfg["helm"]] if cfg.get("helm") else []):
+        o = bpy.data.objects.get(h["name"])
+        if not o:
+            chk(f"helm {h['name']} present", False, "MISSING")
+            continue
+        t = sum(len(p.vertices) - 2 for p in o.data.polygons)
+        chk(f"{h['name']} <= 150 tris (RECIPE 4c)", t <= 150, t)
+        chk(f"{h['name']} bone-parented to Head",
+            o.parent_type == 'BONE' and o.parent_bone == "mixamorig:Head",
+            f"{o.parent_type}/{o.parent_bone}")
 
     for wname, wlen in cfg.get("weapons", {}).items():
         o = bpy.data.objects.get(wname)
@@ -741,6 +1062,31 @@ def run_gates(cfg, verbose=True):
     return all(r[1] for r in rows), rows
 
 
-def load_config(path):
+def load_config(path, root=None):
+    """Load a unit config and RESOLVE every named sheet cell to a pixel rect.
+
+    Resolution happens once, here, so `verify` and `build` are looking at exactly
+    the same numbers.  A config that names `face_r0_c26` and a gate that measures
+    a hard-coded rect is two sources of truth for one fact, and the day the grid
+    is re-measured only one of them moves."""
     with open(path) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    root = root or r"D:\Projects\BP_RTS_Dark_Shadows"
+    if cfg.get("cell_table"):
+        with open(os.path.join(root, cfg["cell_table"])) as f:
+            table = json.load(f)
+        cells = table["cells"]
+        cfg["cells"] = cells
+
+        def rect(d, key):
+            if key + "_cell" in d:
+                name = d[key + "_cell"]
+                assert name in cells, f"{path}: no sheet cell {name!r}"
+                d[key + "_px"] = list(cells[name])
+
+        for k in ("face", "arm", "neck"):
+            rect(cfg.get("skin", {}), k)
+        for r in cfg.get("uv_retarget", []):
+            rect(r, "from")
+            rect(r, "to")
+    return cfg

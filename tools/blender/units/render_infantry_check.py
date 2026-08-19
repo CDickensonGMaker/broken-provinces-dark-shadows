@@ -35,10 +35,11 @@ RES = (620, 760)
 FIGURES = [
     ("human spearman",  "assets/models/units/human_empire/human_empire_units.blend",
      ["he_spearman_body", "he_spearman_helm", "he_spearman_spear"]),
-    ("skeleton warrior", "assets/models/units/undead_army/undead_army_units.blend",
+    ("skeleton lord",   "assets/models/units/undead_army/undead_army_units.blend",
      ["ud_skeleton_body"]),
-    ("revenant",        "assets/models/units/undead_army/undead_army_units.blend",
-     ["ud_revenant_body"]),
+    # The REVENANT is CUT (Caleb, 2026-08-18): it read as the same unit as the
+    # skeleton at battlefield distance.  It stays in the blend under the fossil law
+    # but it is out of every lineup, render and export -- including this one.
     ("orc bruiser",     "assets/models/units/horde/horde_units.blend",
      ["or_bruiser_body", "or_bruiser_tusks"]),
     ("lizardman",       "assets/models/units/lizardmen/lizardmen_units.blend",

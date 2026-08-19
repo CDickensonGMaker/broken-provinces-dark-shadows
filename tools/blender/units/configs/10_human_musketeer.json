@@ -1,0 +1,143 @@
+{
+ "name": "human_musketeer",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "body": "he_musketeer_body",
+ "armature": "PSXRig_musketeer",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 11.0,
+ "garment_cell": "set13_cw2",
+ "skin": {
+  "face_cell": "face_r4_c36",
+  "arm_px": [
+   760,
+   752,
+   856,
+   796
+  ],
+  "neck_px": [
+   858,
+   752,
+   890,
+   776
+  ]
+ },
+ "uv_retarget": [
+  {
+   "name": "face",
+   "from_px": [
+    49,
+    591,
+    76,
+    622
+   ],
+   "to_cell": "face_r4_c36"
+  },
+  {
+   "name": "clothing",
+   "from_px": [
+    43,
+    268,
+    92,
+    359
+   ],
+   "to_cell": "set13_cw2"
+  },
+  {
+   "name": "arm",
+   "from_px": [
+    40,
+    700,
+    136,
+    744
+   ],
+   "to_px": [
+    760,
+    752,
+    856,
+    796
+   ]
+  },
+  {
+   "name": "neck",
+   "from_px": [
+    150,
+    700,
+    182,
+    724
+   ],
+   "to_px": [
+    858,
+    752,
+    890,
+    776
+   ]
+  }
+ ],
+ "helm": {
+  "name": "he_musketeer_helm",
+  "from_object": "he_spearman_helm",
+  "kind": "morion",
+  "bone": "mixamorig:Head",
+  "world": [
+   0.0,
+   -0.02,
+   1.678
+  ],
+  "ops": [
+   {
+    "op": "brim_scale",
+    "z_max": 0.045,
+    "factor": 1.12
+   },
+   {
+    "op": "brim_sweep",
+    "z_max": 0.045,
+    "lift": 0.055,
+    "power": 2.0
+   },
+   {
+    "op": "crown_raise",
+    "z_min": 0.045,
+    "factor": 1.25
+   },
+   {
+    "op": "comb",
+    "z_min": 0.055,
+    "x_width": 0.03,
+    "lift": 0.045
+   }
+  ]
+ },
+ "gear_import": [
+  {
+   "name": "he_musketeer_musket",
+   "glb": "human\\musket.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.1475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 1.455
+  }
+ ],
+ "notes": "HUMAN-EXCLUSIVE unit (his D2 ruling).  Broad-brimmed morion: brim swept up fore and aft plus a fore-aft comb, both from the kettle donor's own verts.  Merchant coat (set 13) is the period seam with the imperial era.  Face r4c36 (bald, dark, warm) replaces r2c32: `face_tone` takes the brighter warm half of the cell, and on a white-bearded face that half IS the beard -- r2c32 measured (138.0,112.8,91.8), R-B 46 against the atlas norm of ~62, and gain-matching arms to it would have painted this man ashen hands."
+}

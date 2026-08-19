@@ -26,11 +26,13 @@ import os
 import sys
 
 import bpy
+from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unit_lib as L                                          # noqa: E402
 
 ROOT = r"D:\Projects\BP_RTS_Dark_Shadows"
+ARMORY = r"D:\Projects\Asset COllector\armory\exports"
 CONFIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "configs")
 
 
@@ -115,8 +117,22 @@ def cmd_build(cfg_path):
                         tuple(bpy.data.images[rp["image"]].size))
         print(f"  repointed {len(rp['polys'])} polys to {rp['uv_px']} (tone-match law)")
 
+    # ---- roster variant: retarget whole islands onto other sheet cells ------
+    # A variant is the same man in different clothes wearing a different face, so
+    # every island moves as a PURE PIXEL TRANSLATION of the approved wrap.  The
+    # face is never re-unwrapped (RECIPE trap 3) and neither is anything else:
+    # re-projecting would throw away the interactive registration that is the
+    # whole reason `build` derives instead of rebuilding.
+    if cfg.get("uv_retarget"):
+        size = tuple(bpy.data.images[os.path.splitext(os.path.basename(cfg["sheet"]))[0]].size)
+        for r in cfg["uv_retarget"]:
+            moved, already = L.retarget_uv_rect(body, r["from_px"], r["to_px"], size)
+            print(f"  retarget {r['name']:9s} {moved:3d} polys "
+                  f"{r.get('from_cell', r['from_px'])} -> {r.get('to_cell', r['to_px'])}"
+                  + (f"  ({already} already there)" if already else ""))
+
     uv_after = L.uvhash(body)
-    if not cfg.get("uv_islands") and not cfg.get("uv_repoint"):
+    if not cfg.get("uv_islands") and not cfg.get("uv_repoint") and not cfg.get("uv_retarget"):
         assert uv_after == uv_before, (
             "UVs changed without a UV stage: loop-scaling moves VERTS, not UVs "
             "(fingerprint law).  Hash %s -> %s" % (uv_before, uv_after))
@@ -134,6 +150,35 @@ def cmd_build(cfg_path):
         if wcfg.get("length"):
             was, now, f = L.set_weapon_length(g, wcfg["length"])
             print(f"  gear {g.name}: {was:.3f} -> {now:.3f} m (x{f:.4f}) on {wcfg['bone']}")
+
+    # ---- helm: duplicate-and-edit the kettle-hat donor (RECIPE 4c) ---------
+    dx = cfg.get("x_offset", 0.0)
+    if cfg.get("helm"):
+        h = cfg["helm"]
+        donor = bpy.data.objects[h["from_object"]]
+        hm = donor.copy()
+        hm.data = donor.data.copy()
+        hm.name = h["name"]
+        hm.data.name = h["name"] + "_mesh"
+        bpy.context.scene.collection.objects.link(hm)
+        if h.get("ops"):
+            L.edit_helm(hm, h["ops"])
+        world = Matrix.Translation((h.get("world", [0.0, -0.02, 1.678])[0] + dx,)
+                                   + tuple(h.get("world", [0.0, -0.02, 1.678])[1:]))
+        L.bone_parent_by_matrix(hm, arm, h.get("bone", "mixamorig:Head"), world)
+        t = sum(len(p.vertices) - 2 for p in hm.data.polygons)
+        print(f"  helm {hm.name}: {t} tris on {h.get('bone', 'mixamorig:Head')}, "
+              f"basis {tuple(round(v, 4) for v in hm.matrix_basis.translation)}")
+
+    # ---- gear from the shared armory --------------------------------------
+    # Weapon LOCATIONS in a config are figure-local; the roster's x_offset is
+    # added here so a config reads the same whether the man stands at x=0 or x=13.
+    for g in cfg.get("gear_import", []):
+        o = L.import_gear(os.path.join(ARMORY, g["glb"]), g["name"])
+        loc = (g["location"][0] + dx, g["location"][1], g["location"][2])
+        L.place_gear(o, arm, g["bone"], loc, g.get("rotation_deg", (0, 0, 0)))
+        print(f"  gear {o.name}: {max(o.dimensions):.4f} m on {g['bone']} at "
+              f"{tuple(round(v,4) for v in loc)} rot {g.get('rotation_deg', (0,0,0))}")
 
     fp2 = L.fingerprint(body)
     assert fp2 == L.FINGERPRINT, f"fingerprint drifted {fp} -> {fp2}"
@@ -204,9 +249,24 @@ def cmd_retexture(cfg_path):
     for t in rt.get("translate_islands", []):
         polys = L.select_polys(body, groups=t.get("groups"))
         cell = atlas["cells"][t["cell"]]
+        claimed += len(polys)
+        # IDEMPOTENCE.  A translate is a RELATIVE operation, and this pipeline's own
+        # law is that a treatment must be ABSOLUTE or a second run compounds it.  This
+        # one did exactly that: re-running the retexture translated the head island a
+        # second time, the face left the FACE cell entirely, and the skeleton rendered
+        # with a blank dark head.  Invisible in every gate -- caught by looking.
+        # So: measure where the island IS before deciding to move it.
+        lay = body.data.uv_layers[0].data
+        us = [lay[li].uv for p in polys for li in body.data.polygons[p].loop_indices]
+        bb = (min(u.x for u in us) * size[0], (1 - max(u.y for u in us)) * size[1],
+              max(u.x for u in us) * size[0], (1 - min(u.y for u in us)) * size[1])
+        if (cell[0] - 0.5 <= bb[0] and cell[1] - 0.5 <= bb[1]
+                and bb[2] <= cell[2] + 0.5 and bb[3] <= cell[3] + 0.5):
+            print(f"    {t['name']:18s} {len(polys):3d} polys already inside "
+                  f"{t['cell']} {cell} -- left alone (idempotent)")
+            continue
         L.translate_uv_island(body, polys, t["src_px"], t["from_size"],
                               (cell[0], cell[1]), size)
-        claimed += len(polys)
         print(f"    {t['name']:18s} {len(polys):3d} polys -> {t['cell']:14s} "
               f"{cell}  (translate only: the approved face is never re-unwrapped)")
     claimed += L.retexture(body, atlas, rt["islands"], size)
@@ -247,7 +307,10 @@ def cmd_render(cfg_path, outdir):
     from mathutils import Vector
     cfg = L.load_config(cfg_path)
     bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, cfg["blend"]))
-    keep = {cfg["body"]} | {g["name"] for g in cfg.get("gear", [])} | set(cfg.get("extra_meshes", []))
+    keep = ({cfg["body"]} | {g["name"] for g in cfg.get("gear", [])}
+            | {g["name"] for g in cfg.get("gear_import", [])}
+            | ({cfg["helm"]["name"]} if cfg.get("helm") else set())
+            | set(cfg.get("extra_meshes", [])))
     for o in bpy.data.objects:
         if o.type == 'MESH':
             o.hide_render = o.name not in keep

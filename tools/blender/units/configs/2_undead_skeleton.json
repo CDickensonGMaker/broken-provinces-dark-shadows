@@ -11,7 +11,7 @@
   "xspan_preserved": true,
   "skeletal_torso": true,
   "bone_texture": true,
-  "luminance_ref": 152.0,
+  "luminance_ref": 89.1,
   "exports_glb": false,
   "derive_from": {
     "blend": "assets/models/units/human_empire/human_empire_units.blend",
@@ -34,11 +34,12 @@
        "from_size": [1228, 819], "src_px": [50, 588]}
     ],
     "islands": [
-      {"name": "torso_front", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y+"], "cell": "RIBCAGE_FRONT"},
-      {"name": "torso_back", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y-"], "cell": "RIBCAGE_BACK"},
+      {"name": "torso_front", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y-"], "cell": "RIBCAGE_FRONT", "symmetric_u": true},
+      {"name": "torso_back", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y+"], "cell": "RIBCAGE_BACK", "symmetric_u": true},
       {"name": "torso_side", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["x+", "x-"], "cell": "RIBCAGE_FRONT"},
       {"name": "torso_cap", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["z+", "z-"], "cell": "IVORY"},
-      {"name": "pelvis", "groups": ["Hips"], "cell": "PELVIS"},
+      {"name": "pelvis_fb", "groups": ["Hips"], "facing": ["y-", "y+"], "cell": "PELVIS", "symmetric_u": true},
+      {"name": "pelvis_side", "groups": ["Hips"], "facing": ["x+", "x-", "z+", "z-"], "cell": "PELVIS"},
       {"name": "neck", "groups": ["Neck"], "cell": "GREY_BONE"},
       {"name": "uparm_r", "groups": ["RightArm"], "cell": "ARM_BONE", "axes": ["z", "x"], "flip_v": true},
       {"name": "uparm_l", "groups": ["LeftArm"], "cell": "ARM_BONE", "axes": ["z", "x"]},

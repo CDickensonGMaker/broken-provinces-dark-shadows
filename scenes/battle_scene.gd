@@ -88,8 +88,21 @@ func _ensure_battle_rig() -> void:
 		camera.name = "BattleCamera"
 		camera.set_script(load("res://camera/battle_camera.gd"))
 		camera.fov = 60.0
-		camera.position = Vector3(0, 30, 25)
-		camera.rotation_degrees = Vector3(-45, 0, 0)
+		# The camera must look ALONG the deployment axis, which is X:
+		# DeploymentManager splits the field at x = 0 with the player on
+		# negative X (deployment_manager.gd:17,157). The camera used to sit at
+		# +Z looking down -Z, so the player's army was off to the LEFT of screen
+		# and the enemy to the right — and on river maps the channel (traced
+		# along Z, battle_river.gd:57) appeared to run away from the viewer
+		# instead of across his front. His report: "the battlefield is split the
+		# wrong way with the water going down the middle instead of across it."
+		#
+		# Standing behind the player's line looking toward the enemy puts your
+		# army at the bottom of the screen and the river across your front,
+		# which is the Total War framing and what the deployment code always
+		# intended.
+		camera.position = Vector3(-40, 30, 0)
+		camera.rotation_degrees = Vector3(-45, -90, 0)
 		var half := Vector2(300, 300)
 		var terrain := get_node_or_null("BattleTerrain")
 		if terrain != null and "terrain_size" in terrain:
@@ -195,10 +208,13 @@ func _ready():
 	for regiment in player_regiments + enemy_regiments:
 		_position_regiment_on_terrain(regiment)
 
-	# Set initial camera position
+	# Pull back along the deployment axis (X), not Z — same reason as
+	# _ensure_battle_rig: armies split left/right of x = 0, so the viewer has to
+	# stand behind his own line to see the field the way it is laid out.
 	var camera = get_node_or_null("BattleCamera")
 	if camera:
-		camera.position = Vector3(0, 50, 50)  # Higher up for stress test view
+		camera.position = Vector3(-70, 55, 0)
+		camera.rotation_degrees = Vector3(-45, -90, 0)
 
 	# Don't auto-start battle - let deployment phase run first
 	# Player clicks "CLICK TO START" button in BattleHUD to begin combat

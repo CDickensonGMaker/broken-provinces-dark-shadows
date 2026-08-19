@@ -654,8 +654,27 @@ func _update_formation_transition(delta: float):
 				var xform := Transform3D()
 				xform.origin = _soldier_positions[i]
 				_multimesh.set_instance_transform(i, xform)
-		# Return to idle animation
+		# Return to whatever the regiment's CURRENT state calls for — not a
+		# blanket "idle".
+		#
+		# This used to hard-set idle. Regiment.set_state() only pushes an
+		# animation when the state CHANGES, so a formation transition finishing
+		# mid-march left a marching regiment frozen on its idle frames while it
+		# kept moving: men sliding across the ground without a walk cycle. His
+		# report: "the sprites aren't really walking just gliding in a
+		# direction." Formations reform constantly during a march, so this fired
+		# a lot.
+		_restore_state_animation()
+
+
+## Play the animation the parent regiment's state actually wants.
+func _restore_state_animation() -> void:
+	if _parent_regiment == null or not is_instance_valid(_parent_regiment):
 		play_animation_all("idle")
+		return
+	var wanted: String = _parent_regiment.STATE_ANIMATIONS.get(
+		_parent_regiment.state, "idle")
+	play_animation_all(String(wanted).to_lower())
 
 
 func _ease_in_out_cubic(t: float) -> float:

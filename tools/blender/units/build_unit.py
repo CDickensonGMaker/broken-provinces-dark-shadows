@@ -73,7 +73,8 @@ def cmd_build(cfg_path):
     stale = ([cfg["body"], cfg["armature"]]
              + ([cfg["helm"]["name"]] if cfg.get("helm") else [])
              + [g["name"] for g in cfg.get("gear_import", [])]
-             + [g["name"] for g in cfg.get("gear", [])])
+             + [g["name"] for g in cfg.get("gear", [])]
+             + [n for n, _ in L.armour_pieces(cfg)])
     gone = [n for n in stale if n in bpy.data.objects]
     for n in gone:
         o = bpy.data.objects[n]
@@ -164,8 +165,17 @@ def cmd_build(cfg_path):
         g = o.copy()
         g.data = o.data.copy()
         g.name = wcfg["name"]
+        g.data.name = wcfg["name"] + "_mesh"
         bpy.context.scene.collection.objects.link(g)
+        # `o.copy()` carries the DONOR's bone parenting across, so `g.matrix_world`
+        # is the donor's world position -- on the parent unit's armature, which
+        # stands at the parent's x.  Re-parenting to this unit's armature without
+        # shifting that world point leaves the weapon standing where the DONOR is,
+        # a metre or more from its owner's hand.  Same class as the helm's dx, and
+        # the same fix: a config's placement is figure-local, the roster offset is
+        # added here.  (`gear_import` already does this; this path had never run.)
         world = g.matrix_world.copy()
+        world.translation.x += cfg.get("x_offset", 0.0)
         L.bone_parent_by_matrix(g, arm, wcfg["bone"], world)
         if wcfg.get("length"):
             was, now, f = L.set_weapon_length(g, wcfg["length"])
@@ -199,6 +209,25 @@ def cmd_build(cfg_path):
         L.place_gear(o, arm, g["bone"], loc, g.get("rotation_deg", (0, 0, 0)))
         print(f"  gear {o.name}: {max(o.dimensions):.4f} m on {g['bone']} at "
               f"{tuple(round(v,4) for v in loc)} rot {g.get('rotation_deg', (0,0,0))}")
+
+    # ---- worn armour from the shared library ------------------------------
+    # 163 pieces existed and not one of them was on a unit (Caleb, 2026-08-19:
+    # "no one really has on armor either").  Each piece is the body's own surface
+    # pushed out along its normals, so attaching one is an import and a single
+    # translation to the bone head -- the fit is a property of how it was built,
+    # and `run_gates` re-measures it on THIS posed figure anyway.  Armour is
+    # always SEPARATE OBJECTS: merging it into the body would break the
+    # 263/262/958/34 fingerprint, which is the law the whole roster hangs on.
+    for name, rec in L.armour_pieces(cfg):
+        o = L.import_gear(os.path.join(L.ARMOUR_ROOT, rec["glb"].replace("/", os.sep)),
+                          name)
+        head = L.place_armour(o, arm, rec["bone"])
+        fit = L.armour_fit(o, body)
+        print(f"  armour {name:26s} t{rec['tier']} {rec['tris']:3d} tris "
+              f"{rec['bone'].split(':')[-1]:12s} head "
+              f"({head.x:+.3f},{head.y:+.3f},{head.z:.3f})  "
+              f"inside {fit['inside']}/{fit['near']}  standoff "
+              f"{fit['worst_out_mm']:.1f} mm{'  [oversized]' if rec['oversized'] else ''}")
 
     fp2 = L.fingerprint(body)
     assert fp2 == L.FINGERPRINT, f"fingerprint drifted {fp} -> {fp2}"
@@ -330,6 +359,7 @@ def cmd_render(cfg_path, outdir):
     keep = ({cfg["body"]} | {g["name"] for g in cfg.get("gear", [])}
             | {g["name"] for g in cfg.get("gear_import", [])}
             | ({cfg["helm"]["name"]} if cfg.get("helm") else set())
+            | {n for n, _ in L.armour_pieces(cfg)}
             | set(cfg.get("extra_meshes", [])))
     for o in bpy.data.objects:
         if o.type == 'MESH':

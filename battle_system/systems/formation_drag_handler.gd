@@ -88,6 +88,24 @@ func _update_context_cursor() -> void:
 			Input.CURSOR_CROSS if want_attack else Input.CURSOR_ARROW)
 
 
+## The way a regiment will face for a given drag, as ONE definition.
+##
+## Facing is perpendicular to the line you paint. Which of the two
+## perpendiculars was wrong: the code used Vector3(-d.z, 0, d.x) in three
+## separate places, and that is the perpendicular pointing BACK at the player.
+## Painting a line across your front made the troops turn round and face you —
+## his report: "there's still a 180 degree offset... the arrow always faces the
+## player's face when it should be facing the other direction so you know what
+## way your troops are going to face."
+##
+## Drag right-to-left vs left-to-right still flips the facing, so the player
+## keeps the control the game bible asks for; it is now simply the correct
+## perpendicular. One function so the preview arrow, the ghost ranks and the
+## order that actually executes can never disagree again.
+static func facing_for_drag(drag_dir: Vector3) -> Vector3:
+	return Vector3(drag_dir.z, 0.0, -drag_dir.x)
+
+
 func _create_pulse_markers() -> void:
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.85
@@ -289,7 +307,7 @@ func _update_ghost_markers():
 
 	var midpoint := (drag_start_world + drag_end_world) / 2.0
 	var drag_dir := (drag_end_world - drag_start_world).normalized()
-	var facing := Vector3(-drag_dir.z, 0, drag_dir.x)
+	var facing := facing_for_drag(drag_dir)
 	var right_dir := Vector3(facing.z, 0, -facing.x)
 
 	var num_regiments := regiments.size()
@@ -564,7 +582,7 @@ func _end_drag(screen_pos: Vector2):
 	# Calculate facing direction (perpendicular to A-B line)
 	var drag_direction = (drag_end_world - drag_start_world).normalized()
 	# Perpendicular in XZ plane - rotate 90 degrees
-	var facing_direction = Vector3(-drag_direction.z, 0, drag_direction.x)
+	var facing_direction = facing_for_drag(drag_direction)
 	# REMOVED auto-flip: per game bible §5.3, drag direction determines facing
 	# Player controls facing by dragging in different directions
 
@@ -892,7 +910,7 @@ func _update_preview_line():
 	# Calculate midpoint and facing direction for indicator
 	var midpoint = (drag_start_world + drag_end_world) / 2.0
 	var drag_dir = (drag_end_world - drag_start_world).normalized()
-	var facing = Vector3(-drag_dir.z, 0, drag_dir.x)
+	var facing = facing_for_drag(drag_dir)
 	# REMOVED auto-flip: facing determined by drag direction
 
 	# Facing arrow from midpoint

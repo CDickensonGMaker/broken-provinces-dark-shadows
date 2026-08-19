@@ -124,6 +124,107 @@ LIMB_SCHEDULE = dict(forearm_shaft=0.50, forearm_joint=0.90,
 
 WEAPON_LENGTH_CONVENTION = {"spear": 2.25}
 
+#: THE SHARED ARMOUR LIBRARY.  163 pieces, 5 tiers x 5 races, read-only.
+#: Every plate is the race body's own surface pushed out along its own normals, so
+#: a piece is fitted to THIS body by construction -- there is no scaling, rotating
+#: or eyeballing to do at attach time.  See `ARMOR_README.md` sections 3 and 5.
+ARMOUR_ROOT = r"D:\Projects\Asset COllector\armor"
+
+#: Attach rule, from ARMOR_README section 5: the piece's ORIGIN is the attach
+#: bone's HEAD, so placing it is one translation and nothing else.  The bone is
+#: read from the library's own manifest rather than typed into a config -- a list
+#: a human writes is a memory test, and the pieces that ship wrong are by
+#: definition the ones nobody thought about (global ledger, 2026-08-14 lesson 10).
+#: Standoffs are 8 mm cloth / 10 mm leather / 12 mm mail / 14 mm plate; pieces
+#: that are MEANT to stand proud (brims, crests, hems, cloaks) carry `oversized`
+#: in the manifest and are exempted from the float half of the fit gate BY THE
+#: LIBRARY'S OWN FLAG, so a piece cannot become exempt just by being renamed.
+ARMOUR_FLOAT_MM = 60.0          # a fitted plate never stands further off than this
+ARMOUR_PROXIMITY_M = 0.20       # anything past this is a different body part
+
+
+def armour_manifest(root=None):
+    """The library's manifest, keyed by object name (`human_t3_mail_shirt`)."""
+    p = os.path.join(root or ARMOUR_ROOT, "manifest.json")
+    with open(p) as f:
+        return {r["object"]: r for r in json.load(f)["pieces"]}
+
+
+def armour_pieces(cfg):
+    """Resolve a config's `armour` block to (object_name, manifest_record) pairs.
+
+    A config names only race + piece keys (`t3_mail_shirt`); tier, bone, tri count,
+    material and the oversized flag all come from the LIBRARY.  One source of truth,
+    and a piece that does not exist raises here rather than silently not appearing
+    on the man."""
+    blk = cfg.get("armour")
+    if not blk:
+        return []
+    man = armour_manifest()
+    race, prefix = blk["race"], blk["prefix"]
+    out = []
+    for key in blk["pieces"]:
+        obj = f"{race}_{key}"
+        assert obj in man, f"{cfg['name']}: no armour piece {obj!r} in the library manifest"
+        rec = man[obj]
+        name = f"{prefix}_{rec['piece']}"
+        assert name not in [n for n, _ in out], (
+            f"{cfg['name']}: two armour pieces would both be called {name!r} -- "
+            f"mixing tiers means the piece names must still be unique")
+        out.append((name, rec))
+    return out
+
+
+def place_armour(obj, arm, bone_name):
+    """Put an armour piece where the library built it: origin on the bone HEAD.
+
+    The library measured its fit against the body IN WORLD SPACE with the body's
+    un-applied 1.13 Y object scale in play, and exported each piece with its origin
+    moved to the attach bone's head.  So the whole placement is
+    `world = Translation(rig.matrix_world @ bone.head_local)` -- no rotation, no
+    scale, nothing to get backwards.  `bone_parent_by_matrix` then does the rest
+    and calls `view_layer.update()` first, which is what makes this correct for a
+    roster figure whose armature has just been moved along X."""
+    bpy.context.view_layer.update()
+    head = arm.matrix_world @ arm.data.bones[bone_name].head_local
+    bone_parent_by_matrix(obj, arm, bone_name, Matrix.Translation(head))
+    return head
+
+
+def armour_fit(obj, body):
+    """Signed clearance of every armour vertex against the EVALUATED body.
+
+    Signed by the BODY's surface normal in world space, and filtered by proximity:
+    a vertex 40 cm from the plate belongs to a different body part, and an
+    unfiltered test reports nonsense with total confidence (global ledger,
+    2026-08-02 -- a garment check once claimed 3 m of poke-through on a 1.8 m man).
+    Distances are taken in WORLD METRES because the bodies carry an un-applied
+    (1, 1.13, 1) object scale and a local-space distance is 13% wrong on one axis.
+
+    Returns counts AND the covered total, so the denominator is visible."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    bev = body.evaluated_get(dg)
+    BW = bev.matrix_world
+    BWI = BW.inverted()
+    NM = BW.to_3x3().inverted().transposed()
+    inside, near, worst_in, worst_out = 0, 0, 0.0, 0.0
+    for v in obj.data.vertices:
+        wp = obj.matrix_world @ v.co
+        ok, loc, nrm, _ = bev.closest_point_on_mesh(BWI @ wp)
+        if not ok:
+            continue
+        d = wp - (BW @ loc)
+        if d.length > ARMOUR_PROXIMITY_M:
+            continue
+        near += 1
+        s = d.dot((NM @ nrm).normalized())
+        if s < 0:
+            inside += 1
+            worst_in = min(worst_in, s)
+        worst_out = max(worst_out, s)
+    return dict(verts=len(obj.data.vertices), near=near, inside=inside,
+                worst_in_mm=worst_in * 1000.0, worst_out_mm=worst_out * 1000.0)
+
 
 # ------------------------------------------------------------ MEASURE ------
 
@@ -1114,6 +1215,39 @@ def run_gates(cfg, verbose=True):
         chk(f"{h['name']} bone-parented to Head",
             o.parent_type == 'BONE' and o.parent_bone == "mixamorig:Head",
             f"{o.parent_type}/{o.parent_bone}")
+
+    # ---- worn armour from the shared library --------------------------------
+    # Four things have to be true and none of them is visible in a render:
+    #   * the piece is on the bone the LIBRARY says, not one I remembered;
+    #   * no armature modifier (a bone parent plus a modifier double-transforms);
+    #   * no vertex inside the body -- re-measured HERE, on the posed roster
+    #     figure, because the library's own gate proved the fit in ITS file;
+    #   * nothing floating.  A fitted plate stands 8-14 mm off; the pieces meant
+    #     to stand proud are flagged `oversized` by the library and only those are
+    #     exempt.  Both halves report the covered total so the denominator shows.
+    for name, rec in armour_pieces(cfg):
+        o = bpy.data.objects.get(name)
+        if not o:
+            chk(f"armour {name} present", False, "MISSING")
+            continue
+        chk(f"{name} on {rec['bone'].split(':')[-1]} (library manifest)",
+            o.parent_type == 'BONE' and o.parent == arm and o.parent_bone == rec["bone"],
+            f"{o.parent_type}/{o.parent_bone}")
+        chk(f"{name} no armature modifier",
+            not any(m.type == 'ARMATURE' for m in o.modifiers),
+            len([m for m in o.modifiers if m.type == 'ARMATURE']))
+        t = sum(len(p.vertices) - 2 for p in o.data.polygons)
+        chk(f"{name} {rec['tris']} tris (library)", t == rec["tris"], t)
+        f = armour_fit(o, body)
+        chk(f"{name} 0 verts inside the body", f["inside"] == 0,
+            f"{f['inside']}/{f['near']} near of {f['verts']}  worst in "
+            f"{f['worst_in_mm']:.1f} mm")
+        cap = 1e9 if rec.get("oversized") else ARMOUR_FLOAT_MM
+        chk(f"{name} not floating (<= "
+            f"{'exempt: oversized' if rec.get('oversized') else f'{ARMOUR_FLOAT_MM:.0f} mm'})",
+            f["worst_out_mm"] <= cap and f["near"] == f["verts"],
+            f"worst out {f['worst_out_mm']:.1f} mm, {f['near']}/{f['verts']} within "
+            f"{ARMOUR_PROXIMITY_M*1000:.0f} mm of the body")
 
     for wname, wlen in cfg.get("weapons", {}).items():
         o = bpy.data.objects.get(wname)

@@ -64,30 +64,6 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray("res://addons/battle_map_viewer/plugin.cfg", "res://addons/battle_scene_editor/plugin.cfg", "res://addons/campaign_map_editor/plugin.cfg", "res://addons/dynamic_weather/plugin.cfg", "res://addons/model_viewer/plugin.cfg", "res://addons/sky_3d/plugin.cfg")
 
-[physics]
-
-; Godot 4.4+ physics interpolation (3D, incl. MultiMesh). Regiments integrate
-; movement in _physics_process, so without this the whole army renders at the
-; physics tick rate and stutters whenever render fps != tick rate. This is also
-; the prerequisite for dropping the sim to a low tick (FIX_THE_GAME Phase 4):
-; the render stays smooth while the sim thinks less often.
-; Every deliberate teleport calls reset_physics_interpolation() (regiment
-; sync_all_positions, leader unstuck, deployment placement) or the unit would
-; render sliding from its old position.
-common/physics_interpolation=true
-
-[rendering]
-
-; PSX register (4.7): nearest-neighbour 3D scaling. At scale 1.0 this is inert;
-; it exists so dropping scaling_3d/scale gives crunchy pixels instead of a
-; blurry bilinear smear - the retro look gets CHEAPER, not worse.
-scaling_3d/mode=5
-scaling_3d/scale=1.0
-; Shader Baker (4.5): precompile shaders at export. The project builds
-; StyleBoxes and shader materials at runtime, so without this the first
-; battle hitches on first-contact compiles.
-shader_compiler/shader_cache/use_zstd_compression=true
-
 [input]
 
 ui_accept={
@@ -125,3 +101,11 @@ speed_down={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":45,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
+
+[physics]
+
+common/physics_interpolation=true
+
+[rendering]
+
+scaling_3d/mode=5

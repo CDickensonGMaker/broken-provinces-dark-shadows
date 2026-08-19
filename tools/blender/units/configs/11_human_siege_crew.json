@@ -18,7 +18,7 @@
  "luminance_ref": 89.1,
  "exports_glb": false,
  "x_offset": 13.2,
- "garment_cell": "set8_cw2",
+ "garment_cell": "set1_cw1",
  "skin": {
   "face_cell": "face_r3_c26",
   "arm_px": [
@@ -53,7 +53,7 @@
     92,
     359
    ],
-   "to_cell": "set8_cw2"
+   "to_cell": "set1_cw1"
   },
   {
    "name": "arm",
@@ -99,5 +99,13 @@
   "ops": []
  },
  "gear_import": [],
- "notes": "Crews artillery: HANDS EMPTY, no weapon object at all.  Kettle hat unchanged from the donor -- RECIPE 4c puts levy, spear and siege crew on the same helm, so an edit here would be invention, not progression."
+ "notes": "Crews artillery: HANDS EMPTY, no weapon object at all.  Kettle hat unchanged from the donor -- RECIPE 4c puts levy, spear and siege crew on the same helm, so an edit here would be invention, not progression.",
+ "armour": {
+  "race": "human",
+  "tier": 1,
+  "prefix": "he_siege_crew",
+  "pieces": [
+   "t1_belt"
+  ]
+ }
 }

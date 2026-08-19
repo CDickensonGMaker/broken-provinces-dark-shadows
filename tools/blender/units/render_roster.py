@@ -47,7 +47,8 @@ def units_for(race):
         names = ([cfg["body"]] + list(cfg.get("extra_meshes", []))
                  + ([cfg["helm"]["name"]] if cfg.get("helm") else [])
                  + [g["name"] for g in cfg.get("gear_import", [])]
-                 + [g["name"] for g in cfg.get("gear", [])])
+                 + [g["name"] for g in cfg.get("gear", [])]
+                 + [n for n, _ in L.armour_pieces(cfg)])
         out.append((cfg["name"].replace(race + "_", ""), cfg["blend"],
                     [n for i, n in enumerate(names) if n not in names[:i]]))
     return out

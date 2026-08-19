@@ -129,5 +129,16 @@
    "length": 0.7
   }
  ],
- "notes": "Open cap, crown 8% taller than the archer's so the two skirmishers are not the same man.  Olive jerkin.  Crossbow held LEVEL and pointing forward (-Y), not stood up like the other weapons: rotated vertically its prod and stock cross at the hand and the silhouette reads as a crucifix, which is what the first roster render showed."
+ "notes": "Open cap, crown 8% taller than the archer's so the two skirmishers are not the same man.  Olive jerkin.  Crossbow held LEVEL and pointing forward (-Y), not stood up like the other weapons: rotated vertically its prod and stock cross at the hand and the silhouette reads as a crucifix, which is what the first roster render showed.",
+ "armour": {
+  "race": "human",
+  "tier": 2,
+  "prefix": "he_crossbowman",
+  "pieces": [
+   "t2_jerkin",
+   "t2_belt",
+   "t2_bracer_l",
+   "t2_bracer_r"
+  ]
+ }
 }

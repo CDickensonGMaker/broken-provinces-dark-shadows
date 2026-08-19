@@ -18,7 +18,7 @@
  "luminance_ref": 89.1,
  "exports_glb": false,
  "x_offset": 6.6,
- "garment_cell": "set10_cw2",
+ "garment_cell": "set2_cw1",
  "skin": {
   "face_cell": "face_r1_c17",
   "arm_px": [
@@ -53,7 +53,7 @@
     92,
     359
    ],
-   "to_cell": "set10_cw2"
+   "to_cell": "set2_cw1"
   },
   {
    "name": "arm",
@@ -124,5 +124,16 @@
    "length": 1.85
   }
  ],
- "notes": "NO BRIM: a brim fights the draw silhouette (task ruling).  Bow in the LEFT hand, centre-origin per the armory's symmetric-pole convention."
+ "notes": "NO BRIM: a brim fights the draw silhouette (task ruling).  Bow in the LEFT hand, centre-origin per the armory's symmetric-pole convention.",
+ "armour": {
+  "race": "human",
+  "tier": 2,
+  "prefix": "he_archer",
+  "pieces": [
+   "t2_jerkin",
+   "t2_belt",
+   "t2_bracer_l",
+   "t2_bracer_r"
+  ]
+ }
 }

@@ -338,6 +338,7 @@ func _try_load_voice_variants(key: String, folder: String, count: int):
 
 func _connect_signals():
 	if BattleSignals:
+		BattleSignals.battle_paused.connect(_on_battle_paused)
 		BattleSignals.battle_started.connect(_on_battle_started)
 		BattleSignals.battle_ended.connect(_on_battle_ended)
 		BattleSignals.regiment_selected.connect(_on_regiment_selected)
@@ -817,6 +818,20 @@ func _load_sfx(base_path: String) -> AudioStream:
 
 
 func _play_on_pool(pool: Array[AudioStreamPlayer], stream: AudioStream):
+	# NOTHING NEW STARTS WHILE THE GAME IS PAUSED.
+	#
+	# AudioManager is an autoload, so it keeps running when the tree pauses, and
+	# SceneTreeTimer ignores pause entirely by default (create_timer's
+	# process_always defaults to TRUE) — the project has 39 such timers. Between
+	# them, sounds queued before the pause kept arriving afterwards. His report:
+	# "I paused the game and it took a while for the audio to stop... even after
+	# 5 minutes of being paused I heard a sword clank."
+	#
+	# One guard at the single choke point every pooled sound passes through
+	# covers all of them, rather than auditing 39 timers.
+	if is_inside_tree() and get_tree().paused:
+		return
+
 	for player in pool:
 		if not player.playing:
 			player.stream = stream
@@ -829,6 +844,26 @@ func _play_on_pool(pool: Array[AudioStreamPlayer], stream: AudioStream):
 
 
 # === SIGNAL HANDLERS ===
+
+## Freeze everything already sounding the moment the game pauses, and thaw it on
+## resume. The guard in _play_on_pool stops NEW sounds; this silences the ones
+## mid-flight, which is what made pausing feel like the audio "took a while to
+## stop". Music and ambience are held too — a battlefield that goes quiet is the
+## point of a pause.
+func _on_battle_paused(paused: bool) -> void:
+	for player in sfx_players:
+		player.stream_paused = paused
+	for player in voice_players:
+		player.stream_paused = paused
+	for player in _melee_ambience_players:
+		player.stream_paused = paused
+	if music_player:
+		music_player.stream_paused = paused
+	if music_player_b:
+		music_player_b.stream_paused = paused
+	if ambient_player:
+		ambient_player.stream_paused = paused
+
 
 func _on_battle_started():
 	_battle_active = true

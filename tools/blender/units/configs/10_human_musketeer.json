@@ -139,5 +139,14 @@
    "length": 1.455
   }
  ],
- "notes": "HUMAN-EXCLUSIVE unit (his D2 ruling).  Broad-brimmed morion: brim swept up fore and aft plus a fore-aft comb, both from the kettle donor's own verts.  Merchant coat (set 13) is the period seam with the imperial era.  Face r4c36 (bald, dark, warm) replaces r2c32: `face_tone` takes the brighter warm half of the cell, and on a white-bearded face that half IS the beard -- r2c32 measured (138.0,112.8,91.8), R-B 46 against the atlas norm of ~62, and gain-matching arms to it would have painted this man ashen hands."
+ "notes": "HUMAN-EXCLUSIVE unit (his D2 ruling).  Broad-brimmed morion: brim swept up fore and aft plus a fore-aft comb, both from the kettle donor's own verts.  Merchant coat (set 13) is the period seam with the imperial era.  Face r4c36 (bald, dark, warm) replaces r2c32: `face_tone` takes the brighter warm half of the cell, and on a white-bearded face that half IS the beard -- r2c32 measured (138.0,112.8,91.8), R-B 46 against the atlas norm of ~62, and gain-matching arms to it would have painted this man ashen hands.",
+ "armour": {
+  "race": "human",
+  "tier": 4,
+  "prefix": "he_musketeer",
+  "pieces": [
+   "t4_cuirass",
+   "t4_gorget"
+  ]
+ }
 }

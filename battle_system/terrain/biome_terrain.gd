@@ -195,6 +195,9 @@ func _generate_terrain() -> void:
 	_setup_navigation()
 	_apply_material()
 	_build_water_surface()
+	# Water must be carved OUT of the navmesh before any bake, or the riverbed
+	# is walkable and armies wade across (his report 2026-08-19).
+	_carve_water_from_navmesh()
 	# Bridges spawn HERE, synchronously, so their deck colliders are in
 	# "navigation_geometry" before _first_bake (deferred above) ever runs - and
 	# BattleTerrain's post-dressing rebake picks them up again for free.
@@ -795,6 +798,74 @@ func _path_perpendicular(path: PackedVector2Array, index: int) -> Vector2:
 ## _generate_terrain, so the deck colliders exist before the first bake and before
 ## BattleTerrain's post-dressing rebake. Deterministic: sites come from the seeded
 ## river trace, the model variant from the crossing ordinal.
+## Punch the river out of the navigation mesh, leaving a gap at every bridge.
+##
+## WHY THIS IS NEEDED. The navmesh bakes from the terrain's own collider, and
+## the river is CARVED INTO that terrain — so the channel floor bakes as
+## perfectly good walkable ground. Pathfinding then routes armies straight down
+## the bank, along the riverbed and up the far side, and the bridges become
+## decoration. That is exactly what he reported: "units are still having issues
+## crossing the bridge, they go thru it or down in the river." The water-gated
+## direct-move fallback added earlier only ever guarded the LEADER's beeline; it
+## could not help, because the path itself was legal.
+##
+## NavigationObstacle3D with affect_navigation_mesh carves the baked mesh
+## (Godot 4.3+, confirmed present in 4.7). One obstacle per river segment, with
+## a run of segments skipped either side of each crossing so the bridge deck —
+## which is its own navigation_geometry collider — is the only way over.
+func _carve_water_from_navmesh() -> void:
+	if _rivers.is_empty():
+		return
+
+	for river in _rivers:
+		if river.points.size() < 2:
+			continue
+
+		# Segments to leave uncarved around each bridge, so the deck's own
+		# walkable strip still joins bank to bank.
+		var skip: Dictionary = {}
+		var gap_points: int = maxi(2, int(ceil(
+			BRIDGE_DECK_WIDTH_M / BattleRiver.POINT_SPACING_M)))
+		for ci in river.crossing_indices:
+			for d in range(-gap_points, gap_points + 1):
+				skip[ci + d] = true
+
+		for i in range(river.points.size() - 1):
+			if skip.has(i):
+				continue
+			var a: Vector2 = river.points[i]
+			var b: Vector2 = river.points[i + 1]
+			# Widen slightly beyond the water so the bank lip is not walkable
+			# either — men should not be able to stand in the shallows.
+			var half_w: float = maxf(river.widths[i], river.widths[i + 1]) * 0.5 + 1.0
+			var along: Vector2 = (b - a)
+			if along.length_squared() < 0.001:
+				continue
+			var side: Vector2 = Vector2(-along.y, along.x).normalized() * half_w
+
+			var obstacle := NavigationObstacle3D.new()
+			obstacle.name = "WaterCarve_%d" % i
+			obstacle.affect_navigation_mesh = true
+			obstacle.carve_navigation_mesh = true
+			# Tall enough that the bake cannot step over it.
+			obstacle.height = maxf(_effective_height_scale(), 8.0)
+			# Outline is LOCAL to the obstacle and in 3D (Y ignored for the
+			# footprint), so build it around the segment midpoint.
+			var mid: Vector2 = (a + b) * 0.5
+			var p0: Vector2 = a + side - mid
+			var p1: Vector2 = b + side - mid
+			var p2: Vector2 = b - side - mid
+			var p3: Vector2 = a - side - mid
+			obstacle.vertices = PackedVector3Array([
+				Vector3(p0.x, 0.0, p0.y), Vector3(p1.x, 0.0, p1.y),
+				Vector3(p2.x, 0.0, p2.y), Vector3(p3.x, 0.0, p3.y),
+			])
+			# Sit the obstacle at the channel floor so its height spans the water.
+			obstacle.position = Vector3(mid.x,
+				get_height_at(Vector3(mid.x, 0.0, mid.y)) - 1.0, mid.y)
+			add_child(obstacle)
+
+
 func _spawn_bridges() -> void:
 	if _rivers.is_empty():
 		return

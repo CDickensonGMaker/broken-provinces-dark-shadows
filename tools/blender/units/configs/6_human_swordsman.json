@@ -18,7 +18,7 @@
  "luminance_ref": 89.1,
  "exports_glb": false,
  "x_offset": 2.2,
- "garment_cell": "set11_cw1",
+ "garment_cell": "set3_cw1",
  "skin": {
   "face_cell": "face_r0_c26",
   "arm_px": [
@@ -53,7 +53,7 @@
     92,
     359
    ],
-   "to_cell": "set11_cw1"
+   "to_cell": "set3_cw1"
   },
   {
    "name": "arm",
@@ -137,5 +137,18 @@
    "length": 0.99
   }
  ],
- "notes": "line infantry, no shield.  Red tabard over mail; nasal helm + coif is the line-infantry tier in RECIPE 4c -- vertical bar + neck mass reads 'soldier'."
+ "notes": "line infantry, no shield.  Red tabard over mail; nasal helm + coif is the line-infantry tier in RECIPE 4c -- vertical bar + neck mass reads 'soldier'.",
+ "armour": {
+  "race": "human",
+  "tier": 3,
+  "prefix": "he_swordsman",
+  "pieces": [
+   "t3_mail_shirt",
+   "t2_belt",
+   "t3_pauldron_l",
+   "t3_pauldron_r",
+   "t3_bracer_l",
+   "t3_bracer_r"
+  ]
+ }
 }

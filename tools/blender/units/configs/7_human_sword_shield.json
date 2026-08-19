@@ -18,7 +18,7 @@
  "luminance_ref": 89.1,
  "exports_glb": false,
  "x_offset": 4.4,
- "garment_cell": "set11_cw3",
+ "garment_cell": "set8_cw4",
  "skin": {
   "face_cell": "face_r1_c12",
   "arm_px": [
@@ -53,7 +53,7 @@
     92,
     359
    ],
-   "to_cell": "set11_cw3"
+   "to_cell": "set8_cw4"
   },
   {
    "name": "arm",
@@ -153,5 +153,19 @@
    "length": 0.7033
   }
  ],
- "notes": "Shield rides the LEFT forearm, boss forward (-Y).  Blue tabard so the two tabard units read apart at 44 px."
+ "notes": "Shield rides the LEFT forearm, boss forward (-Y).  Blue tabard so the two tabard units read apart at 44 px.",
+ "armour": {
+  "race": "human",
+  "tier": 4,
+  "prefix": "he_sword_shield",
+  "pieces": [
+   "t4_cuirass",
+   "t4_gorget",
+   "t4_pauldron_l",
+   "t4_pauldron_r",
+   "t4_tasset",
+   "t4_greave_l",
+   "t4_greave_r"
+  ]
+ }
 }

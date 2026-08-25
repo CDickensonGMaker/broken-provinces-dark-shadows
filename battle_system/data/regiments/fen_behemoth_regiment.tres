@@ -1,20 +1,23 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_y0yxl"]
-[ext_resource type="Resource" path="res://assets/sprites/units/troll_atlas.tres" id="2"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
 
 [resource]
 script = ExtResource("1")
 regiment_name = "Fen Behemoth"
+equipment_tier_cap = 1
+equipment_tier = 1
+bloc = "fen"
 unit_type = 5
 faction = "lizardman"
-race = "lizardman"
+race = "behemoth"
 anti_cavalry = false
 is_large = true
 kills_per_wound = 3
-granted_spells = Array[ExtResource("1_y0yxl")]([])
+granted_spells = Array[ExtResource("2")]([])
 personality = 0
+crumbles = false
 is_elite = false
 discipline = 10
 attack = 38
@@ -27,6 +30,7 @@ max_soldiers = 12
 current_soldiers = 12
 base_morale = 90.0
 morale_save = 4
+stride_scale = 1.0
 walk_speed = 1.0
 run_speed = 1.5
 charge_speed = 2.2
@@ -47,7 +51,6 @@ aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.15, 0.55, 0.45, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0

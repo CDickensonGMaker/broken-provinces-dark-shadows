@@ -4,8 +4,8 @@ extends RefCounted
 ## Handles combat audio playback - melee sounds, ranged fire, impacts, ambience.
 ## Extracted from CombatManager for single responsibility.
 
-# Preload for sprite direction lookup
-const SpriteUnitAtlasScript = preload("res://battle_system/data/sprite_unit_atlas.gd")
+# Preload for direction lookup
+const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
 
 # Cached AudioManager reference
 var _audio_manager: Node = null
@@ -162,8 +162,14 @@ func play_breath_weapon(position: Vector3, is_fire: bool) -> void:
 
 ## Convert facing vector to 8-direction index matching sprite atlas convention.
 ## Direction mapping: 0=North, 1=NE, 2=East, 3=SE, 4=South, 5=SW, 6=West, 7=NW (clockwise from North)
+## Re-pointed off SpriteUnitAtlas (D1 migration, d1_renderer_decree_2026-08-24.md
+## §V.2). This helper carries no regiment/formation reference to route through —
+## tools/agent/overnight_audit.json confirms it has no live caller today — so it
+## goes straight to WorldCompassScript.direction_from_vector, exactly what
+## SpriteUnitAtlas.direction_from_vector already forwarded to
+## (battle_system/data/sprite_unit_atlas.gd:190-195); behavior is unchanged.
 func facing_to_direction_index(facing: Vector3) -> int:
-	return SpriteUnitAtlasScript.direction_from_vector(facing)
+	return WorldCompassScript.direction_from_vector(facing)
 
 
 ## Check if audio manager is available.

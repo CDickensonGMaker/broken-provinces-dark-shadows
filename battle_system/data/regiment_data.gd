@@ -9,6 +9,7 @@ enum Personality {
 	DISCIPLINED, # Never breaks formation, slower to rout, won't pursue
 	IMPETUOUS,   # May charge without orders, +10% attack, -10% defense
 	FANATIC,     # Locked morale (cannot rout), +10% attack, -20% defense
+	DEATHLESS,   # Cannot rout, NO stat modifiers (undead — 8/24 roster decree; pair with crumbles)
 }
 
 ## Hero trait-based weaknesses (flexible system for any hero)
@@ -44,6 +45,24 @@ enum WeaponClass {
 
 # Taxonomy the engine reads INSTEAD of sniffing regiment names (2026-08-17
 # de-Warhammer pass — name matching now lives only in tools/migrate_taxonomy.gd):
+## LOYALTY BLOC (2026-08-19 scrub decree). The Human Empire has had no king for
+## twenty years, so it has no single army -- it has three, and they behave
+## differently. "crown" regiments are FINITE and cannot be recruited; every man
+## lost is gone. "provincial" levies are the bulk and the only real customer for
+## the equipment ladder. "paid" swords are hired with coin, arrive pre-equipped
+## and may desert. Empty = not a bloc faction (other races).
+@export var bloc: String = ""             ## "crown" | "provincial" | "paid" | ""
+
+## EQUIPMENT TIER (t1..t5) -- BOUGHT in the campaign, and the axis the player can
+## SEE: it swaps the armour set, which changes the silhouette. Veterancy is the
+## other axis and is stat-only. Equipment raises armor/defense ONLY; letting it
+## touch attack would compound with veterancy and the combat ledger was tuned on
+## paired runs. -1 means NOBODY SET IT -- the gate fails rather than defaulting
+## quietly, because nine regiments once shipped on a silent default and nobody
+## noticed until a table was printed.
+@export var equipment_tier: int = -1
+@export var equipment_tier_cap: int = -1  ## how far this unit may ever be upgraded
+
 @export var race: String = ""            ## Hatred/trait taxonomy id (e.g. "human", "orc"). Empty = use faction.
 @export var anti_cavalry: bool = false   ## Spear/pike/halberd class — bonus vs cavalry
 @export var is_large: bool = false       ## Large target (monsters, war machines) for AI ammo choice
@@ -57,6 +76,13 @@ enum WeaponClass {
 
 # Unit personality and behavior
 @export var personality: Personality = Personality.NORMAL
+
+## CRUMBLE (8/24 roster decree). The dead do not run; they come apart. A regiment
+## with crumbles=true converts a blocked rout (can_rout()=false + broken threshold
+## breached) into standing casualties per morale tick instead of flight — so
+## battles against the undead END, and the general's aura slowing the melt makes
+## decapitation the designed counterplay. Heroes ship false.
+@export var crumbles: bool = false
 
 # Elite and discipline
 @export var is_elite: bool = false      # Elite units have delayed casualty reactions
@@ -80,6 +106,14 @@ enum WeaponClass {
 
 # Movement speeds (infantry: walk=1.75, run=2.0, charge=3.5)
 # Walk is 50% of old speed, run is slightly faster than walk, charge is old speed (short burst)
+## STRIDE SCALE (8/24 Tegnar decree). Oversized races author HUMAN-BASELINE speeds
+## and this factor (Tegnar: 1.6256 foot / 1.56 mounted — measured off the shipped
+## stride, 1404.9mm = 864.2mm × scale). Regiment._ready() multiplies the three
+## speeds ONCE. A resize veto changes this one number, never fifteen baked speeds.
+## Charge impact (mass × charge_speed) inherits the scaled speed DELIBERATELY —
+## priced in the decree; if it overdeletes, cut mass before touching speed.
+@export var stride_scale: float = 1.0
+
 @export var walk_speed: float = 1.75    # Normal marching pace (50% of old infantry speed)
 @export var run_speed: float = 2.0      # Slightly faster than walk (running)
 @export var charge_speed: float = 3.5   # Fast burst for charges (old infantry speed)
@@ -122,6 +156,14 @@ enum WeaponClass {
 
 # Batched sprite soldiers (for use_sprite_soldiers mode)
 @export var sprite_atlas: SpriteUnitAtlas
+
+## RENDERER MODEL KEY (D1 migration, d1_renderer_decree_2026-08-24.md §V.4).
+## The UnitModelResolver lookup key — the catalog unit_id (e.g. "skelwar"),
+## independent of any file path. Plain String, so it round-trips through the
+## campaign save's reflective sweep with no REGIMENT_SAVE_SKIP entry needed;
+## an old save lacking this key gets it backfilled on load
+## (campaign_manager.gd:_derive_unit_id — mirrors RefitPanel's id slug).
+@export var model_unit_id: String = ""
 
 # 3D Artillery model (for ARTILLERY unit type with 3D models instead of sprites)
 @export var artillery_model: PackedScene
@@ -186,8 +228,9 @@ func get_defense_modifier() -> float:
 
 
 func can_rout() -> bool:
-	## Returns whether this unit can rout. Fanatics fight to the death.
-	return personality != Personality.FANATIC
+	## Returns whether this unit can rout. Fanatics fight to the death;
+	## the deathless have no heart to lose.
+	return personality != Personality.FANATIC and personality != Personality.DEATHLESS
 
 
 func can_pursue() -> bool:

@@ -23,6 +23,9 @@ const UnitTypeScript = preload("res://battle_system/data/unit_type.gd")
 	"undead": "res://assets/ui/hero_emblems/emblem_undead.png",
 	"horde": "res://assets/ui/hero_emblems/emblem_greenskin.png",
 	"lizardman": "res://assets/ui/hero_emblems/emblem_woodelf.png",
+	# Tegnar (§C5, 2026-08-24): GENERATED placeholder — flat oxblood + tug
+	# (horse-tail standard) glyph. Never points at the inherited rip art.
+	"tegnar": "res://assets/ui/hero_emblems/emblem_tegnar.png",
 	"neutral": "res://assets/ui/hero_emblems/emblem_neutral.png",
 	"default": "res://assets/ui/hero_emblems/emblem_default.png",
 }
@@ -43,6 +46,8 @@ const UnitTypeScript = preload("res://battle_system/data/unit_type.gd")
 	"horde": "res://assets/banners/ork_units_banner.png",
 	"undead": "res://assets/banners/undead_units_banner.png",
 	"lizardman": "res://assets/banners/dwarf_units_banner.png",
+	# Tegnar (§C5, 2026-08-24): GENERATED placeholder, same class as the emblem.
+	"tegnar": "res://assets/banners/tegnar_units_banner.png",
 	"human": "res://assets/banners/empire_units_banner.png",
 	"bandit": "res://assets/banners/sword_banner_player.png",  # Fallback
 	# Legacy fallback key: regiment_banner.gd resolves unknown factions via

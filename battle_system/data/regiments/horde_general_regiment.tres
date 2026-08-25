@@ -1,33 +1,38 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_ysa7p"]
-[ext_resource type="Resource" path="res://assets/sprites/units/boarboyz_atlas.tres" id="2"]
-[ext_resource type="Resource" path="res://battle_system/data/spells/waaagh.tres" id="2_4jgx3"]
-[ext_resource type="Resource" path="res://battle_system/data/spells/fireball.tres" id="3_ekgq4"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
+[ext_resource type="Resource" path="res://battle_system/data/spells/war_bellow.tres" id="3"]
+[ext_resource type="Resource" path="res://battle_system/data/spells/fireball.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Horde Warchief"
+regiment_name = "Skarrag's Fist"
+equipment_tier_cap = 5
+equipment_tier = 5
+bloc = "orc"
 unit_type = 4
 faction = "horde"
 race = "orc"
 anti_cavalry = false
 is_large = false
-granted_spells = Array[ExtResource("1_ysa7p")]([ExtResource("2_4jgx3"), ExtResource("3_ekgq4")])
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
 personality = 2
+crumbles = false
 is_elite = false
 discipline = 10
 attack = 28
 defense = 18
 weapon_skill = 22
 ballistic_skill = 0
-strength = 16
+strength = 8
 armor = 10
 max_soldiers = 1
 current_soldiers = 1
 base_morale = 100.0
 morale_save = 3
+stride_scale = 1.0
 walk_speed = 2.2
 run_speed = 3.8
 charge_speed = 5.5
@@ -41,14 +46,13 @@ current_ammo = 0
 range_distance = 0.0
 breath_cooldown = 8.0
 default_round_type = 0
-has_aura = false
-aura_radius = 25.0
-aura_morale_bonus = 5.0
+has_aura = true
+aura_radius = 28.0
+aura_morale_bonus = 6.0
 aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
-faction_color = Color(0.2, 0.5, 0.2, 1)
+faction_color = Color(0.55, 0.34, 0.14, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0

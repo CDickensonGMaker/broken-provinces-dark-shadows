@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FactionMoraleProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/faction_morale_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+state_band_offset = 0.0
+rout_contagion_radius_mult = 1.0
+rout_timeout_mult = 1.0
+flank_penalty_mult = 1.0
+fear_susceptibility_mult = 1.0

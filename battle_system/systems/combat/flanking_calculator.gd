@@ -4,13 +4,31 @@ extends RefCounted
 ## Calculates flanking angles and modifiers for combat.
 ## Extracted from CombatManager for single responsibility.
 
-# Flanking combat modifiers
-const FLANK_REAR_ANGLE: float = 135.0     # Angle threshold for rear attack (degrees)
-const FLANK_SIDE_ANGLE: float = 45.0      # Angle threshold for flank attack (degrees)
-const FLANK_REAR_DAMAGE_MULT: float = 2.0   # Rear attacks deal 2x damage
-const FLANK_SIDE_DAMAGE_MULT: float = 1.5   # Side attacks deal 1.5x damage
-const FLANK_REAR_MORALE_MULT: float = 1.5   # Rear attacks deal 50% more morale damage
-const FLANK_SIDE_MORALE_MULT: float = 1.25  # Side attacks deal 25% more morale damage
+# Flanking combat modifiers — values below are hoisted from BattleRules
+# (battle_system/data/battle_rules.tres) once in _init() — not const, so they
+# can be fetched from the rule table. Fetch happens ONCE per instance, cached
+# here; never call BattleRules.rule()/rule_or() from inside a per-hit path.
+var FLANK_REAR_ANGLE: float = 135.0     # Angle threshold for rear attack (degrees)
+var FLANK_SIDE_ANGLE: float = 45.0      # Angle threshold for flank attack (degrees)
+var FLANK_REAR_DAMAGE_MULT: float = 2.0   # Rear attacks deal 2x damage
+var FLANK_SIDE_DAMAGE_MULT: float = 1.5   # Side attacks deal 1.5x damage
+var FLANK_REAR_MORALE_MULT: float = 1.5   # Rear attacks deal 50% more morale damage
+var FLANK_SIDE_MORALE_MULT: float = 1.25  # Side attacks deal 25% more morale damage
+
+
+func _init() -> void:
+	_load_battle_rules()
+
+
+## Hoist flanking balance numbers from BattleRules once per instance —
+## never re-fetched inside calculate_attack_angle/get_damage_modifier/etc.
+func _load_battle_rules() -> void:
+	FLANK_REAR_ANGLE = BattleRules.rule_or(&"flanking.rear_angle", FLANK_REAR_ANGLE)
+	FLANK_SIDE_ANGLE = BattleRules.rule_or(&"flanking.side_angle", FLANK_SIDE_ANGLE)
+	FLANK_REAR_DAMAGE_MULT = BattleRules.rule_or(&"flanking.rear_damage_mult", FLANK_REAR_DAMAGE_MULT)
+	FLANK_SIDE_DAMAGE_MULT = BattleRules.rule_or(&"flanking.side_damage_mult", FLANK_SIDE_DAMAGE_MULT)
+	FLANK_REAR_MORALE_MULT = BattleRules.rule_or(&"flanking.rear_morale_mult", FLANK_REAR_MORALE_MULT)
+	FLANK_SIDE_MORALE_MULT = BattleRules.rule_or(&"flanking.side_morale_mult", FLANK_SIDE_MORALE_MULT)
 
 
 ## Calculate attack angle for flanking detection.

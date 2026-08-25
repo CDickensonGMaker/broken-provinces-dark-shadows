@@ -163,6 +163,7 @@ const FACTION_GENERALS: Dictionary = {
 	"Undead": "undead_general",
 	"Horde": "horde_general",
 	"Lizardmen": "lizard_general",
+	"Tegnar": "tegnar_general",
 }
 
 # Melee duel torture test (isolated 1v1 fights with invariant checking)
@@ -173,9 +174,10 @@ const FACTION_GENERALS: Dictionary = {
 # Basic infantry unit IDs for focused combat loop testing (no ranged, artillery, monsters)
 const BASIC_INFANTRY_IDS: Array[String] = [
 	"mcsword", "grtsword", "hammers", "empsword", "halberdiers", "peasant",
-	"orc_reavers", "ironback", "bruisers", "gloamgob",
-	"skelwar", "barrowward", "bandit",
-	"scaleguard", "sunscale", "dreadfen_spears"
+	"orc_reavers", "ironback", "bruisers", "gloamgob", "gobguard",
+	"skelwar", "barrowward", "bandit", "vespera_risen",
+	"scaleguard", "sunscale", "dreadfen_spears",
+	"tegnar_footband"
 ]
 
 # Faction-based unit pools for more realistic battle compositions
@@ -194,15 +196,15 @@ const FACTION_POOLS: Dictionary = {
 	],
 	"Undead": [
 		# Melee Infantry
-		"skelwar", "barrowward", "bandit",
+		"skelwar", "barrowward", "bandit", "vespera_risen", "vespera_shrouded",
 		# Cavalry
 		"graveknight",
 		# Ranged
-		"gravearch",
+		"gravearch", "gravclerk",
 	],
 	"Horde": [
 		# Goblin Infantry
-		"gloamgob", "fanatic", "cavehop",
+		"gloamgob", "gobguard",
 		# Heavy Infantry
 		"orc_reavers", "bruisers", "ironback",
 		# Cavalry
@@ -212,22 +214,30 @@ const FACTION_POOLS: Dictionary = {
 		# Artillery
 		"stonehurler",
 		# Monsters
-		"troll", "giant",
+		"troll",
 	],
 	"Lizardmen": [
 		# Melee Infantry
 		"scaleguard", "sunscale", "dreadfen_spears",
 		# Skirmishers/Ranged
-		"fenrunner", "misthunter",
+		"misthunter",
 		# Cavalry
 		"raptor_rider",
 		# Monsters
 		"fen_behemoth",
 	],
+	"Tegnar": [
+		# Foot
+		"tegnar_footband",
+		# Cavalry
+		"tegnar_tugan", "tegnar_sworn",
+		# Ranged
+		"tegnar_outrider",
+	],
 }
 
 # Factions list for random selection
-const FACTION_LIST: Array[String] = ["Humans", "Undead", "Horde", "Lizardmen"]
+const FACTION_LIST: Array[String] = ["Humans", "Undead", "Horde", "Lizardmen", "Tegnar"]
 
 # === PROJECTILE SYSTEM DEBUG ===
 
@@ -246,21 +256,21 @@ var _spell_buttons: Array[Button] = []
 
 # Ranged unit presets for quick testing
 const RANGED_PRESETS: Dictionary = {
-	"Archers": "gobarch",      # Gloam Archers (VOLLEY pattern)
+	"Archers": "tuskbow",      # Sinew-Bows (BOW, VOLLEY pattern)
 	"Crossbow": "xbow",        # Crossbowmen (STAGGER pattern)
-	"Hunters": "misthunter",   # Mist Hunters (lizardman skirmishers)
+	"Hunters": "misthunter",   # Mistfen Hunters (lizardman skirmishers)
 	"Cannon": "grtcanon",      # Great Cannon (SINGLE, artillery)
 	"Mortar": "mortar",        # Mortar (HIGH_ARC, indirect)
 }
 
 # Hero/wizard presets for spell testing
 const HERO_PRESETS: Dictionary = {
-	"Humans": "human_general",     # Human general (Hold the Line, Healing Light, Fireball)
-	"Undead": "undead_general",    # Undead general (Dread Aura, Fireball)
-	"Horde": "horde_general",      # Horde general (battle roar, Fireball)
-	"Lizardmen": "lizard_general", # Lizardman general
-	"Bright": "briwiz",            # Bright Wizard
-	"Celestial": "celwiz",         # Celestial Wizard
+	"Humans": "human_general",     # The Lord Warden (Hold the Line, Healing Light, Fireball)
+	"Undead": "undead_general",    # The Grave Marshal (Dread Aura, Fireball)
+	"Horde": "horde_general",      # Skarrag's Fist (Devourer's Bellow, Fireball)
+	"Lizardmen": "lizard_general", # The Fen-King (Fireball)
+	"Tegnar": "tegnar_general",    # The Far-Rider
+	"Vespera": "vespera",          # Vespera (off-leash undead hero)
 }
 
 const ENEMY_RANGED_PRESETS: Dictionary = {

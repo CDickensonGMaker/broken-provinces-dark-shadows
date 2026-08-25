@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
 [ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2_8qmfu"]
 [ext_resource type="PackedScene" path="res://assets/models/3d units/artillery_catapult.tscn" id="2_model"]
-[ext_resource type="Resource" path="res://assets/sprites/units/clanrats_atlas.tres" id="3_atlas"]
 
 [resource]
 script = ExtResource("1")
@@ -47,7 +46,6 @@ aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.3, 0.1, 0.4, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("3_atlas")
 artillery_model = ExtResource("2_model")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 2

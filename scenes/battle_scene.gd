@@ -54,11 +54,11 @@ const STRESS_TEST_ENEMY_REGIMENTS: Array[String] = [
 	# === FRONT LINE: Elite Infantry & Monsters (10 units) ===
 	"res://battle_system/data/regiments/ironback_regiment.tres",  # Ironback Veterans
 	"res://battle_system/data/regiments/bruisers_regiment.tres",    # Orc Bruisers
-	"res://battle_system/data/regiments/giant_regiment.tres",     # Giant
+	"res://battle_system/data/regiments/troll_regiment.tres",     # Trolls (was giant — parked 2026-08-24)
 	"res://battle_system/data/regiments/troll_regiment.tres",     # Trolls
 	"res://battle_system/data/regiments/fen_behemoth_regiment.tres",  # Fen Behemoth
 	"res://battle_system/data/regiments/sunscale_regiment.tres",  # Sunscale Vanguard
-	"res://battle_system/data/regiments/fenrunner_regiment.tres",  # Fenrunner Skirmishers
+	"res://battle_system/data/regiments/misthunter_regiment.tres",  # Mistfen Hunters (was fenrunner — parked 2026-08-24)
 	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Orc Reavers
 	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Orc Reavers 2
 	"res://battle_system/data/regiments/skelwar_regiment.tres",  # Skeleton Warriors
@@ -66,7 +66,7 @@ const STRESS_TEST_ENEMY_REGIMENTS: Array[String] = [
 	"res://battle_system/data/regiments/gloamgob_regiment.tres",  # Gloamwood Goblins
 	"res://battle_system/data/regiments/gloamgob_regiment.tres",  # Gloamwood Goblins 2
 	"res://battle_system/data/regiments/skelwar_regiment.tres",  # Skeleton Warriors 2
-	"res://battle_system/data/regiments/fanatic_regiment.tres",   # Fanatics
+	"res://battle_system/data/regiments/gloamgob_regiment.tres",   # Gloamwood Goblins (was fanatic — parked 2026-08-24)
 	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Orc Reavers 3
 	"res://battle_system/data/regiments/barrowward_regiment.tres",  # Barrow Wardens
 	# === BACK LINE: Cavalry & Ranged (4 units) ===
@@ -166,6 +166,11 @@ func _await_terrain() -> void:
 func _ready():
 	_ensure_battle_rig()
 
+	# BattleHUD is a code-built CanvasLayer (no theme property of its own) — the
+	# theme is set on the root Window so it cascades to every Control the HUD
+	# builds. main_menu.gd sets its own theme locally, so this does not disturb it.
+	get_tree().root.theme = DarkShadowsTheme.create_theme()
+
 	# Add freeze debugger for stress testing
 	if stress_test_mode:
 		var freeze_debugger_script = load("res://battle_system/debug/freeze_debugger.gd")
@@ -257,25 +262,60 @@ func _setup_from_campaign() -> void:
 
 
 ## side_sign: -1 = west/player half, +1 = east/enemy half.
+## Army-level formation (§F4, production/war_room/analysis/ntw_mod_study.md
+## APPLY#4): tries an authored ArmyFormation first (faction whitelist +
+## priority + a deterministic seed tie-break), and only falls back to the
+## original hardcoded archetype rows if no formation is found or the solver
+## returns nothing to place — so a missing/malformed .tres never blocks
+## deployment, it just loses the identity layout for that battle.
 func _deploy_army_by_archetype(army: Array, is_player: bool, side_sign: float) -> void:
+	if army.is_empty():
+		return
+
+	var army_faction: String = (army[0] as RegimentData).faction
+	var seed_value: int = hash(army_faction) + army.size()
+	var formation: ArmyFormation = ArmyFormationSolver.select_formation(army_faction, seed_value)
+	var local_positions: Array[Vector3] = ArmyFormationSolver.solve(army, formation) if formation else []
+
+	if not local_positions.is_empty():
+		var spawn_scale: float = _stress_spawn_scale()
+		var front_x: float = side_sign * 60.0 * spawn_scale
+		var facing: Vector3 = WorldCompassScript.EAST if side_sign < 0 else WorldCompassScript.WEST
+		for i in army.size():
+			var regiment := _spawn_regiment_from_data(army[i], is_player)
+			var local_pos: Vector3 = local_positions[i]
+			regiment.position = Vector3(
+				front_x + side_sign * local_pos.x * spawn_scale, 0,
+				local_pos.z * spawn_scale)
+			regiment.set_initial_facing(facing)
+			(player_regiments if is_player else enemy_regiments).append(regiment)
+		return
+
+	if formation != null:
+		push_warning("[BattleScene] ArmyFormationSolver found formation '%s' for faction '%s' but produced no positions — falling back to hardcoded archetype layout" % [formation.formation_name, army_faction])
+	_deploy_army_by_archetype_fallback(army, is_player, side_sign)
+
+
+## Today's original hardcoded archetype layout (front/mid/rear+general row,
+## cavalry split across both flanks), unchanged except that bucketing now
+## calls the single reused classifier (ArmyFormationSolver.classify_regiment)
+## instead of a second copy of the same match statement.
+func _deploy_army_by_archetype_fallback(army: Array, is_player: bool, side_sign: float) -> void:
 	var front: Array = []    # melee infantry + monsters
 	var mid: Array = []      # ranged foot
 	var rear: Array = []     # artillery + generals
 	var flank: Array = []    # cavalry
 	for regiment_data in army:
 		var rd: RegimentData = regiment_data
-		match rd.unit_type:
-			UnitType.Type.CAVALRY:
+		match ArmyFormationSolver.classify_regiment(rd):
+			ArmyFormationSolver.CATEGORY_FLANK:
 				flank.append(rd)
-			UnitType.Type.ARTILLERY, UnitType.Type.GENERAL:
+			ArmyFormationSolver.CATEGORY_REAR, ArmyFormationSolver.CATEGORY_GENERAL:
 				rear.append(rd)
-			UnitType.Type.RANGED:
+			ArmyFormationSolver.CATEGORY_MID:
 				mid.append(rd)
 			_:
-				if rd.ballistic_skill > 0 and rd.weapon_class != RegimentData.WeaponClass.NONE:
-					mid.append(rd)
-				else:
-					front.append(rd)
+				front.append(rd)
 
 	var spawn_scale: float = _stress_spawn_scale()
 	var col_spacing: float = 20.0 * spawn_scale

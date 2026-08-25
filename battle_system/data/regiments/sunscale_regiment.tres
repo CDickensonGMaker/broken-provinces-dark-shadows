@@ -1,35 +1,40 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_j74oj"]
-[ext_resource type="Resource" path="res://assets/sprites/units/blackorc_atlas.tres" id="2"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
 
 [resource]
 script = ExtResource("1")
 regiment_name = "Sunscale Vanguard"
+equipment_tier_cap = 3
+equipment_tier = 3
+bloc = "sun"
 unit_type = 0
 faction = "lizardman"
 race = "lizardman"
 anti_cavalry = false
 is_large = false
-granted_spells = Array[ExtResource("1_j74oj")]([])
-personality = 0
-is_elite = false
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([])
+personality = 1
+crumbles = false
+is_elite = true
 discipline = 10
-attack = 18
-defense = 18
-weapon_skill = 14
+attack = 15
+defense = 14
+weapon_skill = 13
 ballistic_skill = 0
-strength = 6
-armor = 9
+strength = 5
+armor = 7
 max_soldiers = 24
 current_soldiers = 24
-base_morale = 92.0
-morale_save = 4
+base_morale = 88.0
+morale_save = 6
+stride_scale = 1.0
 walk_speed = 1.5
-run_speed = 1.9
+run_speed = 2.0
 charge_speed = 3.0
-charge_speed_distance = 15.0
+charge_speed_distance = 12.0
 charge_bonus = 6
 mass = 1.0
 turn_rate = 3.0
@@ -46,7 +51,6 @@ aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.15, 0.55, 0.45, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0

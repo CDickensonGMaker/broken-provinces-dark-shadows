@@ -181,6 +181,31 @@ static func aggressive() -> AIPersonality:
 	return p
 
 # =============================================================================
+# FACTION PRESETS
+# =============================================================================
+
+const PERSONALITY_DIR: String = "res://battle_system/ai/data/personalities/"
+
+static func for_faction(faction_id: String) -> AIPersonality:
+	## Load the authored personality preset for a faction (battle_system/ai/data/personalities/<faction_id>.tres).
+	## Returns null with one push_warning if no preset exists or it fails to load,
+	## so callers can pass the result straight into GeneralAI.new(faction, result) —
+	## GeneralAI treats a null personality as AIPersonality.new(), i.e. today's
+	## unchanged default behavior (fail-soft).
+	if faction_id == "":
+		push_warning("AIPersonality.for_faction: empty faction id, falling back to default personality")
+		return null
+	var path: String = PERSONALITY_DIR + faction_id + ".tres"
+	if not ResourceLoader.exists(path):
+		push_warning("AIPersonality.for_faction: no preset for faction '%s', falling back to default personality" % faction_id)
+		return null
+	var preset := load(path) as AIPersonality
+	if not preset:
+		push_warning("AIPersonality.for_faction: preset for faction '%s' failed to load, falling back to default personality" % faction_id)
+		return null
+	return preset
+
+# =============================================================================
 # UTILITY
 # =============================================================================
 

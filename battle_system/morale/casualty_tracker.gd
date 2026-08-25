@@ -25,9 +25,12 @@ signal threshold_reached(threshold_name: String, loss_percent: float)
 const WINDOW_DURATION: float = 30.0  # Rolling window in seconds
 const SAMPLE_INTERVAL: float = 1.0   # How often to sample soldier count
 
-const CAUTION_THRESHOLD: float = 0.15   # 15% loss
-const WITHDRAW_THRESHOLD: float = 0.50  # 50% loss
-const ROUT_THRESHOLD: float = 0.75      # 75% loss
+## Hoisted from BattleRules (battle_system/data/battle_rules.tres) in _init()
+## below — not const, since fetching from the rule table happens once per
+## instance at construction rather than at compile time.
+var CAUTION_THRESHOLD: float = 0.15    # 15% loss
+var WITHDRAW_THRESHOLD: float = 0.50   # 50% loss
+var ROUT_THRESHOLD: float = 0.75       # 75% loss
 
 const ELITE_DELAY: float = 8.0  # Seconds before elite units react
 
@@ -75,6 +78,10 @@ const UNDER_FIRE_DURATION: float = 3.0  # Consider "under fire" for 3 seconds af
 # =============================================================================
 
 func _init(p_regiment: Node = null, p_is_elite: bool = false) -> void:
+	CAUTION_THRESHOLD = BattleRules.rule_or(&"casualty.caution_threshold", CAUTION_THRESHOLD)
+	WITHDRAW_THRESHOLD = BattleRules.rule_or(&"casualty.withdraw_threshold", WITHDRAW_THRESHOLD)
+	ROUT_THRESHOLD = BattleRules.rule_or(&"casualty.rout_threshold", ROUT_THRESHOLD)
+
 	regiment = p_regiment
 	is_elite = p_is_elite
 	if regiment:

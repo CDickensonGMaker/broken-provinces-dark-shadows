@@ -15,40 +15,46 @@ const MatchupCalculatorScript = preload("res://battle_system/systems/combat/matc
 
 # To Hit table (attacker WS vs defender WS)
 # Difference -> hit chance
-const TO_HIT_EQUAL: float = 0.50       # WS equal: 4+ (50%)
-const TO_HIT_HIGHER: float = 0.66      # WS 1-3 higher: 3+ (66%)
-const TO_HIT_MUCH_HIGHER: float = 0.83 # WS 4+ higher: 2+ (83%)
-const TO_HIT_LOWER: float = 0.33       # WS 1-3 lower: 5+ (33%)
-const TO_HIT_MUCH_LOWER: float = 0.17  # WS 4+ lower: 6+ (17%)
+# Values below are hoisted from BattleRules (battle_system/data/
+# battle_rules.tres) once in _init() — fetched once per resolver instance,
+# never per-attack.
+var TO_HIT_EQUAL: float = 0.50       # WS equal: 4+ (50%)
+var TO_HIT_HIGHER: float = 0.66      # WS 1-3 higher: 3+ (66%)
+var TO_HIT_MUCH_HIGHER: float = 0.83 # WS 4+ higher: 2+ (83%)
+var TO_HIT_LOWER: float = 0.33       # WS 1-3 lower: 5+ (33%)
+var TO_HIT_MUCH_LOWER: float = 0.17  # WS 4+ lower: 6+ (17%)
 
 # To Wound table (Strength vs Defense/Toughness)
-const TO_WOUND_EQUAL: float = 0.50       # S = D: 4+ (50%)
-const TO_WOUND_HIGHER: float = 0.66      # S > D by 1-2: 3+ (66%)
-const TO_WOUND_MUCH_HIGHER: float = 0.83 # S > D by 3+: 2+ (83%)
-const TO_WOUND_LOWER: float = 0.33       # S < D by 1-2: 5+ (33%)
-const TO_WOUND_MUCH_LOWER: float = 0.17  # S < D by 3+: 6+ (17%)
+var TO_WOUND_EQUAL: float = 0.50       # S = D: 4+ (50%)
+var TO_WOUND_HIGHER: float = 0.66      # S > D by 1-2: 3+ (66%)
+var TO_WOUND_MUCH_HIGHER: float = 0.83 # S > D by 3+: 2+ (83%)
+var TO_WOUND_LOWER: float = 0.33       # S < D by 1-2: 5+ (33%)
+var TO_WOUND_MUCH_LOWER: float = 0.17  # S < D by 3+: 6+ (17%)
 
 # Armor Save table
-const ARMOR_SAVE_PER_POINT: float = 0.033  # ~3.3% per armor point
-const ARMOR_SAVE_BASE: float = 0.0         # Armor 0 = no save
-const MAX_ARMOR_SAVE: float = 0.66         # Max 66% save (3+)
+var ARMOR_SAVE_PER_POINT: float = 0.033  # ~3.3% per armor point
+var ARMOR_SAVE_BASE: float = 0.0         # Armor 0 = no save
+var MAX_ARMOR_SAVE: float = 0.66         # Max 66% save (3+)
 
 # Height modifiers
-const MELEE_HEIGHT_BONUS: float = 0.15
-const MELEE_HEIGHT_PENALTY: float = 0.15
-const HEIGHT_ADVANTAGE_THRESHOLD: float = 1.5
-const SLOPE_WS_BONUS: int = 2  # +2 effective WS when defending uphill
+var MELEE_HEIGHT_BONUS: float = 0.15
+var MELEE_HEIGHT_PENALTY: float = 0.15
+var HEIGHT_ADVANTAGE_THRESHOLD: float = 1.5
+var SLOPE_WS_BONUS: int = 2  # +2 effective WS when defending uphill
 
 # === FRONT RANK COMBAT LIMITING (Historical melee realism) ===
 # Only soldiers who can physically reach the enemy can fight.
 # This dramatically slows combat and creates tactical depth.
+# DEFAULT_FILES_PER_RANK is declared but unread anywhere in the codebase
+# (get_front_rank_size() derives ranks from FormationType instead) — left as
+# a plain const, out of the BattleRules hoist since it drives no behavior.
 const DEFAULT_FILES_PER_RANK: int = 8  # Default front rank width
-const SUPPORT_RANK_MULTIPLIER: float = 0.5  # Second rank fights at 50% effectiveness
+var SUPPORT_RANK_MULTIPLIER: float = 0.5  # Second rank fights at 50% effectiveness
 
 # === GENERAL COMBAT MULTIPLIER ===
 # Generals are single units that fight with the strength of many soldiers.
 # Balanced to be powerful but not invincible (roughly one strong front rank).
-const GENERAL_EFFECTIVE_SOLDIERS: int = 10  # General fights like 10 elite soldiers
+var GENERAL_EFFECTIVE_SOLDIERS: int = 10  # General fights like 10 elite soldiers
 
 # References to helper systems
 var flanking  # FlankingCalculator
@@ -58,6 +64,35 @@ var charge    # ChargeSystem
 func _init() -> void:
 	flanking = FlankingCalculatorScript.new()
 	charge = ChargeSystemScript.new()
+	_load_battle_rules()
+
+
+## Hoist Warhammer-table combat feel numbers from BattleRules once per
+## resolver instance — never re-fetched inside calculate_to_hit/to_wound.
+func _load_battle_rules() -> void:
+	TO_HIT_EQUAL = BattleRules.rule_or(&"melee_resolver.to_hit_equal", TO_HIT_EQUAL)
+	TO_HIT_HIGHER = BattleRules.rule_or(&"melee_resolver.to_hit_higher", TO_HIT_HIGHER)
+	TO_HIT_MUCH_HIGHER = BattleRules.rule_or(&"melee_resolver.to_hit_much_higher", TO_HIT_MUCH_HIGHER)
+	TO_HIT_LOWER = BattleRules.rule_or(&"melee_resolver.to_hit_lower", TO_HIT_LOWER)
+	TO_HIT_MUCH_LOWER = BattleRules.rule_or(&"melee_resolver.to_hit_much_lower", TO_HIT_MUCH_LOWER)
+
+	TO_WOUND_EQUAL = BattleRules.rule_or(&"melee_resolver.to_wound_equal", TO_WOUND_EQUAL)
+	TO_WOUND_HIGHER = BattleRules.rule_or(&"melee_resolver.to_wound_higher", TO_WOUND_HIGHER)
+	TO_WOUND_MUCH_HIGHER = BattleRules.rule_or(&"melee_resolver.to_wound_much_higher", TO_WOUND_MUCH_HIGHER)
+	TO_WOUND_LOWER = BattleRules.rule_or(&"melee_resolver.to_wound_lower", TO_WOUND_LOWER)
+	TO_WOUND_MUCH_LOWER = BattleRules.rule_or(&"melee_resolver.to_wound_much_lower", TO_WOUND_MUCH_LOWER)
+
+	ARMOR_SAVE_PER_POINT = BattleRules.rule_or(&"melee_resolver.armor_save_per_point", ARMOR_SAVE_PER_POINT)
+	ARMOR_SAVE_BASE = BattleRules.rule_or(&"melee_resolver.armor_save_base", ARMOR_SAVE_BASE)
+	MAX_ARMOR_SAVE = BattleRules.rule_or(&"melee_resolver.max_armor_save", MAX_ARMOR_SAVE)
+
+	MELEE_HEIGHT_BONUS = BattleRules.rule_or(&"melee_resolver.melee_height_bonus", MELEE_HEIGHT_BONUS)
+	MELEE_HEIGHT_PENALTY = BattleRules.rule_or(&"melee_resolver.melee_height_penalty", MELEE_HEIGHT_PENALTY)
+	HEIGHT_ADVANTAGE_THRESHOLD = BattleRules.rule_or(&"melee_resolver.height_advantage_threshold", HEIGHT_ADVANTAGE_THRESHOLD)
+	SLOPE_WS_BONUS = int(BattleRules.rule_or(&"melee_resolver.slope_ws_bonus", float(SLOPE_WS_BONUS)))
+
+	SUPPORT_RANK_MULTIPLIER = BattleRules.rule_or(&"melee_resolver.support_rank_multiplier", SUPPORT_RANK_MULTIPLIER)
+	GENERAL_EFFECTIVE_SOLDIERS = int(BattleRules.rule_or(&"melee_resolver.general_effective_soldiers", float(GENERAL_EFFECTIVE_SOLDIERS)))
 
 
 ## Get the number of soldiers that can fight in the front rank.

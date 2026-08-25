@@ -1,28 +1,65 @@
-[gd_resource type="Resource" script_class="RegimentData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Resource" path="res://assets/sprites/units/azgu_atlas.tres" id="2"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
+[ext_resource type="Resource" path="res://battle_system/data/spells/war_bellow.tres" id="3"]
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Warchief Ashgar"
-unit_type = 0
+regiment_name = "Warchief Karsk"
+equipment_tier_cap = 5
+equipment_tier = 5
+bloc = "orc"
+unit_type = 4
 faction = "horde"
 race = "orc"
-attack = 10
-defense = 10
-weapon_skill = 10
+anti_cavalry = false
+is_large = false
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([ExtResource("3")])
+personality = 2
+crumbles = false
+is_elite = false
+discipline = 10
+attack = 26
+defense = 17
+weapon_skill = 20
 ballistic_skill = 0
-strength = 3
-max_soldiers = 40
-current_soldiers = 40
-base_morale = 60.0
-morale_save = 5
-speed = 3.5
-charge_bonus = 6
+strength = 8
+armor = 9
+max_soldiers = 1
+current_soldiers = 1
+base_morale = 100.0
+morale_save = 4
+stride_scale = 1.0
+walk_speed = 2.2
+run_speed = 3.8
+charge_speed = 5.5
+charge_speed_distance = 18.0
+charge_bonus = 20
+mass = 3.5
+turn_rate = 1.8
+weapon_class = 0
 max_ammo = 0
 current_ammo = 0
 range_distance = 0.0
-faction_color = Color(0.5, 0.5, 0.5, 1)
+breath_cooldown = 8.0
+default_round_type = 0
+has_aura = true
+aura_radius = 25.0
+aura_morale_bonus = 5.0
+aura_casualty_resistance = 0.5
+aura_threshold_bonus = 0.05
+faction_color = Color(0.55, 0.34, 0.14, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
+artillery_model_scale = Vector3(0.5, 0.5, 0.5)
+artillery_pieces_count = 4
+artillery_model_direction = 0
+artillery_spacing = 5.0
+hero_trait = 2
+causes_fear = false
+causes_terror = false
+immune_to_psychology = false
+is_stubborn = false
+is_frenzied = false
+hates_faction = ""

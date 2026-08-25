@@ -343,7 +343,7 @@ static func _init_definitions() -> void:
 	mortar.scatter_angle = 6.0  # High arc = more scatter
 	DEFINITIONS[RegimentData.WeaponClass.MORTAR] = mortar
 
-	# === WAR_MACHINE (Catapults, Trebuchets, Rock Lobbers) ===
+	# === WAR_MACHINE (Catapults, Trebuchets, Stone-Throwers) ===
 	# Momentum-based projectile - slower than gunpowder, higher arc, less accurate
 	# Pure mechanical energy (counterweight/tension) vs chemical propulsion
 	var war_machine := WeaponDef.new()

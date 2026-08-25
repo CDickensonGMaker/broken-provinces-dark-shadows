@@ -384,7 +384,12 @@ func _on_unit_withdrawing(regiment: Regiment) -> void:
 
 func _on_regiment_routing(regiment: Regiment) -> void:
 	## When a unit routs, apply heavy morale pressure to nearby allies.
-	_apply_cascade_pressure(regiment, CASCADE_ROUT_RADIUS, CASCADE_ROUT_PENALTY, "rout_cascade")
+	## Radius is scaled by the routing regiment's faction morale profile
+	## (§F2; FactionMoraleProfile.rout_contagion_radius_mult, 1.0 = unchanged).
+	var radius: float = CASCADE_ROUT_RADIUS
+	if is_instance_valid(regiment) and regiment.unit_morale:
+		radius *= regiment.unit_morale.get_rout_contagion_radius_mult()
+	_apply_cascade_pressure(regiment, radius, CASCADE_ROUT_PENALTY, "rout_cascade")
 
 
 func _apply_cascade_pressure(source: Regiment, radius: float, penalty: float, source_name: String) -> void:

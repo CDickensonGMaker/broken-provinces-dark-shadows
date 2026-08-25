@@ -1,34 +1,39 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_kmg07"]
-[ext_resource type="Resource" path="res://assets/sprites/units/nlnhlb_atlas.tres" id="2"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
 
 [resource]
 script = ExtResource("1")
 regiment_name = "Dreadfen Spears"
+equipment_tier_cap = 3
+equipment_tier = 2
+bloc = "fen"
 unit_type = 0
 faction = "lizardman"
 race = "lizardman"
 anti_cavalry = true
 is_large = false
-granted_spells = Array[ExtResource("1_kmg07")]([])
-personality = 0
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([])
+personality = 1
+crumbles = false
 is_elite = false
-discipline = 10
-attack = 10
-defense = 10
-weapon_skill = 10
+discipline = 11
+attack = 11
+defense = 11
+weapon_skill = 11
 ballistic_skill = 0
 strength = 3
-armor = 3
-max_soldiers = 40
-current_soldiers = 40
+armor = 4
+max_soldiers = 36
+current_soldiers = 36
 base_morale = 65.0
-morale_save = 5
-walk_speed = 1.75
-run_speed = 2.0
-charge_speed = 3.5
+morale_save = 6
+stride_scale = 1.0
+walk_speed = 1.6
+run_speed = 2.2
+charge_speed = 3.4
 charge_speed_distance = 15.0
 charge_bonus = 6
 mass = 1.0
@@ -46,7 +51,6 @@ aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.15, 0.55, 0.45, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0

@@ -14,9 +14,6 @@ var _multimesh: MultiMesh
 var _material: ShaderMaterial
 var _bone_count: int = 0
 
-# Undead faction color for identification
-const UNDEAD_FACTION_COLOR: Color = Color(0.3, 0.1, 0.4, 1.0)
-
 # Bone pile variation - spawn 2-4 small bone piles per death
 const MIN_BONES_PER_DEATH: int = 2
 const MAX_BONES_PER_DEATH: int = 4
@@ -37,10 +34,17 @@ func _on_battle_started() -> void:
 	clear_all_bones()
 
 
-func is_undead_unit(faction_color: Color) -> bool:
-	"""Check if the given faction color indicates an undead unit."""
-	# Compare with small tolerance for float precision
-	return faction_color.is_equal_approx(UNDEAD_FACTION_COLOR)
+func is_undead_unit(reg_data: RegimentData) -> bool:
+	## True when the regiment's taxonomy says undead — race first, faction as
+	## fallback (RegimentData contract: empty race means "use faction").
+	## Re-keyed off faction_color on 2026-08-24 (§A2): keying on a Color meant
+	## any recolor silently killed bone drops faction-wide — the shipped
+	## gravearch bug (near-black archers leaving fleshy corpses) proved it.
+	if reg_data == null:
+		return false
+	if reg_data.race != "":
+		return reg_data.race == "undead"
+	return reg_data.faction == "undead"
 
 
 func spawn_bone_pile(world_pos: Vector3, _direction: int = 0) -> void:

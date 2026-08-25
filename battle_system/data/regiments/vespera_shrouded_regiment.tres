@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="RegimentData" format=3]
+
+[ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+regiment_name = "The Shrouded"
+equipment_tier_cap = 2
+equipment_tier = 2
+bloc = "vespera"
+unit_type = 0
+faction = "undead"
+race = "undead"
+anti_cavalry = false
+is_large = false
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([])
+personality = 4
+crumbles = true
+is_elite = false
+discipline = 10
+attack = 8
+defense = 12
+weapon_skill = 7
+ballistic_skill = 0
+strength = 3
+armor = 4
+max_soldiers = 32
+current_soldiers = 32
+base_morale = 100.0
+morale_save = 8
+stride_scale = 1.0
+walk_speed = 1.5
+run_speed = 1.9
+charge_speed = 3.0
+charge_speed_distance = 10.0
+charge_bonus = 2
+mass = 1.0
+turn_rate = 3.0
+weapon_class = 0
+max_ammo = 0
+current_ammo = 0
+range_distance = 0.0
+breath_cooldown = 8.0
+default_round_type = 0
+has_aura = false
+aura_radius = 25.0
+aura_morale_bonus = 5.0
+aura_casualty_resistance = 0.5
+aura_threshold_bonus = 0.05
+faction_color = Color(0.72, 0.69, 0.6, 1)
+sprite_front_direction = 4
+artillery_model_scale = Vector3(0.5, 0.5, 0.5)
+artillery_pieces_count = 4
+artillery_model_direction = 0
+artillery_spacing = 5.0
+hero_trait = 0
+causes_fear = false
+causes_terror = false
+immune_to_psychology = true
+is_stubborn = false
+is_frenzied = false
+hates_faction = ""

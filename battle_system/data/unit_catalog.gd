@@ -7,8 +7,8 @@ extends Node
 ## The registry is built by scanning REGIMENTS_DIR at startup: every
 ## *_regiment.tres becomes a unit whose id is the filename minus "_regiment".
 ## Subdirectories (e.g. _unused/, parked non-roster races) are skipped.
-## Faction groupings come from each resource's `faction` field - the four
-## playable races are human / undead / horde / lizardman, plus neutral.
+## Faction groupings come from each resource's `faction` field - the five
+## playable races are human / undead / horde / lizardman / tegnar, plus neutral.
 
 const REGIMENTS_DIR: String = "res://battle_system/data/regiments/"
 
@@ -35,8 +35,13 @@ const ALIASES: Dictionary = {
 	"orc_general": "horde_general",
 	"orcboyz": "orc_reavers",
 	"rocklob": "stonehurler",
-	"squigs": "cavehop",
 	"azgu": "ashgar",
+}
+
+## Faction-string aliases (2026-08-24 decree: canon spelling is "Tegnar";
+## "tegner" is how Caleb types it, so it must resolve everywhere factions do).
+const FACTION_ALIASES: Dictionary = {
+	"tegner": "tegnar",
 }
 
 # Generals registry for quick access (faction id -> unit id)
@@ -45,6 +50,7 @@ const GENERALS: Dictionary = {
 	"undead": "undead_general",
 	"horde": "horde_general",
 	"lizardman": "lizard_general",
+	"tegnar": "tegnar_general",
 }
 
 # unit_id -> resource path (built by _scan_regiments)
@@ -103,6 +109,11 @@ func resolve_unit_id(unit_id: String) -> String:
 	return ALIASES.get(unit_id, unit_id)
 
 
+func resolve_faction(faction: String) -> String:
+	"""Canonical faction id, resolving spelling aliases (e.g. "tegner" -> "tegnar")."""
+	return FACTION_ALIASES.get(faction, faction)
+
+
 func get_regiment_data(unit_id: String) -> RegimentData:
 	"""Get RegimentData for a unit, loading and caching if needed."""
 	var uid: String = resolve_unit_id(unit_id)
@@ -122,7 +133,7 @@ func get_regiment_data(unit_id: String) -> RegimentData:
 func get_faction_units(faction: String) -> Array:
 	"""Get list of unit IDs for a faction."""
 	_ensure_factions()
-	return _factions.get(faction, [])
+	return _factions.get(resolve_faction(faction), [])
 
 
 func get_all_unit_ids() -> Array:
@@ -198,7 +209,7 @@ func _matches_type_filter(data: RegimentData, type_filter: String) -> bool:
 
 func get_available_factions() -> Array:
 	"""Get list of faction names for UI dropdown."""
-	var names: Array = ["All", "Human", "Undead", "Horde", "Lizardman"]
+	var names: Array = ["All", "Human", "Undead", "Horde", "Lizardman", "Tegnar"]
 	_ensure_factions()
 	if "neutral" in _factions:
 		names.append("Neutral")

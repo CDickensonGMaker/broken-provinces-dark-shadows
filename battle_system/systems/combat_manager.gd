@@ -26,7 +26,7 @@ const CasualtyProcessorScript = preload("res://battle_system/systems/combat/casu
 const HatredCalculatorScript = preload("res://battle_system/systems/combat/hatred_calculator.gd")
 const CombatAudioScript = preload("res://battle_system/systems/combat/combat_audio.gd")
 const TerrainHelperScript = preload("res://battle_system/terrain/terrain_helper.gd")
-const SpriteUnitAtlasScript = preload("res://battle_system/data/sprite_unit_atlas.gd")
+const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
 
 var flanking  # FlankingCalculator
 var statistics  # BattleStatistics
@@ -86,7 +86,7 @@ func _spawn_muzzle_flash(attacker: Regiment, weapon_class: int) -> void:
 	if sprite_pool and sprite_pool.has_method("spawn_cannon_muzzle"):
 		# Get direction from attacker facing
 		var facing := attacker.get_facing_direction()
-		var dir_idx := _facing_to_direction_index(facing)
+		var dir_idx := _facing_to_direction_index(attacker, facing)
 
 		# Spawn at front of regiment (barrel position)
 		var muzzle_pos := attacker.global_position + facing * 1.5 + Vector3(0, 0.8, 0)
@@ -98,8 +98,17 @@ func _spawn_muzzle_flash(attacker: Regiment, weapon_class: int) -> void:
 
 ## Convert facing vector to 8-direction index matching sprite atlas convention.
 ## Direction mapping: 0=North, 1=NE, 2=East, 3=SE, 4=South, 5=SW, 6=West, 7=NW (clockwise from North)
-func _facing_to_direction_index(facing: Vector3) -> int:
-	return SpriteUnitAtlasScript.direction_from_vector(facing)
+## Re-pointed off SpriteUnitAtlas (D1 migration, d1_renderer_decree_2026-08-24.md
+## §V.2): routes through the attacker's active formation — SpriteFormation and
+## Formation3D both expose get_facing_direction_index() with identical math
+## (WorldCompassScript.direction_from_vector, the same function
+## SpriteUnitAtlas.direction_from_vector used to forward to). Falls back to
+## WorldCompassScript directly if the regiment has no formation yet (spawn-
+## order edge case) — never SpriteUnitAtlas again.
+func _facing_to_direction_index(attacker: Regiment, facing: Vector3) -> int:
+	if attacker and attacker.sprite_overlay and attacker.sprite_overlay.has_method("get_facing_direction_index"):
+		return attacker.sprite_overlay.get_facing_direction_index(facing)
+	return WorldCompassScript.direction_from_vector(facing)
 
 
 
@@ -130,7 +139,12 @@ var active_melees: Array[Dictionary] = []
 # Combat timing - TOTAL WAR STYLE PACING
 # Based on research: Total War uses ~3.8s attack intervals
 # Our tick represents the full attack cycle (wind-up + strike + recovery)
-const MELEE_TICK_RATE: float = 3.5  # Total War style: ~3.5s per attack cycle
+#
+# The values below are hoisted from BattleRules (battle_system/data/
+# battle_rules.tres) once in _ready() — not const, so they can be fetched from
+# the rule table. Fetch happens ONCE per system, cached here; never call
+# BattleRules.rule()/rule_or() from inside a per-tick hot path.
+var MELEE_TICK_RATE: float = 3.5  # Total War style: ~3.5s per attack cycle
 # 1.0, NOT 7.0: the resolver's per-tick casualties already model a FULL attack
 # cycle (whole front rank swings once), so the old "7x tick compensation" dealt
 # seven rounds of kills per swing. The bucket-starvation bug masked it — once
@@ -151,9 +165,9 @@ const MELEE_TICK_RATE: float = 3.5  # Total War style: ~3.5s per attack cycle
 # now CONTINUOUS instead of arriving in every-other-tick bursts — the bursts
 # are what made engaged units look like they were doing nothing. Final pacing
 # call is HIS eye; this only puts the numbers in the researched band.
-const MELEE_DAMAGE_SCALE: float = 0.13
-const COMBAT_DAMAGE_MULTIPLIER: float = 0.50  # 50% of base damage (was 36%)
-const FRIENDLY_FIRE_CHANCE: float = 0.15  # 15% chance to hit friendly when shooting into melee
+var MELEE_DAMAGE_SCALE: float = 0.13
+var COMBAT_DAMAGE_MULTIPLIER: float = 0.50  # 50% of base damage (was 36%)
+var FRIENDLY_FIRE_CHANCE: float = 0.15  # 15% chance to hit friendly when shooting into melee
 
 # Attack Animation Phases (within each tick)
 # Wind-up: Soldiers preparing to strike (vulnerable, no damage dealt)
@@ -164,26 +178,26 @@ const ATTACK_RECOVERY_TIME: float = 1.5  # Time after attack before next can beg
 const ATTACK_STRIKE_WINDOW: float = 0.8  # Duration of actual damage dealing (TICK - WIND_UP - RECOVERY)
 
 # Charge impact constants
-const CHARGE_AP_RATIO: float = 0.7  # 70% of charge impact is armor-piercing
-const CHARGE_MORALE_RATIO: float = 0.5  # Morale damage from charge impact
-const CHARGE_DECAY_TIME: float = 15.0  # Total War: charge bonus decays over 15 seconds
+var CHARGE_AP_RATIO: float = 0.7  # 70% of charge impact is armor-piercing
+var CHARGE_MORALE_RATIO: float = 0.5  # Morale damage from charge impact
+var CHARGE_DECAY_TIME: float = 15.0  # Total War: charge bonus decays over 15 seconds
 
 # Melee morale constants - Per-tick system for dramatic combat (reduced for longer battles)
-const MELEE_MORALE_PER_CASUALTY: float = 0.5  # Morale damage per casualty (was 0.8)
-const MELEE_MORALE_PER_TICK: float = 1.0  # Base morale pressure per tick (was 1.5)
-const MELEE_MORALE_LOSING_PENALTY: float = 1.0  # Extra morale damage when losing (was 2.0)
+var MELEE_MORALE_PER_CASUALTY: float = 0.5  # Morale damage per casualty (was 0.8)
+var MELEE_MORALE_PER_TICK: float = 1.0  # Base morale pressure per tick (was 1.5)
+var MELEE_MORALE_LOSING_PENALTY: float = 1.0  # Extra morale damage when losing (was 2.0)
 
 # Ranged combat constants
-const RANGED_HIGH_GROUND_BONUS: float = 1.15  # +15% damage from high ground
-const RANGED_LOW_GROUND_PENALTY: float = 0.85  # -15% damage from low ground
-const RANGED_MORALE_RATIO: float = 0.3  # Morale damage ratio for ranged hits
+var RANGED_HIGH_GROUND_BONUS: float = 1.15  # +15% damage from high ground
+var RANGED_LOW_GROUND_PENALTY: float = 0.85  # -15% damage from low ground
+var RANGED_MORALE_RATIO: float = 0.3  # Morale damage ratio for ranged hits
 
 # Damage type effect constants
-const FIRE_PANIC_CHANCE: float = 0.15          # 15% chance for fire to cause morale panic
-const FIRE_PANIC_MORALE_DAMAGE: float = 8.0    # Extra morale damage on panic proc
-const POISON_HAZARD_DURATION: float = 4.0      # Poison hazard lasts 4 seconds
-const POISON_HAZARD_DPS: float = 2.0           # Poison does 2 damage per second
-const POISON_HAZARD_RADIUS: float = 2.0        # Small localized poison cloud
+var FIRE_PANIC_CHANCE: float = 0.15          # 15% chance for fire to cause morale panic
+var FIRE_PANIC_MORALE_DAMAGE: float = 8.0    # Extra morale damage on panic proc
+var POISON_HAZARD_DURATION: float = 4.0      # Poison hazard lasts 4 seconds
+var POISON_HAZARD_DPS: float = 2.0           # Poison does 2 damage per second
+var POISON_HAZARD_RADIUS: float = 2.0        # Small localized poison cloud
 
 # Hit chance constants - use melee_resolver.calculate_hit_chance() for calculations
 
@@ -223,6 +237,8 @@ const WeaponClassDataScript = preload("res://battle_system/data/weapon_class_dat
 const SpellDataScript = preload("res://battle_system/data/spell_data.gd")
 
 func _ready() -> void:
+	_load_battle_rules()
+
 	# Initialize extracted combat systems using preloaded scripts
 	flanking = FlankingCalculatorScript.new()
 	statistics = BattleStatisticsScript.new()
@@ -300,6 +316,33 @@ func _on_battle_scope_changed(active: bool) -> void:
 		_update_bucket = 0
 		_cover_cache_timer = 0.0
 		_cached_cover_objects = []
+
+
+## Hoist combat-feel constants from BattleRules once at startup — fetched
+## here, cached in the vars above, never re-fetched inside a melee/ranged tick.
+func _load_battle_rules() -> void:
+	MELEE_TICK_RATE = BattleRules.rule_or(&"combat_manager.melee_tick_rate", MELEE_TICK_RATE)
+	MELEE_DAMAGE_SCALE = BattleRules.rule_or(&"combat_manager.melee_damage_scale", MELEE_DAMAGE_SCALE)
+	COMBAT_DAMAGE_MULTIPLIER = BattleRules.rule_or(&"combat_manager.combat_damage_multiplier", COMBAT_DAMAGE_MULTIPLIER)
+	FRIENDLY_FIRE_CHANCE = BattleRules.rule_or(&"combat_manager.friendly_fire_chance", FRIENDLY_FIRE_CHANCE)
+
+	CHARGE_AP_RATIO = BattleRules.rule_or(&"combat_manager.charge_ap_ratio", CHARGE_AP_RATIO)
+	CHARGE_MORALE_RATIO = BattleRules.rule_or(&"combat_manager.charge_morale_ratio", CHARGE_MORALE_RATIO)
+	CHARGE_DECAY_TIME = BattleRules.rule_or(&"combat_manager.charge_decay_time", CHARGE_DECAY_TIME)
+
+	MELEE_MORALE_PER_CASUALTY = BattleRules.rule_or(&"combat_manager.melee_morale_per_casualty", MELEE_MORALE_PER_CASUALTY)
+	MELEE_MORALE_PER_TICK = BattleRules.rule_or(&"combat_manager.melee_morale_per_tick", MELEE_MORALE_PER_TICK)
+	MELEE_MORALE_LOSING_PENALTY = BattleRules.rule_or(&"combat_manager.melee_morale_losing_penalty", MELEE_MORALE_LOSING_PENALTY)
+
+	RANGED_HIGH_GROUND_BONUS = BattleRules.rule_or(&"combat_manager.ranged_high_ground_bonus", RANGED_HIGH_GROUND_BONUS)
+	RANGED_LOW_GROUND_PENALTY = BattleRules.rule_or(&"combat_manager.ranged_low_ground_penalty", RANGED_LOW_GROUND_PENALTY)
+	RANGED_MORALE_RATIO = BattleRules.rule_or(&"combat_manager.ranged_morale_ratio", RANGED_MORALE_RATIO)
+
+	FIRE_PANIC_CHANCE = BattleRules.rule_or(&"combat_manager.fire_panic_chance", FIRE_PANIC_CHANCE)
+	FIRE_PANIC_MORALE_DAMAGE = BattleRules.rule_or(&"combat_manager.fire_panic_morale_damage", FIRE_PANIC_MORALE_DAMAGE)
+	POISON_HAZARD_DURATION = BattleRules.rule_or(&"combat_manager.poison_hazard_duration", POISON_HAZARD_DURATION)
+	POISON_HAZARD_DPS = BattleRules.rule_or(&"combat_manager.poison_hazard_dps", POISON_HAZARD_DPS)
+	POISON_HAZARD_RADIUS = BattleRules.rule_or(&"combat_manager.poison_hazard_radius", POISON_HAZARD_RADIUS)
 
 
 ## Initialize battle statistics at start
@@ -390,15 +433,6 @@ func _get_hatred_bonus(is_player: bool, target: Regiment) -> float:
 ## Get height modifier for melee combat (higher ground = bonus)
 func _get_height_modifier(attacker: Regiment, defender: Regiment) -> float:
 	return melee_resolver.get_height_modifier(attacker, defender)
-
-
-## Get defense bonus for defending on a slope (Phase 6.4: use helper)
-func _get_slope_defense_bonus(defender: Regiment) -> int:
-	# MeleeResolver handles height-based defense, but terrain slope needs terrain reference
-	var slope: float = TerrainHelperScript.get_slope_at(get_tree(), defender.global_position)
-	if slope > 10.0:  # On a significant slope
-		return melee_resolver.SLOPE_DEFENSE_BONUS
-	return 0
 
 
 ## Delegate flanking calculations to FlankingCalculator

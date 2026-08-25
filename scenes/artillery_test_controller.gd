@@ -108,7 +108,9 @@ var range_sliders: Dictionary = {}
 var range_labels: Dictionary = {}
 
 # Crew sprite settings
-const CREW_SPRITE_PATH = "res://assets/sprites/units/engr_atlas.png"
+# Crew sprite atlas retired with the unit sprites (2026-08-24 decree A1);
+# empty path = crew markers render untextured until the new sprite pipeline lands.
+const CREW_SPRITE_PATH = ""
 const CREW_SPRITE_SIZE: float = 1.8  # Height in world units
 const SPRITE_FRAMES_H: int = 8  # Columns in atlas (directions)
 const SPRITE_FRAMES_V: int = 4  # Rows in atlas (animations)
@@ -1223,8 +1225,8 @@ func _spawn_crew_figures():
 func _create_crew_sprite() -> Sprite3D:
 	var sprite = Sprite3D.new()
 
-	# Load the engineer atlas texture
-	var texture = load(CREW_SPRITE_PATH)
+	# Load the crew atlas texture (retired -> empty path loads nothing)
+	var texture = load(CREW_SPRITE_PATH) if CREW_SPRITE_PATH != "" else null
 	if texture:
 		sprite.texture = texture
 		# Set up atlas region (use first frame - south facing, idle)

@@ -8,7 +8,7 @@ extends RefCounted
 const FlankingCalculatorScript = preload("res://battle_system/systems/combat/flanking_calculator.gd")
 
 # Morale constants
-const MELEE_MORALE_PER_CASUALTY: float = 0.5
+var MELEE_MORALE_PER_CASUALTY: float = 0.5
 
 # Cached references
 var _audio_manager: Node = null
@@ -17,6 +17,7 @@ var _flanking = null  # FlankingCalculator
 
 func _init() -> void:
 	_flanking = FlankingCalculatorScript.new()
+	MELEE_MORALE_PER_CASUALTY = BattleRules.rule_or(&"combat_manager.melee_morale_per_casualty", MELEE_MORALE_PER_CASUALTY)
 
 
 ## Cache AudioManager reference for performance.

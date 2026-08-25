@@ -291,7 +291,7 @@ monitorable = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyGoblins/MeleeArea"]
 shape = SubResource("CapsuleShape_1")
 
-; Enemy Arrer Boyz - Back Left
+; Enemy Sinew-Bows - Back Left
 [node name="EnemyArchers1" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 10, -12)
 script = ExtResource("2")

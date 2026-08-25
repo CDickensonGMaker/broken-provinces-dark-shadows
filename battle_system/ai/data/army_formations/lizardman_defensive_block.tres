@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ArmyFormation" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation_slot_row.gd" id="2"]
+
+[sub_resource type="Resource" id="SubResource_shield"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-35, 35)
+depth_offset_band = Vector2(0, 0)
+fill_categories = Array[String](["front"])
+min_units = 0
+max_units = 10
+
+[sub_resource type="Resource" id="SubResource_ranged_core"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-25, 25)
+depth_offset_band = Vector2(12, 12)
+fill_categories = Array[String](["mid"])
+min_units = 0
+max_units = 10
+
+[sub_resource type="Resource" id="SubResource_general"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-10, 10)
+depth_offset_band = Vector2(16, 16)
+fill_categories = Array[String](["general"])
+min_units = 0
+max_units = 2
+
+[sub_resource type="Resource" id="SubResource_second_wall"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-30, 30)
+depth_offset_band = Vector2(22, 22)
+fill_categories = Array[String](["front"])
+min_units = 0
+max_units = 8
+
+[sub_resource type="Resource" id="SubResource_reserve"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-20, 20)
+depth_offset_band = Vector2(34, 34)
+fill_categories = Array[String](["rear", "flank"])
+min_units = 0
+max_units = 6
+
+[resource]
+script = ExtResource("1")
+formation_name = "Lizardman Defensive Block"
+faction_whitelist = Array[String](["lizardman"])
+priority = 2.0
+slot_rows = Array[ArmyFormationSlotRow]([SubResource("SubResource_shield"), SubResource("SubResource_ranged_core"), SubResource("SubResource_general"), SubResource("SubResource_second_wall"), SubResource("SubResource_reserve")])
+notes = "PROPOSED-FOR-REVIEW. Iron is a rank (bible §I/§II-c): a tight block, width capped at 70m (vs baseline 120m front / 220m flank), boxing misthunter bows inside two shield walls (dreadfen_spears/scaleguard, both DISCIPLINED) instead of skirmishing ahead of them — the lizard's zero-iron ranged rung survives by never being the exposed edge. The general sits inside the box at depth 16, ahead of the second wall, matching the DISCIPLINED (cold blood) doctrine: nothing about this formation invites the general to be caught alone. Fen-drake riders and the fen_behemoth are one small combined reserve row (max 6), not a flank arm — this faction fields no shock cavalry."

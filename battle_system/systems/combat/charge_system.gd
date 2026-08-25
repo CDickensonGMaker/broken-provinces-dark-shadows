@@ -15,7 +15,6 @@ var _weather_system: Node
 const CHARGE_BONUS_DURATION: float = 3.0
 const CHARGE_DECAY_DURATION: float = 10.0  # Charge bonus decays linearly over 10 seconds
 const CHARGE_KNOCKBACK_FORCE: float = 2.0  # Units pushed back on charge impact
-const CHARGE_AP_RATIO: float = 0.7  # 70% of impact damage is armor-piercing
 
 # Large unit knockback constants (rock-paper-scissors Part 2)
 const KNOCKBACK_MASS_THRESHOLD: float = 1.5

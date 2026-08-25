@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="ArmyFormation" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation_slot_row.gd" id="2"]
+
+[sub_resource type="Resource" id="SubResource_front"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-60, 60)
+depth_offset_band = Vector2(0, 0)
+fill_categories = Array[String](["front"])
+min_units = 0
+max_units = 20
+
+[sub_resource type="Resource" id="SubResource_mid"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-50, 50)
+depth_offset_band = Vector2(20, 20)
+fill_categories = Array[String](["mid"])
+min_units = 0
+max_units = 15
+
+[sub_resource type="Resource" id="SubResource_rear"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-30, 30)
+depth_offset_band = Vector2(45, 45)
+fill_categories = Array[String](["rear", "general"])
+min_units = 0
+max_units = 10
+
+[sub_resource type="Resource" id="SubResource_flank"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-110, 110)
+depth_offset_band = Vector2(15, 15)
+fill_categories = Array[String](["flank"])
+min_units = 0
+max_units = 10
+
+[resource]
+script = ExtResource("1")
+formation_name = "Line and Reserve"
+faction_whitelist = Array[String]([])
+priority = 1.0
+slot_rows = Array[ArmyFormationSlotRow]([SubResource("SubResource_front"), SubResource("SubResource_mid"), SubResource("SubResource_rear"), SubResource("SubResource_flank")])
+notes = "Baseline, all factions. Matches the pre-existing hardcoded archetype layout (front/mid/rear+general/flank) so any faction without an identity formation deploys exactly as before."

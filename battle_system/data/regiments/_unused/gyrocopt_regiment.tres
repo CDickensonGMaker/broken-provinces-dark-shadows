@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
 [ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_t7xry"]
-[ext_resource type="Resource" path="res://assets/sprites/units/gyrocopt_atlas.tres" id="2"]
 
 [resource]
 script = ExtResource("1")
@@ -46,7 +45,6 @@ aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.6, 0.4, 0.2, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0

@@ -1016,8 +1016,11 @@ func kill_soldiers(amount: int):
 
 			# Transfer corpse to CorpseField or spawn bones for undead
 			# Corpses are owned by CorpseField in world space, not local to regiment
+			# Undead detection keys on the regiment's race/faction taxonomy
+			# (§A2, 2026-08-24) — never on faction_color, which broke on recolor.
 			var bone_manager := get_node_or_null("/root/BoneDropManager")
-			if bone_manager and bone_manager.is_undead_unit(faction_color):
+			var reg_data: RegimentData = _parent_regiment.data if _parent_regiment else null
+			if bone_manager and bone_manager.is_undead_unit(reg_data):
 				# Undead units crumble into bone piles instead of leaving corpses
 				bone_manager.spawn_bone_pile(world_pos, int(_soldier_directions[i]))
 			else:
@@ -1255,6 +1258,16 @@ func set_facing_direction(direction: Vector3):
 	_world_facing_angle = float(dir_index)
 	_current_direction_index = -1  # Force recalculation when facing changes
 	_apply_camera_relative_direction()
+
+
+## Facing helper (D1 migration, d1_renderer_decree_2026-08-24.md §V.2). Thin
+## delegate matching Formation3D.get_facing_direction_index() exactly, so
+## combat_manager.gd/combat_audio.gd can route through either formation type
+## identically — same math SpriteUnitAtlas.direction_from_vector already
+## forwarded to (battle_system/data/sprite_unit_atlas.gd:190-195), so behavior
+## is unchanged.
+func get_facing_direction_index(dir: Vector3) -> int:
+	return WorldCompassScript.direction_from_vector(dir)
 
 
 func set_facing_angle(angle_rad: float):

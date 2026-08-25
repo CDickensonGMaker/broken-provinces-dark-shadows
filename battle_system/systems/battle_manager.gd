@@ -192,8 +192,16 @@ func _setup_enemy_general() -> void:
 			print("[AI] No enemy regiments found, skipping GeneralAI setup")
 		return
 
-	# Create GeneralAI for enemy faction (1)
-	_enemy_general_ai = GeneralAI.new(1)  # faction 1 = enemy
+	# Create GeneralAI for enemy faction (1). Faction identity (human/undead/
+	# horde/lizardman/tegnar) comes from the spawned regiments' RegimentData;
+	# AIPersonality.for_faction() resolves the authored preset and fails soft
+	# to null (= GeneralAI's own AIPersonality.new() default) if none exists.
+	var enemy_faction_id: String = ""
+	for r in enemy_regiments:
+		if is_instance_valid(r) and r.data and r.data.faction != "":
+			enemy_faction_id = r.data.faction
+			break
+	_enemy_general_ai = GeneralAI.new(1, AIPersonality.for_faction(enemy_faction_id))  # faction 1 = enemy
 
 	# Read objective from battle_context. Skirmish default is ANNIHILATE — per
 	# battle_objective.gd's own doc, "a normal field battle for both sides is

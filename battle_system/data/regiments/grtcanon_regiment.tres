@@ -3,11 +3,13 @@
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/models/3d units/artillery_great_cannon.tscn" id="2_model"]
 [ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2_p0y4d"]
-[ext_resource type="Resource" path="res://assets/sprites/units/mercxbow_atlas.tres" id="3_atlas"]
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Great Cannon"
+regiment_name = "Crown Field Gun"
+equipment_tier_cap = 2
+equipment_tier = 2
+bloc = "crown"
 unit_type = 3
 faction = "human"
 race = "human"
@@ -21,12 +23,12 @@ attack = 7
 defense = 6
 weapon_skill = 6
 ballistic_skill = 16
-strength = 10
+strength = 5
 armor = 2
 max_soldiers = 12
 current_soldiers = 12
-base_morale = 50.0
-morale_save = 4
+base_morale = 55.0
+morale_save = 6
 walk_speed = 0.6
 run_speed = 0.8
 charge_speed = 1.2
@@ -35,8 +37,8 @@ charge_bonus = 0
 mass = 1.0
 turn_rate = 3.0
 weapon_class = 5
-max_ammo = 40
-current_ammo = 40
+max_ammo = 10
+current_ammo = 10
 range_distance = 165.0
 breath_cooldown = 8.0
 default_round_type = 0
@@ -47,7 +49,6 @@ aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.2, 0.4, 0.8, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("3_atlas")
 artillery_model = ExtResource("2_model")
 artillery_model_scale = Vector3(1, 1, 1)
 artillery_pieces_count = 2

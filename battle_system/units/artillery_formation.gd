@@ -25,6 +25,22 @@ signal pieces_updated(count: int)
 ## Height offset from terrain
 @export var height_offset: float = 0.35  # Lift cannon above terrain
 
+## Contract siege-engine GLB (D1 migration, d1_renderer_decree_2026-08-24.md §V.5
+## + UnitModelResolver.engine_glb()). Set by regiment.gd when the manifest
+## delivers one for this unit_id. Empty = today's behavior exactly (fail-soft):
+## artillery_model (.tscn) is used for every piece, legacy +PI yaw included.
+## The manifest carries no engine_glb entries yet (fold-in lands with a future
+## Blender emit), so this is a no-op today.
+@export var engine_glb_path: String = ""
+
+## True for the pieces spawned this call when engine_glb_path resolved to a
+## real, loadable GLB — set in spawn_formation(), read by _apply_facing_to_pieces()
+## so the legacy +PI yaw (artillery_formation.gd, "Add PI to flip models 180°"
+## below) is applied ONLY to the old .tscn path. Contract GLBs already face -Y
+## (UnitModelResolver.engine_glb() header, GLB_EXPORT_HANDOFF §6a) — re-applying
+## +PI would aim every gun backwards.
+var _using_engine_glb: bool = false
+
 ## Recoil settings
 @export var recoil_distance: float = 0.8  ## How far the piece kicks back (in local units)
 @export var recoil_duration: float = 0.1  ## How fast the kickback happens
@@ -92,7 +108,15 @@ func spawn_formation(count: int):
 	"""Spawn artillery pieces in a line formation perpendicular to facing direction."""
 	clear_formation()
 
-	if not artillery_model:
+	# Contract GLB takes priority when the manifest delivered one and the file
+	# is actually on disk (D1 migration §V.5) — fail-soft to the legacy .tscn
+	# the instant either half is missing, exactly as it must ship today.
+	var engine_scene: PackedScene = null
+	if engine_glb_path != "" and ResourceLoader.exists(engine_glb_path):
+		engine_scene = load(engine_glb_path) as PackedScene
+	_using_engine_glb = engine_scene != null
+
+	if engine_scene == null and not artillery_model:
 		push_error("ArtilleryFormation: No artillery_model scene assigned")
 		return
 
@@ -107,7 +131,7 @@ func spawn_formation(count: int):
 	var positions := _calculate_piece_positions(actual_count)
 
 	for i in actual_count:
-		var piece = artillery_model.instantiate()
+		var piece = (engine_scene if engine_scene != null else artillery_model).instantiate()
 		if not piece:
 			push_error("ArtilleryFormation: Failed to instantiate artillery model")
 			continue
@@ -125,9 +149,15 @@ func spawn_formation(count: int):
 		piece.scale = model_scale
 
 		# Apply initial facing with model_front_direction offset
-		# Add PI to flip models 180° (most 3D models are exported with +Z forward, but Godot uses -Z)
 		var offset_angle := model_front_direction * (PI / 4.0)
-		piece.rotation.y = _current_facing + offset_angle + PI
+		if _using_engine_glb:
+			# Contract GLBs face -Y already (UnitModelResolver.engine_glb() header,
+			# GLB_EXPORT_HANDOFF §6a) — do NOT add the legacy +PI below or every
+			# gun aims backwards (D1 migration §V.5).
+			piece.rotation.y = _current_facing + offset_angle
+		else:
+			# Add PI to flip models 180° (most 3D models are exported with +Z forward, but Godot uses -Z)
+			piece.rotation.y = _current_facing + offset_angle + PI
 
 		# Add collision if enabled and not already present
 		if enable_collision:
@@ -259,9 +289,14 @@ func _apply_facing_to_pieces():
 
 	# Apply model_front_direction offset for rotation
 	# Each direction step (0-7) is 45 degrees (PI/4 radians)
-	# Add PI to flip models 180° (most 3D models are exported with +Z forward, but Godot uses -Z)
+	# Add PI to flip models 180° (most 3D models are exported with +Z forward, but
+	# Godot uses -Z) — EXCEPT contract GLBs (_using_engine_glb), which already
+	# face -Y per GLB_EXPORT_HANDOFF §6a; re-adding +PI there would turn every
+	# runtime facing update (combat rotation, formation reform) backwards again,
+	# undoing the same exception spawn_formation() applies (D1 migration §V.5).
 	var offset_angle := model_front_direction * (PI / 4.0)
-	var final_facing := _current_facing + offset_angle + PI
+	var yaw_flip: float = 0.0 if _using_engine_glb else PI
+	var final_facing := _current_facing + offset_angle + yaw_flip
 
 	for piece in pieces:
 		if is_instance_valid(piece) and piece.visible:

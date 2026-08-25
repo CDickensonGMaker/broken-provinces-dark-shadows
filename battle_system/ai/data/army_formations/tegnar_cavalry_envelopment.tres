@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="ArmyFormation" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation_slot_row.gd" id="2"]
+
+[sub_resource type="Resource" id="SubResource_center"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-20, 20)
+depth_offset_band = Vector2(5, 5)
+fill_categories = Array[String](["front", "mid"])
+min_units = 0
+max_units = 6
+
+[sub_resource type="Resource" id="SubResource_wings"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-110, 110)
+depth_offset_band = Vector2(2, 2)
+fill_categories = Array[String](["flank"])
+min_units = 0
+max_units = 16
+
+[sub_resource type="Resource" id="SubResource_general"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-12, 12)
+depth_offset_band = Vector2(18, 18)
+fill_categories = Array[String](["general"])
+min_units = 0
+max_units = 2
+
+[sub_resource type="Resource" id="SubResource_reserve"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-15, 15)
+depth_offset_band = Vector2(24, 24)
+fill_categories = Array[String](["rear"])
+min_units = 0
+max_units = 4
+
+[resource]
+script = ExtResource("1")
+formation_name = "Tegnar Cavalry Envelopment"
+faction_whitelist = Array[String](["tegnar"])
+priority = 2.0
+slot_rows = Array[ArmyFormationSlotRow]([SubResource("SubResource_center"), SubResource("SubResource_wings"), SubResource("SubResource_general"), SubResource("SubResource_reserve")])
+notes = "PROPOSED-FOR-REVIEW. One people, all mounted (bible §I/§II-d): almost the whole army IS the flank category (Outriders/Tugan Riders/Standard-Sworn are all CAVALRY), so the wings row is wide (band -110..110, matching baseline's flank width) and shallow (depth 2, nearly level with the thin center screen) for envelopment on the approach rather than a held-back reserve. The center row (foot-band + outriders) is deliberately thin — max 6 — since Tegnar fields almost no true infantry. Rear row (max 4) is authored for completeness but Tegnar has no artillery (fence: no firearms/artillery/siege), so it stays empty in practice; the general sits just behind the center at depth 18, DISCIPLINED and has_aura, not leashing anyone but commanding the envelope."

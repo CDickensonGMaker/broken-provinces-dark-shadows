@@ -7,6 +7,12 @@ const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
 const ArtilleryFormationScript = preload("res://battle_system/units/artillery_formation.gd")
 const ManaSystemScript = preload("res://battle_system/systems/mana_system.gd")
 const FlockingBehaviorScript = preload("res://battle_system/ai/flocking_behavior.gd")
+# D1 renderer migration (d1_renderer_decree_2026-08-24.md §V.3) — 3D VAT crowd,
+# model/VAT lookup, and the shared per-race VAT cache.
+const Formation3DScript = preload("res://battle_system/rendering/formation_3d.gd")
+const VatLibraryScript = preload("res://battle_system/rendering/vat_library.gd")
+const UnitModelResolverScript = preload("res://battle_system/rendering/unit_model_resolver.gd")
+const VatRegistryScript = preload("res://battle_system/rendering/vat_registry.gd")
 # TODO: Investigate parsing issue
 #const RegimentFiringScript = preload("res://battle_system/ai/commander/regiment_firing.gd")
 var RegimentFiringScript = null
@@ -82,6 +88,9 @@ const MONSTER_HP_PER_DEFENSE: float = 1.0  # HP scales with defense stat
 const MONSTER_BASE_HP: int = 20            # Base HP for monsters
 const MONSTER_ARMOR_SAVE_PER_POINT: float = 0.035  # 3.5% save per armor
 var _monster_damage_accumulated: int = 0   # Tracks damage taken by single-model monster
+
+# Stride scale guard (§C3, 2026-08-24 decree) — the multiply must land exactly once
+var _stride_applied: bool = false
 
 # Charge tracking
 var charge_start_position: Vector3 = Vector3.ZERO  # Position when charge started
@@ -179,8 +188,11 @@ var _debug_separation_force: Vector3 = Vector3.ZERO
 @onready var leader: RegimentLeader = $RegimentLeader
 @onready var melee_area: Area3D = $MeleeArea
 
-# Soldier visuals (SpriteFormation MultiMesh billboards)
-var sprite_overlay: SpriteFormation = null
+# Soldier visuals — SpriteFormation (2D billboard MultiMesh) OR Formation3D
+# (VAT-driven 3D crowd, D1 migration d1_renderer_decree_2026-08-24.md §V.1/§V.3).
+# The two are duck-type-identical by design; typed Node3D (not SpriteFormation)
+# so either can live here — same pattern as artillery_formation below.
+var sprite_overlay: Node3D = null
 # Artillery formation (3D models for cannons/mortars instead of sprites)
 # Type hint removed to avoid parse-order issues with class_name
 var artillery_formation: Node3D = null  # ArtilleryFormation
@@ -229,6 +241,21 @@ func _ready():
 	current_soldiers = data.max_soldiers
 	current_ammo = data.max_ammo
 	current_round_type = data.default_round_type if data else 0
+
+	# STRIDE SCALE (§C3, 2026-08-24 decree): oversized races author human-baseline
+	# speeds plus data.stride_scale; the engine multiplies the three speeds ONCE,
+	# here. RegimentData .tres are SHARED between regiments of the same type, so
+	# the multiply lands on a per-regiment duplicate — never the shared Resource
+	# (campaign spawns already hand us a duplicate; scene-placed regiments do not).
+	# Every downstream reader of data.*_speed (leader speeds, group-movement sync,
+	# charge_system, charge impact = mass × charge_speed) inherits the scaled
+	# values — charge impact scaling is DELIBERATE and priced in the decree.
+	if not _stride_applied and data.stride_scale != 1.0:
+		data = data.duplicate()
+		data.walk_speed *= data.stride_scale
+		data.run_speed *= data.stride_scale
+		data.charge_speed *= data.stride_scale
+		_stride_applied = true
 
 	# BUG C FIX: set initial facing by reading deployment markers from the scene.
 	# Hardcoded axis directions are fragile because battle maps put deployments
@@ -442,12 +469,21 @@ func _assign_general_spells():
 
 
 func _setup_sprite_overlay():
-	## Set up batched soldier sprites using MultiMesh for performance.
+	## Set up the regiment's soldier crowd visuals: Formation3D (3D VAT crowd)
+	## when a model + race VAT both resolve for this regiment, else
+	## SpriteFormation exactly as before (D1 migration, d1_renderer_decree_
+	## 2026-08-24.md §V.3 — dual-support law: a hole in the manifest/VAT
+	## delivery renders the IDENTICAL sprite path, never a silent downgrade or
+	## an error; only human is delivered today, so every non-human regiment
+	## takes this fallback).
 	## For Artillery with 3D models, use ArtilleryFormation instead.
 
 	# Check if this is an artillery unit with a 3D model assigned
 	if data.unit_type == UnitType.Type.ARTILLERY and data.artillery_model:
 		_setup_artillery_formation()
+		return
+
+	if _try_setup_formation_3d():
 		return
 
 	var sprite_formation := SpriteFormation.new()
@@ -491,6 +527,119 @@ func _setup_sprite_overlay():
 		sprite_formation.cohesion_changed.connect(_on_cohesion_changed)
 
 
+## Resolve a GLB model + this regiment's race VAT and, if BOTH are present,
+## build a Formation3D crowd instead of the sprite path (D1 migration §V.3).
+## Returns false the instant either half is missing — races/units deliver
+## incrementally (only human ships today) and a hole here must fall through to
+## SpriteFormation silently, never an error (decree's "keep bootable" law,
+## §V.4/§6.2).
+func _try_setup_formation_3d() -> bool:
+	if not data:
+		return false
+
+	var unit_id: String = data.model_unit_id
+	if unit_id == "" and CampaignManager:
+		# Mirrors the save migration's own fallback so the two id schemes never
+		# diverge (campaign_manager.gd:_derive_unit_id — reused, not forked).
+		unit_id = CampaignManager._derive_unit_id(data)
+	if unit_id == "":
+		return false
+
+	# equipment_tier == -1 means "nobody set it" (regiment_data.gd comment) —
+	# resolving against a guessed tier would either silently pick the wrong
+	# model or (harmlessly) miss and fall back to sprite; treating it as
+	# unresolved and falling back immediately is the more honest of the two.
+	if data.equipment_tier < 1:
+		return false
+
+	var resolver := UnitModelResolverScript.new()
+	var glb_path: String = resolver.resolve(unit_id, data.equipment_tier)
+	if glb_path == "" or not ResourceLoader.exists(glb_path):
+		return false
+
+	var race: String = data.race if data.race != "" else data.faction
+	var is_mounted: bool = resolver.is_mounted(unit_id)
+	var vat: VatLibraryScript = VatRegistryScript.get_for_race(race, is_mounted)
+	if vat == null or not vat.is_loaded():
+		return false
+
+	var family: String = "cav" if is_mounted else _weapon_clip_family()
+
+	# Mounted gap (closed 2026-08-25, decree §V.3): a merged rider+mount rig is
+	# baked to a SEPARATE file from that race's infantry VAT (different bone
+	# count — human infantry is 41 bones, human cavalry is 69), so the
+	# get_for_race() call above already asked for the right bin. That alone
+	# isn't enough to render correctly: the cavalry bake's clips are still
+	# bare PascalCase (Walk/Death/...) until the Blender window's renamed bake
+	# (HE_cav_*) lands, so resolve_verb() can't reach them through the verb
+	# scheme every other race uses. Gate on a cheap, cached probe rather than
+	# trusting is_loaded() alone — a loaded-but-unnamed VAT would render a
+	# rider frozen in bind pose forever, which is worse than the sprite
+	# fallback this returns to instead. The moment the renamed bake lands,
+	# this probe starts passing and the unit goes 3D with no code change.
+	if is_mounted and vat.resolve_verb("walk", "cav") == "":
+		push_warning("Regiment: unit_id '%s' is mounted and its cavalry VAT loaded, but its clips aren't ruled-named yet (cavalry clips not yet ruled-named) — falling back to sprite path." % unit_id)
+		return false
+
+	var formation_3d := Formation3DScript.new()
+	formation_3d.max_soldiers = data.max_soldiers
+	formation_3d.rows = ceili(sqrt(float(data.max_soldiers)))
+	formation_3d.spacing = 1.2
+	formation_3d.faction_color = data.faction_color
+	# setup() BEFORE add_child(): Formation3D._ready() (which fires on
+	# add_child) picks up the queued mesh/VAT via _mesh_pending instead of
+	# spawning a placeholder first and rebuilding a frame later (formation_3d.gd
+	# setup()/​_setup_multimesh() header).
+	formation_3d.setup(glb_path, vat, family)
+	add_child(formation_3d)
+	sprite_overlay = formation_3d
+
+	if formation_3d.cohesion_changed.get_connections().is_empty():
+		formation_3d.cohesion_changed.connect(_on_cohesion_changed)
+	return true
+
+
+## Weapon-family token for VatLibrary.resolve_verb()/clips_for_verb() lookups
+## (D1 migration §V.3). RegimentData.weapon_class classifies RANGED behavior
+## (reload/LOS/fire pattern), not melee weapon shape, so this is a coarse,
+## deliberately documented reading against the human clip manifest's actual
+## family tokens (assets/models/units/export/vat/human_vat.json clip_order:
+## bow, firearm, pole, polearm, shoulder, sword, twohand, unarmed). A wrong or
+## approximate token never breaks anything — VatLibrary.resolve_verb() only
+## PREFERS a family match when one exists and falls back to the full verb
+## match set otherwise (vat_library.gd's resolution order, step 2).
+## FLAGGED (build report item 3): "twohand" and "shoulder" have no RegimentData
+## field to key off yet, so melee units only ever resolve to "pole" or "sword"
+## here — a future data field would be needed to pick those two precisely.
+func _weapon_clip_family() -> String:
+	if not data:
+		return ""
+	match data.weapon_class:
+		RegimentData.WeaponClass.BOW:
+			return "bow"
+		RegimentData.WeaponClass.CROSSBOW:
+			# HE_firearm_fire__crossbowman — crossbowmen live under the firearm
+			# family in the human manifest, not a bow variant.
+			return "firearm"
+		RegimentData.WeaponClass.HANDGUN:
+			return "firearm"
+		RegimentData.WeaponClass.THROWN:
+			# No thrown-specific family baked yet (javelins/axes) — closest
+			# single-hand melee default.
+			return "sword"
+		RegimentData.WeaponClass.CANNON, RegimentData.WeaponClass.MORTAR, RegimentData.WeaponClass.WAR_MACHINE:
+			# Artillery crews normally route through ArtilleryFormation, not
+			# here — safe fallback if this is ever reached.
+			return "unarmed"
+		RegimentData.WeaponClass.BREATH_FIRE, RegimentData.WeaponClass.BREATH_POISON, RegimentData.WeaponClass.MAGIC_MISSILE:
+			# Monsters/casters have no personal weapon family baked.
+			return "unarmed"
+		_:
+			# NONE (melee-only). anti_cavalry is the only data-side signal for
+			# polearm vs. one-handed melee today.
+			return "pole" if data.anti_cavalry else "sword"
+
+
 func _on_cohesion_changed(cohesion: float) -> void:
 	## Forward cohesion changes to BattleSignals for UI and other systems.
 	BattleSignals.formation_cohesion_changed.emit(self, cohesion)
@@ -512,6 +661,18 @@ func _setup_artillery_formation():
 	# Use artillery_model_direction for 3D cannon models (default 0 = cannon faces forward)
 	# This is separate from sprite_front_direction which controls 2D crew sprites
 	arty_formation.model_front_direction = data.artillery_model_direction
+
+	# Contract siege-engine GLB (D1 migration §V.5). Manifest carries no
+	# engine_glb entries yet, so resolver.engine_glb() returns "" and
+	# ArtilleryFormation fails soft to artillery_model — this is a no-op today.
+	var arty_unit_id: String = data.model_unit_id
+	if arty_unit_id == "" and CampaignManager:
+		arty_unit_id = CampaignManager._derive_unit_id(data)
+	if arty_unit_id != "":
+		var engine_resolver := UnitModelResolverScript.new()
+		var engine_path: String = engine_resolver.engine_glb(arty_unit_id)
+		if engine_path != "" and ResourceLoader.exists(engine_path):
+			arty_formation.engine_glb_path = engine_path
 
 	add_child(arty_formation)
 	artillery_formation = arty_formation

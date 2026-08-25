@@ -5,8 +5,13 @@ extends RefCounted
 ## Provides damage multipliers based on attacker vs defender unit types.
 ## Inspired by Total War unit counter mechanics.
 
-# Spear units get bonus vs cavalry (historical pike/lance effectiveness)
-const SPEAR_VS_CAVALRY_BONUS: float = 1.25
+# Spear units get bonus vs cavalry (historical pike/lance effectiveness).
+# Hoisted from BattleRules (battle_system/data/battle_rules.tres) once via
+# _static_init() below — MatchupCalculator is never instantiated (pure static
+# API, read by call sites as MatchupCalculatorScript.SPEAR_VS_CAVALRY_BONUS),
+# so this follows the MoraleConstants "const-like static cache" pattern rather
+# than an _init() instance fetch.
+static var SPEAR_VS_CAVALRY_BONUS: float = 1.25
 
 # Authored matchup data — the ruling copy of the matrices below.
 const MATRIX_PATH := "res://battle_system/data/matchup_matrix.tres"
@@ -89,6 +94,13 @@ const RANGED_MATCHUPS: Dictionary = {
 		UnitType.Type.MONSTER: 1.4
 	}
 }
+
+
+## Runs once when this class is loaded, after the static var initializer
+## above — overwrites the default with the BattleRules value (same number
+## today; a .tres edit is what makes it diverge going forward).
+static func _static_init() -> void:
+	SPEAR_VS_CAVALRY_BONUS = BattleRules.rule_or(&"matchup.spear_vs_cavalry_bonus", SPEAR_VS_CAVALRY_BONUS)
 
 
 ## Lazy-load the authored matrix; null if the .tres is missing (fall back to

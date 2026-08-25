@@ -23,11 +23,11 @@ var mode_label: Label = null
 
 # === REGIMENT DATA PATHS ===
 const CASTER_REGIMENT_MAP: Dictionary = {
-	"AmberWizard": "res://battle_system/data/regiments/ambwiz_regiment.tres",
-	"BrightWizard": "res://battle_system/data/regiments/briwiz_regiment.tres",
-	"CelestialWizard": "res://battle_system/data/regiments/celwiz_regiment.tres",
-	"Dragon": "res://battle_system/data/regiments/dragon_regiment.tres",
-	"Wyvern": "res://battle_system/data/regiments/wyvern_regiment.tres",
+	"AmberWizard": "res://battle_system/data/regiments/_unused/ambwiz_regiment.tres",
+	"BrightWizard": "res://battle_system/data/regiments/_unused/briwiz_regiment.tres",
+	"CelestialWizard": "res://battle_system/data/regiments/_unused/celwiz_regiment.tres",
+	"Dragon": "res://battle_system/data/regiments/_unused/dragon_regiment.tres",
+	"Wyvern": "res://battle_system/data/regiments/_unused/wyvern_regiment.tres",
 	"EmpireGeneral": "res://battle_system/data/regiments/human_general_regiment.tres",
 	"DwarfGeneral": "res://battle_system/data/regiments/lizard_general_regiment.tres",
 	"OrcGeneral": "res://battle_system/data/regiments/horde_general_regiment.tres",

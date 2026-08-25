@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AIPersonality" format=3]
+
+[ext_resource type="Script" path="res://battle_system/ai/data/ai_personality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+aggression = 0.8
+reaction_speed = 0.4
+tactical_flexibility = 0.3
+risk_tolerance = 0.7
+unit_preservation = 0.2
+focus_fire = 0.5
+target_priority = 0.5
+pursuit_aggression = 0.8
+opportunism = 0.3
+reaction_delay_mult = 1.2
+targeting_accuracy = 0.7
+morale_bonus = 0.2
+stat_multiplier = 1.0

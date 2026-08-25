@@ -21,6 +21,7 @@ const FACTION_TO_RACE: Dictionary = {
 	"undead": "undead",
 	"horde": "orc",
 	"lizardman": "lizardman",
+	"tegnar": "tegnar",
 	# legacy ids (pre-2026-08-17 content)
 	"empire": "human",
 	"greenskin": "orc",

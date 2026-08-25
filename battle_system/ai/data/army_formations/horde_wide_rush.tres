@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ArmyFormation" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation_slot_row.gd" id="2"]
+
+[sub_resource type="Resource" id="SubResource_front"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-90, 90)
+depth_offset_band = Vector2(0, 0)
+fill_categories = Array[String](["front"])
+min_units = 0
+max_units = 20
+
+[sub_resource type="Resource" id="SubResource_mid"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-70, 70)
+depth_offset_band = Vector2(15, 15)
+fill_categories = Array[String](["mid"])
+min_units = 0
+max_units = 12
+
+[sub_resource type="Resource" id="SubResource_flank"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-110, 110)
+depth_offset_band = Vector2(8, 8)
+fill_categories = Array[String](["flank"])
+min_units = 0
+max_units = 10
+
+[sub_resource type="Resource" id="SubResource_general"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-15, 15)
+depth_offset_band = Vector2(35, 35)
+fill_categories = Array[String](["general"])
+min_units = 0
+max_units = 2
+
+[sub_resource type="Resource" id="SubResource_rear"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-25, 25)
+depth_offset_band = Vector2(40, 40)
+fill_categories = Array[String](["rear"])
+min_units = 0
+max_units = 6
+
+[resource]
+script = ExtResource("1")
+formation_name = "Horde Wide Rush"
+faction_whitelist = Array[String](["horde"])
+priority = 2.0
+slot_rows = Array[ArmyFormationSlotRow]([SubResource("SubResource_front"), SubResource("SubResource_mid"), SubResource("SubResource_flank"), SubResource("SubResource_general"), SubResource("SubResource_rear")])
+notes = "PROPOSED-FOR-REVIEW. The inversion (bible §I/§II-b): a wide impetuous rush line (front band widened to 180m vs baseline 120m) so bruisers (is_frenzied, must charge) and reavers hit as broad a frontage as possible at once. Wolf/tusker riders ride the wings at shallow depth (8), almost level with the front, for an early flanking charge rather than a held-back reserve. The general (Skarrag's Fist / Ashgar, has_aura + IMPETUOUS) sits BEHIND the rush at depth 35 with the goblin stone-hurler mortars — command doesn't lead the charge, the line does."

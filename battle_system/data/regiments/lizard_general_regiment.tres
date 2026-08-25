@@ -1,39 +1,43 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_ysa7p"]
-[ext_resource type="Resource" path="res://assets/sprites/units/boarboyz_atlas.tres" id="2"]
-[ext_resource type="Resource" path="res://battle_system/data/spells/waaagh.tres" id="2_4jgx3"]
-[ext_resource type="Resource" path="res://battle_system/data/spells/fireball.tres" id="3_ekgq4"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
+[ext_resource type="Resource" path="res://battle_system/data/spells/fireball.tres" id="3"]
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Scale Lord"
+regiment_name = "The Fen-King"
+equipment_tier_cap = 3
+equipment_tier = 3
+bloc = "sun"
 unit_type = 4
 faction = "lizardman"
 race = "lizardman"
 anti_cavalry = false
 is_large = false
-granted_spells = Array[ExtResource("1_ysa7p")]([ExtResource("2_4jgx3"), ExtResource("3_ekgq4")])
-personality = 2
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([ExtResource("3")])
+personality = 1
+crumbles = false
 is_elite = false
 discipline = 10
-attack = 26
-defense = 20
-weapon_skill = 22
+attack = 24
+defense = 18
+weapon_skill = 21
 ballistic_skill = 0
-strength = 16
-armor = 10
+strength = 8
+armor = 7
 max_soldiers = 1
 current_soldiers = 1
 base_morale = 100.0
 morale_save = 3
+stride_scale = 1.0
 walk_speed = 2.2
 run_speed = 3.8
 charge_speed = 5.5
 charge_speed_distance = 18.0
 charge_bonus = 22
-mass = 4.0
+mass = 3.5
 turn_rate = 1.8
 weapon_class = 0
 max_ammo = 0
@@ -41,14 +45,13 @@ current_ammo = 0
 range_distance = 0.0
 breath_cooldown = 8.0
 default_round_type = 0
-has_aura = false
+has_aura = true
 aura_radius = 25.0
 aura_morale_bonus = 5.0
 aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
 faction_color = Color(0.15, 0.55, 0.45, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0

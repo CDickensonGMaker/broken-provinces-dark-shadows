@@ -1,36 +1,42 @@
 [gd_resource type="Resource" script_class="RegimentData" format=3]
 
 [ext_resource type="Script" path="res://battle_system/data/regiment_data.gd" id="1"]
-[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="1_cnhdu"]
-[ext_resource type="Resource" path="res://assets/sprites/units/bandit_atlas.tres" id="2"]
+[ext_resource type="Script" path="res://battle_system/data/spell_data.gd" id="2"]
 
 [resource]
 script = ExtResource("1")
-regiment_name = "Gravebound Marauders"
+regiment_name = "Gibbet-Risen"
+equipment_tier_cap = 1
+equipment_tier = 1
+bloc = "court"
 unit_type = 0
 faction = "undead"
 race = "undead"
+model_unit_id = "undead_gibbet_risen"
 anti_cavalry = false
 is_large = false
-granted_spells = Array[ExtResource("1_cnhdu")]([])
-personality = 0
+kills_per_wound = 1
+granted_spells = Array[ExtResource("2")]([])
+personality = 4
+crumbles = true
 is_elite = false
 discipline = 10
-attack = 12
-defense = 12
-weapon_skill = 12
+attack = 5
+defense = 8
+weapon_skill = 5
 ballistic_skill = 0
-strength = 4
-armor = 6
-max_soldiers = 30
-current_soldiers = 30
+strength = 3
+armor = 1
+max_soldiers = 40
+current_soldiers = 40
 base_morale = 100.0
-morale_save = 3
-walk_speed = 1.5
-run_speed = 1.9
-charge_speed = 3.0
-charge_speed_distance = 15.0
-charge_bonus = 4
+morale_save = 6
+stride_scale = 1.0
+walk_speed = 1.4
+run_speed = 1.8
+charge_speed = 2.8
+charge_speed_distance = 10.0
+charge_bonus = 1
 mass = 1.0
 turn_rate = 3.0
 weapon_class = 0
@@ -44,9 +50,8 @@ aura_radius = 25.0
 aura_morale_bonus = 5.0
 aura_casualty_resistance = 0.5
 aura_threshold_bonus = 0.05
-faction_color = Color(0.3, 0.1, 0.4, 1)
+faction_color = Color(0.72, 0.69, 0.6, 1)
 sprite_front_direction = 4
-sprite_atlas = ExtResource("2")
 artillery_model_scale = Vector3(0.5, 0.5, 0.5)
 artillery_pieces_count = 4
 artillery_model_direction = 0
@@ -54,7 +59,7 @@ artillery_spacing = 5.0
 hero_trait = 0
 causes_fear = false
 causes_terror = false
-immune_to_psychology = false
+immune_to_psychology = true
 is_stubborn = false
 is_frenzied = false
 hates_faction = ""

@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="ArmyFormation" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation.gd" id="1"]
+[ext_resource type="Script" path="res://battle_system/ai/data/army_formation_slot_row.gd" id="2"]
+
+[sub_resource type="Resource" id="SubResource_vanguard"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-20, 20)
+depth_offset_band = Vector2(0, 0)
+fill_categories = Array[String](["front"])
+min_units = 0
+max_units = 8
+
+[sub_resource type="Resource" id="SubResource_column2"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-18, 18)
+depth_offset_band = Vector2(14, 14)
+fill_categories = Array[String](["front", "mid"])
+min_units = 0
+max_units = 8
+
+[sub_resource type="Resource" id="SubResource_leash"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-10, 10)
+depth_offset_band = Vector2(24, 24)
+fill_categories = Array[String](["general"])
+min_units = 0
+max_units = 2
+
+[sub_resource type="Resource" id="SubResource_column3"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-16, 16)
+depth_offset_band = Vector2(34, 34)
+fill_categories = Array[String](["mid", "rear"])
+min_units = 0
+max_units = 8
+
+[sub_resource type="Resource" id="SubResource_reserve"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-14, 14)
+depth_offset_band = Vector2(48, 48)
+fill_categories = Array[String](["front", "rear"])
+min_units = 0
+max_units = 10
+
+[sub_resource type="Resource" id="SubResource_flank"]
+script = ExtResource("2")
+lateral_offset_band = Vector2(-35, 35)
+depth_offset_band = Vector2(20, 20)
+fill_categories = Array[String](["flank"])
+min_units = 0
+max_units = 6
+
+[resource]
+script = ExtResource("1")
+formation_name = "Undead Deep Column"
+faction_whitelist = Array[String](["undead"])
+priority = 2.0
+slot_rows = Array[ArmyFormationSlotRow]([SubResource("SubResource_vanguard"), SubResource("SubResource_column2"), SubResource("SubResource_leash"), SubResource("SubResource_column3"), SubResource("SubResource_reserve"), SubResource("SubResource_flank")])
+notes = "PROPOSED-FOR-REVIEW. The leash (bible §I/§II-a): a deep, narrow, relentless column instead of a wide line — width capped at 40m vs baseline's 120m. The general sits mid-column at depth 24 inside its own aura_radius (25-30m per the Grave Marshal/Vespera rows) of the vanguard AND the rear ranks, matching the has_aura=TRUE leash-node law (§C4/§II-a): kill the leadership, the column melts (crumbles=true). Graveknight cavalry gets a narrow flank row, not a wide envelope — undead do not maneuver, they press."

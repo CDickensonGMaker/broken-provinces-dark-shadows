@@ -61,28 +61,29 @@ const UNIT_POOL: Array[String] = [
 	"res://battle_system/data/cavalry.tres",
 
 	# =========================================================================
-	# EMPIRE
+	# HUMAN (2026-08-24 refresh: five-faction shipping roster only; the
+	# _unused/ fossils left the duel population with the retired sprites)
 	# =========================================================================
 	# Melee Infantry
 	"res://battle_system/data/regiments/grtsword_regiment.tres",      # Greatswords
 	"res://battle_system/data/regiments/mcsword_regiment.tres",       # Merc Swordsmen
-	"res://battle_system/data/regiments/empsword_regiment.tres",      # Empire Swordsmen
-	"res://battle_system/data/regiments/carlgrd_regiment.tres",       # Carroburg Greatswords
-	"res://battle_system/data/regiments/bodygrd_regiment.tres",       # Bodyguard
+	"res://battle_system/data/regiments/empsword_regiment.tres",      # Swordsmen
+	"res://battle_system/data/regiments/carlgrd_regiment.tres",       # Blackmere Greatswords
+	"res://battle_system/data/regiments/bodygrd_regiment.tres",       # Westervale Footguard
 	"res://battle_system/data/regiments/peasant_regiment.tres",       # Peasants
 	"res://battle_system/data/regiments/avengers_regiment.tres",      # Avengers
-	"res://battle_system/data/regiments/hammers_regiment.tres",       # Hammers
+	"res://battle_system/data/regiments/hammers_regiment.tres",       # Hammer Guard
 	# Spear/Halberd Infantry
-	"res://battle_system/data/regiments/halberdiers_regiment.tres",          # Halberdiers
-	"res://battle_system/data/regiments/halberdiers_regiment.tres",        # Nuln Halberdiers
+	"res://battle_system/data/regiments/halberdiers_regiment.tres",   # Halberdiers
 	# Cavalry
-	"res://battle_system/data/regiments/knights_regiment.tres",          # Reiksguard
-	"res://battle_system/data/regiments/brdhrs_regiment.tres",        # Bright Hussars
-	"res://battle_system/data/regiments/keelers_regiment.tres",       # Keelers
-	"res://battle_system/data/regiments/mtdrks_regiment.tres",        # Mountain Dragoons
+	"res://battle_system/data/regiments/knights_regiment.tres",       # Blackmere Knights
+	"res://battle_system/data/regiments/brdhrs_regiment.tres",        # Hussars
+	"res://battle_system/data/regiments/keelers_regiment.tres",       # Provincial Riders
+	"res://battle_system/data/regiments/mtdrks_regiment.tres",        # Border Riders
 	# Ranged
 	"res://battle_system/data/regiments/xbow_regiment.tres",          # Crossbowmen
 	"res://battle_system/data/regiments/mercxbow_regiment.tres",      # Merc Crossbows
+	"res://battle_system/data/regiments/matchlock_regiment.tres",     # Matchlock Company
 	# Artillery
 	"res://battle_system/data/regiments/mortar_regiment.tres",        # Mortar
 	"res://battle_system/data/regiments/grtcanon_regiment.tres",      # Great Cannon
@@ -90,89 +91,62 @@ const UNIT_POOL: Array[String] = [
 	"res://battle_system/data/regiments/impcanon_regiment.tres",      # Imperial Cannon
 
 	# =========================================================================
-	# DWARFS
+	# UNDEAD — the Barrow Court
 	# =========================================================================
 	# Melee Infantry
-	"res://battle_system/data/regiments/_unused/dwwar_regiment.tres",         # Dwarf Warriors
-	"res://battle_system/data/regiments/_unused/ironbrks_regiment.tres",          # Ironbreakers
-	"res://battle_system/data/regiments/_unused/ironbrks_regiment.tres",      # Ironbreakers alt
-	"res://battle_system/data/regiments/_unused/dwslay_regiment.tres",        # Slayers
-	"res://battle_system/data/regiments/_unused/ragnar_regiment.tres",        # Ragnar's Slayers
-	"res://battle_system/data/regiments/_unused/engrol_regiment.tres",        # Engineers
+	"res://battle_system/data/regiments/bandit_regiment.tres",        # Gibbet-Risen
+	"res://battle_system/data/regiments/skelwar_regiment.tres",       # Barrow-Sworn
+	"res://battle_system/data/regiments/barrowward_regiment.tres",    # Pallbearers
+	"res://battle_system/data/regiments/vespera_risen_regiment.tres", # Vespera's Freed
+	"res://battle_system/data/regiments/vespera_shrouded_regiment.tres", # The Shrouded
+	# Cavalry
+	"res://battle_system/data/regiments/graveknight_regiment.tres",   # The Cortege
 	# Ranged
-	"res://battle_system/data/regiments/_unused/dwxbow_regiment.tres",        # Dwarf Crossbows
-	# Artillery / Machines
-	"res://battle_system/data/regiments/_unused/dwheel_regiment.tres",        # Dwarf Wheel
-	"res://battle_system/data/regiments/_unused/gyrocopt_regiment.tres",      # Gyrocopter
+	"res://battle_system/data/regiments/gravearch_regiment.tres",     # Barrow Bows
+	"res://battle_system/data/regiments/gravclerk_regiment.tres",     # Grave-Clerk's Aides
 
 	# =========================================================================
-	# ORCS & GOBLINS
+	# HORDE — Skarrag's Under-Hold
 	# =========================================================================
 	# Goblin Infantry
-	"res://battle_system/data/regiments/gloamgob_regiment.tres",          # Goblins
-	"res://battle_system/data/regiments/gloamgob_regiment.tres",      # Night Goblins
-	"res://battle_system/data/regiments/fanatic_regiment.tres",       # Fanatics
-	"res://battle_system/data/regiments/cavehop_regiment.tres",        # Squig Hoppers
+	"res://battle_system/data/regiments/gloamgob_regiment.tres",      # Gloamwood Goblins
+	"res://battle_system/data/regiments/gobguard_regiment.tres",      # Devourer's Guard
 	# Orc Infantry
-	"res://battle_system/data/regiments/orc_reavers_regiment.tres",       # Orc Boyz
-	"res://battle_system/data/regiments/bruisers_regiment.tres",        # Big 'Uns
-	"res://battle_system/data/regiments/ironback_regiment.tres",      # Black Orcs
+	"res://battle_system/data/regiments/orc_reavers_regiment.tres",   # Gate-Breakers
+	"res://battle_system/data/regiments/bruisers_regiment.tres",      # Span-Holders
+	"res://battle_system/data/regiments/ironback_regiment.tres",      # Forge-Hold Orcs
 	# Cavalry
-	"res://battle_system/data/regiments/wolfride_regiment.tres",      # Wolf Riders
-	"res://battle_system/data/regiments/tusker_regiment.tres",      # Boar Boyz
+	"res://battle_system/data/regiments/wolfride_regiment.tres",      # Gloamwood Riders
+	"res://battle_system/data/regiments/tusker_regiment.tres",        # Tusker Riders
 	# Ranged
-	"res://battle_system/data/regiments/gobarch_regiment.tres",       # Goblin Archers
-	"res://battle_system/data/regiments/tuskbow_regiment.tres",      # Arrer Boyz
+	"res://battle_system/data/regiments/gobarch_regiment.tres",       # Hold Crossbows
+	"res://battle_system/data/regiments/tuskbow_regiment.tres",       # Sinew-Bows
 	# Artillery
-	"res://battle_system/data/regiments/stonehurler_regiment.tres",       # Rock Lobber
+	"res://battle_system/data/regiments/stonehurler_regiment.tres",   # Kazan Stone-Thrower
+	# Monsters
+	"res://battle_system/data/regiments/troll_regiment.tres",         # Trolls
 
 	# =========================================================================
-	# UNDEAD
+	# LIZARDMEN — the Fen Kingdoms
 	# =========================================================================
 	# Melee Infantry
-	"res://battle_system/data/regiments/skelwar_regiment.tres",      # Vanheims
-	"res://battle_system/data/regiments/barrowward_regiment.tres",    # Grave Guard
-	# Cavalry
-	"res://battle_system/data/regiments/graveknight_regiment.tres",   # Grave Knights
+	"res://battle_system/data/regiments/dreadfen_spears_regiment.tres", # Dreadfen Spears
+	"res://battle_system/data/regiments/scaleguard_regiment.tres",    # Scaleback Guard
+	"res://battle_system/data/regiments/sunscale_regiment.tres",      # Sunscale Vanguard
 	# Ranged
-	"res://battle_system/data/regiments/gravearch_regiment.tres",     # Skeleton Archers
+	"res://battle_system/data/regiments/misthunter_regiment.tres",    # Mistfen Hunters
+	# Cavalry
+	"res://battle_system/data/regiments/raptor_rider_regiment.tres",  # Fen-Drake Riders
+	# Monsters
+	"res://battle_system/data/regiments/fen_behemoth_regiment.tres",  # Fen Behemoth
 
 	# =========================================================================
-	# SKAVEN
+	# TEGNAR — the Far-Ridden
 	# =========================================================================
-	# Melee Infantry
-	"res://battle_system/data/regiments/_unused/clanrats_regiment.tres",      # Clanrats
-	"res://battle_system/data/regiments/_unused/stmverm_regiment.tres",       # Stormvermin
-	"res://battle_system/data/regiments/_unused/ratslave_regiment.tres",      # Rat Slaves
-	"res://battle_system/data/regiments/_unused/eshin_regiment.tres",         # Eshin Assassins
-	"res://battle_system/data/regiments/_unused/plagmonk_regiment.tres",      # Plague Monks
-	"res://battle_system/data/regiments/_unused/packmast_regiment.tres",      # Packmasters
-	# Artillery / Weapons Teams
-	"res://battle_system/data/regiments/_unused/warpfire_regiment.tres",      # Warpfire Thrower
-	"res://battle_system/data/regiments/_unused/doomdivr_regiment.tres",      # Doom Diver
-
-	# =========================================================================
-	# ELVES
-	# =========================================================================
-	"res://battle_system/data/regiments/_unused/woodelf_regiment.tres",       # Wood Elf Archers
-	"res://battle_system/data/regiments/_unused/ilmarin_regiment.tres",       # Ilmarin
-
-	# =========================================================================
-	# MISC / MERCENARIES
-	# =========================================================================
-	"res://battle_system/data/regiments/bandit_regiment.tres",        # Bandits
-	"res://battle_system/data/regiments/mccapt_regiment.tres",        # Merc Captain
-	"res://battle_system/data/regiments/_unused/engr_regiment.tres",          # Engineers
-
-	# =========================================================================
-	# MONSTERS
-	# =========================================================================
-	"res://battle_system/data/regiments/_unused/ratogre_regiment.tres",       # Rat Ogres
-	"res://battle_system/data/regiments/giant_regiment.tres",         # Giant
-	"res://battle_system/data/regiments/_unused/treeman_regiment.tres",       # Treeman
-	"res://battle_system/data/regiments/troll_regiment.tres",         # Troll
-	"res://battle_system/data/regiments/dragon_regiment.tres",        # Dragon
-	"res://battle_system/data/regiments/wyvern_regiment.tres",        # Wyvern
+	"res://battle_system/data/regiments/tegnar_footband_regiment.tres", # The Foot-Band
+	"res://battle_system/data/regiments/tegnar_outrider_regiment.tres", # Tegnar Outriders
+	"res://battle_system/data/regiments/tegnar_tugan_regiment.tres",    # Tugan Riders
+	"res://battle_system/data/regiments/tegnar_sworn_regiment.tres",    # Standard-Sworn
 ]
 
 # ---------------------------------------------------------------------------

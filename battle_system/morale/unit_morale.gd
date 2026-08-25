@@ -28,6 +28,12 @@ signal broken_ratio_changed(ratio: float)
 var owner_regiment: Node = null
 var faction: int = 0  # 0 = player, 1 = enemy
 
+# Faction morale profile (§F2 overlay on BattleRules) — looked up ONCE by
+# RegimentData.faction in _init()/setup(), never re-fetched per tick. Null
+# means no authored profile for this faction; every call site below treats
+# null as neutral (see FactionMoraleProfile field docs).
+var _faction_profile: FactionMoraleProfile = null
+
 # Soldier tracking
 var _soldier_components: Array[MoraleComponent] = []
 var _broken_count: int = 0
@@ -45,13 +51,16 @@ const CAP_DRIFT_RATIO: float = 0.10  # 10% of morale damage applies to cap
 const CAP_DIMINISHING_DIVISOR: float = 20.0  # Controls diminishing returns above cap
 
 # Tick accumulator (4 Hz = 0.25s tick rate for engaged, 2 Hz for idle)
+# TICK_INTERVAL/AURA_TICK_INTERVAL read MoraleConstants' static vars, which are
+# populated by MoraleConstants._static_init() from BattleRules — not a
+# compile-time constant, so these must be var, not const.
 var _tick_accumulator: float = 0.0
-const TICK_INTERVAL: float = MoraleConstants.MORALE_TICK_RATE
+var TICK_INTERVAL: float = MoraleConstants.MORALE_TICK_RATE
 const TICK_INTERVAL_IDLE: float = 0.5  # Phase 11: Slower tick for non-engaged units
 
 # Aura/environment tick (1 Hz = 1.0s tick rate for surrounding/winning/aura checks)
 var _aura_tick_accumulator: float = 0.0
-const AURA_TICK_INTERVAL: float = MoraleConstants.AURA_TICK_RATE
+var AURA_TICK_INTERVAL: float = MoraleConstants.AURA_TICK_RATE
 
 # Combat tracking for WINNING modifier
 var _casualties_inflicted: int = 0
@@ -67,6 +76,8 @@ func _init(p_regiment: Node = null) -> void:
 	owner_regiment = p_regiment
 	if p_regiment and p_regiment.has_method("get") and p_regiment.get("is_player_controlled") != null:
 		faction = 0 if p_regiment.is_player_controlled else 1
+	if p_regiment and p_regiment.data:
+		_faction_profile = FactionMoraleProfile.for_faction(p_regiment.data.faction)
 
 
 func setup(p_regiment: Node) -> void:
@@ -74,6 +85,8 @@ func setup(p_regiment: Node) -> void:
 	owner_regiment = p_regiment
 	if p_regiment and p_regiment.get("is_player_controlled") != null:
 		faction = 0 if p_regiment.is_player_controlled else 1
+	if p_regiment and p_regiment.data:
+		_faction_profile = FactionMoraleProfile.for_faction(p_regiment.data.faction)
 
 # =============================================================================
 # MORALE CAP SYSTEM
@@ -189,6 +202,7 @@ func update(delta: float) -> void:
 		_tick_all_soldiers(effective_interval)
 		_update_averages()
 		_check_unit_state()
+		_apply_crumble_melt()
 
 	# Aura/environment tick at 1 Hz (general aura, surrounded, winning)
 	_aura_tick_accumulator += delta
@@ -471,9 +485,49 @@ func _check_unit_state() -> void:
 	if _is_routing and not _is_shattered:
 		if broken_ratio < MoraleConstants.UNIT_RALLY_BROKEN_RATIO:
 			_is_routing = false
-			_rally_grace_timer = RALLY_GRACE_SECONDS
+			var timeout_mult: float = _faction_profile.rout_timeout_mult if _faction_profile else 1.0
+			_rally_grace_timer = RALLY_GRACE_SECONDS * timeout_mult
 			unit_rallied.emit()
 			BattleSignals.regiment_rallied.emit(owner_regiment)
+
+
+func _apply_crumble_melt() -> void:
+	## CRUMBLE (§C2, 2026-08-24 roster decree). The dead do not run; they come
+	## apart. A regiment with data.crumbles=true and can_rout()=false converts a
+	## blocked rout into standing casualties: once the broken ratio breaches the
+	## rout threshold, it loses CRUMBLE_SOLDIERS_PER_TICK soldiers per
+	## CRUMBLE_BROKEN_STEP of broken ratio above the threshold, every
+	## morale-check tick. Casualties route through Regiment.take_casualties()
+	## so the ledger, corpse/bone VFX, and death signals all fire normally.
+	## The general's aura slows the melt for free (higher morale → fewer broken
+	## → lower ratio) — no special-casing; killing the general IS the counter.
+	## Called ONLY from the timed tick in update(), never from soldier-event
+	## re-entries of _check_unit_state(), so a kill can never recurse into
+	## another kill inside the same tick.
+	if _total_count == 0:
+		return
+	if not owner_regiment or not is_instance_valid(owner_regiment):
+		return
+	var reg_data: RegimentData = owner_regiment.data
+	if not reg_data or not reg_data.crumbles or reg_data.can_rout():
+		return
+	if owner_regiment.state == Regiment.State.DEAD:
+		return
+
+	var broken_ratio: float = float(_broken_count) / float(_total_count)
+	if broken_ratio < MoraleConstants.UNIT_ROUT_BROKEN_RATIO:
+		return
+
+	# 1 soldier per tick at the threshold, +1 per further 25% broken.
+	var excess: float = broken_ratio - MoraleConstants.UNIT_ROUT_BROKEN_RATIO
+	var steps: int = maxi(1, ceili(excess / MoraleConstants.CRUMBLE_BROKEN_STEP))
+	var melt: int = MoraleConstants.CRUMBLE_SOLDIERS_PER_TICK * steps
+
+	if DebugFlags and DebugFlags.morale:
+		print("[CRUMBLE] %s melts %d (broken %.0f%%)" % [
+			owner_regiment.name, melt, broken_ratio * 100.0])
+
+	owner_regiment.take_casualties(melt)
 
 
 func _on_soldier_broke(_soldier: Node) -> void:
@@ -541,12 +595,22 @@ func _apply_morale_resistance(event: MoraleEvent) -> MoraleEvent:
 				return empty
 
 		var resistance: float = owner_regiment.data.get_morale_resistance_modifier()
-		if resistance != 1.0:
+
+		# Faction profile overlay: flank/rear shock and Fear/Terror susceptibility.
+		# Both default to 1.0 (no change) when no profile is authored.
+		var profile_mult: float = 1.0
+		if _faction_profile:
+			if event.source in [MoraleEvent.Source.FLANK_ATTACK, MoraleEvent.Source.REAR_ATTACK]:
+				profile_mult = _faction_profile.flank_penalty_mult
+			elif event.source in [MoraleEvent.Source.FEAR, MoraleEvent.Source.TERROR]:
+				profile_mult = _faction_profile.fear_susceptibility_mult
+
+		if resistance != 1.0 or profile_mult != 1.0:
 			# Create modified event with reduced damage
 			var modified: MoraleEvent = MoraleEvent.new()
 			modified.source = event.source
-			modified.magnitude = event.magnitude * resistance
-			modified.source_position = event.source_position
+			modified.magnitude = event.magnitude * resistance * profile_mult
+			modified.origin_position = event.origin_position
 			return modified
 
 	return event
@@ -650,15 +714,25 @@ func get_soldier_count() -> int:
 
 
 func get_morale_state() -> MoraleEvent.State:
-	## Returns overall unit state based on average morale.
-	if _average_morale >= MoraleConstants.STATE_STEADY_MIN:
+	## Returns overall unit state based on average morale, shifted by the
+	## faction profile's state_band_offset (0.0 = unchanged).
+	var offset: float = _faction_profile.state_band_offset if _faction_profile else 0.0
+	var effective_morale: float = _average_morale + offset
+	if effective_morale >= MoraleConstants.STATE_STEADY_MIN:
 		return MoraleEvent.State.STEADY
-	elif _average_morale >= MoraleConstants.STATE_WAVERING_MIN:
+	elif effective_morale >= MoraleConstants.STATE_WAVERING_MIN:
 		return MoraleEvent.State.WAVERING
-	elif _average_morale >= MoraleConstants.STATE_SHAKEN_MIN:
+	elif effective_morale >= MoraleConstants.STATE_SHAKEN_MIN:
 		return MoraleEvent.State.SHAKEN
 	else:
 		return MoraleEvent.State.BROKEN
+
+
+func get_rout_contagion_radius_mult() -> float:
+	## Faction profile's rout-contagion radius multiplier (1.0 = unchanged).
+	## Consumed by MoraleSystem's rout cascade (the actual contagion-radius
+	## calc site; see MoraleSystem._on_regiment_routing).
+	return _faction_profile.rout_contagion_radius_mult if _faction_profile else 1.0
 
 # =============================================================================
 # SOLDIER DEATH HANDLING

@@ -1,5 +1,8 @@
-class_name CorpseField3D
 extends Node3D
+
+## Registered as the CorpseField3D autoload in project.godot, so this script
+## carries no class_name — an autoload and a global class cannot share one.
+## Type it by preloading the script; reach the live one at /root/CorpseField3D.
 
 ## Battlefield-wide VAT corpse pool (decree §III / analysis §4.1). The live
 ## crowd never plays deaths: Formation3D.kill_soldiers() hands a man here with

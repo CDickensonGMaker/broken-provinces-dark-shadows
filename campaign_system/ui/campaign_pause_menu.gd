@@ -32,38 +32,28 @@ func _setup_ui() -> void:
 
 	# Main panel
 	main_panel = PanelContainer.new()
+	main_panel.theme = DarkShadowsTheme.create_theme()
 	main_panel.set_anchors_preset(Control.PRESET_CENTER)
 	main_panel.offset_left = -150
 	main_panel.offset_right = 150
 	main_panel.offset_top = -180
 	main_panel.offset_bottom = 180
-
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.07, 0.06, 0.95)
-	style.border_color = Color(0.7, 0.55, 0.35)
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(6)
-	main_panel.add_theme_stylebox_override("panel", style)
+	main_panel.add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
 	add_child(main_panel)
 
-	# Content
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
-	main_panel.add_child(margin)
-
+	# Content — the theme's frame recipe already carries a 12px content
+	# margin; this MarginContainer used to be its own third convention (20px).
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 15)
-	margin.add_child(vbox)
+	main_panel.add_child(vbox)
 
 	# Title
 	var title := Label.new()
 	title.text = "PAUSED"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
 	title.add_theme_font_size_override("font_size", 28)
-	title.add_theme_color_override("font_color", Color(0.7, 0.55, 0.35))
+	title.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	vbox.add_child(title)
 
 	# Buttons
@@ -92,7 +82,6 @@ func _create_button(text: String) -> Button:
 	var btn := Button.new()
 	btn.text = text
 	btn.custom_minimum_size = Vector2(200, 40)
-	btn.add_theme_font_size_override("font_size", 16)
 	return btn
 
 

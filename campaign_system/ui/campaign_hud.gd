@@ -11,10 +11,9 @@ extends CanvasLayer
 @onready var regiment_list: VBoxContainer = $BattalionPanel/VBox/RegimentList
 @onready var movement_bar: ProgressBar = $BattalionPanel/VBox/MovementBar
 
-# UI Colors
-const COLOR_GOLD := Color(0.85, 0.7, 0.4, 1.0)
-const COLOR_TEXT := Color(0.95, 0.92, 0.85, 1.0)
-const COLOR_WARNING := Color(0.9, 0.3, 0.2, 1.0)
+# UI Colors — the project's one gold (DarkShadowsTheme.BRIGHT_BRASS) plus the
+# one status color the theme has no token for (settlement income, a positive
+# green distinct from the danger/negative BLOOD_EMBER token).
 const COLOR_INCOME := Color(0.5, 0.85, 0.5, 1.0)
 
 # Currently displayed battalion (for refreshing on turn end)
@@ -37,6 +36,7 @@ var mercenary_shop_panel: Control = null
 
 
 func _ready() -> void:
+	_apply_theme()
 	_create_contracts_button()
 	_create_contract_panel()
 	_create_border_frame()
@@ -58,22 +58,42 @@ func _ready() -> void:
 	hide_battalion_info()
 
 
+## Apply the shared theme to the two Control roots CampaignHUD owns directly
+## (TopBar, BattalionPanel) — CampaignHUD itself is a CanvasLayer and has no
+## theme property, so this is the earliest point in the tree a Theme can be
+## set to cascade to everything below (audit's "apply at root-scene _ready as
+## the interim" note). Buttons/Labels/ItemLists/ProgressBars added as children
+## afterward (Contracts, Recruit, regiment rows) inherit it automatically.
+func _apply_theme() -> void:
+	var ds_theme := DarkShadowsTheme.create_theme()
+	if $TopBar:
+		$TopBar.theme = ds_theme
+		if $TopBar.has_node("Background"):
+			($TopBar/Background as ColorRect).color = Color(DarkShadowsTheme.INK_SHADOW, 0.92)
+	if battalion_panel:
+		battalion_panel.theme = ds_theme
+
+
 func _update_display() -> void:
 	if gold_label:
 		gold_label.text = "Gold: %d" % CampaignManager.current_gold
-		gold_label.add_theme_color_override("font_color", COLOR_GOLD)
+		gold_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+		gold_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 
 	if upkeep_label:
 		var upkeep := CampaignManager.get_total_upkeep()
 		upkeep_label.text = "Upkeep: %d/turn" % upkeep
+		upkeep_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 		# Warn if upkeep exceeds gold
 		if upkeep > CampaignManager.current_gold:
-			upkeep_label.add_theme_color_override("font_color", COLOR_WARNING)
+			upkeep_label.add_theme_color_override("font_color", DarkShadowsTheme.BLOOD_EMBER)
 		else:
-			upkeep_label.add_theme_color_override("font_color", COLOR_TEXT)
+			upkeep_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 
 	if turn_label:
 		turn_label.text = "Turn: %d" % CampaignManager.turn_number
+		turn_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+		turn_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 
 
 func show_battalion_info(battalion_data) -> void:
@@ -84,6 +104,8 @@ func show_battalion_info(battalion_data) -> void:
 
 	if battalion_name_label:
 		battalion_name_label.text = battalion_data.battalion_name
+		battalion_name_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+		battalion_name_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 
 	if movement_bar:
 		movement_bar.max_value = battalion_data.max_movement_points
@@ -101,7 +123,7 @@ func show_battalion_info(battalion_data) -> void:
 				regiment.current_soldiers,
 				regiment.max_soldiers
 			]
-			label.add_theme_color_override("font_color", COLOR_TEXT)
+			label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 			regiment_list.add_child(label)
 
 
@@ -162,15 +184,14 @@ func _create_contracts_button() -> void:
 	# Create income label (shows settlement income)
 	income_label = Label.new()
 	income_label.text = ""
+	income_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	income_label.add_theme_color_override("font_color", COLOR_INCOME)
-	income_label.add_theme_font_size_override("font_size", 18)
 	$TopBar.add_child(income_label)
 	$TopBar.move_child(income_label, spacer.get_index())
 
 	# Create contracts button
 	contracts_button = Button.new()
 	contracts_button.text = "Contracts"
-	contracts_button.add_theme_font_size_override("font_size", 18)
 	contracts_button.pressed.connect(_on_contracts_button_pressed)
 	$TopBar.add_child(contracts_button)
 	$TopBar.move_child(contracts_button, spacer.get_index())
@@ -218,7 +239,7 @@ func update_contract_button_state() -> void:
 
 	if ContractManager.has_active_contract():
 		contracts_button.text = "Contracts [!]"
-		contracts_button.add_theme_color_override("font_color", COLOR_GOLD)
+		contracts_button.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	else:
 		contracts_button.text = "Contracts"
 		contracts_button.remove_theme_color_override("font_color")
@@ -306,7 +327,6 @@ func _create_recruit_button() -> void:
 
 	recruit_button = Button.new()
 	recruit_button.text = "Recruit"
-	recruit_button.add_theme_font_size_override("font_size", 18)
 	recruit_button.visible = false  # Hidden until battalion selected
 	recruit_button.pressed.connect(_on_recruit_button_pressed)
 	$TopBar.add_child(recruit_button)
@@ -322,18 +342,13 @@ func _create_mercenary_shop() -> void:
 	if not shop_script:
 		return
 
-	# Create wrapper panel for centering
-	var wrapper := PanelContainer.new()
+	# Wrapper only centers/sizes the popup — MercenaryShop paints its own
+	# frame+content panel (make_frame_panel/make_content_panel) internally, so
+	# giving the wrapper a second hand-built StyleBoxFlat would just double
+	# the border.
+	var wrapper := Control.new()
 	wrapper.name = "MercenaryShopWrapper"
 	wrapper.visible = false
-
-	# Dark panel style
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.04, 0.03, 0.98)
-	style.border_color = Color(0.35, 0.28, 0.18, 1.0)
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(4)
-	wrapper.add_theme_stylebox_override("panel", style)
 
 	# Center on screen with standard size
 	wrapper.set_anchors_preset(Control.PRESET_CENTER)
@@ -343,9 +358,11 @@ func _create_mercenary_shop() -> void:
 	wrapper.offset_right = 240
 	wrapper.offset_bottom = 300
 
-	# Create shop content
+	# Create shop content — wrapper is a plain Control (not a Container), so
+	# unlike the old PanelContainer it does not auto-fit a single child.
 	mercenary_shop_panel = Control.new()
 	mercenary_shop_panel.set_script(shop_script)
+	mercenary_shop_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	wrapper.add_child(mercenary_shop_panel)
 
 	# Connect signals

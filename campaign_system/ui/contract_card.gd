@@ -6,14 +6,9 @@ extends PanelContainer
 signal contract_accepted(contract: ContractData)
 signal contract_selected(contract: ContractData)
 
-# Dark color palette (Catacombs style)
-const COLOR_BG_CARD := Color(0.07, 0.06, 0.05, 0.96)
-const COLOR_BORDER := Color(0.35, 0.28, 0.18, 1.0)
-const COLOR_GOLD := Color(0.9, 0.7, 0.2, 1.0)
-const COLOR_TEXT := Color(0.9, 0.85, 0.75, 1.0)
-const COLOR_TEXT_DIM := Color(0.6, 0.55, 0.5, 1.0)
+# Status colors that aren't part of the gold/iron chrome.
 const COLOR_STAR_FILLED := Color(1.0, 0.85, 0.2, 1.0)
-const COLOR_STAR_EMPTY := Color(0.4, 0.4, 0.4, 1.0)
+const COLOR_STAR_EMPTY := DarkShadowsTheme.OILED_STEEL
 const COLOR_INCOME := Color(0.4, 0.7, 0.4, 1.0)
 
 # Objective type icons
@@ -40,24 +35,19 @@ var _accept_button: Button
 
 
 func _ready() -> void:
+	# Only build a Theme locally if nothing higher in the tree provided one
+	# (ContractListPanel assigns its own Theme, which already cascades here).
+	if not theme:
+		theme = DarkShadowsTheme.create_theme()
 	# Build UI structure
 	_build_ui()
 
 
 func _build_ui() -> void:
-	# Panel styling - darker card background
+	# Panel styling - card is the theme's content-panel layer (a step darker
+	# than the frame it usually sits inside, e.g. ContractListPanel's scroll).
 	custom_minimum_size = Vector2(400, 110)
-
-	var style := StyleBoxFlat.new()
-	style.bg_color = COLOR_BG_CARD
-	style.border_color = COLOR_BORDER
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(4)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 
 	# Main container
 	var vbox := VBoxContainer.new()
@@ -74,7 +64,8 @@ func _build_ui() -> void:
 	_header_box.add_child(_threat_label)
 
 	_name_label = Label.new()
-	_name_label.add_theme_color_override("font_color", COLOR_TEXT)
+	_name_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	_name_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	_name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_header_box.add_child(_name_label)
 
@@ -85,7 +76,7 @@ func _build_ui() -> void:
 
 	# Region
 	_region_label = Label.new()
-	_region_label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
+	_region_label.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	vbox.add_child(_region_label)
 
 	# Info row: enemies | reward
@@ -94,11 +85,13 @@ func _build_ui() -> void:
 	vbox.add_child(_info_box)
 
 	_enemies_label = Label.new()
+	_enemies_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	_enemies_label.add_theme_color_override("font_color", Color(0.8, 0.5, 0.5, 1.0))
 	_info_box.add_child(_enemies_label)
 
 	_reward_label = Label.new()
-	_reward_label.add_theme_color_override("font_color", COLOR_GOLD)
+	_reward_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	_reward_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	_reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_info_box.add_child(_reward_label)
 
@@ -160,9 +153,14 @@ func set_active(is_active: bool) -> void:
 	var style := get_theme_stylebox("panel") as StyleBoxFlat
 	if style:
 		if is_active:
-			style.border_color = COLOR_GOLD
+			style.border_color = DarkShadowsTheme.BRIGHT_BRASS
+			style.set_border_width_all(2)
 		else:
-			style.border_color = COLOR_BORDER
+			style.border_color = DarkShadowsTheme.AGED_BRASS
+			style.border_width_left = 0
+			style.border_width_right = 0
+			style.border_width_top = 0
+			style.border_width_bottom = 0
 
 
 func _on_accept_pressed() -> void:

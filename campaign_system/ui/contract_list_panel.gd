@@ -5,14 +5,8 @@ extends PanelContainer
 
 const ContractCardScript = preload("res://campaign_system/ui/contract_card.gd")
 
-# Dark color palette (Catacombs style)
-const COLOR_BG := Color(0.05, 0.04, 0.03, 0.98)
-const COLOR_BORDER := Color(0.35, 0.28, 0.18, 1.0)
-const COLOR_GOLD := Color(0.9, 0.7, 0.2, 1.0)
-const COLOR_TEXT := Color(0.9, 0.85, 0.75, 1.0)
-const COLOR_TEXT_DIM := Color(0.6, 0.55, 0.5, 1.0)
+# Status color — active-contract text isn't part of the gold/iron chrome.
 const COLOR_ACTIVE := Color(0.4, 0.7, 0.4, 1.0)
-const COLOR_HEADER := Color(0.9, 0.7, 0.2, 1.0)  # Gold header
 
 # UI nodes
 var _title_label: Label
@@ -33,6 +27,7 @@ var _selected_contract: ContractData = null
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_build_ui()
 
 	# Connect to ContractManager signals
@@ -46,19 +41,11 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	# Panel styling - standard large popup size (480x600)
+	# Panel styling - standard large popup size (480x600), theme's frame
+	# recipe + content margins (research §Panel recipe / audit's "three
+	# competing margin conventions" — this is the one that wins).
 	custom_minimum_size = Vector2(480, 600)
-
-	var style := StyleBoxFlat.new()
-	style.bg_color = COLOR_BG
-	style.border_color = COLOR_BORDER
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(4)
-	style.content_margin_left = 16
-	style.content_margin_right = 16
-	style.content_margin_top = 14
-	style.content_margin_bottom = 14
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
 
 	# Main vertical layout
 	var main_vbox := VBoxContainer.new()
@@ -71,7 +58,8 @@ func _build_ui() -> void:
 
 	_title_label = Label.new()
 	_title_label.text = "CONTRACTS"
-	_title_label.add_theme_color_override("font_color", COLOR_HEADER)
+	_title_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
+	_title_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header_box.add_child(_title_label)
 
@@ -89,17 +77,18 @@ func _build_ui() -> void:
 
 	var active_header := Label.new()
 	active_header.text = "Active Contract:"
+	active_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	active_header.add_theme_color_override("font_color", COLOR_ACTIVE)
 	_active_contract_box.add_child(active_header)
 
 	_active_label = Label.new()
-	_active_label.add_theme_color_override("font_color", COLOR_TEXT)
+	_active_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	_active_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_active_contract_box.add_child(_active_label)
 
 	_march_button = Button.new()
 	_march_button.text = "March to Battle"
-	_march_button.add_theme_color_override("font_color", COLOR_GOLD)
+	_march_button.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	_march_button.pressed.connect(_on_march_pressed)
 	_active_contract_box.add_child(_march_button)
 
@@ -110,12 +99,14 @@ func _build_ui() -> void:
 
 	# Separator
 	_separator = HSeparator.new()
+	_separator.modulate = DarkShadowsTheme.AGED_BRASS
 	main_vbox.add_child(_separator)
 
 	# Available contracts header
 	_available_label = Label.new()
 	_available_label.text = "Available Contracts"
-	_available_label.add_theme_color_override("font_color", COLOR_HEADER)
+	_available_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	_available_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	main_vbox.add_child(_available_label)
 
 	# Scroll container for contract list
@@ -132,7 +123,7 @@ func _build_ui() -> void:
 	# No contracts placeholder
 	_no_contracts_label = Label.new()
 	_no_contracts_label.text = "No contracts available.\nCheck back next turn."
-	_no_contracts_label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
+	_no_contracts_label.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	_no_contracts_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_no_contracts_label.visible = false
 	main_vbox.add_child(_no_contracts_label)

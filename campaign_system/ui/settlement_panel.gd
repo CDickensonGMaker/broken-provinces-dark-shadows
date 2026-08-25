@@ -1,5 +1,4 @@
 # Settlement interaction panel - shows settlement info and Enter/Attack buttons.
-# Dark theme following Catacombs of Gore UI style.
 extends PanelContainer
 
 
@@ -8,14 +7,10 @@ signal attack_settlement(settlement: Resource)
 signal panel_closed()
 
 
-# Dark color palette (Catacombs style)
-const COLOR_BG := Color(0.05, 0.04, 0.03, 0.98)
-const COLOR_BG_CARD := Color(0.07, 0.06, 0.05, 0.96)
-const COLOR_BORDER := Color(0.35, 0.28, 0.18, 1.0)
-const COLOR_GOLD := Color(0.9, 0.7, 0.2, 1.0)
-const COLOR_TEXT := Color(0.9, 0.85, 0.75, 1.0)
-const COLOR_TEXT_DIM := Color(0.6, 0.55, 0.5, 1.0)
-const COLOR_HOSTILE := Color(0.8, 0.25, 0.2, 1.0)
+# Status colors — friendly/hostile read as green/red, distinct from the
+# gold/iron chrome (DarkShadowsTheme owns the one gold: BRIGHT_BRASS).
+# Hostile maps onto the theme's one danger token instead of a local red.
+const COLOR_HOSTILE := DarkShadowsTheme.BLOOD_EMBER
 const COLOR_FRIENDLY := Color(0.4, 0.7, 0.4, 1.0)
 
 # Panel size (standard large popup)
@@ -38,19 +33,14 @@ var close_button: Button
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_setup_style()
 	_create_ui()
 	visible = false
 
 
 func _setup_style() -> void:
-	# Dark panel background
-	var style := StyleBoxFlat.new()
-	style.bg_color = COLOR_BG
-	style.border_color = COLOR_BORDER
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(4)
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
 
 	# Set size
 	custom_minimum_size = PANEL_SIZE
@@ -58,22 +48,16 @@ func _setup_style() -> void:
 
 
 func _create_ui() -> void:
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
-	add_child(margin)
-
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 12)
-	margin.add_child(vbox)
+	add_child(vbox)
 
 	# Title
 	title_label = Label.new()
 	title_label.text = "Settlement Name"
-	title_label.add_theme_font_size_override("font_size", 28)
-	title_label.add_theme_color_override("font_color", COLOR_GOLD)
+	title_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
+	title_label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_TITLE)
+	title_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(title_label)
 
@@ -83,8 +67,8 @@ func _create_ui() -> void:
 
 	type_label = Label.new()
 	type_label.text = "Village"
-	type_label.add_theme_font_size_override("font_size", 18)
-	type_label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
+	type_label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	type_label.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	header_row.add_child(type_label)
 
 	var spacer := Control.new()
@@ -93,8 +77,8 @@ func _create_ui() -> void:
 
 	owner_label = Label.new()
 	owner_label.text = "Neutral"
-	owner_label.add_theme_font_size_override("font_size", 18)
-	owner_label.add_theme_color_override("font_color", COLOR_TEXT)
+	owner_label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	owner_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	header_row.add_child(owner_label)
 
 	# Separator
@@ -119,8 +103,9 @@ func _create_ui() -> void:
 	# Buildings section
 	var buildings_header := Label.new()
 	buildings_header.text = "Buildings"
-	buildings_header.add_theme_font_size_override("font_size", 20)
-	buildings_header.add_theme_color_override("font_color", COLOR_GOLD)
+	buildings_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	buildings_header.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER + 2)
+	buildings_header.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	vbox.add_child(buildings_header)
 
 	var scroll := ScrollContainer.new()
@@ -146,7 +131,7 @@ func _create_ui() -> void:
 	button_container.add_child(attack_button)
 
 	# Close button
-	close_button = _create_button("Close", COLOR_TEXT_DIM)
+	close_button = _create_button("Close", DarkShadowsTheme.OILED_STEEL)
 	close_button.pressed.connect(_on_close_pressed)
 	vbox.add_child(close_button)
 
@@ -157,8 +142,8 @@ func _create_stat_row(parent: Control, label_text: String, value_text: String) -
 
 	var label := Label.new()
 	label.text = label_text
-	label.add_theme_font_size_override("font_size", 18)
-	label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
+	label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	label.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	row.add_child(label)
 
 	var spacer := Control.new()
@@ -167,38 +152,33 @@ func _create_stat_row(parent: Control, label_text: String, value_text: String) -
 
 	var value := Label.new()
 	value.text = value_text
-	value.add_theme_font_size_override("font_size", 18)
-	value.add_theme_color_override("font_color", COLOR_TEXT)
+	value.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	value.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	value.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	row.add_child(value)
 
 	return value
 
 
+## make_button_normal/hover/pressed already cover the neutral frame chrome via
+## the cascaded Theme; this only tints the border/text per-button (friendly
+## green, hostile/blood-ember red, dim close) the way the recipe's hover state
+## brightens toward Bright Brass for the default case.
 func _create_button(text: String, color: Color) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.add_theme_font_size_override("font_size", 18)
 
-	var style_normal := StyleBoxFlat.new()
-	style_normal.bg_color = COLOR_BG_CARD
+	var style_normal := DarkShadowsTheme.make_button_normal()
 	style_normal.border_color = color
-	style_normal.set_border_width_all(2)
-	style_normal.set_corner_radius_all(3)
 	button.add_theme_stylebox_override("normal", style_normal)
 
-	var style_hover := StyleBoxFlat.new()
-	style_hover.bg_color = color.darkened(0.7)
-	style_hover.border_color = color
-	style_hover.set_border_width_all(2)
-	style_hover.set_corner_radius_all(3)
+	var style_hover := DarkShadowsTheme.make_button_hover()
+	style_hover.border_color = color.lightened(0.15)
 	button.add_theme_stylebox_override("hover", style_hover)
 
-	var style_pressed := StyleBoxFlat.new()
-	style_pressed.bg_color = color.darkened(0.5)
+	var style_pressed := DarkShadowsTheme.make_button_pressed()
 	style_pressed.border_color = color
-	style_pressed.set_border_width_all(2)
-	style_pressed.set_corner_radius_all(3)
 	button.add_theme_stylebox_override("pressed", style_pressed)
 
 	button.add_theme_color_override("font_color", color)
@@ -209,7 +189,7 @@ func _create_button(text: String, color: Color) -> Button:
 
 func _create_separator_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = COLOR_BORDER
+	style.bg_color = DarkShadowsTheme.AGED_BRASS
 	style.set_content_margin_all(1)
 	return style
 
@@ -263,8 +243,8 @@ func _populate_buildings(settlement: Resource) -> void:
 	if settlement.buildings.is_empty():
 		var empty_label := Label.new()
 		empty_label.text = "No buildings constructed"
-		empty_label.add_theme_font_size_override("font_size", 16)
-		empty_label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
+		empty_label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_BODY + 2)
+		empty_label.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		buildings_container.add_child(empty_label)
 		return
 
@@ -274,15 +254,16 @@ func _populate_buildings(settlement: Resource) -> void:
 
 		var name_label := Label.new()
 		name_label.text = building.display_name if "display_name" in building else building.building_id
-		name_label.add_theme_font_size_override("font_size", 16)
-		name_label.add_theme_color_override("font_color", COLOR_TEXT)
+		name_label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_BODY + 2)
+		name_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 		building_row.add_child(name_label)
 
 		if "income_bonus" in building and building.income_bonus > 0:
 			var bonus := Label.new()
 			bonus.text = " (+%d gold)" % building.income_bonus
-			bonus.add_theme_font_size_override("font_size", 14)
-			bonus.add_theme_color_override("font_color", COLOR_GOLD)
+			bonus.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+			bonus.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_BODY)
+			bonus.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 			building_row.add_child(bonus)
 
 

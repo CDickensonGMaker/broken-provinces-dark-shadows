@@ -125,11 +125,14 @@ func _build_terrain() -> void:
 	add_child(_terrain)
 
 
-## CorpseField3D is not a project.godot autoload this wave (see its file
-## header) — parked directly under the actual viewport root so Formation3D's
-## get_node_or_null("/root/CorpseField3D") resolves exactly like an autoload
-## would, without touching project.godot.
+## CorpseField3D is a project.godot autoload; use it when present so the slice
+## exercises the same node the battle scene does, and stand one up only when
+## running against a project that has not registered it.
 func _build_corpse_field() -> void:
+	var existing := get_tree().root.get_node_or_null("CorpseField3D")
+	if existing != null:
+		_corpse_field = existing
+		return
 	_corpse_field = CorpseField3DScript.new()
 	_corpse_field.name = "CorpseField3D"
 	get_tree().root.add_child(_corpse_field)

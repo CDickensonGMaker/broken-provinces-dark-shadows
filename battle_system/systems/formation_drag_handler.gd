@@ -590,16 +590,43 @@ func _end_drag(screen_pos: Vector2):
 	_apply_formation(midpoint, facing_direction, formation_width)
 
 
+## Locked control groups spread their fire instead of dogpiling one enemy.
+## Empty dictionary means "no lock applies" and every caller falls back to the
+## clicked target.
+func _locked_attack_split(enemy_target: Regiment) -> Dictionary:
+	var sel: Array = SelectionManager.selected_regiments
+	if sel.is_empty() or not is_instance_valid(enemy_target):
+		return {}
+	var gid: int = SelectionManager.find_group_for(sel[0])
+	if gid < 0 or not SelectionManager.is_group_locked(gid):
+		return {}
+	return SelectionManager.get_locked_attack_split(gid, enemy_target)
+
+
+## Locked control groups hold the shape captured at lock time, re-applied
+## around the order point. Empty dictionary means no lock applies.
+func _locked_move_targets(order_midpoint: Vector3) -> Dictionary:
+	var sel: Array = SelectionManager.selected_regiments
+	if sel.is_empty():
+		return {}
+	var gid: int = SelectionManager.find_group_for(sel[0])
+	if gid < 0 or not SelectionManager.is_group_locked(gid):
+		return {}
+	return SelectionManager.get_locked_move_targets(gid, order_midpoint)
+
+
 func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 	# First, check if we clicked on an enemy unit
 	var enemy_target: Regiment = _raycast_enemy(screen_pos)
 
 	if enemy_target:
 		_flash_destination(enemy_target.global_position, true)
+		var split: Dictionary = _locked_attack_split(enemy_target)
 		for regiment in SelectionManager.selected_regiments:
 			if is_instance_valid(regiment):
-				_issue_attack_order(regiment, enemy_target)
-				_ack_face_toward(regiment, enemy_target.global_position)
+				var target: Regiment = split.get(regiment, enemy_target)
+				_issue_attack_order(regiment, target)
+				_ack_face_toward(regiment, target.global_position)
 		return
 
 	# Fallback to normal move order
@@ -614,8 +641,13 @@ func _issue_simple_move(screen_pos: Vector2, run: bool = false):
 		if is_instance_valid(regiment):
 			move_group.append(regiment)
 
-	# Calculate spread vectors to prevent clustering (spring1944-inspired)
+	# Calculate spread vectors to prevent clustering (spring1944-inspired).
+	# A locked control group keeps the shape it was locked in instead.
 	var spread_positions := _calculate_spread_positions(move_group, ground_pos)
+	var locked_targets: Dictionary = _locked_move_targets(ground_pos)
+	for regiment in locked_targets.keys():
+		if move_group.has(regiment):
+			spread_positions[regiment] = locked_targets[regiment]
 
 	# Check if we're in deployment phase - instant teleport vs move order
 	var is_deployment: bool = DeploymentManager and DeploymentManager.is_deployment_phase()

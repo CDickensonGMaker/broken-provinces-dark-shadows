@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 DebugFlags="*res://battle_system/debug/debug_flags.gd"
+CorpseField3D="*res://battle_system/rendering/corpse_field_3d.gd"
 CombatEffects="*res://battle_system/effects/combat_effects.gd"
 AudioManager="*res://battle_system/systems/audio_manager.gd"
 WeatherSystem="*res://battle_system/systems/weather_system.gd"

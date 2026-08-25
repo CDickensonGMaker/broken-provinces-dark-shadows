@@ -4,7 +4,13 @@ const TerrainHelperScript = preload("res://battle_system/terrain/terrain_helper.
 
 
 var selected_regiments: Array[Regiment] = []
-var saved_groups: Dictionary = {}   # int -> Array[Regiment]
+# int -> { "regiments": Array[Regiment], "locked": bool, "lock_offsets": Dictionary }
+# lock_offsets is Regiment -> Vector3, the regiment's XZ offset from the
+# group's centroid captured at the moment the group was locked (see
+# _capture_lock_offsets). Unlocked groups always carry locked=false and an
+# empty lock_offsets — save/recall reads only ["regiments"] for them, so
+# behaviour for unlocked groups is unchanged from the old int->Array shape.
+var saved_groups: Dictionary = {}
 var drag_start: Vector2 = Vector2.ZERO
 var is_dragging: bool = false
 var last_click_time: float = 0.0
@@ -83,6 +89,18 @@ func _handle_key_input(event: InputEventKey):
 	# Ctrl+G: Create next available group (1-9)
 	if event.ctrl_pressed and event.keycode == KEY_G:
 		_create_next_group()
+		return
+
+	# Ctrl+A: Select the whole army (Total War invariant control scheme; see
+	# production/war_room/ui_polish_2026-08-25/
+	# research_tw_controls_and_design_language.md Part 1 item 1).
+	# CONFLICT: camera/battle_camera.gd:74 polls KEY_A with no ctrl_pressed
+	# guard (`if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A)`),
+	# so holding Ctrl+A also pans the camera left. battle_camera.gd is outside
+	# this pass's owned files — flagged for a follow-up: guard that poll with
+	# `and not Input.is_key_pressed(KEY_CTRL)`.
+	if event.ctrl_pressed and event.keycode == KEY_A:
+		_select_whole_army()
 		return
 
 	# Control groups: Ctrl+0-9 save, 0-9 recall, Shift+0-9 add to selection
@@ -231,15 +249,35 @@ func clear_selection():
 	selected_regiments.clear()
 	BattleSignals.selection_cleared.emit()
 func _save_group(id: int):
-	saved_groups[id] = selected_regiments.duplicate()
-	BattleSignals.group_saved.emit(id, saved_groups[id])
+	# Re-saving an already-locked group keeps it locked (composition changed,
+	# not the player's lock intent) and re-captures offsets around the new
+	# membership; a fresh/unlocked group stays unlocked exactly as before.
+	var was_locked: bool = saved_groups.has(id) and saved_groups[id].get("locked", false)
+	saved_groups[id] = {
+		"regiments": selected_regiments.duplicate(),
+		"locked": was_locked,
+		"lock_offsets": {}
+	}
+	if was_locked:
+		_capture_lock_offsets(id)
+	BattleSignals.group_saved.emit(id, saved_groups[id]["regiments"])
 func _recall_group(id: int):
 	if saved_groups.has(id):
 		clear_selection()
-		for r in saved_groups[id]:
+		for r in saved_groups[id]["regiments"]:
 			if is_instance_valid(r):
 				_add_to_selection(r)
 		BattleSignals.group_recalled.emit(id)
+
+
+func _select_whole_army() -> void:
+	"""Select every living player regiment (Ctrl+A). Reuses the same
+	clear -> _add_to_selection path _recall_group uses so cards, rings and
+	signals sync exactly as group recall does."""
+	clear_selection()
+	for regiment in get_tree().get_nodes_in_group("player_regiments"):
+		if is_instance_valid(regiment) and regiment.state != Regiment.State.DEAD:
+			_add_to_selection(regiment)
 func _raycast_regiment(screen_pos: Vector2) -> Regiment:
 	var viewport := _get_battle_viewport()
 	if not viewport:
@@ -401,7 +439,7 @@ func _select_all_of_type(regiment: Regiment):
 func _add_group_to_selection(id: int):
 	"""Add a saved group to current selection without clearing"""
 	if saved_groups.has(id):
-		for r in saved_groups[id]:
+		for r in saved_groups[id]["regiments"]:
 			if is_instance_valid(r):
 				_add_to_selection(r)
 
@@ -413,11 +451,11 @@ func _create_next_group():
 
 	# Find first empty slot (1-9, skip 0)
 	for i in range(1, 10):
-		var group_is_empty: bool = not saved_groups.has(i) or saved_groups.get(i, []).is_empty()
+		var group_is_empty: bool = not saved_groups.has(i) or saved_groups[i]["regiments"].is_empty()
 		# Also check if all units in group are dead (effectively empty)
 		if saved_groups.has(i):
 			var any_valid: bool = false
-			for r in saved_groups[i]:
+			for r in saved_groups[i]["regiments"]:
 				if is_instance_valid(r) and r.state != Regiment.State.DEAD:
 					any_valid = true
 					break
@@ -760,7 +798,7 @@ func find_group_for(regiment: Regiment) -> int:
 	"""Find which control group (if any) contains this regiment.
 	Returns group ID (0-9) or -1 if not in any group."""
 	for group_id: int in saved_groups.keys():
-		var group_members: Array = saved_groups[group_id]
+		var group_members: Array = saved_groups[group_id]["regiments"]
 		if regiment in group_members:
 			return group_id
 	return -1
@@ -777,7 +815,7 @@ func get_regiments_by_group() -> Dictionary:
 	for group_id in range(1, 10):
 		if saved_groups.has(group_id):
 			var valid_members: Array = []
-			for r in saved_groups[group_id]:
+			for r in saved_groups[group_id]["regiments"]:
 				if is_instance_valid(r) and r.state != Regiment.State.DEAD:
 					valid_members.append(r)
 					assigned.append(r)
@@ -787,7 +825,7 @@ func get_regiments_by_group() -> Dictionary:
 	# Group 0 last
 	if saved_groups.has(0):
 		var valid_members: Array = []
-		for r in saved_groups[0]:
+		for r in saved_groups[0]["regiments"]:
 			if is_instance_valid(r) and r.state != Regiment.State.DEAD:
 				valid_members.append(r)
 				assigned.append(r)
@@ -802,4 +840,140 @@ func get_regiments_by_group() -> Dictionary:
 	if not ungrouped.is_empty():
 		result[-1] = ungrouped
 
+	return result
+
+
+# === GROUP LOCK (Total War-style hold formation / split-fire) ===
+# UI entry point: control_group_bar.gd's padlock swatch calls
+# _toggle_group_lock(). The two query methods below
+# (get_locked_move_targets / get_locked_attack_split) are the ready-to-call
+# logic for applying lock behaviour to an order; wiring them into the actual
+# order-issuance path is FLAGGED, not done here — see the note above each.
+
+func is_group_locked(id: int) -> bool:
+	return saved_groups.has(id) and saved_groups[id].get("locked", false)
+
+
+func _toggle_group_lock(id: int) -> void:
+	"""Flip a group's lock state. Locking captures each member's current XZ
+	offset from the group centroid (_capture_lock_offsets); unlocking drops
+	those offsets. No-op for an empty/unsaved slot."""
+	if not saved_groups.has(id):
+		return
+	var group: Dictionary = saved_groups[id]
+	var locked: bool = not group.get("locked", false)
+	group["locked"] = locked
+	if locked:
+		_capture_lock_offsets(id)
+	else:
+		group["lock_offsets"] = {}
+	BattleSignals.group_lock_changed.emit(id, locked)
+
+
+func _capture_lock_offsets(id: int) -> void:
+	"""Record each living member's XZ offset from the group's centroid at
+	this instant. This is the formation shape a locked group holds on its
+	next move order (get_locked_move_targets), not re-derived per order."""
+	if not saved_groups.has(id):
+		return
+	var group: Dictionary = saved_groups[id]
+	var valid: Array = []
+	var centroid: Vector3 = Vector3.ZERO
+	for r in group["regiments"]:
+		if is_instance_valid(r):
+			valid.append(r)
+			centroid += r.global_position
+	if valid.is_empty():
+		group["lock_offsets"] = {}
+		return
+	centroid /= float(valid.size())
+	var offsets: Dictionary = {}
+	for r in valid:
+		offsets[r] = r.global_position - centroid
+	group["lock_offsets"] = offsets
+
+
+## Locked-group MOVE order targets: re-applies the offsets captured at lock
+## time around the new order's midpoint, so the group holds its formation
+## shape instead of collapsing onto one point.
+##
+## NOT WIRED IN: the live move-order path is FormationDragHandler
+## (battle_system/systems/formation_drag_handler.gd), which is outside this
+## pass's owned files. That file's _issue_simple_move() (ground-move branch,
+## ~:605-646) and _apply_formation() (~:649-711) both currently spread
+## SelectionManager.selected_regiments with their own grid/line logic
+## regardless of group lock. The hook a follow-up needs: before building
+## move_group/target_positions, check
+## `SelectionManager.find_group_for(selected_regiments[0])` (or compare the
+## full selection against a saved group) and, if
+## `SelectionManager.is_group_locked(gid)`, call
+## `SelectionManager.get_locked_move_targets(gid, order_midpoint)` and use
+## its Regiment->Vector3 map as the per-regiment target instead of the
+## drag/spread formula.
+func get_locked_move_targets(id: int, order_midpoint: Vector3) -> Dictionary:
+	var result: Dictionary = {}
+	if not saved_groups.has(id):
+		return result
+	var group: Dictionary = saved_groups[id]
+	if not group.get("locked", false):
+		return result
+	var offsets: Dictionary = group.get("lock_offsets", {})
+	for r in group["regiments"]:
+		if not is_instance_valid(r):
+			continue
+		var offset: Vector3 = offsets.get(r, Vector3.ZERO)
+		result[r] = order_midpoint + offset
+	return result
+
+
+## Locked-group ATTACK order split: distributes the group's regiments across
+## `primary_target` and its nearest same-side neighbours (simple nearest-N,
+## no new AI) instead of every regiment piling onto the one enemy that was
+## clicked. Returns Regiment -> Regiment (assigned target).
+##
+## NOT WIRED IN: same foreign-file situation as get_locked_move_targets().
+## The hook belongs in FormationDragHandler._issue_simple_move()'s
+## `if enemy_target:` branch (~:597-603), which currently does
+## `for regiment in SelectionManager.selected_regiments: _issue_attack_order(regiment, enemy_target)`
+## — every regiment dogpiles enemy_target. A follow-up should check
+## `SelectionManager.is_group_locked(gid)` for the group owning the
+## selection and, if locked, call
+## `SelectionManager.get_locked_attack_split(gid, enemy_target)` and issue
+## each regiment's _issue_attack_order against ITS assigned target from the
+## returned map instead of the single enemy_target.
+func get_locked_attack_split(id: int, primary_target: Regiment) -> Dictionary:
+	var result: Dictionary = {}
+	if not saved_groups.has(id) or not is_instance_valid(primary_target):
+		return result
+	var group: Dictionary = saved_groups[id]
+	if not group.get("locked", false):
+		return result
+
+	var my_regiments: Array = []
+	for r in group["regiments"]:
+		if is_instance_valid(r) and r.state != Regiment.State.DEAD:
+			my_regiments.append(r)
+	if my_regiments.is_empty():
+		return result
+
+	# Candidates: the clicked target plus its nearest same-side neighbours,
+	# nearest-first, capped at however many of my regiments need a target.
+	var same_side_group: String = "player_regiments" if primary_target.is_player_controlled else "enemy_regiments"
+	var candidates: Array = [primary_target]
+	var others: Array = []
+	for r in get_tree().get_nodes_in_group(same_side_group):
+		if r == primary_target or not is_instance_valid(r) or r.state == Regiment.State.DEAD:
+			continue
+		others.append(r)
+	others.sort_custom(func(a, b):
+		return primary_target.global_position.distance_squared_to(a.global_position) \
+			< primary_target.global_position.distance_squared_to(b.global_position)
+	)
+	var extra_needed: int = mini(my_regiments.size(), others.size() + 1) - 1
+	for i in extra_needed:
+		candidates.append(others[i])
+
+	# Round-robin my regiments across the candidate targets.
+	for i in my_regiments.size():
+		result[my_regiments[i]] = candidates[i % candidates.size()]
 	return result

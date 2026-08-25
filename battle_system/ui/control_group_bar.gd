@@ -15,6 +15,7 @@ var group_labels: Array[Label] = []
 var group_health_bars: Array[ProgressBar] = []
 var group_status_labels: Array[Label] = []
 var group_composition_labels: Array[Label] = []
+var group_lock_swatches: Array[Panel] = []
 
 # Colors
 const COLOR_PANEL_BG = Color(0.08, 0.06, 0.05, 0.9)
@@ -109,16 +110,51 @@ func _create_group_panel(group_id: int) -> Panel:
 	panel.add_child(status_label)
 	group_status_labels.append(status_label)
 
+	# Lock toggle (bottom-right corner swatch) — Total War-style group lock:
+	# hold formation on move, split attacks across neighbours instead of
+	# dogpiling. mouse_filter STOP absorbs the click here so it never reaches
+	# the panel's own recall-group handler below.
+	var lock_swatch: Panel = Panel.new()
+	lock_swatch.offset_left = 54
+	lock_swatch.offset_top = 38
+	lock_swatch.offset_right = 66
+	lock_swatch.offset_bottom = 50
+	lock_swatch.mouse_filter = Control.MOUSE_FILTER_STOP
+	lock_swatch.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	lock_swatch.tooltip_text = "Lock group: hold formation on move, split attacks across neighbours"
+	lock_swatch.add_theme_stylebox_override("panel", _make_lock_stylebox(false))
+	lock_swatch.gui_input.connect(_on_lock_input.bind(group_id))
+	panel.add_child(lock_swatch)
+	group_lock_swatches.append(lock_swatch)
+
 	# Click handler
 	panel.gui_input.connect(_on_panel_input.bind(group_id))
 
 	return panel
 
 
+func _make_lock_stylebox(locked: bool) -> StyleBoxFlat:
+	## Locked = filled Bright Brass swatch; unlocked = dim Aged Brass outline
+	## only. Matches the panel recipe's StyleBoxFlat-only chrome (research
+	## §Panel recipe) rather than a font-glyph padlock icon.
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.set_corner_radius_all(2)
+	if locked:
+		style.bg_color = DarkShadowsTheme.BRIGHT_BRASS
+		style.border_color = DarkShadowsTheme.BRIGHT_BRASS
+		style.set_border_width_all(1)
+	else:
+		style.bg_color = Color.TRANSPARENT
+		style.border_color = Color(DarkShadowsTheme.AGED_BRASS, 0.7)
+		style.set_border_width_all(2)
+	return style
+
+
 func _connect_signals():
 	if BattleSignals:
 		BattleSignals.group_saved.connect(_on_group_saved)
 		BattleSignals.group_recalled.connect(_on_group_recalled)
+		BattleSignals.group_lock_changed.connect(_on_group_lock_changed)
 
 
 func _on_group_saved(group_id: int, regiments: Array):
@@ -224,12 +260,24 @@ func _on_panel_input(event: InputEvent, group_id: int):
 			SelectionManager._recall_group(group_id)
 
 
+func _on_lock_input(event: InputEvent, group_id: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if SelectionManager:
+			SelectionManager._toggle_group_lock(group_id)
+
+
+func _on_group_lock_changed(group_id: int, locked: bool) -> void:
+	if group_id < 0 or group_id >= GROUP_COUNT:
+		return
+	group_lock_swatches[group_id].add_theme_stylebox_override("panel", _make_lock_stylebox(locked))
+
+
 func _process(_delta):
 	# Update group displays periodically
 	if SelectionManager:
 		for i in range(GROUP_COUNT):
 			if SelectionManager.saved_groups.has(i):
-				var regiments: Array = SelectionManager.saved_groups[i]
+				var regiments: Array = SelectionManager.saved_groups[i]["regiments"]
 				# Filter out invalid regiments
 				regiments = regiments.filter(func(r): return is_instance_valid(r))
 				if regiments.is_empty():

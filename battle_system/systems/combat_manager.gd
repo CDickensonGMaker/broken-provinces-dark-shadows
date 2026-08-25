@@ -383,6 +383,11 @@ func _track_kill(attacker: Regiment, defender: Regiment, casualties: int) -> voi
 	# Keep local reference synced
 	battle_stats = statistics.get_stats()
 
+	# Live kill counters (battle_hud.gd) + banner strength refresh
+	# (regiment_banner.gd) both key off this — no other behaviour here.
+	if casualties > 0 and is_instance_valid(attacker):
+		BattleSignals.casualty_tracked.emit(attacker.is_player_controlled, casualties)
+
 	# Track for WINNING morale modifier
 	if attacker.unit_morale:
 		attacker.unit_morale.track_casualties_inflicted(casualties)

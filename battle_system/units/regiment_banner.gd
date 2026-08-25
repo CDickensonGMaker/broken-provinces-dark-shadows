@@ -23,9 +23,32 @@ var banner_sprite: Sprite3D
 var regiment: Node = null  # Parent Regiment
 var base_y: float = 0.0
 
+# In-world state encoding (research_tw_controls_and_design_language.md Part 1
+# item 10). All driven from signals that already fire elsewhere — never
+# per-frame polling. Rout takes priority over selection over strength tier;
+# the three never need to display at once.
+var _is_selected: bool = false
+var _is_routing: bool = false
+var _strength_tier: int = 0  # 0=healthy .. 3=critical; index into STRENGTH_TIER_TINTS
+const SELECTION_LIFT: float = 1.4
+const SELECTED_TINT := Color(1.25, 1.15, 0.75, 1.0)  # warm brighten, Bright-Brass-ish lift
+const ROUT_TINT := Color(0.45, 0.45, 0.45, 0.8)       # desaturated + faded
+const STRENGTH_TIER_TINTS: Array[Color] = [
+	Color(1.0, 1.0, 1.0, 1.0),   # >75% — healthy
+	Color(1.0, 0.9, 0.7, 1.0),   # 40-75% — depleted
+	Color(1.0, 0.72, 0.5, 1.0),  # 15-40% — heavy losses
+	Color(0.86, 0.32, 0.28, 1.0), # <=15% — critical (Blood Ember family, lightened for legibility at banner scale)
+]
+
 
 func _ready() -> void:
 	_create_banner_sprite()
+	if BattleSignals:
+		BattleSignals.regiment_selected.connect(_on_regiment_selected)
+		BattleSignals.regiment_deselected.connect(_on_regiment_deselected)
+		BattleSignals.regiment_routing.connect(_on_regiment_routing)
+		BattleSignals.regiment_rallied.connect(_on_regiment_rallied)
+		BattleSignals.casualty_tracked.connect(_on_casualty_tracked)
 
 
 func _create_banner_sprite() -> void:
@@ -41,10 +64,16 @@ func _create_banner_sprite() -> void:
 	add_child(banner_sprite)
 
 
+# Selection lift offset, cached by _update_visual_state() from signal
+# handlers below — _process only applies the already-known value each frame
+# alongside the existing bob, it does not re-derive selection state itself.
+var _lift_offset: float = 0.0
+
+
 func _process(delta: float) -> void:
 	if bob_enabled and banner_sprite:
 		var bob_offset: float = sin(Time.get_ticks_msec() * 0.001 * bob_speed) * bob_amount
-		banner_sprite.position.y = base_y + bob_offset
+		banner_sprite.position.y = base_y + bob_offset + _lift_offset
 
 
 func setup_for_regiment(reg: Node) -> void:
@@ -77,6 +106,83 @@ func setup_for_regiment(reg: Node) -> void:
 			var err := image.load(abs_path)
 			if err == OK and banner_sprite:
 				banner_sprite.texture = ImageTexture.create_from_image(image)
+
+	# Initial strength read — subsequent updates arrive via casualty_tracked.
+	_update_strength_tier()
+
+
+# === IN-WORLD STATE ENCODING ===
+# Selection, rough strength and rout, each driven by a signal that already
+# fires elsewhere (see _ready()) rather than by polling this node.
+
+func _on_regiment_selected(reg: Node) -> void:
+	if reg == regiment:
+		_is_selected = true
+		_update_visual_state()
+
+
+func _on_regiment_deselected(reg: Node) -> void:
+	if reg == regiment:
+		_is_selected = false
+		_update_visual_state()
+
+
+func _on_regiment_routing(reg: Node) -> void:
+	if reg == regiment:
+		_is_routing = true
+		_update_visual_state()
+
+
+func _on_regiment_rallied(reg: Node) -> void:
+	if reg == regiment:
+		_is_routing = false
+		_update_visual_state()
+
+
+## casualty_tracked is a global broadcast (is_player_kill, count — no
+## regiment reference), so every banner re-checks its OWN regiment's current
+## strength on each event rather than being told directly. Still
+## event-driven, not per-frame: this only runs once per casualty tick
+## anywhere in the battle, not once per frame.
+func _on_casualty_tracked(_is_player_kill: bool, _count: int) -> void:
+	_update_strength_tier()
+
+
+func _update_strength_tier() -> void:
+	if not regiment or not is_instance_valid(regiment) or not ("data" in regiment) or not regiment.data:
+		return
+	var max_soldiers: int = regiment.data.max_soldiers
+	if max_soldiers <= 0:
+		return
+	var ratio: float = float(regiment.current_soldiers) / float(max_soldiers)
+	var tier: int
+	if ratio > 0.75:
+		tier = 0
+	elif ratio > 0.4:
+		tier = 1
+	elif ratio > 0.15:
+		tier = 2
+	else:
+		tier = 3
+	if tier != _strength_tier:
+		_strength_tier = tier
+		_update_visual_state()
+
+
+## Rout beats selection beats strength tier — the three states never need to
+## show at once, so this just picks the highest-priority tint/lift.
+func _update_visual_state() -> void:
+	if not banner_sprite:
+		return
+	if _is_routing:
+		banner_sprite.modulate = ROUT_TINT
+		_lift_offset = 0.0
+	elif _is_selected:
+		banner_sprite.modulate = SELECTED_TINT
+		_lift_offset = SELECTION_LIFT
+	else:
+		banner_sprite.modulate = STRENGTH_TIER_TINTS[_strength_tier]
+		_lift_offset = 0.0
 
 
 func _get_player_unit_banner(reg: Node) -> String:

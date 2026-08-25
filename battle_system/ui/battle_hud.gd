@@ -7,6 +7,10 @@ extends CanvasLayer
 
 const UnitCardScript = preload("res://battle_system/ui/unit_card.gd")
 const BattleCompassScript = preload("res://battle_system/ui/battle_compass.gd")
+## Explicit preload rather than the bare global class name: ds_tooltip.gd
+## landed this wave and single-file --check-only runs against a stale
+## global_script_class_cache.cfg that predates it.
+const DSTooltip = preload("res://ui/themes/ds_tooltip.gd")
 
 # UI Elements
 var unit_card_container: HBoxContainer
@@ -28,6 +32,15 @@ var ability_container: HBoxContainer
 var stance_container: HBoxContainer
 var formation_container: HBoxContainer
 var run_toggle_btn: Button
+
+# TW speed hotkeys (=/- step the same ladder the buttons drive)
+var _speed_buttons: Array[Button] = []
+const SPEED_LADDER: Array[float] = [0.0, 0.5, 1.0, 2.0]
+
+# Live kill counters flanking the tide strip
+var tide_kill_label_enemy: Label
+var tide_kill_label_player: Label
+var _last_tide_value: float = 0.0
 
 # Deployment Phase UI (unified clickable box)
 var deployment_panel: Button  # Single clickable button styled as panel
@@ -64,8 +77,8 @@ class AbilityCooldownOverlay extends Control:
 	var cooldown_ratio: float = 0.0  # 0 = ready, 1 = full cooldown
 	var remaining_seconds: float = 0.0
 
-	const COLOR_COOLDOWN = Color(0.0, 0.0, 0.0, 0.7)
-	const COLOR_TEXT = Color(1.0, 1.0, 1.0, 0.9)
+	const COLOR_COOLDOWN := Color(DarkShadowsTheme.INK_SHADOW, 0.75)
+	const COLOR_TEXT := DarkShadowsTheme.BONE_PARCHMENT
 
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -74,8 +87,8 @@ class AbilityCooldownOverlay extends Control:
 		if cooldown_ratio <= 0.0:
 			return
 
-		var center = size / 2.0
-		var radius = min(size.x, size.y) / 2.0
+		var center: Vector2 = size / 2.0
+		var radius: float = min(size.x, size.y) / 2.0
 
 		# Draw radial sweep (pie slice showing cooldown)
 		var start_angle = -PI / 2.0  # Start from top
@@ -93,13 +106,14 @@ class AbilityCooldownOverlay extends Control:
 		if points.size() >= 3:
 			draw_colored_polygon(points, COLOR_COOLDOWN)
 
-		# Draw remaining seconds in center
+		# Draw remaining seconds in center (Spectral numerals, Ink Shadow outline)
 		if remaining_seconds > 0.5:
-			var font = ThemeDB.fallback_font
-			var font_size = 11
-			var text = "%.0f" % remaining_seconds
-			var text_size = font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size)
-			var text_pos = center - text_size / 2.0 + Vector2(0, text_size.y * 0.35)
+			var font: Font = DarkShadowsTheme.spectral_regular()
+			var font_size := 11
+			var text := "%.0f" % remaining_seconds
+			var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size)
+			var text_pos := center - text_size / 2.0 + Vector2(0, text_size.y * 0.35)
+			draw_string(font, text_pos + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size, Color(DarkShadowsTheme.INK_SHADOW, 0.85))
 			draw_string(font, text_pos, text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size, COLOR_TEXT)
 
 	func set_cooldown(ratio: float, seconds: float):
@@ -107,45 +121,100 @@ class AbilityCooldownOverlay extends Control:
 		remaining_seconds = seconds
 		queue_redraw()
 
-# Colors matching dark fantasy theme
-const COLOR_PANEL_BG = Color(0.08, 0.06, 0.05, 0.92)
-const COLOR_PANEL_BORDER = Color(0.6, 0.5, 0.3, 1.0)
-const COLOR_GOLD = Color(0.85, 0.7, 0.4, 1.0)
-const COLOR_TEXT = Color(0.95, 0.92, 0.85, 1.0)
-const COLOR_TEXT_DIM = Color(0.7, 0.65, 0.55, 1.0)
 
-# Button styling colors
-const COLOR_BTN_BG = Color(0.12, 0.11, 0.10, 0.95)
-const COLOR_BTN_HOVER = Color(0.18, 0.16, 0.14, 0.95)
-const COLOR_BTN_PRESSED = Color(0.08, 0.07, 0.06, 0.95)
-const COLOR_BTN_ACTIVE = Color(0.15, 0.25, 0.15, 0.95)  # Green tint for active
+## Custom-tooltip widgets — Godot only calls `_make_custom_tooltip` on a
+## Control that has its own script overriding it, so one tiny subclass per
+## base engine type we instantiate (Button/Label/Control) is unavoidable.
+## Each reads its spec from meta set by `_wire_tooltip` rather than carrying
+## typed fields, so the three stay this short.
+class DSTooltipButton extends Button:
+	func _make_custom_tooltip(_for_text: String) -> Object:
+		return BattleHUD._tooltip_from_meta(self)
+
+class DSTooltipLabel extends Label:
+	func _make_custom_tooltip(_for_text: String) -> Object:
+		return BattleHUD._tooltip_from_meta(self)
+
+class DSTooltipControl extends Control:
+	func _make_custom_tooltip(_for_text: String) -> Object:
+		return BattleHUD._tooltip_from_meta(self)
 
 
-## Apply consistent dark theme styling to HUD buttons
+static func _tooltip_from_meta(widget: Control) -> Variant:
+	if not widget.has_meta("ds_header"):
+		return null
+	var header: String = widget.get_meta("ds_header")
+	var stats: Array = []
+	if widget.has_meta("ds_stats_provider"):
+		var provider: Callable = widget.get_meta("ds_stats_provider")
+		if provider.is_valid():
+			stats = provider.call()
+	elif widget.has_meta("ds_stats"):
+		stats = widget.get_meta("ds_stats")
+	var flavor: String = widget.get_meta("ds_flavor", "")
+	var subtitle: String = widget.get_meta("ds_subtitle", "")
+	return DSTooltip.build(header, stats, flavor, subtitle)
+
+
+## `stats` is either an Array of rows (see DSTooltip.build) or a Callable
+## returning one, evaluated fresh on every hover so counts/modes never go stale.
+func _wire_tooltip(widget: Control, header: String, stats: Variant = [], flavor: String = "", subtitle: String = "") -> void:
+	widget.set_meta("ds_header", header)
+	if stats is Callable:
+		widget.set_meta("ds_stats_provider", stats)
+	else:
+		widget.set_meta("ds_stats", stats)
+	if flavor != "":
+		widget.set_meta("ds_flavor", flavor)
+	if subtitle != "":
+		widget.set_meta("ds_subtitle", subtitle)
+
+
+## Ink Shadow outline for text with no opaque panel behind it (HUD text drawn
+## directly over the 3D battlefield) — research §Typography.
+func _apply_scene_text_shadow(label: Label, offset: int = 1) -> void:
+	label.add_theme_color_override("font_shadow_color", Color(DarkShadowsTheme.INK_SHADOW, 0.85))
+	label.add_theme_constant_override("shadow_offset_x", offset)
+	label.add_theme_constant_override("shadow_offset_y", offset)
+
+
+# Theme-token aliases — single source of truth stays dark_shadows_theme.gd;
+# these keep call-site churn low across this file.
+const COLOR_PANEL_BORDER := Color(DarkShadowsTheme.AGED_BRASS, 0.85)
+const COLOR_GOLD := DarkShadowsTheme.BRIGHT_BRASS
+const COLOR_TEXT := DarkShadowsTheme.BONE_PARCHMENT
+const COLOR_TEXT_DIM := DarkShadowsTheme.OILED_STEEL
+const COLOR_DANGER := DarkShadowsTheme.BLOOD_EMBER
+
+# No DarkShadowsTheme token expresses "success"/"warning" status (the palette
+# is deliberately neutral chrome + BLOOD_EMBER for danger only — see
+# dark_shadows_theme.gd §Palette). These consolidate what were 9 scattered
+# green/orange literals into one place; flagged for the Arbiter rather than
+# inventing new palette entries.
+const COLOR_STATUS_GOOD := DarkShadowsTheme.MOSS_VERDIGRIS
+const COLOR_STATUS_GOOD_BRIGHT := Color(0.42, 0.58, 0.32, 1.0)
+const COLOR_STATUS_WARN := DarkShadowsTheme.EMBER_AMBER
+
+
+## Apply the theme's button recipe, kept at the HUD's original compact margins.
 func _apply_hud_button_style(btn: Button) -> void:
-	var normal_style = StyleBoxFlat.new()
-	normal_style.bg_color = COLOR_BTN_BG
-	normal_style.border_color = COLOR_PANEL_BORDER
-	normal_style.set_border_width_all(2)
-	normal_style.set_corner_radius_all(4)
+	var normal_style := DarkShadowsTheme.make_button_normal()
 	normal_style.set_content_margin_all(6)
 	btn.add_theme_stylebox_override("normal", normal_style)
 
-	var hover_style = normal_style.duplicate()
-	hover_style.bg_color = COLOR_BTN_HOVER
-	hover_style.border_color = COLOR_GOLD
+	var hover_style := DarkShadowsTheme.make_button_hover()
+	hover_style.set_content_margin_all(6)
 	btn.add_theme_stylebox_override("hover", hover_style)
 
-	var pressed_style = normal_style.duplicate()
-	pressed_style.bg_color = COLOR_BTN_PRESSED
-	pressed_style.border_color = COLOR_GOLD
+	var pressed_style := DarkShadowsTheme.make_button_pressed()
+	pressed_style.set_content_margin_all(6)
 	btn.add_theme_stylebox_override("pressed", pressed_style)
 
-	var disabled_style = normal_style.duplicate()
-	disabled_style.bg_color = Color(0.08, 0.08, 0.08, 0.6)
-	disabled_style.border_color = Color(0.3, 0.3, 0.3, 0.6)
+	var disabled_style := DarkShadowsTheme.make_button_disabled()
+	disabled_style.set_content_margin_all(6)
 	btn.add_theme_stylebox_override("disabled", disabled_style)
 
+	btn.add_theme_font_override("font", DarkShadowsTheme.eb_garamond_regular())
 	btn.add_theme_color_override("font_color", COLOR_TEXT)
 	btn.add_theme_color_override("font_hover_color", COLOR_GOLD)
 	btn.add_theme_color_override("font_pressed_color", COLOR_GOLD)
@@ -157,6 +226,29 @@ func _ready():
 	_connect_signals()
 	# Delay card population to ensure regiments are spawned (battle_scene waits 0.6s)
 	get_tree().create_timer(0.8).timeout.connect(_populate_unit_cards)
+
+
+## TW invariant: speed_up/speed_down (=/-) step the same pause/0.5/1.0/2.0
+## ladder the speed-panel buttons drive (project.godot declared these but
+## nothing consumed them).
+func _unhandled_input(event: InputEvent) -> void:
+	if not speed_panel or not speed_panel.visible:
+		return
+	if event.is_action_pressed("speed_up"):
+		_step_game_speed(1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("speed_down"):
+		_step_game_speed(-1)
+		get_viewport().set_input_as_handled()
+
+
+func _step_game_speed(direction: int) -> void:
+	var current: float = Engine.time_scale if Engine.time_scale >= 0.01 else 0.0
+	var idx: int = SPEED_LADDER.find(current)
+	if idx == -1:
+		idx = SPEED_LADDER.find(1.0)
+	idx = clampi(idx + direction, 0, SPEED_LADDER.size() - 1)
+	_set_game_speed(SPEED_LADDER[idx])
 
 
 func _setup_ui():
@@ -222,44 +314,47 @@ func _create_timer_display():
 	# Ornate frame background
 	var frame = Panel.new()
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var frame_style = StyleBoxFlat.new()
-	frame_style.bg_color = COLOR_PANEL_BG
+	var frame_style := DarkShadowsTheme.make_frame_panel()
 	frame_style.border_color = COLOR_GOLD
-	frame_style.set_border_width_all(2)
 	frame_style.set_corner_radius_all(6)
 	frame_style.corner_radius_top_left = 12
 	frame_style.corner_radius_top_right = 12
 	frame.add_theme_stylebox_override("panel", frame_style)
 	timer_container.add_child(frame)
 
-	# Timer label
+	# Timer label — tabular numerals (Spectral), Ink Shadow outline
 	battle_timer_label = Label.new()
 	battle_timer_label.text = "12:00"
 	battle_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	battle_timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	battle_timer_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	battle_timer_label.add_theme_font_override("font", DarkShadowsTheme.spectral_medium())
 	battle_timer_label.add_theme_font_size_override("font_size", 22)
 	battle_timer_label.add_theme_color_override("font_color", COLOR_GOLD)
+	_apply_scene_text_shadow(battle_timer_label)
 	timer_container.add_child(battle_timer_label)
 
 
 func _create_tide_bar():
 	# Battle Tide indicator - horizontal bar showing momentum
 	# Center = even, left = enemy winning, right = player winning
-	tide_bar_container = Control.new()
+	tide_bar_container = DSTooltipControl.new()
 	tide_bar_container.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	tide_bar_container.offset_left = -100
 	tide_bar_container.offset_right = 100
 	tide_bar_container.offset_top = 54  # Below timer
 	tide_bar_container.offset_bottom = 66
-	tide_bar_container.tooltip_text = "Battle Tide: Even"
+	tide_bar_container.tooltip_text = "Battle Tide"
+	_wire_tooltip(tide_bar_container, "Battle Tide",
+		func() -> Array: return [["Momentum", "%.0f" % _last_tide_value]],
+		"Positive favors your army, negative favors the enemy.")
 	add_child(tide_bar_container)
 
 	# Background bar
 	var bg = Panel.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg_style = StyleBoxFlat.new()
-	bg_style.bg_color = Color(0.1, 0.1, 0.1, 0.8)
+	var bg_style := DarkShadowsTheme.make_content_panel()
+	bg_style.bg_color = Color(DarkShadowsTheme.INK_SHADOW, 0.85)
 	bg_style.border_color = COLOR_PANEL_BORDER
 	bg_style.set_border_width_all(1)
 	bg_style.set_corner_radius_all(4)
@@ -270,14 +365,14 @@ func _create_tide_bar():
 	tide_bar_fill = ColorRect.new()
 	tide_bar_fill.size = Vector2(0, 8)
 	tide_bar_fill.position = Vector2(100, 2)  # Start at center
-	tide_bar_fill.color = Color(0.3, 0.7, 0.4, 0.9)  # Green for player
+	tide_bar_fill.color = Color(COLOR_STATUS_GOOD, 0.9)  # Player-favoring fill
 	tide_bar_container.add_child(tide_bar_fill)
 
 	# Center marker (neutral point)
 	tide_bar_marker = ColorRect.new()
 	tide_bar_marker.size = Vector2(2, 12)
 	tide_bar_marker.position = Vector2(99, 0)  # Center of 200px bar
-	tide_bar_marker.color = Color(1.0, 1.0, 1.0, 0.6)
+	tide_bar_marker.color = Color(COLOR_TEXT, 0.6)
 	tide_bar_container.add_child(tide_bar_marker)
 
 	# Connect to BattleTide signal if available
@@ -286,13 +381,84 @@ func _create_tide_bar():
 		if battle_tide.has_signal("tide_changed"):
 			battle_tide.tide_changed.connect(_on_tide_changed)
 
+	_create_tide_kill_counters()
+
+
+## TW WH3-era top strip: live kill counters flanking the tide bar (research
+## §1 Battle side, point 11). Updated only on BattleSignals.casualty_tracked —
+## never polled. Guarded so this file works whether or not that signal has
+## landed yet this wave.
+func _create_tide_kill_counters() -> void:
+	tide_kill_label_enemy = DSTooltipLabel.new()
+	tide_kill_label_enemy.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	tide_kill_label_enemy.offset_left = -140
+	tide_kill_label_enemy.offset_right = -102
+	tide_kill_label_enemy.offset_top = 54
+	tide_kill_label_enemy.offset_bottom = 66
+	tide_kill_label_enemy.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tide_kill_label_enemy.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tide_kill_label_enemy.text = "0"
+	tide_kill_label_enemy.tooltip_text = "Enemy Casualties"
+	tide_kill_label_enemy.add_theme_font_override("font", DarkShadowsTheme.spectral_medium())
+	tide_kill_label_enemy.add_theme_font_size_override("font_size", 13)
+	tide_kill_label_enemy.add_theme_color_override("font_color", COLOR_DANGER)
+	_apply_scene_text_shadow(tide_kill_label_enemy)
+	_wire_tooltip(tide_kill_label_enemy, "Enemy Casualties",
+		func() -> Array: return [["Killed", tide_kill_label_enemy.text]])
+	add_child(tide_kill_label_enemy)
+
+	tide_kill_label_player = DSTooltipLabel.new()
+	tide_kill_label_player.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	tide_kill_label_player.offset_left = 102
+	tide_kill_label_player.offset_right = 140
+	tide_kill_label_player.offset_top = 54
+	tide_kill_label_player.offset_bottom = 66
+	tide_kill_label_player.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	tide_kill_label_player.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tide_kill_label_player.text = "0"
+	tide_kill_label_player.tooltip_text = "Your Kills"
+	tide_kill_label_player.add_theme_font_override("font", DarkShadowsTheme.spectral_medium())
+	tide_kill_label_player.add_theme_font_size_override("font_size", 13)
+	tide_kill_label_player.add_theme_color_override("font_color", COLOR_STATUS_GOOD)
+	_apply_scene_text_shadow(tide_kill_label_player)
+	_wire_tooltip(tide_kill_label_player, "Your Kills",
+		func() -> Array: return [["Killed", tide_kill_label_player.text]])
+	add_child(tide_kill_label_player)
+
+	# String-based Object.connect/is_connected, not `.casualty_tracked.connect(...)` —
+	# a direct member access would need the signal to statically exist at
+	# compile time, defeating the has_signal() guard.
+	if BattleSignals and BattleSignals.has_signal("casualty_tracked"):
+		if not BattleSignals.is_connected("casualty_tracked", _on_casualty_tracked):
+			BattleSignals.connect("casualty_tracked", _on_casualty_tracked)
+
+
+## `count` is the running total for that side (a scoreboard, not a delta) —
+## displayed as-is, never accumulated locally.
+func _on_casualty_tracked(is_player_kill: bool, count: int) -> void:
+	if is_player_kill:
+		if tide_kill_label_player:
+			tide_kill_label_player.text = str(count)
+	else:
+		if tide_kill_label_enemy:
+			tide_kill_label_enemy.text = str(count)
+
+
+func _reset_tide_kill_counters() -> void:
+	if tide_kill_label_player:
+		tide_kill_label_player.text = "0"
+	if tide_kill_label_enemy:
+		tide_kill_label_enemy.text = "0"
+
 
 func _create_pause_overlay():
 	# QOL Phase 2 - PAUSED text overlay
 	pause_label = Label.new()
 	pause_label.text = "⏸ PAUSED"
+	pause_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
 	pause_label.add_theme_font_size_override("font_size", 32)
-	pause_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
+	pause_label.add_theme_color_override("font_color", COLOR_GOLD)
+	_apply_scene_text_shadow(pause_label, 2)
 	pause_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	pause_label.offset_top = 75
 	pause_label.offset_left = -80
@@ -320,10 +486,7 @@ func _create_minimap():
 	minimap_panel.offset_top = 10
 	minimap_panel.offset_bottom = 180  # Taller for better visibility
 
-	var mini_style: StyleBoxFlat = StyleBoxFlat.new()
-	mini_style.bg_color = Color(0.1, 0.08, 0.06, 0.95)
-	mini_style.border_color = COLOR_PANEL_BORDER
-	mini_style.set_border_width_all(2)
+	var mini_style: StyleBoxFlat = DarkShadowsTheme.make_frame_panel()
 	minimap_panel.add_theme_stylebox_override("panel", mini_style)
 	add_child(minimap_panel)
 
@@ -345,10 +508,7 @@ func _create_compass():
 	compass_container.offset_top = 185  # Below minimap (which ends at ~180)
 	compass_container.offset_bottom = 280  # 95px tall
 
-	var compass_style: StyleBoxFlat = StyleBoxFlat.new()
-	compass_style.bg_color = Color(0.1, 0.08, 0.06, 0.95)
-	compass_style.border_color = COLOR_PANEL_BORDER
-	compass_style.set_border_width_all(2)
+	var compass_style: StyleBoxFlat = DarkShadowsTheme.make_frame_panel()
 	compass_container.add_theme_stylebox_override("panel", compass_style)
 	add_child(compass_container)
 
@@ -372,24 +532,26 @@ func _create_deployment_panel():
 	deployment_panel.offset_bottom = 70  # 60px height
 
 	deployment_panel.text = "DEPLOYMENT PHASE\nCLICK TO START"
+	deployment_panel.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
 	deployment_panel.add_theme_font_size_override("font_size", 16)
-	deployment_panel.add_theme_color_override("font_color", Color(0.4, 0.9, 0.5, 1.0))
+	deployment_panel.add_theme_color_override("font_color", COLOR_STATUS_GOOD_BRIGHT)
 
-	# Style as panel-like button
-	var btn_style = StyleBoxFlat.new()
-	btn_style.bg_color = COLOR_PANEL_BG
-	btn_style.border_color = Color(0.3, 0.7, 0.4, 1.0)  # Green deployment color
+	# CTA variant of the frame recipe — status-good border/tint flags this as
+	# the one actionable panel during deployment. No theme token for "call to
+	# action"; flagged rather than adding one unasked.
+	var btn_style := DarkShadowsTheme.make_frame_panel()
+	btn_style.border_color = COLOR_STATUS_GOOD
 	btn_style.set_border_width_all(3)
 	btn_style.set_corner_radius_all(6)
 	deployment_panel.add_theme_stylebox_override("normal", btn_style)
 
 	var btn_hover = btn_style.duplicate()
-	btn_hover.border_color = Color(0.4, 0.9, 0.5, 1.0)  # Brighter on hover
-	btn_hover.bg_color = Color(0.1, 0.12, 0.08, 0.95)
+	btn_hover.border_color = COLOR_STATUS_GOOD_BRIGHT
+	btn_hover.bg_color = Color(DarkShadowsTheme.MOSS_VERDIGRIS.darkened(0.72), 0.95)
 	deployment_panel.add_theme_stylebox_override("hover", btn_hover)
 
 	var btn_pressed = btn_style.duplicate()
-	btn_pressed.bg_color = Color(0.06, 0.1, 0.06, 0.95)
+	btn_pressed.bg_color = Color(DarkShadowsTheme.MOSS_VERDIGRIS.darkened(0.82), 0.95)
 	deployment_panel.add_theme_stylebox_override("pressed", btn_pressed)
 
 	deployment_panel.pressed.connect(_on_start_battle_pressed)
@@ -411,11 +573,7 @@ func _create_selected_unit_panel():
 	selected_unit_panel.custom_minimum_size = Vector2(200, 0)  # Slimmer, info only
 	selected_unit_panel.visible = false  # Hidden until unit selected
 
-	var panel_style = StyleBoxFlat.new()
-	panel_style.bg_color = COLOR_PANEL_BG
-	panel_style.border_color = COLOR_PANEL_BORDER
-	panel_style.set_border_width_all(2)
-	panel_style.set_corner_radius_all(4)
+	var panel_style := DarkShadowsTheme.make_frame_panel()
 	selected_unit_panel.add_theme_stylebox_override("panel", panel_style)
 
 	# Main margin container
@@ -440,8 +598,8 @@ func _create_selected_unit_panel():
 	# Portrait panel (fixed size)
 	var portrait_panel = Panel.new()
 	portrait_panel.custom_minimum_size = Vector2(70, 70)
-	var portrait_style = StyleBoxFlat.new()
-	portrait_style.bg_color = Color(0.15, 0.12, 0.1, 1.0)
+	var portrait_style := DarkShadowsTheme.make_content_panel()
+	portrait_style.bg_color = Color(DarkShadowsTheme.IRON_UMBER, 1.0)
 	portrait_style.border_color = COLOR_GOLD
 	portrait_style.set_border_width_all(2)
 	portrait_panel.add_theme_stylebox_override("panel", portrait_style)
@@ -462,9 +620,10 @@ func _create_selected_unit_panel():
 	stats_vbox.add_theme_constant_override("separation", 2)
 	header_hbox.add_child(stats_vbox)
 
-	# Unit name
+	# Unit name — panel header, Cinzel
 	selected_unit_name = Label.new()
 	selected_unit_name.text = "Unit Name"
+	selected_unit_name.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	selected_unit_name.add_theme_font_size_override("font_size", 16)
 	selected_unit_name.add_theme_color_override("font_color", COLOR_GOLD)
 	stats_vbox.add_child(selected_unit_name)
@@ -503,11 +662,7 @@ func _create_bottom_hud():
 	center_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center_panel.custom_minimum_size = Vector2(200, 0)
 
-	var center_style = StyleBoxFlat.new()
-	center_style.bg_color = COLOR_PANEL_BG
-	center_style.border_color = COLOR_PANEL_BORDER
-	center_style.set_border_width_all(2)
-	center_style.set_corner_radius_all(4)
+	var center_style := DarkShadowsTheme.make_frame_panel()
 	center_panel.add_theme_stylebox_override("panel", center_style)
 	bottom_hud.add_child(center_panel)
 
@@ -565,11 +720,17 @@ func _create_command_bar(parent: Control):
 
 	# Halt button
 	var halt_btn = _create_command_button("H", "Halt [H]", func(): _issue_halt_command())
+	_wire_tooltip(halt_btn, "Halt [H]",
+		func() -> Array: return [["Selected", str(SelectionManager.selected_regiments.size())]],
+		"Stop and hold the current position.")
 	orders_section.add_child(halt_btn)
 
 	# Run toggle button
 	run_toggle_btn = _create_command_button("RUN", "Run/Walk [R]", func(): _toggle_run_command())
 	run_toggle_btn.custom_minimum_size = Vector2(58, 32)
+	_wire_tooltip(run_toggle_btn, "Run / Walk [R]",
+		func() -> Array: return [["Mode", "Running" if _any_selected_running() else "Walking"]],
+		"Toggle the selection's movement pace.")
 	orders_section.add_child(run_toggle_btn)
 
 	# Divider
@@ -597,12 +758,20 @@ func _create_command_bar(parent: Control):
 func _create_divider() -> ColorRect:
 	var divider = ColorRect.new()
 	divider.custom_minimum_size = Vector2(2, 32)
-	divider.color = Color(0.4, 0.35, 0.3, 0.6)
+	divider.color = Color(DarkShadowsTheme.AGED_BRASS, 0.6)
 	return divider
 
 
+func _any_selected_running() -> bool:
+	for regiment in SelectionManager.selected_regiments:
+		if is_instance_valid(regiment) and regiment.leader:
+			if regiment.leader.move_mode == RegimentLeader.MoveMode.RUN:
+				return true
+	return false
+
+
 func _create_command_button(text: String, tooltip: String, callback: Callable) -> Button:
-	var btn = Button.new()
+	var btn = DSTooltipButton.new()
 	btn.text = text
 	btn.tooltip_text = tooltip
 	btn.custom_minimum_size = Vector2(36, 32)
@@ -670,11 +839,7 @@ func _create_speed_panel_top_left():
 	speed_panel.offset_bottom = 135
 	speed_panel.visible = false  # Hidden during deployment, shown when battle starts
 
-	var speed_style = StyleBoxFlat.new()
-	speed_style.bg_color = COLOR_PANEL_BG
-	speed_style.border_color = COLOR_PANEL_BORDER
-	speed_style.set_border_width_all(2)
-	speed_style.set_corner_radius_all(4)
+	var speed_style := DarkShadowsTheme.make_frame_panel()
 	speed_panel.add_theme_stylebox_override("panel", speed_style)
 	add_child(speed_panel)
 
@@ -690,6 +855,7 @@ func _create_speed_panel_top_left():
 	speed_label = Label.new()
 	speed_label.text = "1.0x"
 	speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	speed_label.add_theme_font_override("font", DarkShadowsTheme.spectral_medium())
 	speed_label.add_theme_font_size_override("font_size", 16)
 	speed_label.add_theme_color_override("font_color", COLOR_GOLD)
 	speed_vbox.add_child(speed_label)
@@ -699,10 +865,10 @@ func _create_speed_panel_top_left():
 	button_container.alignment = BoxContainer.ALIGNMENT_CENTER
 	speed_vbox.add_child(button_container)
 
-	var slow_btn = _create_speed_button("<<", 0.5)
-	var pause_btn = _create_speed_button("||", 0.0)
-	var normal_btn = _create_speed_button(">", 1.0)
-	var fast_btn = _create_speed_button(">>", 2.0)
+	var slow_btn = _create_speed_button("<<", 0.5, "Slow ×0.5", 2)
+	var pause_btn = _create_speed_button("||", 0.0, "Pause", 1)
+	var normal_btn = _create_speed_button(">", 1.0, "Normal ×1.0", 3)
+	var fast_btn = _create_speed_button(">>", 2.0, "Fast ×2.0", 4)
 	slow_btn.custom_minimum_size = Vector2(32, 28)
 	pause_btn.custom_minimum_size = Vector2(32, 28)
 	normal_btn.custom_minimum_size = Vector2(32, 28)
@@ -713,37 +879,38 @@ func _create_speed_panel_top_left():
 	button_container.add_child(normal_btn)
 	button_container.add_child(fast_btn)
 
+	_speed_buttons = [pause_btn, slow_btn, normal_btn, fast_btn]  # matches SPEED_LADDER order
+	normal_btn.set_pressed_no_signal(true)
 
-func _create_speed_button(text: String, speed: float) -> Button:
-	var btn = Button.new()
+
+func _create_speed_button(text: String, speed: float, tooltip_header: String, step: int) -> Button:
+	var btn := DSTooltipButton.new()
 	btn.text = text
 	btn.custom_minimum_size = Vector2(44, 44)  # Larger click target
-	btn.add_theme_font_size_override("font_size", 16)
+	btn.toggle_mode = true
 	btn.focus_mode = Control.FOCUS_NONE  # Prevent focus stealing
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
-	# Apply consistent dark theme styling
-	var normal_style = StyleBoxFlat.new()
-	normal_style.bg_color = Color(0.12, 0.11, 0.10, 0.95)
-	normal_style.border_color = COLOR_PANEL_BORDER
-	normal_style.set_border_width_all(2)
-	normal_style.set_corner_radius_all(4)
+	var normal_style := DarkShadowsTheme.make_button_normal()
 	normal_style.set_content_margin_all(8)
 	btn.add_theme_stylebox_override("normal", normal_style)
 
-	var hover_style = normal_style.duplicate()
-	hover_style.bg_color = Color(0.18, 0.16, 0.14, 0.95)
-	hover_style.border_color = COLOR_GOLD
+	var hover_style := DarkShadowsTheme.make_button_hover()
+	hover_style.set_content_margin_all(8)
 	btn.add_theme_stylebox_override("hover", hover_style)
 
-	var pressed_style = normal_style.duplicate()
-	pressed_style.bg_color = Color(0.08, 0.07, 0.06, 0.95)
-	pressed_style.border_color = COLOR_GOLD
+	var pressed_style := DarkShadowsTheme.make_button_pressed()
+	pressed_style.set_content_margin_all(8)
 	btn.add_theme_stylebox_override("pressed", pressed_style)
 
+	btn.add_theme_font_override("font", DarkShadowsTheme.eb_garamond_regular())
+	btn.add_theme_font_size_override("font_size", 16)
 	btn.add_theme_color_override("font_color", COLOR_TEXT)
 	btn.add_theme_color_override("font_hover_color", COLOR_GOLD)
 	btn.add_theme_color_override("font_pressed_color", COLOR_GOLD)
+
+	btn.tooltip_text = tooltip_header
+	_wire_tooltip(btn, tooltip_header, [["Step", "%d of 4" % step]], "Cycle with the - and = keys.")
 
 	btn.pressed.connect(func(): _set_game_speed(speed))
 	return btn
@@ -755,6 +922,15 @@ func _set_game_speed(speed: float):
 	else:
 		Engine.time_scale = speed
 	speed_label.text = "%.1fx" % speed
+	_sync_speed_button_pressed(speed)
+
+
+func _sync_speed_button_pressed(speed: float) -> void:
+	var idx: int = SPEED_LADDER.find(speed)
+	if idx == -1:
+		return
+	for i in range(_speed_buttons.size()):
+		_speed_buttons[i].set_pressed_no_signal(i == idx)
 
 
 # === HOVER PREVIEW (QOL Phase 5) ===
@@ -766,31 +942,35 @@ func _create_hover_preview():
 	hover_preview_panel.custom_minimum_size = Vector2(200, 80)
 	hover_preview_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE  # Don't block input
 
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.05, 0.08, 0.95)
-	style.border_color = Color(0.8, 0.3, 0.3, 1.0)  # Red-ish for enemies
+	var style := DarkShadowsTheme.make_content_panel()
+	style.bg_color = Color(DarkShadowsTheme.INK_SHADOW, 0.95)
+	style.border_color = COLOR_DANGER  # Enemy-hover framing
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(4)
 	style.set_content_margin_all(8)
 	hover_preview_panel.add_theme_stylebox_override("panel", style)
 	add_child(hover_preview_panel)
 
-	# Unit name label
+	# Unit name label — panel header, Cinzel
 	hover_preview_name = Label.new()
+	hover_preview_name.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	hover_preview_name.add_theme_font_size_override("font_size", 14)
 	hover_preview_name.add_theme_color_override("font_color", COLOR_GOLD)
 	hover_preview_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	hover_preview_name.offset_left = 8
 	hover_preview_name.offset_top = 6
+	_apply_scene_text_shadow(hover_preview_name)
 	hover_preview_panel.add_child(hover_preview_name)
 
-	# Stats label (morale, soldiers, etc.)
+	# Stats label (morale, soldiers, etc.) — numeric readout, Spectral
 	hover_preview_stats = Label.new()
+	hover_preview_stats.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	hover_preview_stats.add_theme_font_size_override("font_size", 12)
 	hover_preview_stats.add_theme_color_override("font_color", COLOR_TEXT)
 	hover_preview_stats.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	hover_preview_stats.offset_left = 8
 	hover_preview_stats.offset_top = 28
+	_apply_scene_text_shadow(hover_preview_stats)
 	hover_preview_panel.add_child(hover_preview_stats)
 
 
@@ -803,10 +983,11 @@ func _create_trait_panel():
 	trait_panel.offset_right = 180
 	trait_panel.offset_bottom = 115  # Collapsed height
 
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.06, 0.05, 0.85)
-	style.border_color = COLOR_GOLD
+	var style := DarkShadowsTheme.make_header_strip()
+	style.bg_color = Color(DarkShadowsTheme.INK_SHADOW, 0.85)
+	style.border_width_bottom = 0
 	style.set_border_width_all(1)
+	style.border_color = COLOR_GOLD
 	style.set_corner_radius_all(4)
 	trait_panel.add_theme_stylebox_override("panel", style)
 	add_child(trait_panel)
@@ -814,6 +995,7 @@ func _create_trait_panel():
 	# Header button (click to expand/collapse)
 	trait_panel_header = Button.new()
 	trait_panel_header.text = "▶ General Traits"
+	trait_panel_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	trait_panel_header.add_theme_font_size_override("font_size", 11)
 	trait_panel_header.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	trait_panel_header.offset_top = 2
@@ -877,8 +1059,9 @@ func _update_trait_panel():
 	for trait_name in player_traits:
 		var lbl = Label.new()
 		lbl.text = "• " + trait_name
+		lbl.add_theme_font_override("font", DarkShadowsTheme.eb_garamond_regular())
 		lbl.add_theme_font_size_override("font_size", 10)
-		lbl.add_theme_color_override("font_color", Color(0.9, 0.85, 0.7, 1.0))
+		lbl.add_theme_color_override("font_color", COLOR_TEXT)
 		trait_panel_content.add_child(lbl)
 
 
@@ -963,15 +1146,17 @@ func _show_after_action_report(result: Dictionary) -> void:
 	var header := Label.new()
 	var is_victory: bool = result.get("player_victory", false)
 	header.text = "VICTORY!" if is_victory else "DEFEAT"
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
 	header.add_theme_font_size_override("font_size", 28)
-	header.add_theme_color_override("font_color", Color(0.9, 0.8, 0.3) if is_victory else Color(0.8, 0.3, 0.3))
+	header.add_theme_color_override("font_color", COLOR_GOLD if is_victory else COLOR_DANGER)
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	after_action_content.add_child(header)
 
-	# Duration
+	# Duration — numeric readout, Spectral
 	var duration: float = result.get("duration", 0.0)
 	var duration_label := Label.new()
 	duration_label.text = "Battle Duration: %d:%02d" % [int(duration) / 60, int(duration) % 60]
+	duration_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	duration_label.add_theme_font_size_override("font_size", 14)
 	duration_label.add_theme_color_override("font_color", COLOR_TEXT)
 	duration_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -992,12 +1177,14 @@ func _show_after_action_report(result: Dictionary) -> void:
 	# Your Army section
 	var your_header := Label.new()
 	your_header.text = "YOUR FORCES"
+	your_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	your_header.add_theme_font_size_override("font_size", 16)
 	your_header.add_theme_color_override("font_color", COLOR_GOLD)
 	after_action_content.add_child(your_header)
 
 	var your_stats := Label.new()
 	your_stats.text = "Kills: %d | Losses: %d" % [player_kills, player_losses]
+	your_stats.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	your_stats.add_theme_font_size_override("font_size", 14)
 	your_stats.add_theme_color_override("font_color", COLOR_TEXT)
 	after_action_content.add_child(your_stats)
@@ -1009,6 +1196,7 @@ func _show_after_action_report(result: Dictionary) -> void:
 		var unit_label := Label.new()
 		var remaining: int = s.get("starting", 0) - s.get("losses", 0)
 		unit_label.text = "  %s: %d/%d (K:%d)" % [s.get("display_name", unit_name), remaining, s.get("starting", 0), s.get("kills", 0)]
+		unit_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 		unit_label.add_theme_font_size_override("font_size", 12)
 		unit_label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
 		after_action_content.add_child(unit_label)
@@ -1021,12 +1209,14 @@ func _show_after_action_report(result: Dictionary) -> void:
 	# Enemy Forces section
 	var enemy_header := Label.new()
 	enemy_header.text = "ENEMY FORCES"
+	enemy_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	enemy_header.add_theme_font_size_override("font_size", 16)
-	enemy_header.add_theme_color_override("font_color", Color(0.8, 0.4, 0.4))
+	enemy_header.add_theme_color_override("font_color", COLOR_DANGER)
 	after_action_content.add_child(enemy_header)
 
 	var enemy_stats := Label.new()
 	enemy_stats.text = "Kills: %d | Losses: %d" % [enemy_kills, enemy_losses]
+	enemy_stats.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	enemy_stats.add_theme_font_size_override("font_size", 14)
 	enemy_stats.add_theme_color_override("font_color", COLOR_TEXT)
 	after_action_content.add_child(enemy_stats)
@@ -1057,11 +1247,10 @@ func _create_after_action_panel() -> void:
 	after_action_panel.visible = false
 	after_action_panel.process_mode = Node.PROCESS_MODE_ALWAYS  # Works when paused
 
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.04, 0.03, 0.98)
+	var style := DarkShadowsTheme.create_ornate_panel()
+	style.bg_color = Color(DarkShadowsTheme.INK_SHADOW, 0.98)
 	style.border_color = COLOR_GOLD
 	style.set_border_width_all(3)
-	style.set_corner_radius_all(8)
 	after_action_panel.add_theme_stylebox_override("panel", style)
 	add_child(after_action_panel)
 
@@ -1165,6 +1354,7 @@ func _on_battle_started():
 	if speed_panel:
 		speed_panel.visible = true
 	battle_timer_label.text = "00:00"
+	_reset_tide_kill_counters()
 
 
 func _populate_unit_cards():
@@ -1227,13 +1417,14 @@ func _add_group_divider(group_id: int) -> void:
 	# Vertical line
 	var line = ColorRect.new()
 	line.custom_minimum_size = Vector2(2, 60)
-	line.color = Color(0.5, 0.45, 0.35, 0.5)
+	line.color = Color(DarkShadowsTheme.AGED_BRASS, 0.5)
 	divider.add_child(line)
 
-	# Group label below line
+	# Group label below line — numeral, Spectral
 	if group_id >= 0:
 		var lbl = Label.new()
 		lbl.text = str(group_id)
+		lbl.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 		lbl.add_theme_font_size_override("font_size", 10)
 		lbl.add_theme_color_override("font_color", COLOR_TEXT_DIM)
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1250,6 +1441,7 @@ func _add_group_label(group_id: int) -> void:
 
 	var lbl = Label.new()
 	lbl.text = str(group_id)
+	lbl.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	lbl.add_theme_font_size_override("font_size", 10)
 	lbl.add_theme_color_override("font_color", COLOR_GOLD)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1335,6 +1527,7 @@ func _card_display_order() -> Array:
 func _on_tide_changed(_old_value: float, new_value: float):
 	# Update tide bar visualization
 	# new_value ranges from -100 (enemy winning) to +100 (player winning)
+	_last_tide_value = new_value
 	if not tide_bar_fill or not tide_bar_container:
 		return
 
@@ -1345,17 +1538,17 @@ func _on_tide_changed(_old_value: float, new_value: float):
 	var normalized: float = new_value / 100.0  # -1 to +1
 
 	if new_value >= 0:
-		# Player winning: fill from center to right (green)
+		# Player winning: fill from center to right
 		var fill_width: float = normalized * center
 		tide_bar_fill.position.x = center
 		tide_bar_fill.size.x = fill_width
-		tide_bar_fill.color = Color(0.3, 0.7, 0.4, 0.9)  # Green
+		tide_bar_fill.color = Color(COLOR_STATUS_GOOD, 0.9)
 	else:
-		# Enemy winning: fill from center to left (red)
+		# Enemy winning: fill from center to left
 		var fill_width: float = -normalized * center
 		tide_bar_fill.position.x = center - fill_width
 		tide_bar_fill.size.x = fill_width
-		tide_bar_fill.color = Color(0.8, 0.3, 0.3, 0.9)  # Red
+		tide_bar_fill.color = Color(COLOR_DANGER, 0.9)
 
 	# Update tooltip
 	var status: String
@@ -1435,9 +1628,9 @@ func _update_selected_unit_panel(regiment: Regiment):
 			var ammo_color: Color = COLOR_TEXT
 			if regiment.current_ammo <= 0:
 				ammo_text = "EMPTY"
-				ammo_color = Color(1.0, 0.3, 0.3)  # Red
+				ammo_color = COLOR_DANGER
 			elif ammo_ratio <= 0.25:
-				ammo_color = Color(1.0, 0.7, 0.2)  # Orange/yellow warning
+				ammo_color = COLOR_STATUS_WARN
 			_add_stat_line_colored("Ammo:", ammo_text, ammo_color)
 
 	# Phase 2: Stance/formation/ability buttons moved to command bar
@@ -1449,6 +1642,7 @@ func _add_stat_line(label_text: String, value_text: String):
 
 	var label: Label = Label.new()
 	label.text = label_text
+	label.add_theme_font_override("font", DarkShadowsTheme.eb_garamond_regular())
 	label.add_theme_font_size_override("font_size", 11)
 	label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
 	label.custom_minimum_size.x = 50
@@ -1456,6 +1650,7 @@ func _add_stat_line(label_text: String, value_text: String):
 
 	var value: Label = Label.new()
 	value.text = value_text
+	value.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	value.add_theme_font_size_override("font_size", 11)
 	value.add_theme_color_override("font_color", COLOR_TEXT)
 	hbox.add_child(value)
@@ -1469,6 +1664,7 @@ func _add_stat_line_colored(label_text: String, value_text: String, value_color:
 
 	var label: Label = Label.new()
 	label.text = label_text
+	label.add_theme_font_override("font", DarkShadowsTheme.eb_garamond_regular())
 	label.add_theme_font_size_override("font_size", 11)
 	label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
 	label.custom_minimum_size.x = 50
@@ -1476,6 +1672,7 @@ func _add_stat_line_colored(label_text: String, value_text: String, value_color:
 
 	var value: Label = Label.new()
 	value.text = value_text
+	value.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	value.add_theme_font_size_override("font_size", 11)
 	value.add_theme_color_override("font_color", value_color)
 	hbox.add_child(value)
@@ -1501,11 +1698,20 @@ func _create_stance_buttons():
 		StanceType.Type.HOLD_GROUND,
 		StanceType.Type.SKIRMISH,
 	]
+	var stance_flavor: Dictionary = {
+		StanceType.Type.AGGRESSIVE: "Charges and pursues freely.",
+		StanceType.Type.DEFENSIVE: "Holds formation, avoids overextending.",
+		StanceType.Type.HOLD_GROUND: "Will not move to pursue or retreat.",
+		StanceType.Type.SKIRMISH: "Kites melee, keeps missile range.",
+	}
 
 	for stance in stances:
-		var btn: Button = Button.new()
+		var btn: Button = DSTooltipButton.new()
 		btn.text = StanceType.get_stance_name(stance).substr(0, 1)  # First letter
-		btn.tooltip_text = "%s (%s)" % [StanceType.get_stance_name(stance), OS.get_keycode_string(StanceType.get_hotkey(stance))]
+		var hotkey_str: String = OS.get_keycode_string(StanceType.get_hotkey(stance))
+		btn.tooltip_text = StanceType.get_stance_name(stance)
+		_wire_tooltip(btn, StanceType.get_stance_name(stance),
+			[["Hotkey", hotkey_str]], stance_flavor.get(stance, ""))
 		btn.custom_minimum_size = Vector2(40, 32)  # Larger click target
 		btn.add_theme_font_size_override("font_size", 13)
 		btn.focus_mode = Control.FOCUS_NONE
@@ -1532,9 +1738,11 @@ func _create_formation_buttons():
 	var formations: Array = FormationType.Type.values()
 
 	for formation in formations:
-		var btn: Button = Button.new()
+		var btn: Button = DSTooltipButton.new()
 		btn.text = FormationType.get_formation_name(formation).substr(0, 3)  # First 3 letters
-		btn.tooltip_text = "%s (F%d)" % [FormationType.get_formation_name(formation), formations.find(formation) + 1]
+		var formation_hotkey: String = "F%d" % (formations.find(formation) + 1)
+		btn.tooltip_text = FormationType.get_formation_name(formation)
+		_wire_tooltip(btn, FormationType.get_formation_name(formation), [["Hotkey", formation_hotkey]])
 		btn.custom_minimum_size = Vector2(50, 32)  # Larger click target
 		btn.add_theme_font_size_override("font_size", 12)
 		btn.focus_mode = Control.FOCUS_NONE
@@ -1576,7 +1784,7 @@ func _update_stance_buttons():
 		var btn: Button = stance_buttons[stance]
 		btn.disabled = false
 		if stance == current:
-			btn.modulate = Color(0.5, 1.0, 0.5, 1.0)  # Highlight active
+			btn.modulate = COLOR_STATUS_GOOD_BRIGHT  # Highlight active
 		else:
 			btn.modulate = Color.WHITE
 
@@ -1593,7 +1801,7 @@ func _update_formation_buttons():
 		# Disable formations that this unit can't use
 		btn.disabled = not FormationType.can_unit_use(formation, unit_type)
 		if formation == current:
-			btn.modulate = Color(0.5, 1.0, 0.5, 1.0)  # Highlight active
+			btn.modulate = COLOR_STATUS_GOOD_BRIGHT  # Highlight active
 		else:
 			btn.modulate = Color.WHITE
 
@@ -1621,13 +1829,13 @@ func _update_ability_buttons(regiment: Regiment):
 		var container: Control = Control.new()
 		container.custom_minimum_size = Vector2(58, 38)  # Larger click target
 
-		var btn: Button = Button.new()
+		var btn: Button = DSTooltipButton.new()
 		btn.text = data.ability_name.substr(0, 3)
-		btn.tooltip_text = "%s\n%s\nCooldown: %.0fs" % [
-			data.ability_name,
-			data.description,
-			data.cooldown
-		]
+		btn.tooltip_text = data.ability_name
+		var ability_remaining: float = data.cooldown * regiment.abilities.get_cooldown_ratio(ability)
+		_wire_tooltip(btn, data.ability_name,
+			[["Cooldown", "%.0fs" % data.cooldown], ["Remaining", "%.1fs" % ability_remaining]],
+			data.description)
 		btn.set_anchors_preset(Control.PRESET_FULL_RECT)
 		btn.add_theme_font_size_override("font_size", 11)
 		btn.focus_mode = Control.FOCUS_NONE
@@ -1642,12 +1850,10 @@ func _update_ability_buttons(regiment: Regiment):
 		var cooldown_ratio: float = regiment.abilities.get_cooldown_ratio(ability)
 		if not regiment.abilities.can_use(ability):
 			btn.disabled = true
-			if cooldown_ratio > 0:
-				btn.tooltip_text += "\n(%.1fs remaining)" % (data.cooldown * cooldown_ratio)
 
-		# Check if active - green glowing border
+		# Check if active - status-good glowing border
 		if regiment.abilities.is_ability_active(ability):
-			btn.modulate = Color(0.5, 1.0, 0.5, 1.0)
+			btn.modulate = COLOR_STATUS_GOOD_BRIGHT
 
 		btn.pressed.connect(_on_ability_button_pressed.bind(ability))
 		container.add_child(btn)
@@ -1738,7 +1944,7 @@ func _update_command_bar_abilities():
 		var container: Control = Control.new()
 		container.custom_minimum_size = Vector2(52, 32)
 
-		var btn: Button = Button.new()
+		var btn: Button = DSTooltipButton.new()
 		var btn_text: String = data.ability_name.substr(0, 3)
 		if idx < hotkeys.size():
 			btn_text = "[%s] %s" % [hotkeys[idx], btn_text]
@@ -1748,12 +1954,10 @@ func _update_command_bar_abilities():
 			btn_text += " %d/%d" % [available_count, total]
 
 		btn.text = btn_text
-		btn.tooltip_text = "%s\n%s\nCooldown: %.0fs\n%d/%d units" % [
-			data.ability_name,
-			data.description,
-			data.cooldown,
-			available_count, total
-		]
+		btn.tooltip_text = data.ability_name
+		_wire_tooltip(btn, data.ability_name,
+			[["Cooldown", "%.0fs" % data.cooldown], ["Units", "%d/%d" % [available_count, total]]],
+			data.description)
 		btn.set_anchors_preset(Control.PRESET_FULL_RECT)
 		btn.add_theme_font_size_override("font_size", 10)
 		btn.focus_mode = Control.FOCUS_NONE
@@ -1798,8 +2002,10 @@ func _show_combat_message(message: String) -> void:
 		_combat_message_label.offset_left = -150
 		_combat_message_label.offset_right = 150
 		_combat_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_combat_message_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 		_combat_message_label.add_theme_font_size_override("font_size", 16)
 		_combat_message_label.add_theme_color_override("font_color", COLOR_GOLD)
+		_apply_scene_text_shadow(_combat_message_label)
 		add_child(_combat_message_label)
 
 	_combat_message_label.text = message
@@ -1863,8 +2069,8 @@ func _update_ability_cooldowns():
 			var btn: Button = ability_buttons[i]
 			btn.disabled = not current_selected_regiment.abilities.can_use(ability)
 
-			# Active abilities get green glow
+			# Active abilities get a status-good glow
 			if current_selected_regiment.abilities.is_ability_active(ability):
-				btn.modulate = Color(0.5, 1.0, 0.5, 1.0)
+				btn.modulate = COLOR_STATUS_GOOD_BRIGHT
 			else:
 				btn.modulate = Color.WHITE

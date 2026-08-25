@@ -5,54 +5,88 @@ extends Control
 
 
 # UI References (set these in the scene or create dynamically)
-@onready var player_panel: Control = $HBoxContainer/PlayerPanel
-@onready var enemy_panel: Control = $HBoxContainer/EnemyPanel
-@onready var vs_label: Label = $HBoxContainer/VSLabel
+@onready var player_panel: Control = $Frame/Content/HBoxContainer/PlayerPanel
+@onready var enemy_panel: Control = $Frame/Content/HBoxContainer/EnemyPanel
+@onready var vs_label: Label = $Frame/Content/HBoxContainer/VSLabel
 
 # Player side labels
-@onready var player_title: Label = $HBoxContainer/PlayerPanel/VBox/Title
-@onready var player_total: Label = $HBoxContainer/PlayerPanel/VBox/TotalSoldiers
-@onready var player_infantry: Label = $HBoxContainer/PlayerPanel/VBox/Infantry
-@onready var player_ranged: Label = $HBoxContainer/PlayerPanel/VBox/Ranged
-@onready var player_cavalry: Label = $HBoxContainer/PlayerPanel/VBox/Cavalry
-@onready var player_morale: Label = $HBoxContainer/PlayerPanel/VBox/Morale
-@onready var player_supply: Label = $HBoxContainer/PlayerPanel/VBox/Supply
+@onready var player_title: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/Title
+@onready var player_total: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/TotalSoldiers
+@onready var player_infantry: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/Infantry
+@onready var player_ranged: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/Ranged
+@onready var player_cavalry: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/Cavalry
+@onready var player_morale: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/Morale
+@onready var player_supply: Label = $Frame/Content/HBoxContainer/PlayerPanel/VBox/Supply
 
 # Enemy side labels
-@onready var enemy_title: Label = $HBoxContainer/EnemyPanel/VBox/Title
-@onready var enemy_total: Label = $HBoxContainer/EnemyPanel/VBox/TotalSoldiers
-@onready var enemy_infantry: Label = $HBoxContainer/EnemyPanel/VBox/Infantry
-@onready var enemy_ranged: Label = $HBoxContainer/EnemyPanel/VBox/Ranged
-@onready var enemy_cavalry: Label = $HBoxContainer/EnemyPanel/VBox/Cavalry
-@onready var enemy_morale: Label = $HBoxContainer/EnemyPanel/VBox/Morale
+@onready var enemy_title: Label = $Frame/Content/HBoxContainer/EnemyPanel/VBox/Title
+@onready var enemy_total: Label = $Frame/Content/HBoxContainer/EnemyPanel/VBox/TotalSoldiers
+@onready var enemy_infantry: Label = $Frame/Content/HBoxContainer/EnemyPanel/VBox/Infantry
+@onready var enemy_ranged: Label = $Frame/Content/HBoxContainer/EnemyPanel/VBox/Ranged
+@onready var enemy_cavalry: Label = $Frame/Content/HBoxContainer/EnemyPanel/VBox/Cavalry
+@onready var enemy_morale: Label = $Frame/Content/HBoxContainer/EnemyPanel/VBox/Morale
 
 # Strength bar (visual comparison)
-@onready var strength_bar: ProgressBar = $StrengthBar
+@onready var strength_bar: ProgressBar = $Frame/Content/StrengthBar
 
-# Colors
-const COLOR_ADVANTAGE := Color(0.2, 0.8, 0.2)  # Green
-const COLOR_DISADVANTAGE := Color(0.8, 0.2, 0.2)  # Red
-const COLOR_NEUTRAL := Color(0.8, 0.8, 0.8)  # Gray
-const COLOR_UNKNOWN := Color(0.5, 0.5, 0.5)  # Dark gray
+# Colors — advantage/disadvantage read as green/red status, not part of the
+# gold/iron chrome; disadvantage and unknown map onto the theme's negative
+# and dim tokens so there is still only one "muted"/one "danger" value
+# project-wide (research §Palette).
+const COLOR_ADVANTAGE := Color(0.35, 0.68, 0.35, 1.0)
+const COLOR_DISADVANTAGE := DarkShadowsTheme.BLOOD_EMBER
+const COLOR_NEUTRAL := DarkShadowsTheme.BONE_PARCHMENT
+const COLOR_UNKNOWN := DarkShadowsTheme.OILED_STEEL
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_setup_ui()
 
 
 func _setup_ui() -> void:
 	# Create UI if not set up in scene
-	if not player_panel:
+	if not has_node("Frame"):
 		_create_comparison_ui()
 
 
 func _create_comparison_ui() -> void:
+	# Outer frame + inner content panel (research §Panel recipe).
+	var frame := PanelContainer.new()
+	frame.name = "Frame"
+	frame.add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(frame)
+
+	var frame_vbox := VBoxContainer.new()
+	frame_vbox.add_theme_constant_override("separation", 0)
+	frame.add_child(frame_vbox)
+
+	var header := Label.new()
+	header.text = "ARMY COMPARISON"
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.add_theme_stylebox_override("normal", DarkShadowsTheme.make_header_strip())
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
+	header.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
+	frame_vbox.add_child(header)
+
+	var content := PanelContainer.new()
+	content.name = "Content"
+	content.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	frame_vbox.add_child(content)
+
+	var content_vbox := VBoxContainer.new()
+	content_vbox.add_theme_constant_override("separation", 8)
+	content.add_child(content_vbox)
+
 	# Dynamically create the comparison UI
 	var hbox := HBoxContainer.new()
 	hbox.name = "HBoxContainer"
 	hbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(hbox)
+	content_vbox.add_child(hbox)
 
 	# Player panel
 	player_panel = _create_army_panel("YOUR FORCES", true)
@@ -65,6 +99,8 @@ func _create_comparison_ui() -> void:
 	vs_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vs_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	vs_label.custom_minimum_size = Vector2(60, 0)
+	vs_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	vs_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 	hbox.add_child(vs_label)
 
 	# Enemy panel
@@ -79,7 +115,7 @@ func _create_comparison_ui() -> void:
 	strength_bar.value = 50
 	strength_bar.show_percentage = false
 	strength_bar.custom_minimum_size = Vector2(0, 20)
-	add_child(strength_bar)
+	content_vbox.add_child(strength_bar)
 
 
 func _create_army_panel(title: String, is_player: bool) -> Control:
@@ -88,6 +124,7 @@ func _create_army_panel(title: String, is_player: bool) -> Control:
 
 	var vbox := VBoxContainer.new()
 	vbox.name = "VBox"
+	vbox.add_theme_constant_override("separation", 4)
 	panel.add_child(vbox)
 
 	# Title
@@ -95,10 +132,13 @@ func _create_army_panel(title: String, is_player: bool) -> Control:
 	title_label.name = "Title"
 	title_label.text = title
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	title_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	vbox.add_child(title_label)
 
 	# Separator
 	var sep := HSeparator.new()
+	sep.modulate = DarkShadowsTheme.AGED_BRASS
 	vbox.add_child(sep)
 
 	# Stats
@@ -107,6 +147,8 @@ func _create_army_panel(title: String, is_player: bool) -> Control:
 		var label := Label.new()
 		label.name = stat
 		label.text = "%s: ---" % stat
+		label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+		label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_STAT)
 		vbox.add_child(label)
 
 		# Store reference
@@ -164,9 +206,9 @@ func _update_player_side(battalion: Resource) -> void:
 	if player_supply:
 		player_supply.text = "Supply: %d%%" % int(battalion.supply_status)
 		if battalion.supply_status < 50:
-			player_supply.modulate = COLOR_DISADVANTAGE
+			player_supply.add_theme_color_override("font_color", COLOR_DISADVANTAGE)
 		else:
-			player_supply.modulate = COLOR_NEUTRAL
+			player_supply.add_theme_color_override("font_color", COLOR_NEUTRAL)
 
 
 func _update_enemy_side(enemy_data: Dictionary) -> void:
@@ -202,7 +244,7 @@ func _update_enemy_side(enemy_data: Dictionary) -> void:
 			enemy_morale.text = "Morale: %s" % enemy_data.get("morale_text", "Unknown")
 		else:
 			enemy_morale.text = "Morale: Unknown"
-			enemy_morale.modulate = COLOR_UNKNOWN
+			enemy_morale.add_theme_color_override("font_color", COLOR_UNKNOWN)
 
 
 func _update_strength_bar(battalion: Resource, enemy_data: Dictionary) -> void:
@@ -220,12 +262,15 @@ func _update_strength_bar(battalion: Resource, enemy_data: Dictionary) -> void:
 	strength_bar.value = player_percent
 
 	# Color based on advantage
+	var fill := StyleBoxFlat.new()
+	fill.set_corner_radius_all(2)
 	if player_percent > 55:
-		strength_bar.modulate = COLOR_ADVANTAGE
+		fill.bg_color = COLOR_ADVANTAGE
 	elif player_percent < 45:
-		strength_bar.modulate = COLOR_DISADVANTAGE
+		fill.bg_color = COLOR_DISADVANTAGE
 	else:
-		strength_bar.modulate = COLOR_NEUTRAL
+		fill.bg_color = COLOR_NEUTRAL
+	strength_bar.add_theme_stylebox_override("fill", fill)
 
 
 func _get_average_morale(battalion: Resource) -> float:

@@ -4,6 +4,10 @@ extends Control
 ## Scrolling battle log showing recent combat events.
 ## Displays routing, rallying, kills, flanking, charges, and abilities.
 ## Toggle visibility with Tab key.
+## Re-skinned onto DarkShadowsTheme tokens 2026-08-25 — every colour traces to
+## ui/themes/dark_shadows_theme.gd. Layout and sizes are unchanged.
+
+const Theme_ := preload("res://ui/themes/dark_shadows_theme.gd")
 
 # Configuration
 const MAX_LINES: int = 50  # Total lines stored
@@ -13,20 +17,23 @@ const PANEL_WIDTH: int = 320
 const PANEL_HEIGHT: int = 170
 
 # Colors matching dark fantasy theme
-const COLOR_PANEL_BG = Color(0.06, 0.05, 0.04, 0.85)
-const COLOR_PANEL_BORDER = Color(0.5, 0.4, 0.3, 0.8)
-const COLOR_GOLD = Color(0.85, 0.7, 0.4, 1.0)
+const COLOR_PANEL_BG = Color(Theme_.IRON_UMBER, 0.9)
+const COLOR_PANEL_BORDER = Color(Theme_.AGED_BRASS, 0.85)
+const COLOR_GOLD = Theme_.BRIGHT_BRASS
 
-# Event colors (BBCode hex format)
-const COLOR_ROUTING = "ff4444"      # Red
-const COLOR_RALLIED = "44ff66"      # Green
-const COLOR_KILLS = "dddddd"        # White
-const COLOR_FLANKED = "ff9944"      # Orange
-const COLOR_CHARGE = "ffdd44"       # Yellow
-const COLOR_ABILITY = "4499ff"      # Blue
-const COLOR_TIMESTAMP = "888877"    # Dim gold
-const COLOR_CAUTION = "ffaa44"      # Amber - wavering/caution
-const COLOR_WITHDRAW = "ff7744"     # Red-orange - withdrawing
+# Event colors (BBCode hex format) — no blue/green outside the palette
+# (research DO-NOT: engine blue anywhere; green is reserved for the health
+# bar), so these are hex strings of the five chrome tokens, built once in
+# _ready() from the same Color constants everything else uses.
+var COLOR_ROUTING: String
+var COLOR_RALLIED: String
+var COLOR_KILLS: String
+var COLOR_FLANKED: String
+var COLOR_CHARGE: String
+var COLOR_ABILITY: String
+var COLOR_TIMESTAMP: String
+var COLOR_CAUTION: String
+var COLOR_WITHDRAW: String
 
 # UI elements
 var panel: Panel
@@ -41,8 +48,21 @@ var is_visible: bool = true
 
 
 func _ready():
+	_setup_event_colors()
 	_setup_ui()
 	_connect_signals()
+
+
+func _setup_event_colors() -> void:
+	COLOR_ROUTING = Theme_.BLOOD_EMBER.to_html(false)
+	COLOR_RALLIED = Theme_.BRIGHT_BRASS.to_html(false)
+	COLOR_KILLS = Theme_.BONE_PARCHMENT.to_html(false)
+	COLOR_FLANKED = Theme_.BLOOD_EMBER.lightened(0.15).to_html(false)
+	COLOR_CHARGE = Theme_.AGED_BRASS.lightened(0.35).to_html(false)
+	COLOR_ABILITY = Theme_.AGED_BRASS.to_html(false)
+	COLOR_TIMESTAMP = Theme_.OILED_STEEL.to_html(false)
+	COLOR_CAUTION = Theme_.BRIGHT_BRASS.darkened(0.1).to_html(false)
+	COLOR_WITHDRAW = Theme_.BLOOD_EMBER.lightened(0.25).to_html(false)
 
 
 func _setup_ui():
@@ -69,6 +89,7 @@ func _setup_ui():
 	title_label.offset_top = 4
 	title_label.offset_right = PANEL_WIDTH - 8
 	title_label.offset_bottom = 22
+	title_label.add_theme_font_override("font", Theme_.cinzel_regular())
 	title_label.add_theme_font_size_override("font_size", 12)
 	title_label.add_theme_color_override("font_color", COLOR_GOLD)
 	panel.add_child(title_label)
@@ -98,8 +119,9 @@ func _setup_ui():
 	rich_text.fit_content = true
 	rich_text.scroll_following = true
 	rich_text.custom_minimum_size = Vector2(PANEL_WIDTH - 20, 0)
+	rich_text.add_theme_font_override("normal_font", Theme_.eb_garamond_regular())
 	rich_text.add_theme_font_size_override("normal_font_size", 11)
-	rich_text.add_theme_color_override("default_color", Color(0.8, 0.78, 0.7, 1.0))
+	rich_text.add_theme_color_override("default_color", Color(Theme_.BONE_PARCHMENT, 0.85))
 	scroll_container.add_child(rich_text)
 
 
@@ -238,8 +260,8 @@ func _on_ability_used(regiment: Regiment, ability: int):
 
 func _on_stance_changed(regiment: Node, _old_stance: int, new_stance: int) -> void:
 	var name: String = _get_regiment_name(regiment as Regiment)
-	var stance_names := ["Aggressive", "Defensive", "Hold Ground", "Skirmish"]
-	var stance_name := stance_names[new_stance] if new_stance < stance_names.size() else "Unknown"
+	var stance_names: Array[String] = ["Aggressive", "Defensive", "Hold Ground", "Skirmish"]
+	var stance_name: String = stance_names[new_stance] if new_stance < stance_names.size() else "Unknown"
 	_add_log_entry("[color=#%s]%s changed stance to %s[/color]" % [COLOR_ABILITY, name, stance_name])
 
 

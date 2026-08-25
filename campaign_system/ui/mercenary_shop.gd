@@ -9,15 +9,6 @@ signal mercenary_selected(regiment: Resource)
 signal hire_requested(regiment: Resource, cost: int)
 
 
-# Dark color palette (Catacombs style)
-const BG_COLOR := Color(0.05, 0.04, 0.03, 0.98)
-const BG_CARD_COLOR := Color(0.07, 0.06, 0.05, 0.96)
-const BORDER_COLOR := Color(0.35, 0.28, 0.18, 1.0)
-const TEXT_COLOR := Color(0.9, 0.85, 0.75, 1.0)
-const TEXT_DIM_COLOR := Color(0.6, 0.55, 0.5, 1.0)
-const GOLD_COLOR := Color(0.9, 0.7, 0.2, 1.0)
-const DISABLED_COLOR := Color(0.4, 0.4, 0.4, 0.7)
-
 # Available mercenaries
 var available_mercenaries: Array = []
 var selected_mercenary: Resource = null
@@ -33,28 +24,56 @@ var current_region: Resource = null
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_setup_ui()
 
 
 func _setup_ui() -> void:
+	var frame := PanelContainer.new()
+	frame.name = "Frame"
+	frame.add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(frame)
+
+	var frame_vbox := VBoxContainer.new()
+	frame_vbox.add_theme_constant_override("separation", 0)
+	frame.add_child(frame_vbox)
+
+	var header := Label.new()
+	header.text = "MERCENARY PAYMASTER"
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.add_theme_stylebox_override("normal", DarkShadowsTheme.make_header_strip())
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
+	header.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
+	frame_vbox.add_child(header)
+
+	var content := PanelContainer.new()
+	content.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	frame_vbox.add_child(content)
+
 	# Main layout
 	var hbox := HBoxContainer.new()
-	hbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hbox.add_theme_constant_override("separation", 10)
-	add_child(hbox)
+	content.add_child(hbox)
 
 	# Left side - mercenary list
 	var list_panel := PanelContainer.new()
+	list_panel.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 	list_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list_panel.size_flags_stretch_ratio = 0.4
 	hbox.add_child(list_panel)
 
 	var list_vbox := VBoxContainer.new()
+	list_vbox.add_theme_constant_override("separation", 6)
 	list_panel.add_child(list_vbox)
 
 	var list_header := Label.new()
 	list_header.text = "Available Mercenaries"
 	list_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	list_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	list_header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	list_vbox.add_child(list_header)
 
 	mercenary_list = ItemList.new()
@@ -64,6 +83,7 @@ func _setup_ui() -> void:
 
 	# Right side - detail panel
 	var detail_container := PanelContainer.new()
+	detail_container.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 	detail_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail_container.size_flags_stretch_ratio = 0.6
 	hbox.add_child(detail_container)
@@ -87,7 +107,8 @@ func _setup_ui() -> void:
 
 	gold_label = Label.new()
 	gold_label.text = "Gold: 0"
-	gold_label.add_theme_color_override("font_color", GOLD_COLOR)
+	gold_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	gold_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	gold_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom_bar.add_child(gold_label)
 
@@ -96,6 +117,15 @@ func _setup_ui() -> void:
 	hire_button.disabled = true
 	hire_button.pressed.connect(_on_hire_pressed)
 	bottom_bar.add_child(hire_button)
+
+
+## DarkShadowsTheme has no HSeparator recipe yet — modulate is the
+## lightest-touch way to pull the engine-default separator off its stock
+## light-gray line and onto the one brass border token.
+func _brass_separator() -> HSeparator:
+	var sep := HSeparator.new()
+	sep.modulate = DarkShadowsTheme.AGED_BRASS
+	return sep
 
 
 func set_region(region: Resource) -> void:
@@ -191,7 +221,7 @@ func _add_mercenary_to_list(merc_data: Dictionary) -> void:
 	# Check if affordable
 	if CampaignManager and CampaignManager.current_gold < merc_data.cost:
 		var idx := mercenary_list.item_count - 1
-		mercenary_list.set_item_custom_fg_color(idx, DISABLED_COLOR)
+		mercenary_list.set_item_custom_fg_color(idx, DarkShadowsTheme.OILED_STEEL)
 
 
 func _on_mercenary_selected(index: int) -> void:
@@ -219,18 +249,19 @@ func _display_mercenary_details(merc_data: Dictionary) -> void:
 	# Name header
 	var name_label := Label.new()
 	name_label.text = merc_data.name
+	name_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	name_label.add_theme_font_size_override("font_size", 20)
-	name_label.add_theme_color_override("font_color", TEXT_COLOR)
+	name_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	detail_panel.add_child(name_label)
 
 	# Category
 	var cat_label := Label.new()
 	cat_label.text = merc_data.category.capitalize()
-	cat_label.add_theme_color_override("font_color", Color(0.7, 0.8, 0.6))
+	cat_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 	detail_panel.add_child(cat_label)
 
 	# Separator
-	detail_panel.add_child(HSeparator.new())
+	detail_panel.add_child(_brass_separator())
 
 	# Description
 	var desc_label := Label.new()
@@ -241,7 +272,7 @@ func _display_mercenary_details(merc_data: Dictionary) -> void:
 	# Stats grid
 	var stats_label := Label.new()
 	stats_label.text = "Unit Stats"
-	stats_label.add_theme_color_override("font_color", TEXT_COLOR)
+	stats_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	detail_panel.add_child(stats_label)
 
 	var grid := GridContainer.new()
@@ -256,12 +287,12 @@ func _display_mercenary_details(merc_data: Dictionary) -> void:
 	_add_stat(grid, "Morale", str(merc_data.base_morale))
 
 	# Separator
-	detail_panel.add_child(HSeparator.new())
+	detail_panel.add_child(_brass_separator())
 
 	# Cost section
 	var cost_header := Label.new()
 	cost_header.text = "Cost"
-	cost_header.add_theme_color_override("font_color", TEXT_COLOR)
+	cost_header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	detail_panel.add_child(cost_header)
 
 	var cost_grid := GridContainer.new()
@@ -283,7 +314,8 @@ func _display_mercenary_details(merc_data: Dictionary) -> void:
 	detail_panel.add_child(bottom_bar)
 
 	gold_label = Label.new()
-	gold_label.add_theme_color_override("font_color", GOLD_COLOR)
+	gold_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	gold_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	gold_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom_bar.add_child(gold_label)
 	_update_gold_display()
@@ -298,12 +330,13 @@ func _display_mercenary_details(merc_data: Dictionary) -> void:
 func _add_stat(grid: GridContainer, stat_name: String, value: String) -> void:
 	var name_label := Label.new()
 	name_label.text = "%s:" % stat_name
-	name_label.add_theme_color_override("font_color", Color(0.7, 0.8, 0.6))
+	name_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 	grid.add_child(name_label)
 
 	var value_label := Label.new()
 	value_label.text = value
-	value_label.add_theme_color_override("font_color", TEXT_COLOR)
+	value_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	value_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	grid.add_child(value_label)
 
 

@@ -11,11 +11,13 @@ signal mercenary_hired(regiment: Resource)
 signal unit_refitted(regiment: Resource, upgrade_type: String)
 
 
-# UI color constants
-const BG_COLOR := Color(0.12, 0.1, 0.08, 0.95)
-const HEADER_COLOR := Color(0.95, 0.92, 0.85, 1.0)
-const TEXT_COLOR := Color(0.8, 0.78, 0.7, 1.0)
-const ACCENT_COLOR := Color(0.8, 0.7, 0.4, 1.0)
+# UI color constants — the theme's one gold (BRIGHT_BRASS) and one text tone
+# (BONE_PARCHMENT) replace the screen's former private HEADER/TEXT/ACCENT
+# triad; the screen's own aliases stay so the rest of this file reads the
+# same as before.
+const HEADER_COLOR := DarkShadowsTheme.BONE_PARCHMENT
+const TEXT_COLOR := DarkShadowsTheme.BONE_PARCHMENT
+const ACCENT_COLOR := DarkShadowsTheme.BRIGHT_BRASS
 
 # References to child panels (created dynamically)
 var army_comparison: Control = null
@@ -43,6 +45,11 @@ var unit_detail_popup: Control = null
 
 
 func _ready() -> void:
+	# Set on the screen's root Control so every panel below it (tabs,
+	# footer, army comparison / unit roster wrappers) inherits it — those
+	# sub-panels each also set their own theme when opened standalone
+	# elsewhere (mercenary shop, refit), which is harmless duplication.
+	theme = DarkShadowsTheme.create_theme()
 	_create_ui()
 	_create_unit_detail_popup()
 	visible = false
@@ -51,7 +58,7 @@ func _ready() -> void:
 func _create_ui() -> void:
 	# Full screen background
 	var bg := ColorRect.new()
-	bg.color = BG_COLOR
+	bg.color = Color(DarkShadowsTheme.INK_SHADOW, 0.95)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -97,6 +104,7 @@ func _create_header(parent: Control) -> void:
 
 	battle_title = Label.new()
 	battle_title.text = "BATTLE: Unknown"
+	battle_title.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
 	battle_title.add_theme_color_override("font_color", HEADER_COLOR)
 	battle_title.add_theme_font_size_override("font_size", 24)
 	battle_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -104,6 +112,7 @@ func _create_header(parent: Control) -> void:
 
 	difficulty_label = Label.new()
 	difficulty_label.text = "[**---]"
+	difficulty_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	difficulty_label.add_theme_color_override("font_color", ACCENT_COLOR)
 	difficulty_label.add_theme_font_size_override("font_size", 20)
 	header_hbox.add_child(difficulty_label)
@@ -111,6 +120,10 @@ func _create_header(parent: Control) -> void:
 
 func _create_army_comparison(parent: Control) -> void:
 	var panel := PanelContainer.new()
+	# ArmyComparisonPanel paints its own frame+content panel internally
+	# (make_frame_panel/make_content_panel) — an empty stylebox here keeps
+	# this wrapper as pure layout slot instead of a second nested border.
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	parent.add_child(panel)
@@ -126,6 +139,9 @@ func _create_army_comparison(parent: Control) -> void:
 
 func _create_unit_roster(parent: Control) -> void:
 	var panel := PanelContainer.new()
+	# UnitRosterPanel is a bare Control with no frame of its own (unlike the
+	# four zero-stylebox popups) — it wants a real content panel here.
+	panel.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	parent.add_child(panel)
@@ -195,11 +211,13 @@ func _create_footer(parent: Control) -> void:
 
 	gold_label = Label.new()
 	gold_label.text = "Gold: 0"
+	gold_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	gold_label.add_theme_color_override("font_color", ACCENT_COLOR)
 	footer_hbox.add_child(gold_label)
 
 	upkeep_label = Label.new()
 	upkeep_label.text = "Upkeep: 0/turn"
+	upkeep_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	upkeep_label.add_theme_color_override("font_color", TEXT_COLOR)
 	footer_hbox.add_child(upkeep_label)
 
@@ -455,6 +473,7 @@ func _create_contracts_tab() -> void:
 
 	var active_header := Label.new()
 	active_header.text = "ACTIVE CONTRACT"
+	active_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	active_header.add_theme_color_override("font_color", ACCENT_COLOR)
 	active_header.add_theme_font_size_override("font_size", 16)
 	active_contract_panel.add_child(active_header)
@@ -470,6 +489,7 @@ func _create_contracts_tab() -> void:
 
 	var available_header := Label.new()
 	available_header.text = "AVAILABLE CONTRACTS"
+	available_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	available_header.add_theme_color_override("font_color", HEADER_COLOR)
 	available_header.add_theme_font_size_override("font_size", 16)
 	available_vbox.add_child(available_header)
@@ -504,7 +524,7 @@ func _update_contracts_tab() -> void:
 	else:
 		var no_active := Label.new()
 		no_active.text = "No active contract.\nAccept one from the list."
-		no_active.add_theme_color_override("font_color", Color(0.6, 0.55, 0.5, 1.0))
+		no_active.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		active_contract_panel.add_child(no_active)
 
 	# Display available contracts
@@ -512,7 +532,7 @@ func _update_contracts_tab() -> void:
 	if available.is_empty():
 		var no_contracts := Label.new()
 		no_contracts.text = "No contracts available."
-		no_contracts.add_theme_color_override("font_color", Color(0.6, 0.55, 0.5, 1.0))
+		no_contracts.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		available_contracts_list.add_child(no_contracts)
 	else:
 		for contract in available:
@@ -522,15 +542,11 @@ func _update_contracts_tab() -> void:
 func _add_contract_display(parent: Control, contract: ContractData, is_active: bool) -> void:
 	## Add a contract display to the given container
 	var panel := PanelContainer.new()
+	# content_margin(8, 4) here used to be its own third margin convention
+	# alongside settlement_panel's 20px and the contract cards' 10/8 — the
+	# theme's content-panel recipe (10/8) is the one that wins project-wide.
+	panel.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 	parent.add_child(panel)
-
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.15, 0.12, 0.1, 0.8)
-	style.content_margin_left = 8
-	style.content_margin_right = 8
-	style.content_margin_top = 4
-	style.content_margin_bottom = 4
-	panel.add_theme_stylebox_override("panel", style)
 
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 2)
@@ -547,6 +563,7 @@ func _add_contract_display(parent: Control, contract: ContractData, is_active: b
 
 	var name_label := Label.new()
 	name_label.text = "  " + contract.contract_name
+	name_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	name_label.add_theme_color_override("font_color", HEADER_COLOR)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(name_label)
@@ -559,6 +576,7 @@ func _add_contract_display(parent: Control, contract: ContractData, is_active: b
 		contract.get_total_enemies(),
 		contract.get_reward_text()
 	]
+	info.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	info.add_theme_color_override("font_color", TEXT_COLOR)
 	vbox.add_child(info)
 

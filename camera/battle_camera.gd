@@ -71,7 +71,7 @@ func _process(delta):
 	# Only process movement input if camera is not locked
 	if not camera_locked:
 		# WASD movement
-		if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A):
+		if Input.is_action_pressed("ui_left") or (Input.is_key_pressed(KEY_A) and not Input.is_key_pressed(KEY_CTRL)):
 			input_dir.x -= 1
 		if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D):
 			input_dir.x += 1

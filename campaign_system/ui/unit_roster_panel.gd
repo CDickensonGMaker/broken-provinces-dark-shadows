@@ -11,9 +11,6 @@ signal unit_right_clicked(regiment: Resource, position: Vector2)
 # UI styling
 const CARD_SIZE := Vector2(100, 130)
 const CARD_SPACING := 8
-const BG_COLOR := Color(0.1, 0.08, 0.06, 0.9)
-const BORDER_COLOR := Color(0.6, 0.5, 0.3, 1.0)
-const SELECTED_COLOR := Color(0.8, 0.7, 0.4, 1.0)
 
 var regiments: Array = []
 var selected_index: int = -1
@@ -22,6 +19,7 @@ var scroll_container: ScrollContainer = null
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_setup_ui()
 
 
@@ -34,13 +32,14 @@ func _setup_ui() -> void:
 	var header := Label.new()
 	header.text = "YOUR ARMY ROSTER"
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	header.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	vbox.add_child(header)
 
 	var hint := Label.new()
 	hint.text = "Right-click any unit for detailed stats"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_color_override("font_color", Color(0.6, 0.6, 0.6))
+	hint.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	hint.add_theme_font_size_override("font_size", 12)
 	vbox.add_child(hint)
 
@@ -77,12 +76,7 @@ func _create_unit_card(regiment: Resource, index: int) -> Control:
 	card.custom_minimum_size = CARD_SIZE
 
 	# Style
-	var style := StyleBoxFlat.new()
-	style.bg_color = BG_COLOR
-	style.border_color = BORDER_COLOR
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(4)
-	card.add_theme_stylebox_override("panel", style)
+	card.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 
 	# Content
 	var vbox := VBoxContainer.new()
@@ -124,6 +118,7 @@ func _create_unit_card(regiment: Resource, index: int) -> Control:
 	var strength_label := Label.new()
 	strength_label.text = "%d/%d" % [current, max_soldiers]
 	strength_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	strength_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	strength_label.add_theme_font_size_override("font_size", 10)
 	strength_container.add_child(strength_label)
 
@@ -133,7 +128,7 @@ func _create_unit_card(regiment: Resource, index: int) -> Control:
 		var vet_label := Label.new()
 		vet_label.text = "*".repeat(vet_level)
 		vet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vet_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.0))
+		vet_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 		vbox.add_child(vet_label)
 
 	# Equipment indicators
@@ -156,8 +151,31 @@ func _create_unit_card(regiment: Resource, index: int) -> Control:
 	card.gui_input.connect(_on_card_input.bind(index))
 	card.mouse_entered.connect(_on_card_hover.bind(card, true))
 	card.mouse_exited.connect(_on_card_hover.bind(card, false))
+	_attach_card_tooltip(card, regiment)
 
 	return card
+
+
+## Right-click for the full UnitDetailPanel is a discovery problem — this
+## gives the card a two-tier hover preview of the same numbers so a hover
+## already tells most of the story (research §Tooltip pattern).
+func _attach_card_tooltip(card: PanelContainer, regiment: Resource) -> void:
+	var unit_name: String = regiment.regiment_name if regiment.get("regiment_name") else regiment.get_meta("regiment_name", "Unknown")
+	var category: String = regiment.get_meta("unit_category", "infantry")
+	var current: int = regiment.current_soldiers if regiment.get("current_soldiers") else regiment.get_meta("current_soldiers", 60)
+	var max_soldiers: int = regiment.max_soldiers if regiment.get("max_soldiers") else regiment.get_meta("max_soldiers", 60)
+	var vet_level: int = regiment.get_meta("veterancy_level", 0)
+
+	var rows: Array = [
+		["Strength", "%d / %d" % [current, max_soldiers]],
+		["Veterancy", str(vet_level)],
+	]
+	card.tooltip_text = unit_name
+	card.set_meta("_ds_tooltip_header", unit_name)
+	card.set_meta("_ds_tooltip_subtitle", category.capitalize())
+	card.set_meta("_ds_tooltip_rows", rows)
+	card.set_meta("_ds_tooltip_flavor", "Right-click for full battle history and equipment.")
+	card.set_script(preload("res://campaign_system/ui/_tooltip_control.gd"))
 
 
 func _truncate(text: String, max_length: int) -> String:
@@ -192,9 +210,13 @@ func _on_card_input(event: InputEvent, index: int) -> void:
 func _on_card_hover(card: Control, hovering: bool) -> void:
 	var style: StyleBoxFlat = card.get_theme_stylebox("panel").duplicate()
 	if hovering:
-		style.border_color = SELECTED_COLOR
+		style.border_color = DarkShadowsTheme.BRIGHT_BRASS
+		style.set_border_width_all(2)
 	else:
-		style.border_color = BORDER_COLOR
+		style.border_width_left = 0
+		style.border_width_right = 0
+		style.border_width_top = 0
+		style.border_width_bottom = 0
 	card.add_theme_stylebox_override("panel", style)
 
 

@@ -33,15 +33,6 @@ const MAX_PURCHASABLE_TIER: int = 4
 # the data — Advanced Armory is the honest stand-in until one is authored.
 const T4_ARMORY_BUILDING_TIER: int = 2
 
-# UI styling
-const BG_COLOR := Color(0.08, 0.06, 0.05, 0.92)
-const BORDER_COLOR := Color(0.6, 0.5, 0.3, 1.0)
-const TEXT_COLOR := Color(0.95, 0.92, 0.85, 1.0)
-const GOLD_COLOR := Color(0.85, 0.7, 0.4, 1.0)
-const BONUS_COLOR := Color(0.4, 0.8, 0.4, 1.0)
-const DISABLED_COLOR := Color(0.5, 0.5, 0.5, 0.7)
-const ERROR_COLOR := Color(0.9, 0.35, 0.3, 1.0)
-
 # Current settlement and battalion
 var current_settlement: Resource = null
 var current_battalion: Resource = null
@@ -59,27 +50,55 @@ var no_upgrades_label: Label = null
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_setup_ui()
 
 
 func _setup_ui() -> void:
+	var frame := PanelContainer.new()
+	frame.name = "Frame"
+	frame.add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(frame)
+
+	var frame_vbox := VBoxContainer.new()
+	frame_vbox.add_theme_constant_override("separation", 0)
+	frame.add_child(frame_vbox)
+
+	var header := Label.new()
+	header.text = "REFIT & EQUIPMENT"
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.add_theme_stylebox_override("normal", DarkShadowsTheme.make_header_strip())
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
+	header.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
+	frame_vbox.add_child(header)
+
+	var content := PanelContainer.new()
+	content.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	frame_vbox.add_child(content)
+
 	var hbox := HBoxContainer.new()
-	hbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hbox.add_theme_constant_override("separation", 10)
-	add_child(hbox)
+	content.add_child(hbox)
 
 	# Left side - unit list
 	var list_panel := PanelContainer.new()
+	list_panel.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 	list_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list_panel.size_flags_stretch_ratio = 0.4
 	hbox.add_child(list_panel)
 
 	var list_vbox := VBoxContainer.new()
+	list_vbox.add_theme_constant_override("separation", 6)
 	list_panel.add_child(list_vbox)
 
 	var list_header := Label.new()
 	list_header.text = "Select Unit to Refit"
 	list_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	list_header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	list_header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	list_vbox.add_child(list_header)
 
 	unit_list = ItemList.new()
@@ -89,6 +108,7 @@ func _setup_ui() -> void:
 
 	# Right side - upgrade options
 	var upgrade_container := PanelContainer.new()
+	upgrade_container.add_theme_stylebox_override("panel", DarkShadowsTheme.make_content_panel())
 	upgrade_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	upgrade_container.size_flags_stretch_ratio = 0.6
 	hbox.add_child(upgrade_container)
@@ -107,8 +127,18 @@ func _setup_ui() -> void:
 
 	# Gold display at bottom
 	gold_label = Label.new()
-	gold_label.add_theme_color_override("font_color", GOLD_COLOR)
+	gold_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	gold_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	upgrade_panel.add_child(gold_label)
+
+
+## DarkShadowsTheme has no HSeparator recipe yet — modulate is the
+## lightest-touch way to pull the engine-default separator off its stock
+## light-gray line and onto the one brass border token.
+func _brass_separator() -> HSeparator:
+	var sep := HSeparator.new()
+	sep.modulate = DarkShadowsTheme.AGED_BRASS
+	return sep
 
 
 func setup(settlement: Resource, battalion: Resource) -> void:
@@ -270,18 +300,19 @@ func _display_upgrade_options() -> void:
 	# Unit header
 	var header := Label.new()
 	header.text = "Refit: %s" % reg_name
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
 	header.add_theme_font_size_override("font_size", 18)
-	header.add_theme_color_override("font_color", TEXT_COLOR)
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	upgrade_panel.add_child(header)
 
-	upgrade_panel.add_child(HSeparator.new())
+	upgrade_panel.add_child(_brass_separator())
 
 	# The FAIL-on-unset gate: -1 is a data error, not a purchase.
 	if _is_tier_unset(selected_regiment):
 		var err := Label.new()
 		err.text = "Equipment tier UNSET on this regiment's data.\nRefit refuses to guess (8/19 law) — fix the unit data."
 		err.autowrap_mode = TextServer.AUTOWRAP_WORD
-		err.add_theme_color_override("font_color", ERROR_COLOR)
+		err.add_theme_color_override("font_color", DarkShadowsTheme.BLOOD_EMBER)
 		upgrade_panel.add_child(err)
 		_add_footer()
 		return
@@ -292,17 +323,18 @@ func _display_upgrade_options() -> void:
 	# Current tier status
 	var status := Label.new()
 	status.text = "Equipment Tier: %d / %d" % [tier, cap]
-	status.add_theme_color_override("font_color", BONUS_COLOR if tier > 1 else TEXT_COLOR)
+	status.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	status.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS if tier > 1 else DarkShadowsTheme.BONE_PARCHMENT)
 	upgrade_panel.add_child(status)
 
-	upgrade_panel.add_child(HSeparator.new())
+	upgrade_panel.add_child(_brass_separator())
 
 	# Paid bloc: fixed at hire, no upgrades ever.
 	if _is_paid(selected_regiment):
 		var paid := Label.new()
 		paid.text = "Paid swords arrive pre-equipped — fixed at hire.\nNo upgrades."
 		paid.autowrap_mode = TextServer.AUTOWRAP_WORD
-		paid.add_theme_color_override("font_color", DISABLED_COLOR)
+		paid.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		upgrade_panel.add_child(paid)
 		_add_footer()
 		return
@@ -314,12 +346,12 @@ func _display_upgrade_options() -> void:
 		var capped := Label.new()
 		capped.text = "At its ceiling — tier %d is as far as this unit may ever be equipped." % cap
 		capped.autowrap_mode = TextServer.AUTOWRAP_WORD
-		capped.add_theme_color_override("font_color", DISABLED_COLOR)
+		capped.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		upgrade_panel.add_child(capped)
 	elif target_tier > MAX_PURCHASABLE_TIER:
 		var never := Label.new()
 		never.text = "Tier 5 is never for sale — Lord-General issue only."
-		never.add_theme_color_override("font_color", DISABLED_COLOR)
+		never.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		upgrade_panel.add_child(never)
 	elif target_tier > ceiling:
 		var gated := Label.new()
@@ -328,7 +360,7 @@ func _display_upgrade_options() -> void:
 		else:
 			gated.text = "Requires a %s to reach tier %d." % [_gate_building_name(target_tier), target_tier]
 		gated.autowrap_mode = TextServer.AUTOWRAP_WORD
-		gated.add_theme_color_override("font_color", DISABLED_COLOR)
+		gated.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 		upgrade_panel.add_child(gated)
 	else:
 		var cost: int = _get_upgrade_cost(target_tier)
@@ -357,17 +389,18 @@ func _add_footer() -> void:
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	upgrade_panel.add_child(spacer)
 
-	upgrade_panel.add_child(HSeparator.new())
+	upgrade_panel.add_child(_brass_separator())
 
 	var info := Label.new()
 	info.text = "Refit raises Armor and Defense only. One purchase = one tier."
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD
-	info.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
+	info.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	upgrade_panel.add_child(info)
 
 	# Gold display
 	gold_label = Label.new()
-	gold_label.add_theme_color_override("font_color", GOLD_COLOR)
+	gold_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	gold_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	upgrade_panel.add_child(gold_label)
 	_update_gold_display()
 

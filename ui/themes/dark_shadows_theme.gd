@@ -17,6 +17,8 @@ const AGED_BRASS := Color("#8A6A3C")      ## Default border/trim, neutral accent
 const BRIGHT_BRASS := Color("#C9A55C")    ## Hover/active border
 const BONE_PARCHMENT := Color("#D8CDB0")  ## Primary text
 const BLOOD_EMBER := Color("#8C1F1F")     ## Danger, low health, negative deltas
+const MOSS_VERDIGRIS := Color("#5C7A45")  ## Healthy, holding, positive deltas
+const EMBER_AMBER := Color("#C8842A")     ## Caution: low ammo, wavering, timers running out
 
 ## Deprecated aliases — old call sites (main_menu.gd etc) keep compiling
 ## against the new tokens. New code should reference the named tokens above

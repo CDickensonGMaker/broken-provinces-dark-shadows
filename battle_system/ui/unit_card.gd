@@ -1,8 +1,14 @@
 # Unit card UI element - displays regiment info like Total War
 # Enhanced with: card states, rank chevrons, unit type icons, status indicators,
 # improved morale display, and ability cooldown badges
+# Re-skinned onto DarkShadowsTheme tokens 2026-08-25 (production/war_room/
+# ui_polish_2026-08-25/) - every colour below traces to ui/themes/dark_shadows_theme.gd,
+# none are ad-hoc literals. Layout and sizes are unchanged.
 class_name UnitCard
 extends PanelContainer
+
+const Theme_ := preload("res://ui/themes/dark_shadows_theme.gd")
+const DSTooltip_ := preload("res://ui/themes/ds_tooltip.gd")
 
 
 signal card_clicked(regiment: Regiment)
@@ -16,7 +22,7 @@ var is_selected: bool = false
 # === PHASE 2: Simplified background ===
 # State communicated via border color only, not background
 # Removed STATE_BG_COLORS - was competing with morale bar for attention
-const COLOR_BG_NEUTRAL = Color(0.12, 0.11, 0.10, 0.95)  # Neutral dark
+const COLOR_BG_NEUTRAL = Color(Theme_.IRON_UMBER, 0.95)  # Neutral dark
 
 # === CARD STATE SYSTEM (Task 1) ===
 enum CardState {
@@ -36,29 +42,36 @@ const DAMAGE_FLASH_DURATION: float = 0.8
 const DAMAGE_FLASH_SPEED: float = 25.0  # ~4 Hz
 const WAVERING_PULSE_SPEED: float = 6.28  # 1 Hz
 
-# State colors
-const COLOR_BORDER_NORMAL = Color(0.3, 0.3, 0.3, 1.0)
-const COLOR_BORDER_SELECTED = Color(1.0, 1.0, 1.0, 1.0)
-const COLOR_BORDER_DAMAGE = Color(0.9, 0.2, 0.1, 1.0)
-const COLOR_BORDER_WAVERING = Color(0.9, 0.6, 0.1, 1.0)
-const COLOR_BORDER_ROUTING = Color(0.5, 0.5, 0.5, 1.0)
-const COLOR_MODULATE_ROUTING = Color(0.5, 0.5, 0.5, 1.0)
-const COLOR_MODULATE_DEAD = Color(0.3, 0.3, 0.3, 0.5)
+# State colors — normal/selected share the same quiet brass trim; selection
+# reads through the pulsing faction-accent ring (_selection_ring), not a
+# border swap (research DO-NOT: "static colour-swap selection").
+const COLOR_BORDER_NORMAL = Color(Theme_.AGED_BRASS, 0.6)
+const COLOR_BORDER_DAMAGE = Theme_.BLOOD_EMBER
+const COLOR_BORDER_WAVERING = Theme_.BRIGHT_BRASS
+const COLOR_BORDER_ROUTING = Theme_.OILED_STEEL
+const COLOR_MODULATE_ROUTING = Theme_.OILED_STEEL
+const COLOR_MODULATE_DEAD = Color(Theme_.OILED_STEEL, 0.5)
 
-# === CHEVRON BADGES (Task 2) ===
+# Hover — border brightens to Bright Brass (research §Panel recipe).
+const COLOR_BORDER_HOVER = Theme_.BRIGHT_BRASS
+const HOVER_TWEEN_DURATION: float = 0.1
+const SELECTION_PULSE_DURATION: float = 0.6  # half-cycle; full loop = 1.2s
+
+# === CHEVRON BADGES (Task 2) — rank is read from chevron COUNT (1/2/3),
+# so only two brass tiers are needed: standard vs. elite gold ===
 const CHEVRON_COLORS = {
-	0: Color(0.0, 0.0, 0.0, 0.0),  # FRESH - invisible
-	1: Color(0.6, 0.5, 0.3, 1.0),  # BLOODED - bronze
-	2: Color(0.75, 0.65, 0.4, 1.0),  # VETERAN - silver-gold
-	3: Color(0.85, 0.7, 0.4, 1.0),  # ELITE - gold
+	0: Color.TRANSPARENT,                     # FRESH - invisible
+	1: Theme_.AGED_BRASS,                     # BLOODED - brass
+	2: Theme_.AGED_BRASS,                     # VETERAN - brass
+	3: Theme_.BRIGHT_BRASS,                   # ELITE - bright gold
 }
 
-# === UNIT TYPE ICONS (Task 3) ===
+# === UNIT TYPE ICONS (Task 3) — distinct chrome tones, no invented hues ===
 const UNIT_TYPE_COLORS = {
-	UnitType.Type.INFANTRY: Color(0.4, 0.5, 0.7, 1.0),  # Blue-gray
-	UnitType.Type.CAVALRY: Color(0.6, 0.4, 0.3, 1.0),   # Brown
-	UnitType.Type.RANGED: Color(0.3, 0.6, 0.4, 1.0),    # Green
-	UnitType.Type.ARTILLERY: Color(0.5, 0.5, 0.5, 1.0), # Gray
+	UnitType.Type.INFANTRY: Theme_.AGED_BRASS,
+	UnitType.Type.CAVALRY: Theme_.BRIGHT_BRASS,
+	UnitType.Type.RANGED: Theme_.BONE_PARCHMENT,
+	UnitType.Type.ARTILLERY: Theme_.OILED_STEEL,
 }
 
 const UNIT_TYPE_LETTERS = {
@@ -68,26 +81,50 @@ const UNIT_TYPE_LETTERS = {
 	UnitType.Type.ARTILLERY: "A",
 }
 
-# Status icon colors
-const COLOR_STATUS_BRACED = Color(0.4, 0.6, 0.9, 1.0)  # Blue
-const COLOR_STATUS_CHARGING = Color(0.9, 0.7, 0.2, 1.0)  # Yellow
-const COLOR_STATUS_INSPIRED = Color(0.85, 0.7, 0.4, 1.0)  # Gold
-const COLOR_STATUS_HOLD_FIRE = Color(0.8, 0.3, 0.3, 1.0)  # Red
-const COLOR_STATUS_RUNNING = Color(0.3, 0.9, 0.5, 1.0)  # Green - running mode
-const COLOR_STATUS_SHAKEN = Color(0.7, 0.5, 0.9, 1.0)   # Purple - hasn't fully recovered
-const COLOR_STATUS_AIMING = Color(0.95, 0.6, 0.2, 1.0)  # Orange - aiming
-const COLOR_STATUS_SHOOTING = Color(1.0, 0.4, 0.2, 1.0)  # Red-orange - actively firing
-const COLOR_STATUS_RELOADING = Color(0.6, 0.6, 0.6, 1.0)  # Gray - reloading
+# Status icon colors — all derived from the five palette tokens (research
+# DO-NOT: engine blue anywhere), separated by lightness within each family
+# since several can appear side by side in the same badge row.
+const COLOR_STATUS_BRACED = Theme_.OILED_STEEL
+const COLOR_STATUS_CHARGING = Theme_.BRIGHT_BRASS
+const COLOR_STATUS_INSPIRED = Theme_.BRIGHT_BRASS
+const COLOR_STATUS_HOLD_FIRE = Theme_.BLOOD_EMBER
+const COLOR_STATUS_RUNNING = Theme_.BONE_PARCHMENT
+const COLOR_STATUS_SHAKEN = Theme_.BLOOD_EMBER
+const COLOR_STATUS_AIMING = Theme_.AGED_BRASS
+const COLOR_STATUS_SHOOTING = Theme_.BLOOD_EMBER
+const COLOR_STATUS_RELOADING = Theme_.OILED_STEEL
 
 # === MORALE THRESHOLDS (Task 4) ===
 const MORALE_STEADY_THRESHOLD: float = 70.0
 const MORALE_WAVERING_THRESHOLD: float = 40.0
 const MORALE_SHAKEN_THRESHOLD: float = 20.0
 
-const COLOR_MORALE_STEADY = Color(0.2, 0.7, 0.2, 1.0)    # Green
-const COLOR_MORALE_WAVERING = Color(0.9, 0.7, 0.2, 1.0)  # Yellow
-const COLOR_MORALE_SHAKEN = Color(0.9, 0.4, 0.1, 1.0)    # Orange
-const COLOR_MORALE_BROKEN = Color(0.9, 0.2, 0.1, 1.0)    # Red
+# Threshold tick marks on the morale bar — the fill itself is a flat Bone
+# Parchment per the TW spec (research: "white bar beneath = morale"); these
+# marks are what still communicate the steady/wavering/shaken bands.
+const COLOR_MORALE_STEADY = Theme_.BONE_PARCHMENT
+const COLOR_MORALE_WAVERING = Theme_.BRIGHT_BRASS
+const COLOR_MORALE_SHAKEN = Theme_.AGED_BRASS
+const COLOR_MORALE_BROKEN = Theme_.BLOOD_EMBER
+
+# === THE THREE BAR FILLS (research: the one place per-widget colour stays) ===
+# Health green is the single new hue this file introduces — a desaturated
+# olive that reads as "grim/rugged" rather than an engine-default bright
+# green, so it stays legible next to Bright Brass without competing with it.
+const COLOR_HEALTH_HEALTHY = Color("#5C7A45")   # olive — belongs to this palette, not stock
+const COLOR_HEALTH_WOUNDED = Theme_.BRIGHT_BRASS
+const COLOR_HEALTH_CRITICAL = Theme_.BLOOD_EMBER
+const COLOR_MORALE_FILL = Theme_.BONE_PARCHMENT
+const COLOR_AMMO_NORMAL = Theme_.AGED_BRASS
+const COLOR_AMMO_LOW = Theme_.BRIGHT_BRASS
+const COLOR_AMMO_EMPTY = Theme_.BLOOD_EMBER
+
+# === PORTRAIT MANIFEST (Blender bust-render pass) ===
+const PORTRAIT_DIR := "res://assets/ui/portraits/"
+const PORTRAIT_MANIFEST_PATH := PORTRAIT_DIR + "portraits_manifest.json"
+static var _portrait_manifest: Dictionary = {}
+static var _portrait_manifest_loaded: bool = false
+static var _missing_portrait_warned: Dictionary = {}  # unit_id -> true, one warning ever
 
 # UI elements - existing
 var portrait_rect: TextureRect
@@ -149,6 +186,15 @@ var _last_ability_hash: int = -1
 var _slow_update_timer: float = 0.0
 const SLOW_UPDATE_INTERVAL: float = 0.25  # 4Hz instead of 60Hz for non-critical updates
 
+# === PORTRAIT ===
+var portrait_bg: ColorRect
+var portrait_accent_overlay: ColorRect
+
+# === SELECTION RING + HOVER TWEENS ===
+var _selection_ring: Panel
+var _selection_tween: Tween
+var _hover_tween: Tween
+
 
 func _ready():
 	_setup_ui()
@@ -182,7 +228,7 @@ func _setup_ui():
 	unit_type_edge = ColorRect.new()
 	unit_type_edge.custom_minimum_size = Vector2(4, 0)
 	unit_type_edge.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	unit_type_edge.color = Color(0.4, 0.5, 0.7, 1.0)  # Default infantry
+	unit_type_edge.color = UNIT_TYPE_COLORS[UnitType.Type.INFANTRY]  # Default infantry
 	unit_type_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	main_hbox.add_child(unit_type_edge)
 
@@ -198,6 +244,21 @@ func _setup_ui():
 	portrait_container.custom_minimum_size = Vector2(75, 55)  # Taller portrait
 	portrait_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	vbox.add_child(portrait_container)
+
+	# Dark backing behind the portrait (always on) plus a faction-accent tint
+	# shown only when no bust art is available (manifest miss or unset unit_id).
+	portrait_bg = ColorRect.new()
+	portrait_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	portrait_bg.color = Color(Theme_.INK_SHADOW, 0.9)
+	portrait_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait_container.add_child(portrait_bg)
+
+	portrait_accent_overlay = ColorRect.new()
+	portrait_accent_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	portrait_accent_overlay.color = Color(Theme_.AGED_BRASS, 0.35)
+	portrait_accent_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait_accent_overlay.visible = false
+	portrait_container.add_child(portrait_accent_overlay)
 
 	portrait_rect = TextureRect.new()
 	portrait_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -225,7 +286,7 @@ func _setup_ui():
 	# Replaces the corner badge with a subtle peripheral indicator
 	unit_type_edge = ColorRect.new()
 	unit_type_edge.custom_minimum_size = Vector2(4, 0)
-	unit_type_edge.color = Color(0.4, 0.5, 0.7, 1.0)  # Default infantry blue
+	unit_type_edge.color = UNIT_TYPE_COLORS[UnitType.Type.INFANTRY]  # Default infantry
 	unit_type_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Note: Added to card layout in setup(), not overlay
 
@@ -241,7 +302,7 @@ func _setup_ui():
 	regiment_state_label = Label.new()
 	regiment_state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	regiment_state_label.add_theme_font_size_override("font_size", 7)
-	regiment_state_label.add_theme_color_override("font_color", Color(0.7, 0.8, 0.7, 1.0))
+	regiment_state_label.add_theme_color_override("font_color", Color(Theme_.BONE_PARCHMENT, 0.6))
 	regiment_state_label.text = "IDLE"
 	regiment_state_label.custom_minimum_size.x = 76
 	vbox.add_child(regiment_state_label)
@@ -284,7 +345,7 @@ func _setup_ui():
 	morale_bar.max_value = 100
 	morale_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	var morale_style = StyleBoxFlat.new()
-	morale_style.bg_color = COLOR_MORALE_STEADY
+	morale_style.bg_color = COLOR_MORALE_FILL
 	morale_bar.add_theme_stylebox_override("fill", morale_style)
 	morale_bar_container.add_child(morale_bar)
 
@@ -296,7 +357,7 @@ func _setup_ui():
 	# Morale cap shade (region above cap where recovery is diminished)
 	morale_cap_shade = ColorRect.new()
 	morale_cap_shade.custom_minimum_size = Vector2(0, 6)
-	morale_cap_shade.color = Color(0.0, 0.0, 0.0, 0.4)  # Semi-transparent dark overlay
+	morale_cap_shade.color = Color(Theme_.INK_SHADOW, 0.5)  # Semi-transparent dark overlay
 	morale_cap_shade.position = Vector2(74, 0)  # Start off-screen, will be positioned in update
 	morale_cap_shade.size = Vector2(0, 6)
 	morale_cap_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -305,7 +366,7 @@ func _setup_ui():
 	# Morale cap marker (vertical notch showing current cap)
 	morale_cap_marker = ColorRect.new()
 	morale_cap_marker.custom_minimum_size = Vector2(2, 6)
-	morale_cap_marker.color = Color(1.0, 1.0, 1.0, 0.8)  # White notch
+	morale_cap_marker.color = Color(Theme_.BRIGHT_BRASS, 0.85)  # Notch
 	morale_cap_marker.position = Vector2(74, 0)  # Will be positioned in update
 	morale_cap_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	morale_bar_container.add_child(morale_cap_marker)
@@ -323,10 +384,10 @@ func _setup_ui():
 	ammo_bar.max_value = 100
 	ammo_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	var ammo_bar_style = StyleBoxFlat.new()
-	ammo_bar_style.bg_color = Color(0.3, 0.7, 0.9)
+	ammo_bar_style.bg_color = COLOR_AMMO_NORMAL
 	ammo_bar.add_theme_stylebox_override("fill", ammo_bar_style)
 	var ammo_bg_style = StyleBoxFlat.new()
-	ammo_bg_style.bg_color = Color(0.15, 0.15, 0.2)
+	ammo_bg_style.bg_color = Color(Theme_.INK_SHADOW, 0.9)
 	ammo_bar.add_theme_stylebox_override("background", ammo_bg_style)
 	ammo_container.add_child(ammo_bar)
 
@@ -334,7 +395,7 @@ func _setup_ui():
 	ammo_label = Label.new()
 	ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ammo_label.add_theme_font_size_override("font_size", 7)
-	ammo_label.add_theme_color_override("font_color", Color(0.8, 0.8, 0.9))
+	ammo_label.add_theme_color_override("font_color", Color(Theme_.BONE_PARCHMENT, 0.85))
 	ammo_label.visible = false  # Hide text for skinnier look
 	ammo_container.add_child(ammo_label)
 
@@ -343,7 +404,7 @@ func _setup_ui():
 	ammo_warning_label.text = "NO AMMO"
 	ammo_warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ammo_warning_label.add_theme_font_size_override("font_size", 6)
-	ammo_warning_label.add_theme_color_override("font_color", Color(1.0, 0.2, 0.2))
+	ammo_warning_label.add_theme_color_override("font_color", Theme_.BLOOD_EMBER)
 	ammo_warning_label.visible = false
 	ammo_container.add_child(ammo_warning_label)
 
@@ -373,7 +434,7 @@ func _setup_ui():
 	reload_bar_style.bg_color = COLOR_STATUS_AIMING  # Orange when reloading
 	artillery_reload_bar.add_theme_stylebox_override("fill", reload_bar_style)
 	var reload_bg_style = StyleBoxFlat.new()
-	reload_bg_style.bg_color = Color(0.15, 0.15, 0.2)
+	reload_bg_style.bg_color = Color(Theme_.INK_SHADOW, 0.9)
 	artillery_reload_bar.add_theme_stylebox_override("background", reload_bg_style)
 	artillery_reload_container.add_child(artillery_reload_bar)
 
@@ -391,15 +452,23 @@ func _setup_ui():
 	ability_cooldown_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(ability_cooldown_container)  # Add to card, not portrait overlay
 
+	# === SELECTION RING (research: faction-accent ring + pulse, not a
+	# border colour-swap) — drawn last so it sits above all card content ===
+	_selection_ring = Panel.new()
+	_selection_ring.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_selection_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_selection_ring.visible = false
+	add_child(_selection_ring)
+
 	# === CREATE CACHED STYLEBOXES (Performance Optimization) ===
 	_cached_morale_style = StyleBoxFlat.new()
-	_cached_morale_style.bg_color = COLOR_MORALE_STEADY
+	_cached_morale_style.bg_color = COLOR_MORALE_FILL
 
 	_cached_health_style = StyleBoxFlat.new()
-	_cached_health_style.bg_color = Color(0.2, 0.8, 0.2)
+	_cached_health_style.bg_color = COLOR_HEALTH_HEALTHY
 
 	_cached_ammo_style = StyleBoxFlat.new()
-	_cached_ammo_style.bg_color = Color(0.3, 0.7, 0.9)
+	_cached_ammo_style.bg_color = COLOR_AMMO_NORMAL
 
 	# Panel style will be set in setup() from regiment faction color
 	_cached_panel_style = null
@@ -430,7 +499,7 @@ func setup(reg: Regiment):
 
 	# Initialize cached panel style - will update color based on state
 	_cached_panel_style = StyleBoxFlat.new()
-	_cached_panel_style.bg_color = Color(0.25, 0.25, 0.25, 0.9)  # Neutral gray for all states
+	_cached_panel_style.bg_color = COLOR_BG_NEUTRAL
 	_cached_panel_style.corner_radius_top_left = 3
 	_cached_panel_style.corner_radius_top_right = 3
 	_cached_panel_style.corner_radius_bottom_left = 3
@@ -441,6 +510,13 @@ func setup(reg: Regiment):
 	_cached_panel_style.border_width_bottom = 1
 	_cached_panel_style.border_color = COLOR_BORDER_NORMAL
 	add_theme_stylebox_override("panel", _cached_panel_style)
+
+	# Selection ring stylebox — faction-accent border, transparent fill,
+	# pulsed on/off by _apply_card_state_visuals_cached().
+	var faction: String = regiment.data.faction if regiment.data else ""
+	_selection_ring.add_theme_stylebox_override("panel", Theme_.make_selected_ring(Theme_.faction_accent(faction)))
+
+	_load_portrait()
 
 	# Reset dirty-check state for fresh regiment
 	_last_chevron_level = -1
@@ -475,13 +551,78 @@ func _setup_unit_type_edge():
 		return
 
 	var unit_type = regiment.data.unit_type
-	var color = UNIT_TYPE_COLORS.get(unit_type, Color(0.5, 0.5, 0.5))
+	var color = UNIT_TYPE_COLORS.get(unit_type, Theme_.OILED_STEEL)
 	unit_type_edge.color = color
 
 
 # Legacy compatibility alias
 func _setup_unit_type_badge():
 	_setup_unit_type_edge()
+
+
+# === PORTRAIT (Blender bust-render pass, production/war_room/ui_polish_2026-08-25/) ===
+#
+# CONTRACT for the manifest the Blender window writes:
+#   assets/ui/portraits/portraits_manifest.json — a flat JSON object,
+#   { "<unit_id>": "<path>", ... } where <unit_id> is RegimentData.model_unit_id
+#   (the same catalog id the D1 renderer bridge already keys on — see
+#   regiment_data.gd's "RENDERER MODEL KEY" doc comment) and <path> is either
+#   a full "res://..." path or a filename/relative path resolved against
+#   assets/ui/portraits/ (e.g. "skelwar.png" -> res://assets/ui/portraits/skelwar.png).
+#   Missing file, missing manifest, or missing unit_id all degrade gracefully;
+#   nothing here throws.
+#
+# Lookup order: (1) regiment.data.unit_card_portrait, an existing per-regiment
+# @export the data model already had but no code ever consumed — honoured
+# first so a hand-authored portrait always wins; (2) the manifest by
+# model_unit_id; (3) a faction-accent-tinted blank over the Ink Shadow backing.
+func _load_portrait() -> void:
+	if not regiment or not regiment.data:
+		return
+
+	if regiment.data.unit_card_portrait:
+		portrait_rect.texture = regiment.data.unit_card_portrait
+		portrait_accent_overlay.visible = false
+		return
+
+	_load_portrait_manifest_once()
+	var unit_id: String = regiment.data.model_unit_id
+	var faction: String = regiment.data.faction
+
+	if not unit_id.is_empty() and _portrait_manifest.has(unit_id):
+		var rel: String = String(_portrait_manifest[unit_id])
+		var full_path: String = rel if rel.begins_with("res://") else PORTRAIT_DIR.path_join(rel)
+		if ResourceLoader.exists(full_path):
+			var tex := load(full_path) as Texture2D
+			if tex:
+				portrait_rect.texture = tex
+				portrait_accent_overlay.visible = false
+				return
+
+	# Fallback: faction-accent-tinted blank.
+	portrait_rect.texture = null
+	portrait_accent_overlay.color = Color(Theme_.faction_accent(faction), 0.35)
+	portrait_accent_overlay.visible = true
+
+	var manifest_has_entries: bool = _portrait_manifest_loaded and not _portrait_manifest.is_empty()
+	if manifest_has_entries and not unit_id.is_empty() and not _portrait_manifest.has(unit_id):
+		if not _missing_portrait_warned.has(unit_id):
+			_missing_portrait_warned[unit_id] = true
+			push_warning("UnitCard: no portrait manifest entry for unit_id '%s'" % unit_id)
+
+
+static func _load_portrait_manifest_once() -> void:
+	if _portrait_manifest_loaded:
+		return
+	_portrait_manifest_loaded = true
+	if not FileAccess.file_exists(PORTRAIT_MANIFEST_PATH):
+		return
+	var f := FileAccess.open(PORTRAIT_MANIFEST_PATH, FileAccess.READ)
+	if not f:
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if parsed is Dictionary:
+		_portrait_manifest = parsed
 
 
 func _process(delta: float):
@@ -552,15 +693,18 @@ func _apply_card_state_visuals_cached():
 			_cached_panel_style.border_width_right = 1
 			_cached_panel_style.border_width_top = 1
 			_cached_panel_style.border_width_bottom = 1
-			_cached_panel_style.border_color = COLOR_BORDER_NORMAL
+			_cached_panel_style.border_color = COLOR_BORDER_HOVER if _is_hovering else COLOR_BORDER_NORMAL
 			modulate = Color.WHITE
 
 		CardState.SELECTED:
-			_cached_panel_style.border_width_left = 3
-			_cached_panel_style.border_width_right = 3
-			_cached_panel_style.border_width_top = 3
-			_cached_panel_style.border_width_bottom = 3
-			_cached_panel_style.border_color = COLOR_BORDER_SELECTED
+			# Selection is carried by the pulsing faction-accent ring
+			# (_selection_ring), not a border colour-swap — research
+			# DO-NOT: "static colour-swap selection with no glow/pulse".
+			_cached_panel_style.border_width_left = 1
+			_cached_panel_style.border_width_right = 1
+			_cached_panel_style.border_width_top = 1
+			_cached_panel_style.border_width_bottom = 1
+			_cached_panel_style.border_color = COLOR_BORDER_HOVER if _is_hovering else COLOR_BORDER_NORMAL
 			modulate = Color.WHITE
 
 		CardState.TAKING_DAMAGE:
@@ -598,16 +742,60 @@ func _apply_card_state_visuals_cached():
 			_cached_panel_style.border_width_right = 1
 			_cached_panel_style.border_width_top = 1
 			_cached_panel_style.border_width_bottom = 1
-			_cached_panel_style.border_color = Color(0.2, 0.2, 0.2, 0.5)
+			_cached_panel_style.border_color = COLOR_MODULATE_DEAD
 			modulate = COLOR_MODULATE_DEAD
 
 	# Style is already applied - Godot will detect property changes automatically
 	# No need to call add_theme_stylebox_override again
 
+	if card_state == CardState.SELECTED:
+		_start_selection_pulse()
+	else:
+		_stop_selection_pulse()
+
 
 # Legacy function for compatibility - redirects to cached version
 func _apply_card_state_visuals():
 	_apply_card_state_visuals_cached()
+
+
+# === SELECTION RING PULSE (research: alpha 0.6->1.0, ~1.2s loop) ===
+
+func _start_selection_pulse() -> void:
+	_selection_ring.visible = true
+	if _selection_tween and _selection_tween.is_valid():
+		return  # Already pulsing
+	_selection_tween = create_tween()
+	_selection_tween.set_loops()
+	_selection_tween.tween_property(_selection_ring, "modulate:a", 1.0, SELECTION_PULSE_DURATION).from(0.6)
+	_selection_tween.tween_property(_selection_ring, "modulate:a", 0.6, SELECTION_PULSE_DURATION)
+
+
+func _stop_selection_pulse() -> void:
+	if _selection_tween and _selection_tween.is_valid():
+		_selection_tween.kill()
+	_selection_tween = null
+	_selection_ring.visible = false
+	_selection_ring.modulate.a = 1.0
+
+
+# === HOVER BORDER TWEEN (research: brighten to Bright Brass, 0.08-0.12s) ===
+
+var _is_hovering: bool = false
+
+
+func _set_card_border_color(c: Color) -> void:
+	if _cached_panel_style:
+		_cached_panel_style.border_color = c
+
+
+func _tween_hover_border(target_color: Color) -> void:
+	if not _cached_panel_style:
+		return
+	if _hover_tween and _hover_tween.is_valid():
+		_hover_tween.kill()
+	_hover_tween = create_tween()
+	_hover_tween.tween_method(_set_card_border_color, _cached_panel_style.border_color, target_color, HOVER_TWEEN_DURATION)
 
 
 func _on_regiment_attacked(attacker: Regiment, defender: Regiment, damage: int):
@@ -683,7 +871,7 @@ func _update_chevrons_throttled():
 	if level == 0:
 		return  # FRESH - no chevrons
 
-	var color: Color = CHEVRON_COLORS.get(level, Color.GOLD)
+	var color: Color = CHEVRON_COLORS.get(level, Theme_.BRIGHT_BRASS)
 
 	for i in range(level):
 		var chevron = _create_chevron(color)
@@ -710,7 +898,7 @@ func _create_chevron(color: Color) -> Control:
 	var lbl = Label.new()
 	lbl.text = "^"
 	lbl.add_theme_font_size_override("font_size", 6)
-	lbl.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+	lbl.add_theme_color_override("font_color", Theme_.INK_SHADOW)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -815,7 +1003,7 @@ func _add_status_icon(letter: String, color: Color, tooltip: String):
 	var lbl = Label.new()
 	lbl.text = letter
 	lbl.add_theme_font_size_override("font_size", 7)
-	lbl.add_theme_color_override("font_color", Color.WHITE)
+	lbl.add_theme_color_override("font_color", Theme_.BONE_PARCHMENT)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -853,7 +1041,9 @@ func _update_morale_display_throttled():
 		morale_cap_shade.size.x = 74.0 - cap_x
 		morale_cap_shade.visible = cap < 99.5
 
-	# Determine morale band (0-3) for dirty checking
+	# Determine morale band (0-3) — TW convention keeps the morale fill a
+	# flat Bone Parchment (set once in _setup_ui); the band only feeds the
+	# threshold marks already on the bar and the tooltip's state name.
 	var morale_band: int
 	var state_name: String
 	if morale >= MORALE_STEADY_THRESHOLD:
@@ -868,16 +1058,7 @@ func _update_morale_display_throttled():
 	else:
 		morale_band = 0
 		state_name = "Broken"
-
-	# Only update style if band changed
-	if morale_band != _last_morale_band:
-		_last_morale_band = morale_band
-		match morale_band:
-			3: _cached_morale_style.bg_color = COLOR_MORALE_STEADY
-			2: _cached_morale_style.bg_color = COLOR_MORALE_WAVERING
-			1: _cached_morale_style.bg_color = COLOR_MORALE_SHAKEN
-			0: _cached_morale_style.bg_color = COLOR_MORALE_BROKEN
-		morale_bar.add_theme_stylebox_override("fill", _cached_morale_style)
+	_last_morale_band = morale_band
 
 	# Tooltip shows current morale and cap
 	if cap < 99.5:
@@ -909,7 +1090,7 @@ func _update_artillery_reload_throttled():
 	# Check if regiment has firing component
 	if not regiment.firing:
 		artillery_state_label.text = "NO FIRING"
-		artillery_state_label.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
+		artillery_state_label.add_theme_color_override("font_color", Theme_.OILED_STEEL)
 		artillery_reload_bar.value = 0
 		# DEBUG: Artillery has no firing component
 		if Engine.get_process_frames() % 60 == 0:
@@ -936,9 +1117,9 @@ func _update_artillery_reload_throttled():
 			artillery_reload_bar.add_theme_stylebox_override("fill", _cached_reload_style)
 	elif firing_state == RegimentFiringClass.FiringState.AIMING:
 		artillery_state_label.text = "⚡ READY"
-		artillery_state_label.add_theme_color_override("font_color", Color(0.2, 0.9, 0.2))  # Green
+		artillery_state_label.add_theme_color_override("font_color", Theme_.BRIGHT_BRASS)
 		if _cached_reload_style:
-			_cached_reload_style.bg_color = Color(0.2, 0.9, 0.2)  # Green fill
+			_cached_reload_style.bg_color = Theme_.BRIGHT_BRASS
 			artillery_reload_bar.add_theme_stylebox_override("fill", _cached_reload_style)
 	elif firing_state == RegimentFiringClass.FiringState.RELOADING:
 		artillery_state_label.text = "⟳ RELOAD"
@@ -949,9 +1130,9 @@ func _update_artillery_reload_throttled():
 	else:
 		# IDLE state
 		artillery_state_label.text = "IDLE"
-		artillery_state_label.add_theme_color_override("font_color", Color(0.6, 0.6, 0.6))
+		artillery_state_label.add_theme_color_override("font_color", Theme_.OILED_STEEL)
 		if _cached_reload_style:
-			_cached_reload_style.bg_color = Color(0.4, 0.4, 0.4)
+			_cached_reload_style.bg_color = Theme_.OILED_STEEL
 			artillery_reload_bar.add_theme_stylebox_override("fill", _cached_reload_style)
 
 	# Update tooltip with detailed info
@@ -974,28 +1155,30 @@ func _update_regiment_state_label():
 		return
 
 	var state_text: String = ""
-	var state_color: Color = Color(0.6, 0.6, 0.6)  # Default gray
+	var state_color: Color = Theme_.OILED_STEEL  # Default
 
-	# Get base regiment state
+	# Get base regiment state — all colours trace to Theme_ tokens; distinct
+	# states share a family (brass=active/positive, ember=danger) since text
+	# content, not hue alone, carries most of the meaning here.
 	match regiment.state:
 		Regiment.State.IDLE:
 			state_text = "IDLE"
-			state_color = Color(0.5, 0.6, 0.5)
+			state_color = Color(Theme_.BONE_PARCHMENT, 0.6)
 		Regiment.State.MARCHING:
 			state_text = "MARCHING"
-			state_color = Color(0.4, 0.7, 0.9)
+			state_color = Theme_.AGED_BRASS
 		Regiment.State.ENGAGING:
 			state_text = "ENGAGING"
-			state_color = Color(0.9, 0.4, 0.3)
+			state_color = Theme_.BLOOD_EMBER
 		Regiment.State.ROUTING:
 			state_text = "ROUTING"
-			state_color = Color(0.9, 0.2, 0.2)
+			state_color = Theme_.BLOOD_EMBER
 		Regiment.State.RALLYING:
 			state_text = "RALLYING"
-			state_color = Color(0.9, 0.7, 0.2)
+			state_color = Theme_.BRIGHT_BRASS
 		Regiment.State.DEAD:
 			state_text = "DEAD"
-			state_color = Color(0.3, 0.3, 0.3)
+			state_color = Theme_.OILED_STEEL
 
 	# Override with firing state for ranged/artillery units
 	if regiment.firing and regiment.firing.has_method("get_firing_state"):
@@ -1005,33 +1188,33 @@ func _update_regiment_state_label():
 			match firing_state:
 				RegimentFiringClass.FiringState.SHOOTING:
 					state_text = "SHOOTING"
-					state_color = Color(1.0, 0.4, 0.2)  # Bright red-orange
+					state_color = Theme_.BLOOD_EMBER
 				RegimentFiringClass.FiringState.AIMING:
 					state_text = "AIMING"
-					state_color = Color(0.95, 0.6, 0.2)  # Orange
+					state_color = Theme_.AGED_BRASS
 				RegimentFiringClass.FiringState.RELOADING:
 					state_text = "RELOADING"
-					state_color = Color(0.7, 0.7, 0.3)  # Yellow-gray
+					state_color = Theme_.OILED_STEEL
 				_:
 					# Keep base state if IDLE firing state
 					if regiment.state == Regiment.State.IDLE and regiment.data.max_ammo > 0:
 						state_text = "READY"
-						state_color = Color(0.3, 0.8, 0.3)  # Green
+						state_color = Theme_.BRIGHT_BRASS
 
 	# Check if in melee combat (ENGAGING state)
 	if regiment.state == Regiment.State.ENGAGING:
 		state_text = "IN MELEE"
-		state_color = Color(0.9, 0.3, 0.3)
+		state_color = Theme_.BLOOD_EMBER
 
 	# Check if charging (has_charged + marching toward enemy)
 	if regiment.has_charged and regiment.state == Regiment.State.MARCHING:
 		state_text = "CHARGING"
-		state_color = Color(0.95, 0.7, 0.2)
+		state_color = Theme_.BRIGHT_BRASS
 
 	# Check if braced
 	if regiment.is_braced:
 		state_text = "BRACED"
-		state_color = Color(0.4, 0.6, 0.9)
+		state_color = Theme_.OILED_STEEL
 
 	# Only update if changed (dirty check)
 	if state_text != _last_regiment_state_text:
@@ -1083,14 +1266,14 @@ func _create_cooldown_badge(seconds: float) -> Control:
 	badge.custom_minimum_size = Vector2(12, 12)  # Smaller for compact cards
 
 	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.2, 0.2, 0.3, 0.8)
+	style.bg_color = Color(Theme_.INK_SHADOW, 0.85)
 	style.set_corner_radius_all(6)  # Circular
 	badge.add_theme_stylebox_override("panel", style)
 
 	var lbl = Label.new()
 	lbl.text = "%.0f" % seconds
 	lbl.add_theme_font_size_override("font_size", 7)
-	lbl.add_theme_color_override("font_color", Color.WHITE)
+	lbl.add_theme_color_override("font_color", Theme_.BONE_PARCHMENT)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1123,9 +1306,9 @@ func _update_display_throttled():
 	if health_band != _last_health_band:
 		_last_health_band = health_band
 		match health_band:
-			2: _cached_health_style.bg_color = Color(0.2, 0.8, 0.2)
-			1: _cached_health_style.bg_color = Color(0.9, 0.7, 0.2)
-			0: _cached_health_style.bg_color = Color(0.8, 0.2, 0.2)
+			2: _cached_health_style.bg_color = COLOR_HEALTH_HEALTHY
+			1: _cached_health_style.bg_color = COLOR_HEALTH_WOUNDED
+			0: _cached_health_style.bg_color = COLOR_HEALTH_CRITICAL
 		health_bar.add_theme_stylebox_override("fill", _cached_health_style)
 
 	# Update ammo display for ranged units
@@ -1148,7 +1331,7 @@ func _update_display_throttled():
 			_last_ammo_band = ammo_band
 			match ammo_band:
 				0:
-					_cached_ammo_style.bg_color = Color(0.8, 0.2, 0.2)
+					_cached_ammo_style.bg_color = COLOR_AMMO_EMPTY
 					ammo_warning_label.visible = true
 					ammo_label.visible = false
 					_ammo_warning_active = true
@@ -1156,7 +1339,7 @@ func _update_display_throttled():
 						_ammo_empty_warning_played = true
 						_play_ammo_warning_sound("ammo_empty")
 				1:
-					_cached_ammo_style.bg_color = Color(0.9, 0.6, 0.1)
+					_cached_ammo_style.bg_color = COLOR_AMMO_LOW
 					ammo_warning_label.visible = false
 					ammo_label.visible = true
 					_ammo_warning_active = true
@@ -1164,7 +1347,7 @@ func _update_display_throttled():
 						_ammo_low_warning_played = true
 						_play_ammo_warning_sound("ammo_low")
 				2:
-					_cached_ammo_style.bg_color = Color(0.3, 0.7, 0.9)
+					_cached_ammo_style.bg_color = COLOR_AMMO_NORMAL
 					ammo_warning_label.visible = false
 					ammo_label.visible = true
 					_ammo_warning_active = false
@@ -1177,24 +1360,49 @@ func _update_display():
 
 
 func _update_card_tooltip():
-	## Build the main card tooltip including hatred info for enemy units.
+	## Stock Control only offers a tooltip at all when tooltip_text is
+	## non-empty; the rich content itself renders through
+	## _make_custom_tooltip() -> DSTooltip.build() below. This just has to
+	## be non-empty, not informative.
 	if not regiment or not regiment.data:
+		tooltip_text = ""
 		return
+	tooltip_text = regiment.data.regiment_name
 
-	var tooltip_lines: PackedStringArray = []
-	tooltip_lines.append(regiment.data.regiment_name)
 
-	# Add unit type (convert enum to string)
-	var unit_type_name: String = UnitType.Type.keys()[regiment.data.unit_type]
-	tooltip_lines.append("Type: %s" % unit_type_name.capitalize())
+## Two-tier DSTooltip per the design language (ds_tooltip.gd): header = unit
+## name, subtitle = type/rank, stat rows = the same soldier/health/morale/ammo
+## figures the card already tracks, flavor = hatred (enemy regiments) or the
+## regiment's own veterancy bonus — both read from live data, never invented.
+func _make_custom_tooltip(_for_text: String) -> Object:
+	if not regiment or not regiment.data:
+		return null
 
-	# Add hatred tooltip for enemy regiments (player looking at enemy unit)
+	var header: String = regiment.data.regiment_name
+	var unit_type_name: String = UnitType.Type.keys()[regiment.data.unit_type].capitalize()
+	var subtitle: String = unit_type_name
+	if regiment.veterancy:
+		subtitle = "%s · %s" % [unit_type_name, regiment.veterancy.get_level_name()]
+
+	var stat_rows: Array = []
+	stat_rows.append(["Soldiers", "%d / %d" % [regiment.current_soldiers, regiment.data.max_soldiers]])
+	var health_pct: float = 0.0
+	if regiment.data.max_soldiers > 0:
+		health_pct = (float(regiment.current_soldiers) / float(regiment.data.max_soldiers)) * 100.0
+	stat_rows.append(["Health", "%.0f%%" % health_pct, health_pct <= 30.0])
+	stat_rows.append(["Morale", "%.0f%%" % regiment.current_morale, regiment.current_morale < MORALE_WAVERING_THRESHOLD])
+	if regiment.data.max_ammo > 0:
+		stat_rows.append(["Ammo", "%d / %d" % [regiment.current_ammo, regiment.data.max_ammo], regiment.current_ammo <= 0])
+
+	var flavor: String = ""
 	if not regiment.is_player_controlled and CombatManager and CombatManager.hatred_calculator:
-		var hatred_tip: String = CombatManager.hatred_calculator.get_hatred_tooltip(true, regiment)
-		if not hatred_tip.is_empty():
-			tooltip_lines.append(hatred_tip)
+		flavor = CombatManager.hatred_calculator.get_hatred_tooltip(true, regiment)
+	if flavor.is_empty() and regiment.veterancy and regiment.veterancy.current_level > 0:
+		var melee_bonus: float = regiment.veterancy.get_melee_bonus() * 100.0
+		var morale_bonus: float = regiment.veterancy.get_morale_bonus()
+		flavor = "%s: +%.0f%% melee, +%.0f morale" % [regiment.veterancy.get_level_name(), melee_bonus, morale_bonus]
 
-	tooltip_text = "\n".join(tooltip_lines)
+	return DSTooltip_.build(header, stat_rows, flavor, subtitle)
 
 
 func _update_ammo_warning(delta: float):
@@ -1252,13 +1460,15 @@ func _update_selection_visual():
 
 
 func _on_mouse_entered():
-	if card_state == CardState.NORMAL:
-		modulate = Color(1.2, 1.2, 1.2)
+	_is_hovering = true
+	if card_state == CardState.NORMAL or card_state == CardState.SELECTED:
+		_tween_hover_border(COLOR_BORDER_HOVER)
 
 
 func _on_mouse_exited():
-	if card_state == CardState.NORMAL:
-		modulate = Color.WHITE
+	_is_hovering = false
+	if card_state == CardState.NORMAL or card_state == CardState.SELECTED:
+		_tween_hover_border(COLOR_BORDER_NORMAL)
 
 
 func _gui_input(event: InputEvent):

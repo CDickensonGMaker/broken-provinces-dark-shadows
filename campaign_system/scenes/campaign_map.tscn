@@ -70,7 +70,6 @@ size_flags_horizontal = 3
 [node name="EndTurnButton" type="Button" parent="CampaignHUD/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 8
-theme_override_font_sizes/font_size = 18
 text = "End Turn"
 
 [node name="BattalionPanel" type="Panel" parent="CampaignHUD"]

@@ -9,11 +9,21 @@ signal regiment_deselected(regiment: Regiment)
 signal selection_cleared()
 signal group_saved(group_id: int, regiments: Array)
 signal group_recalled(group_id: int)
+## Total War-style group lock (padlock on control_group_bar's group panel):
+## hold formation on move, split fire across neighbours on a single-target
+## attack. Emitted by SelectionManager._toggle_group_lock().
+signal group_lock_changed(group_id: int, locked: bool)
 
 # Orders
 signal order_given(regiment: Regiment, order: OrderType.Type, target: Variant)
 
 # Combat
+## Fired once per casualty-tracking event (CombatManager._track_kill, every
+## combat path: melee attacker/counter, ranged, breath weapons). is_player_kill
+## is true when the attacker was player-controlled. Consumed by battle_hud.gd
+## for live kill counters and by regiment_banner.gd to refresh strength tier
+## — emit only, no other combat behaviour rides on this signal.
+signal casualty_tracked(is_player_kill: bool, count: int)
 signal regiment_attacked(attacker: Regiment, defender: Regiment, damage: int)
 signal projectile_fired(from: Regiment, target: Regiment)
 signal unit_flanked(flanked: Regiment, flanker: Regiment, is_rear: bool)

@@ -1,17 +1,20 @@
 # Battle Over Screen - Shows victory/defeat summary after battle ends
 # Displays casualties, kills/losses per unit, and battle duration
+# Re-skinned onto DarkShadowsTheme tokens 2026-08-25 — every colour traces to
+# ui/themes/dark_shadows_theme.gd. Layout and sizes are unchanged.
 class_name BattleOverScreen
 extends CanvasLayer
 
+const Theme_ := preload("res://ui/themes/dark_shadows_theme.gd")
 
 # Colors matching BattleHUD dark fantasy theme
-const COLOR_PANEL_BG = Color(0.08, 0.06, 0.05, 0.96)
-const COLOR_PANEL_BORDER = Color(0.6, 0.5, 0.3, 1.0)
-const COLOR_GOLD = Color(0.85, 0.7, 0.4, 1.0)
-const COLOR_TEXT = Color(0.95, 0.92, 0.85, 1.0)
-const COLOR_TEXT_DIM = Color(0.7, 0.65, 0.55, 1.0)
-const COLOR_VICTORY = Color(0.95, 0.85, 0.3, 1.0)  # Bright gold
-const COLOR_DEFEAT = Color(0.9, 0.25, 0.2, 1.0)    # Blood red
+const COLOR_PANEL_BG = Color(Theme_.IRON_UMBER, 0.96)
+const COLOR_PANEL_BORDER = Color(Theme_.AGED_BRASS, 0.9)
+const COLOR_GOLD = Theme_.BRIGHT_BRASS
+const COLOR_TEXT = Theme_.BONE_PARCHMENT
+const COLOR_TEXT_DIM = Color(Theme_.BONE_PARCHMENT, 0.65)
+const COLOR_VICTORY = Theme_.BRIGHT_BRASS      # Bright gold
+const COLOR_DEFEAT = Theme_.BLOOD_EMBER        # Blood red
 
 # UI Elements
 var main_panel: PanelContainer
@@ -71,7 +74,7 @@ func _setup_ui() -> void:
 	# === FULL SCREEN DARKENER ===
 	var darkener := ColorRect.new()
 	darkener.set_anchors_preset(Control.PRESET_FULL_RECT)
-	darkener.color = Color(0.0, 0.0, 0.0, 0.6)
+	darkener.color = Color(Theme_.INK_SHADOW, 0.6)
 	darkener.mouse_filter = Control.MOUSE_FILTER_STOP  # Block clicks
 	add_child(darkener)
 
@@ -88,7 +91,7 @@ func _setup_ui() -> void:
 	panel_style.border_color = COLOR_GOLD
 	panel_style.set_border_width_all(3)
 	panel_style.set_corner_radius_all(8)
-	panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.5)
+	panel_style.shadow_color = Color(Theme_.INK_SHADOW, 0.5)
 	panel_style.shadow_size = 10
 	main_panel.add_theme_stylebox_override("panel", panel_style)
 	add_child(main_panel)
@@ -114,6 +117,7 @@ func _setup_ui() -> void:
 	title_label = Label.new()
 	title_label.text = "VICTORY"
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_label.add_theme_font_override("font", Theme_.cinzel_bold())
 	title_label.add_theme_font_size_override("font_size", 42)
 	title_label.add_theme_color_override("font_color", COLOR_VICTORY)
 	inner_vbox.add_child(title_label)
@@ -122,6 +126,7 @@ func _setup_ui() -> void:
 	subtitle_label = Label.new()
 	subtitle_label.text = "The enemy has been vanquished!"
 	subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle_label.add_theme_font_override("font", Theme_.eb_garamond_regular())
 	subtitle_label.add_theme_font_size_override("font_size", 16)
 	subtitle_label.add_theme_color_override("font_color", COLOR_TEXT_DIM)
 	inner_vbox.add_child(subtitle_label)
@@ -135,6 +140,7 @@ func _setup_ui() -> void:
 	duration_label = Label.new()
 	duration_label.text = "Battle Duration: 0:00"
 	duration_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	duration_label.add_theme_font_override("font", Theme_.spectral_regular())
 	duration_label.add_theme_font_size_override("font_size", 18)
 	duration_label.add_theme_color_override("font_color", COLOR_GOLD)
 	inner_vbox.add_child(duration_label)
@@ -160,22 +166,34 @@ func _setup_ui() -> void:
 	continue_button = Button.new()
 	continue_button.text = "  Continue  "
 	continue_button.custom_minimum_size = Vector2(180, 45)
+	continue_button.add_theme_font_override("font", Theme_.cinzel_regular())
 	continue_button.add_theme_font_size_override("font_size", 18)
 
-	var btn_normal := StyleBoxFlat.new()
-	btn_normal.bg_color = Color(0.15, 0.12, 0.1, 1.0)
-	btn_normal.border_color = COLOR_GOLD
-	btn_normal.set_border_width_all(2)
+	# Theme recipes (dark_shadows_theme.gd), geometry pinned back to this
+	# screen's original button box (corner radius 6, no extra content
+	# margin) so custom_minimum_size stays the source of truth for size.
+	var btn_normal := Theme_.make_button_normal()
 	btn_normal.set_corner_radius_all(6)
+	btn_normal.content_margin_left = 0
+	btn_normal.content_margin_right = 0
+	btn_normal.content_margin_top = 0
+	btn_normal.content_margin_bottom = 0
 	continue_button.add_theme_stylebox_override("normal", btn_normal)
 
-	var btn_hover := btn_normal.duplicate()
-	btn_hover.bg_color = Color(0.25, 0.2, 0.15, 1.0)
-	btn_hover.border_color = COLOR_VICTORY
+	var btn_hover := Theme_.make_button_hover()
+	btn_hover.set_corner_radius_all(6)
+	btn_hover.content_margin_left = 0
+	btn_hover.content_margin_right = 0
+	btn_hover.content_margin_top = 0
+	btn_hover.content_margin_bottom = 0
 	continue_button.add_theme_stylebox_override("hover", btn_hover)
 
-	var btn_pressed := btn_normal.duplicate()
-	btn_pressed.bg_color = Color(0.1, 0.08, 0.06, 1.0)
+	var btn_pressed := Theme_.make_button_pressed()
+	btn_pressed.set_corner_radius_all(6)
+	btn_pressed.content_margin_left = 0
+	btn_pressed.content_margin_right = 0
+	btn_pressed.content_margin_top = 0
+	btn_pressed.content_margin_bottom = 0
 	continue_button.add_theme_stylebox_override("pressed", btn_pressed)
 
 	continue_button.add_theme_color_override("font_color", COLOR_GOLD)
@@ -197,7 +215,7 @@ func _create_forces_panel(header_text: String, is_player: bool) -> PanelContaine
 	panel.custom_minimum_size = Vector2(320, 280)
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.05, 0.04, 0.8)
+	style.bg_color = Color(Theme_.INK_SHADOW, 0.85)
 	style.border_color = COLOR_PANEL_BORDER
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(4)
@@ -220,6 +238,7 @@ func _create_forces_panel(header_text: String, is_player: bool) -> PanelContaine
 	var header := Label.new()
 	header.text = header_text
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.add_theme_font_override("font", Theme_.cinzel_regular())
 	header.add_theme_font_size_override("font_size", 16)
 	header.add_theme_color_override("font_color", COLOR_GOLD)
 	vbox.add_child(header)
@@ -229,6 +248,7 @@ func _create_forces_panel(header_text: String, is_player: bool) -> PanelContaine
 	remaining.name = "RemainingLabel"
 	remaining.text = "Remaining: 0 / 0"
 	remaining.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	remaining.add_theme_font_override("font", Theme_.spectral_regular())
 	remaining.add_theme_font_size_override("font_size", 14)
 	remaining.add_theme_color_override("font_color", COLOR_TEXT)
 	vbox.add_child(remaining)
@@ -269,6 +289,7 @@ func _create_table_row(unit_name: String, kills: String, losses: String, is_head
 	var name_label := Label.new()
 	name_label.text = unit_name
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.add_theme_font_override("font", Theme_.cinzel_regular() if is_header else Theme_.eb_garamond_regular())
 	name_label.add_theme_font_size_override("font_size", font_size)
 	name_label.add_theme_color_override("font_color", font_color)
 	name_label.clip_text = true
@@ -279,6 +300,7 @@ func _create_table_row(unit_name: String, kills: String, losses: String, is_head
 	kills_label.text = kills
 	kills_label.custom_minimum_size = Vector2(35, 0)
 	kills_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kills_label.add_theme_font_override("font", Theme_.cinzel_regular() if is_header else Theme_.spectral_regular())
 	kills_label.add_theme_font_size_override("font_size", font_size)
 	kills_label.add_theme_color_override("font_color", font_color)
 	row.add_child(kills_label)
@@ -288,6 +310,7 @@ func _create_table_row(unit_name: String, kills: String, losses: String, is_head
 	losses_label.text = losses
 	losses_label.custom_minimum_size = Vector2(35, 0)
 	losses_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	losses_label.add_theme_font_override("font", Theme_.cinzel_regular() if is_header else Theme_.spectral_regular())
 	losses_label.add_theme_font_size_override("font_size", font_size)
 	losses_label.add_theme_color_override("font_color", font_color)
 	row.add_child(losses_label)
@@ -403,6 +426,7 @@ func _populate_forces_panel(panel: PanelContainer, unit_stats: Dictionary, remai
 	if sorted_units.is_empty():
 		var placeholder := Label.new()
 		placeholder.text = "No units"
+		placeholder.add_theme_font_override("font", Theme_.eb_garamond_italic())
 		placeholder.add_theme_font_size_override("font_size", 12)
 		placeholder.add_theme_color_override("font_color", COLOR_TEXT_DIM)
 		placeholder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -6,13 +6,8 @@ extends Control
 
 # Panel styling
 const PANEL_WIDTH := 320
-const PANEL_PADDING := 12
-const BG_COLOR := Color(0.08, 0.06, 0.05, 0.95)
-const BORDER_COLOR := Color(0.6, 0.5, 0.3, 1.0)
-const TEXT_COLOR := Color(0.95, 0.92, 0.85, 1.0)
-const STAT_COLOR := Color(0.7, 0.8, 0.6, 1.0)
 const BONUS_COLOR := Color(0.4, 0.8, 0.4, 1.0)
-const PENALTY_COLOR := Color(0.8, 0.4, 0.4, 1.0)
+const PENALTY_COLOR := DarkShadowsTheme.BLOOD_EMBER
 
 var current_regiment: Resource = null
 var panel_container: PanelContainer = null
@@ -20,6 +15,7 @@ var content_vbox: VBoxContainer = null
 
 
 func _ready() -> void:
+	theme = DarkShadowsTheme.create_theme()
 	_setup_panel()
 	visible = false
 
@@ -28,15 +24,7 @@ func _setup_panel() -> void:
 	# Create panel container
 	panel_container = PanelContainer.new()
 	panel_container.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
-
-	# Style the panel
-	var style := StyleBoxFlat.new()
-	style.bg_color = BG_COLOR
-	style.border_color = BORDER_COLOR
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(4)
-	style.set_content_margin_all(PANEL_PADDING)
-	panel_container.add_theme_stylebox_override("panel", style)
+	panel_container.add_theme_stylebox_override("panel", DarkShadowsTheme.make_frame_panel())
 
 	add_child(panel_container)
 
@@ -123,14 +111,15 @@ func _populate_content() -> void:
 func _add_header() -> void:
 	var name_label := Label.new()
 	name_label.text = current_regiment.regiment_name
-	name_label.add_theme_color_override("font_color", TEXT_COLOR)
-	name_label.add_theme_font_size_override("font_size", 18)
+	name_label.add_theme_font_override("font", DarkShadowsTheme.cinzel_bold())
+	name_label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
+	name_label.add_theme_font_size_override("font_size", DarkShadowsTheme.FONT_SIZE_HEADER)
 	content_vbox.add_child(name_label)
 
 	var type_label := Label.new()
 	var category: String = _get_unit_category()
 	type_label.text = category.capitalize()
-	type_label.add_theme_color_override("font_color", STAT_COLOR)
+	type_label.add_theme_color_override("font_color", DarkShadowsTheme.OILED_STEEL)
 	content_vbox.add_child(type_label)
 
 
@@ -152,8 +141,11 @@ func _get_unit_category() -> String:
 
 
 func _add_separator() -> void:
+	# DarkShadowsTheme has no HSeparator recipe yet — modulate is the
+	# lightest-touch way to pull the engine-default separator off its stock
+	# light-gray line and onto the one brass border token.
 	var sep := HSeparator.new()
-	sep.modulate = BORDER_COLOR
+	sep.modulate = DarkShadowsTheme.AGED_BRASS
 	content_vbox.add_child(sep)
 
 
@@ -164,13 +156,14 @@ func _add_strength_section() -> void:
 
 	var strength_label := Label.new()
 	strength_label.text = "Strength: %d / %d (%d%%)" % [current, max_soldiers, int(percent)]
+	strength_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 
 	if percent < 50:
 		strength_label.add_theme_color_override("font_color", PENALTY_COLOR)
 	elif percent < 75:
 		strength_label.add_theme_color_override("font_color", Color(0.8, 0.8, 0.4))
 	else:
-		strength_label.add_theme_color_override("font_color", TEXT_COLOR)
+		strength_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 
 	content_vbox.add_child(strength_label)
 
@@ -187,7 +180,8 @@ func _add_strength_section() -> void:
 func _add_stats_section() -> void:
 	var header := Label.new()
 	header.text = "Combat Stats"
-	header.add_theme_color_override("font_color", TEXT_COLOR)
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	content_vbox.add_child(header)
 
 	var grid := GridContainer.new()
@@ -227,10 +221,11 @@ func _add_stats_section() -> void:
 func _add_stat_row(grid: GridContainer, stat_name: String, value: int, bonus: int) -> void:
 	var name_label := Label.new()
 	name_label.text = "%s:" % stat_name
-	name_label.add_theme_color_override("font_color", STAT_COLOR)
+	name_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 	grid.add_child(name_label)
 
 	var value_label := Label.new()
+	value_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
 	if bonus > 0:
 		value_label.text = "%d (+%d)" % [value + bonus, bonus]
 		value_label.add_theme_color_override("font_color", BONUS_COLOR)
@@ -239,7 +234,7 @@ func _add_stat_row(grid: GridContainer, stat_name: String, value: int, bonus: in
 		value_label.add_theme_color_override("font_color", PENALTY_COLOR)
 	else:
 		value_label.text = "%d" % value
-		value_label.add_theme_color_override("font_color", TEXT_COLOR)
+		value_label.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	grid.add_child(value_label)
 
 
@@ -252,7 +247,8 @@ func _has_equipment_bonuses() -> bool:
 func _add_equipment_section() -> void:
 	var header := Label.new()
 	header.text = "Equipment"
-	header.add_theme_color_override("font_color", TEXT_COLOR)
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	content_vbox.add_child(header)
 
 	var attack_bonus: int = current_regiment.get_meta("attack_bonus", 0)
@@ -281,13 +277,15 @@ func _add_veterancy_section() -> void:
 
 	var header := Label.new()
 	header.text = "Veterancy: %s" % vet_name
-	header.add_theme_color_override("font_color", TEXT_COLOR)
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	content_vbox.add_child(header)
 
 	if vet_level < 3:
 		var xp_label := Label.new()
 		xp_label.text = "  XP: %d / %d" % [vet_xp, xp_for_next]
-		xp_label.add_theme_color_override("font_color", STAT_COLOR)
+		xp_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+		xp_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 		content_vbox.add_child(xp_label)
 
 		var bar := ProgressBar.new()
@@ -330,14 +328,15 @@ func _has_abilities() -> bool:
 func _add_abilities_section() -> void:
 	var header := Label.new()
 	header.text = "Abilities"
-	header.add_theme_color_override("font_color", TEXT_COLOR)
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	content_vbox.add_child(header)
 
 	var abilities: Array = current_regiment.get_meta("abilities", [])
 	for ability in abilities:
 		var label := Label.new()
 		label.text = "  - %s" % ability
-		label.add_theme_color_override("font_color", STAT_COLOR)
+		label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 		content_vbox.add_child(label)
 
 
@@ -347,17 +346,20 @@ func _add_history_section() -> void:
 
 	var header := Label.new()
 	header.text = "Battle History"
-	header.add_theme_color_override("font_color", TEXT_COLOR)
+	header.add_theme_font_override("font", DarkShadowsTheme.cinzel_regular())
+	header.add_theme_color_override("font_color", DarkShadowsTheme.BONE_PARCHMENT)
 	content_vbox.add_child(header)
 
 	var battles_label := Label.new()
 	battles_label.text = "  Battles: %d" % battles
-	battles_label.add_theme_color_override("font_color", STAT_COLOR)
+	battles_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	battles_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 	content_vbox.add_child(battles_label)
 
 	var kills_label := Label.new()
 	kills_label.text = "  Kills: %d" % kills
-	kills_label.add_theme_color_override("font_color", STAT_COLOR)
+	kills_label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	kills_label.add_theme_color_override("font_color", DarkShadowsTheme.AGED_BRASS)
 	content_vbox.add_child(kills_label)
 
 
@@ -366,7 +368,8 @@ func _add_upkeep_section() -> void:
 
 	var label := Label.new()
 	label.text = "Upkeep: %d gold/turn" % upkeep
-	label.add_theme_color_override("font_color", Color(0.85, 0.7, 0.4))
+	label.add_theme_font_override("font", DarkShadowsTheme.spectral_regular())
+	label.add_theme_color_override("font_color", DarkShadowsTheme.BRIGHT_BRASS)
 	content_vbox.add_child(label)
 
 

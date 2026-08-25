@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# FOSSILED 2026-08-24 (war-room decree §A7): regenerates Warhammer-roster .tres files
+# from the RETIRED sprite atlases (archived out of the repo the same day). One accidental
+# run overwrites the decreed five-faction rosters with GW data pointing at dead paths. DO NOT RUN.
 """
 Regiment Data Generator
 Creates RegimentData .tres files for all unit sprite atlases.

@@ -1,0 +1,38 @@
+{
+ "sheet": "lz_units_sheet.png",
+ "source_strip": [
+  10,
+  828,
+  508,
+  903
+ ],
+ "law": "The rungs of the lizard ladder each own one TONE STRIP: the shipped strip copied into blank canvas, hue-rotated and gained, with the rotation renormalised to the source mean first.  A rung body's UVs are the shipped body's UVs TRANSLATED by dy/H in v and nothing else, so texel density is unchanged.  Written by tools/blender/units/build_lizard_ladder.py; every existing texel keeps its pixel coordinate.",
+ "strips": [
+  {
+   "rung": "mistfen",
+   "rect": [
+    10,
+    748,
+    508,
+    823
+   ],
+   "uv_dv": 0.078125,
+   "hue_deg": -9.0,
+   "gain": 0.97,
+   "note": "mist-hunters: browner, marsh mud, value held"
+  },
+  {
+   "rung": "sunscale",
+   "rect": [
+    10,
+    668,
+    508,
+    743
+   ],
+   "uv_dv": 0.15625,
+   "hue_deg": 5.0,
+   "gain": 1.07,
+   "note": "sun-facing elite: greener AND a step lighter, bleached"
+  }
+ ]
+}

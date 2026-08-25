@@ -1,0 +1,123 @@
+{
+ "name": "tegnar_umen_rider",
+ "blend": "assets/models/units/tegnar/tegnar_units.blend",
+ "body": "tg_umen_rider_body",
+ "armature": "PSXRig_tegnar",
+ "material": "tg_units_mat",
+ "sheet": "assets/textures/units/tg_units_sheet.png",
+ "atlas": "assets/textures/units/tg_units_atlas.json",
+ "bones": 41,
+ "armature_scale": 1.6256,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "bone_texture": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 0.0,
+ "verify_borrows_clips": true,
+ "verify_borrows_clips_note": "This blend deliberately carries ZERO action datablocks -- an action binds by BONE NAME and copying the 51 HE_* clips in costs 5.8 MB for nothing. The consequence, found 2026-08-24, is that the torso-pitch-across-a-clip and foot-slide gate rows had nothing to evaluate and printed 'not measured' while COUNTING AS A PASS: two of the three rows added on 8/24 were inert on the very unit they were added for. build_unit.cmd_verify now appends the named actions from derive_from.blend before running the gates when this flag is set, so both rows measure real numbers (drift 0.00 deg; stride 1170.8 mm / 1.3547 = 864.2 mm, the human's own figure). It is OPT-IN because doing it unconditionally CRASHES Blender on 36_undead_barrowward -- EXCEPTION_ACCESS_VIOLATION inside wm.append, on the blend that still carries the 8/18 he_spearman_* duplicate.  SUPERSEDED IN PRACTICE 2026-08-25: tegnar_units.blend now carries its own 18 TG_* action datablocks (254 kB -> 2.79 MB), so build_unit's borrow list comes back EMPTY and the append is a no-op.  The flag is left true because it costs nothing and it is the honest description of the mechanism if a future config ever names a clip this blend does not hold.",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "extra_meshes": [
+  "tg_umen_rider_muzzle",
+  "tg_umen_rider_ears",
+  "tg_umen_rider_tusks",
+  "tg_umen_rider_helm",
+  "tg_umen_rider_yoke",
+  "tg_umen_rider_cloak",
+  "tg_umen_rider_apron",
+  "tg_umen_rider_belt",
+  "tg_umen_rider_sabre"
+ ],
+ "weapons": {
+  "tg_umen_rider_sabre": 2.4899
+ },
+ "grip": {
+  "tg_umen_rider_sabre": {
+   "bone": "mixamorig:RightHand",
+   "master": "production/tegnar_grips/tegnar_war_sabre_grip.json",
+   "ref": "M_swordsman_sword",
+   "palm_frame": true,
+   "haft_axis": true
+  }
+ },
+ "grip_note": "HIS PLACEMENT, NOT THIS RACE'S.  Caleb 2026-08-24, verbatim: 'the tegner sword placements need to match the human empire placements too... all these races have the same animations and weapon placements as the original... that scales with the units sizes etc.'  THE GENERAL LAW THIS ESTABLISHES, and it binds every race and every tier and variant on this roster: EVERY RACE SHARES THE HUMAN ANIMATION LIBRARY AND HIS WEAPON PLACEMENTS, SCALE-NORMALISED BY THAT RACE'S SIZE FACTOR -- no race gets a private grip convention.  This SUPERSEDES the 8/24 race decree's 'Tegnar exception: oversized weapons cannot inherit unscaled, so Tegnar grips are placed fresh ONCE and become that race's master data', under which the previous grip file was written and marked LOCKED.  Delivered: his signed M_swordsman_sword transferred in the PALM FRAME -- long axis 0.000 deg and roll 0.000 deg off his, the fist at his own 0.17187 of THIS weapon's length, and palm-to-surface 12.36 mm against his 7.604 x the 1.6256 rig scale = 12.36 mm, error -0.00 mm on a 5.0 mm tolerance.  Gated clean-room from disk by tools/blender/units/gate_palm_grips.py, which reads the same MASTER a signed human hand made and nothing this pipeline wrote.  TWO MEASURED FIXES PAID FOR IT.  (1) A CURVED BLADE'S BOUNDING-BOX CENTRELINE IS NOT ITS HAFT: the sabre sweeps to local x +0.299 while its grip sits at x ~ 0, so the bbox line ran 115 mm beside the fist, the stand-off solver bottomed out at 1.2e-13 mm and delivered 95.7 mm against a 12.4 mm target.  palm_frame.long_axis gained an OPT-IN haft_axis that takes the butt slab's lateral centroid for both ends -- opt-in because as a default it moves or_bruiser_choppa 12.1 mm and gb_spearman_spear 11.2 mm, and both are already on his placement; all thirteen of his own straight weapons measure a 0.00 mm shift either way.  (2) THE STAND-OFF BISECTION ASSUMES ITS SLIDE DIRECTION CROSSES THE SHAFT.  His residual is perpendicular to HIS shaft; re-expressed in this figure's palm frame it landed nearly ALONG this one, the palm stayed inside the haft for the whole weapon and the solver returned a 1.8 m offset with a 1846 mm palm datum -- every number in the solve internally consistent.  The along-shaft component is now projected out.  (3) And the sabre's grip was FATTENED x1.55 by the superseded convention ('a hand 1.3547x a man's needs a haft it can close on'), which is the same quantity scaled twice: the solver could then only reach 20.02 mm because it cannot pull a palm inside a haft 1.62x too thick.  GRIP_RADIUS_REL is now 0.96 of the donor, i.e. his haft at this weapon's own scale.  KNOWN AND ACCEPTED: 6 sabre verts sit inside the body, deepest 100.2 mm against his own sword's 24.4 mm -- that is a consequence of HIS hold on a 2.49 m blade and the gate's own ceiling for it is his 24.4 x the race scale.",
+ "anim": {
+  "idle": "TG_shoulder_idle",
+  "march": "TG_shoulder_march",
+  "ready": "TG_sword_idle",
+  "walk": "TG_sword_walk",
+  "run": "TG_sword_run",
+  "attack": "TG_sword_attack",
+  "block": "TG_sword_block",
+  "death_front": "TG_sword_death",
+  "death_back": "TG_death_back",
+  "death_left": "TG_death_left",
+  "death_right": "TG_death_right",
+  "hit": "TG_hit_react",
+  "turn_left": "TG_turn_left",
+  "turn_right": "TG_turn_right",
+  "attack_variants": [
+   "TG_sword_attack",
+   "TG_sword_attack_b",
+   "TG_sword_attack_c",
+   "TG_sword_attack_d",
+   "TG_sword_attack_e"
+  ]
+ },
+ "anim_note": "THE TEGNAR PERSONALITY SET, TG_*, built 2026-08-25 by tools/blender/units/tegnar/build_tegnar_personality.py and living in tegnar_units.blend.  RE-POINTED FROM HE_*: the race token REPLACES HE_ (cross-agent naming ruling, 2026-08-25) and bake_bone_vat.py's foreign-clip guard refuses a config that names another race's library.  Caleb's spec: Tegnar are 'very similar to the orcs but much larger and also excellent with horsemenship' -- so the ORC POWER treatment (planted feet in the attacks, a weighty retime) WITHOUT the orc hunch, which his 'ultra ripped' upright redirect supersedes, and WITHOUT the orc war cry, which is orc-specific.  Every clip is a fresh datablock derived from an UNTOUCHED HE_* source: the human sources are sha256-fingerprinted before and after the run and the human blend is re-hashed.  The 41 rest bones are still bit-identical to the human's, so nothing is retargeted and nothing is re-scaled; the derived clips simply carry his poses at Tegnar tempo.  200 build gates + 125 clean-room gates, 0 fails (production/tegnar_personality_report.json).",
+ "engine_note": "FLAGGED TO THE GAME SIDE, NOT A MODELLING DEFECT, AND THE NUMBER CHANGED ON 2026-08-25.  The old figure here was a flat x1.6256 and it was correct for the un-retimed HE_* clips this config used to name.  The TG_* clips are retimed by MASS_RETIME = sqrt(1.6256) = 1.2750 (dynamic similarity: every timescale of a figure scaled by s goes as sqrt(s)), so stride goes x1.6256 and DURATION goes x1.2750 and the RTS move-speed multiplier is 1.6256 / 1.2750 = 1.2750 = sqrt(1.6256).  Using the old 1.6256 against a TG_* walk skates the feet by 27 %.  Better still, do not use a multiplier at all: the VAT manifest carries stride_m per clip and the personality report publishes stride, duration and implied speed for every locomotion clip, so the engine can drive the cycle from velocity directly.  MEASURED on the shipped clips: TG_sword_walk stride 1.39809 m / 1.3750 s = 1.0168 m/s (human 0.7978); TG_sword_run 1.77348 m / 0.9167 s = 1.9347 m/s; TG_shoulder_march 1.54906 m / 1.6667 s = 0.9294 m/s.  The retime is a PREVIEW RATE for locomotion -- it is what the clip looks like standing still in Blender; the engine owns the real rate.",
+ "notes": "REWORKED 2026-08-24 to Caleb's redirect, verbatim: 'the Tegner just looks like a bear man which isnt quite what we want ... its a mix of a frank frazzeta beasty man, waering barbarian helmets and cloth. think like ultra ripped black skinned beast man that almost looks like how the orc does but black and not green.' t2 'Umen Rider', the line trooper. Body is the human spearman's, UNTOUCHED: fingerprint 263/262/958/34, vhash e1409081 bit-identical, 41 rest bones bit-identical, no rest surgery, stature 2.9259 m from armature_scale 1.6256 alone (his 8/24 +20 %). WHAT WAS DELETED: the lizard-snout muzzle and the round ursine ears (that was the bear), the fur mantle, and the five-row lamellar cuirass -- his direction supersedes the lamellar language, and a covered torso cannot read as ripped. WHAT REPLACED THEM, all duplicate-and-edit, no procedural geometry: an ape/ogre BROW BAR + short broad PUG MUZZLE as two closed forms cut from the body's own mid-face polygons (which ARE the orc's head -- measured, `or_bruiser_body` is `he_spearman_body` verbatim, so the orc has no head mesh of its own and its beast read is tusks plus paint); pointed swept EARS and the orc's own SIGNED TUSKS, both from `or_bruiser_tusks`; a five-part BARBARIAN HELM (skullcap duplicated from the head's own crown polys, five comb blades each a duplicated orc tusk, ear bosses as a zero-tri displacement, cheek crescents from the shell's own rim); a shoulder YOKE from t3_coif; a one-shoulder OXBLOOD CLOAK from t5_cloak; a bone-white APRON from t1_loinwrap; the tribute belt. 785 tris = 434 body + 52 muzzle + 12 ears + 6 tusks + 134 helm + 21 yoke + 9 cloak + 17 apron + 16 belt + 84 sabre (register 434-903). Sheet tg_units_sheet 256x256 / 38.4 kB, rebuilt from scratch: the HIDE is HUMAN SKIN row 3 of 'all skin sheets.png' (real painted anatomy -- pec shelf, split, serratus, rectus, oblique, flexor belly) driven onto a FOUR-STEP VALUE LADDER by area rank and pulled to warm charcoal; bone-white linen from ROUGH LINEN; oxblood from CULTIST WRAPS; the face from the ORC & GOBLIN 100-face atlas, row 2 col 6. NO plate cuirass, NO firearm, NO pauldron, NO skull trophies, NO nasal and NO visor on the helm -- the face is fully open on every cover.",
+ "deviations": "1. THE LAMELLAR IS GONE. research_armor 4.3 makes horizontal lamellar bands the Tegnar's torso construction and the separation-from-the-orc table's row 3 depends on it. Caleb's 8/24 redirect ('ultra ripped black skinned beast man') supersedes it: armour over the torso hides every mass that would say ripped. Separation from the orc now rests on the other four rows -- scale (2.4383 vs 1.8709 m, measured in one scene), POSTURE (the orc's rest carries a baked 18 deg hunch, the Tegnar stands bolt upright with rest bones bit-identical to the human's), cloth-vs-slab (yoke + one-shoulder cloak + apron + painted bindings against a bare green chest and one pauldron), and value+hue (warm charcoal R-dominant against flat olive). 2. LADDER SHARES RE-BALANCED from the brief's 35/30/23/12 to 40/30/19/11. At the brief's own shares the hide cell measured mean L 81.4 and 35 % of the figure sat at L114 or above -- it read warm GREY-BROWN, and he asked for black. The four STEP VALUES (43.0 / 69.7 / 114.4 / 160.4) are untouched; only the areas moved. The brief sanctions this in as many words: 'the recipe is arithmetic, not doctrine.' 3. THE HELM RIM IS AT 64 % UP THE HEAD, NOT CALEB'S 47 %. That ratio is his kettle hat's and is correct for the human's own face atlas; on THIS face cell the painted eyes sit at z ~1.698 and a 47 % rim lands at 1.6768, 21 mm BELOW them. The brief's own words resolve it -- 'the helm rim sits directly on the brow; there is no forehead to show' -- so the rim is seated on the brow shelf and the clearance is MEASURED against the derived mouth and eye lines (94.7 mm shipped over the mouth) instead of inherited as a percentage from a different face. 4. Cells are kept at SOURCE resolution; the Tegnar's texel density is stated in the build log rather than upsampled. 5. The blood-ochre accent, which research 4.3 restricts to the standard, now also carries the CLOAK -- flagged, not smuggled. Bone-white was already widened to bindings and apron by the brief, because the body gate is met by the hide ladder plus that cloth and by nothing else.",
+ "stature_m": 2.9259,
+ "scale_note": "OVERSIZED 2026-08-24 on Caleb's ruling, verbatim: 'i would say the tegners horses and maybe them need to be liek 20 percent bigger too.' 1.3547 x 1.20 = 1.6256, stature 1.7999 x 1.6256 = 2.9259 m. NOTHING IS BAKED: the body mesh is still he_spearman_body bit-identical (263/262/958/34, vhash e1409081) and the 41 rest bones are still bit-identical to the human's, so the 51 shared HE_* clips bind by bone name and scale through arm.matrix_world for free. The number now lives in exactly ONE place, tools/blender/units/tegnar/tegnar_spec.py -- six files carried it as a literal and five of them agreeing is a rig, a horse and a grip that disagree while every gate still passes. The heavy horse takes the same +20 % (x1.30 -> x1.56, object scale 0.330989 -> 0.397187, withers 2.2377 m measured); race_build_feasibility.md had independently derived x1.58 for that mount from the cube law of an eight-foot rider's mass, so his eye landed 1.3 % off a number the research already had.",
+ "face_fix_note": "FACE REWORKED 2026-08-24 to his second verdict, verbatim: 'tegners look alot better, still kinda have a dog face and it looks like they have abs on their face.' Both defects were MEASURED before anything moved. (a) DOG FACE, two independent causes. GEOMETRY: the beast mask's most-proud vertex stood 103.5 mm in front of the head's own face plane = 44.6 % of the head's 232.2 mm height, making the head 309.7 mm deep against 232.2 tall (ratio 1.334); the covers (crop_mow_head.png, contour taken off the blue-ground segmentation) measure a skull as deep as it is tall, ratio 1.00, with the nose leading the brow by 2.9 % of head height. The old build printed '58.3 mm' for the same quantity because proj_mm was computed off the station table and missed the centre lead, the solidify offset AND the /1.13 body-y -- and every decision was taken against that number. TEXTURE: the FACE cell's source rect was mis-registered by 7 px (it straddled two rows of the ORC & GOBLIN grid, taking the chin of the face above) and was then pasted into a fixed 0.62 x cell-height band whatever its shape, which stretched the painting 1.97x VERTICALLY. A face at twice its height is a long face. The grid was re-measured off column and row minima (columns pitch 38.1 from x 826, rows pitch 23.6 from y 509) and the cell is now (1055,533,1093,557); the paste preserves the painting's own aspect (realised 1.004x, asserted 0.92-1.08) and is positioned so the painted eye row lands on the geometry's eye station. (b) ABS ON THE FACE: build_tegnar.py sent the mask's lit polys to HIDE and its dark polys to HIDE_DK, and BOTH of those cells are crops of all skin sheets.png TORSO FRONT -- painted rectus blocks and a pec split. The brow shelf was wearing an abdomen, and so were the ears. Three new cells cut from the FACE painting's own brow band, eye-socket band and cranium now carry those polys (FACE_LIT / FACE_DK / SKULL), on the same four-step values; build_tegnar_sheet.py gates them for horizontal banding against the torso cells it measures in the same run. (c) AND THE MASK ITSELF IS MOSTLY GONE, because measuring it settled the argument: head-only renders with the mask on and off, reduced to the face patch at 26x33 and 11x14, give sd 25.84 -> 23.63 and |grad|x 10.03 -> 7.79 -- the mask COST 22 % of the face's own horizontal structure at 44 px. It covered 70 % of the painted face and re-projected stretched slices of the same painting onto its own flat front, which read as a letterbox visor. The orc settles it: or_bruiser_body IS he_spearman_body, so the orc has no head geometry at all and its signed beast read is 6 tris of tusk plus paint. What survives is the BROW SHELF alone (20 t, 14.0 mm proud, 122.8 mm wide = 8.77 wide-to-proud, covering 5 % of the head island, its undercut lip 10.2 mm above the painted eye row so the eyes sit in its shadow) plus the orc's signed tusks and the swept ears. New gates: no forward face form may project more than its own width / 1.6 (the 8/24 muzzle was 1.05, the covers' nose ~2.3); face geometry may cover at most 15 % of the head's front island; head depth with furniture <= 1.06 x head height.",
+ "tier_ladder": {
+  "tool": "tools/blender/units/tegnar/build_tegnar_tiers.py",
+  "manifest": "production/tegnar_tier_manifest.json",
+  "run_order": "build_tegnar.py -> arm_tegnar.py -> build_tegnar_tiers.py.  The first two delete and re-create objects the third adds to.",
+  "tiers": {
+   "t1": "Outrider (no helm, bone-white head wrap)",
+   "t2": "Umen Rider (this config -- the shipped line trooper)",
+   "t3": "Standard-Sworn (matched oversize shoulder slabs + bracers, wide belt, lamellar chest band)"
+  },
+  "variants_per_tier": 3
+ },
+ "face_contract": {
+  "objects": [
+   "tg_umen_rider_muzzle"
+  ],
+  "body_y_scale": 1.13,
+  "min_wide_to_proud": 1.6,
+  "max_island_cover": 0.15,
+  "max_depth_ratio": 1.06,
+  "why": "Caleb rejected this face twice. These three rows are the quantities that were actually wrong, promoted out of build_tegnar.py's own asserts into the shared gate so the defect class cannot come back on a race that has not read this config. Sources: crop_mow_head.png (skull as deep as it is tall, nose leading the brow by 2.9 % of head height) and the 8/24 blend measured clean-room (103.5 mm proud = 44.6 % of head height, 70 % of the front island covered, wide-to-proud 1.05)."
+ },
+ "placement_law": "EVERY RACE SHARES THE HUMAN ANIMATION LIBRARY AND HIS WEAPON PLACEMENTS, SCALE-NORMALISED BY THAT RACE'S SIZE FACTOR.  Races are not allowed private grip conventions.  Caleb 2026-08-24.  Applies to every tier and look variant: they carry the same sabre object and therefore the same placement.",
+ "run_order": "build_tegnar_sheet.py -> build_tegnar.py -> arm_tegnar.py -> build_tegnar_tiers.py -> build_tegnar_horse.py.  arm_tegnar.py applies the palm-frame placement ITSELF rather than leaving it to rematch_race_grips.py, because 'run X then Y' is the ordering trap this project has already paid for twice.",
+ "personality": {
+  "ruling": "Caleb 2026-08-25: Tegnar are 'very similar to the orcs but much larger and also excellent with horsemenship'.",
+  "tool": "tools/blender/units/tegnar/build_tegnar_personality.py",
+  "verifier": "tools/blender/units/tegnar/verify_tegnar_personality.py",
+  "report": "production/tegnar_personality_report.json",
+  "render": "production/tegnar_personality_check.png",
+  "mass_retime": 1.275,
+  "mass_retime_derivation": "sqrt(armature_scale) = sqrt(1.6256); dynamic similarity, every timescale of a figure scaled by s goes as sqrt(s)",
+  "foot": "PLANTED FEET on all five attacks (Hips + both leg chains frozen on a measured standing stance, so foot drift is 0.000000 mm by construction) plus a monotone endpoint-exact POWER WARP: slow gather, strike faster than uniform, controlled settle.  The arc is untouched -- weapon hand in the CHEST frame max 0.0007 mm across every clip.",
+  "not_transferred": [
+   "the orc hunch (orc_carriage_master.json) -- Tegnar carriage is his upright 'ultra ripped' build",
+   "the orc war cry -- orc-specific",
+   "the undead overshoot wobble -- undead-specific"
+  ],
+  "mounted": "tegnar_cavalry_umen_rider.blend: TG_cav_carry (sabre shouldered), TG_cav_carry_b (sabre carried low) and TG_CAV_BEAT_tegnar_umen_rider_rider (his strike beat under the same power warp).  His locked riding pose -- Spine, LeftArm, LeftForeArm -- is NEVER written: worst |dq| 4.4e-10 over every frame, rein elbow 125.2853 deg, seat error 0.000152 mm.",
+  "manifest_keys": {
+   "TG_cav_attack": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+   "TG_cav_idle": "TG_cav_carry",
+   "TG_cav_idle_b": "TG_cav_carry_b"
+  },
+  "tier_configs": "There is exactly ONE Tegnar config -- this file.  The three tiers (t1 Outrider / t2 Umen Rider / t3 Standard-Sworn) and their three look variants each are look sets inside production/tegnar_tier_manifest.json on the SAME rig and the SAME clips, not separate config files, so this anim map is the whole race's anim map."
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "name": "human_village_levy",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "body": "he_village_levy_body",
+ "armature": "PSXRig_village_levy",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 19.8,
+ "garment_cell": "set1_cw4",
+ "skin": {
+  "face_cell": "face_r2_c14",
+  "arm_px": [
+   200,
+   700,
+   296,
+   744
+  ],
+  "neck_px": [
+   298,
+   700,
+   330,
+   724
+  ]
+ },
+ "uv_retarget": [
+  {
+   "name": "face",
+   "from_px": [
+    49,
+    591,
+    76,
+    622
+   ],
+   "to_cell": "face_r2_c14"
+  },
+  {
+   "name": "clothing",
+   "from_px": [
+    43,
+    268,
+    92,
+    359
+   ],
+   "to_cell": "set1_cw4"
+  },
+  {
+   "name": "arm",
+   "from_px": [
+    40,
+    700,
+    136,
+    744
+   ],
+   "to_px": [
+    200,
+    700,
+    296,
+    744
+   ]
+  },
+  {
+   "name": "neck",
+   "from_px": [
+    150,
+    700,
+    182,
+    724
+   ],
+   "to_px": [
+    298,
+    700,
+    330,
+    724
+   ]
+  }
+ ],
+ "helm": {
+  "name": "he_village_levy_helm",
+  "from_object": "he_spearman_helm",
+  "kind": "kettle",
+  "bone": "mixamorig:Head",
+  "world": [
+   0.0,
+   -0.02,
+   1.678
+  ],
+  "ops": [],
+  "fit": {
+   "world_delta": [
+    0.0,
+    -0.0083,
+    0.0
+   ],
+   "note": "Caleb's own nudge, measured off his live session 2026-08-19: the kettle sat too far back and the forehead poked out the front, so the helm moves FORWARD, not up."
+  }
+ },
+ "gear_import": [
+  {
+   "name": "he_village_levy_spear",
+   "glb": "human\\spear.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 2.72
+  }
+ ],
+ "notes": "Village Levy -- free, dies, holds a flank for ten seconds.  t1 is a belt and nothing else.  set0_cw1 was rejected: it lifts from near-black at gamma <0.30 and comes back as colour speckle -- the hazard blender_notes already records for set0_cw0..3.",
+ "armour": {
+  "race": "human",
+  "tier": 1,
+  "prefix": "he_village_levy",
+  "pieces": [
+   "t1_belt"
+  ]
+ },
+ "grip": {
+  "he_village_levy_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.060457,
+    0.684105,
+    0.039831
+   ],
+   "quat": [
+    0.503241,
+    -0.024119,
+    -0.862953,
+    -0.038452
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_shoulder_idle",
+  "march": "HE_shoulder_march",
+  "ready": "HE_pole_idle",
+  "walk": "HE_pole_walk",
+  "run": "HE_pole_run",
+  "attack": "HE_polearm_thrust",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right"
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn.",
+ "grip_shoulder": {
+  "he_village_levy_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.00207,
+    -0.00787,
+    -0.03028
+   ],
+   "quat": [
+    0.22048,
+    0.15373,
+    -0.75527,
+    0.59776
+   ]
+  }
+ },
+ "grip_shoulder_note": "CALEB'S OWN shouldered placements, recovered.  A weapon has ONE matrix_basis, so re-placing it for the attack overwrote the resting hold -- the halberd survived only because he never re-placed it.  `grip` = his ATTACK hold, `grip_shoulder` = his RESTING hold; apply whichever the current animation state calls for."
+}

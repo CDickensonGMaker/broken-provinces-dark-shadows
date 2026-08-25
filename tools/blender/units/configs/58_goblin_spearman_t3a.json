@@ -1,0 +1,78 @@
+{
+ "name": "goblin_spearman_t3a",
+ "variant_of": "goblin_spearman",
+ "tone_rung": "a",
+ "blend": "assets/models/units/horde/goblin_units.blend",
+ "body": "gb_spearman_body",
+ "armature": "PSXRig_goblin",
+ "material": "gb_units_mat",
+ "sheet": "assets/textures/units/gb_units_sheet.png",
+ "bones": 41,
+ "armature_scale": 0.7,
+ "xspan_preserved": false,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 1.5,
+ "weapons": {
+  "gb_spearman_spear": 2.05
+ },
+ "extra_meshes": [
+  "gb_spearman_face",
+  "gb_spearman_spear"
+ ],
+ "ships_on": "grip_shoulder",
+ "armour": {
+  "race": "goblin",
+  "tier": 3,
+  "prefix": "gb_spearman_t3a",
+  "pieces": [
+   "t3_scrap_plates",
+   "t3_rag_belt",
+   "t3_bracer_l",
+   "t3_bracer_r",
+   "t4_greave_l",
+   "t4_greave_r",
+   "t2_pot_helm"
+  ]
+ },
+ "armour_head_fit": {
+  "pot_helm": "prebuilt"
+ },
+ "helm_rebuild": {
+  "tool": "tools/blender/units/build_horde_tiers.py -- the tier ladder.  A horde head piece is NEVER a plain library import: it is either a linked copy of the SIGNED helm (mesh datablock shared, so it cannot drift from his) or a sibling built by the approved helm's own recipe in build_horde_tier_helms.py.  ORDER MATTERS -- arm_horde.py and build_unit.py re-import the library piece and would overwrite it.",
+  "objects": [
+   "gb_spearman_t3a_pot_helm"
+  ],
+  "source": "linked copy of gb_spearman_pot_helm (Caleb's signed helm, 8/24)",
+  "measured": {
+   "tris": 73,
+   "note": "measured on the object build_horde_tiers.py made this run. 73 is the SIGNED helm's own count where the mesh datablock is shared, so this number cannot drift from his without his helm drifting too."
+  }
+ },
+ "armour_tone": {
+  "arm_crude_iron": 95.0,
+  "arm_pitted_iron": 69.9,
+  "arm_hide": 100.0,
+  "arm_rag": 100.0,
+  "arm_bright_iron": 165.0,
+  "arm_linen_white": 176.0,
+  "arm_crude_iron_d": 86.0,
+  "arm_pitted_iron_d": 63.3,
+  "arm_hide_d": 90.5,
+  "arm_rag_d": 90.5,
+  "arm_crude_iron_b": 104.0,
+  "arm_pitted_iron_b": 76.5,
+  "arm_hide_b": 109.5,
+  "arm_rag_b": 109.5,
+  "rung_note": "TONE RUNG 'a'.  One multiplicative factor (1.000) on every jitterable sRGB-L target, so every measured ratio survives by construction -- including the 0.735 crude:pitted ratio Caleb's L 95 ruling preserved. Hue and saturation never move (one scalar on the LINEAR colour). arm_bright_iron and arm_linen_white are NOT jittered: they are the RIM values that carry the race's light end. THE WHOLE BLEND'S TABLE IS CARRIED HERE because both tone gates iterate bpy.data.materials."
+ },
+ "notes": "HORDE EQUIPMENT RUNG t3 (Forge-Hold), intra-regiment look variant 'a' of goblin_spearman.  Same body, rig, weapon and helm datablock as the signed unit -- only the armour object set and its tone rung differ.  Caleb 8/24: 'every unit type gets 2-3 variants so its not visually too boring'. Grammar: goblins never wear an odd piece.  Built by build_horde_tiers.py; NEVER by build_unit.py -- build, whose first act is to delete the objects a config names, which here is a signed body.",
+ "measured": {
+  "armour_tris": 179,
+  "whole_man_tris": 723,
+  "rung_ceiling": 850,
+  "fixed_tris": 544,
+  "note": "whole man = body + extra meshes + weapon + armour, counted off the objects. The rung ceiling replaces the old blanket 434-903 register; see horde_tier_ladder.RUNG_CEILING for why a range measured off line troopers cannot bound a five-rung ladder."
+ }
+}

@@ -48,5 +48,55 @@
    1.678
   ],
   "ops": []
- }
+ },
+ "grip": {
+  "he_spearman_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.00207,
+    -0.00787,
+    -0.03028
+   ],
+   "quat": [
+    0.33879,
+    -0.3729,
+    -0.58301,
+    -0.63739
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_shoulder_idle",
+  "march": "HE_shoulder_march",
+  "ready": "HE_pole_idle",
+  "walk": "HE_pole_walk",
+  "run": "HE_pole_run",
+  "attack": "HE_polearm_thrust",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right"
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn.",
+ "grip_shoulder": {
+  "he_spearman_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.0844,
+    -0.01068,
+    0.39845
+   ],
+   "quat": [
+    0.07494,
+    -0.43749,
+    -0.89072,
+    0.09802
+   ]
+  }
+ },
+ "grip_shoulder_note": "CALEB'S OWN shouldered placements, recovered.  A weapon has ONE matrix_basis, so re-placing it for the attack overwrote the resting hold -- the halberd survived only because he never re-placed it.  `grip` = his ATTACK hold, `grip_shoulder` = his RESTING hold; apply whichever the current animation state calls for."
 }

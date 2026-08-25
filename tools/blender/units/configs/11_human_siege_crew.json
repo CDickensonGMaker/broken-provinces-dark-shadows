@@ -96,7 +96,15 @@
    -0.02,
    1.678
   ],
-  "ops": []
+  "ops": [],
+  "fit": {
+   "world_delta": [
+    0.0,
+    -0.00315,
+    0.0
+   ],
+   "note": "Caleb's own nudge, measured off his live session 2026-08-19: the kettle sat too far back and the forehead poked out the front, so the helm moves FORWARD, not up."
+  }
  },
  "gear_import": [],
  "notes": "Crews artillery: HANDS EMPTY, no weapon object at all.  Kettle hat unchanged from the donor -- RECIPE 4c puts levy, spear and siege crew on the same helm, so an edit here would be invention, not progression.",
@@ -107,5 +115,19 @@
   "pieces": [
    "t1_belt"
   ]
- }
+ },
+ "anim": {
+  "idle": "HE_unarmed_idle",
+  "walk": "HE_unarmed_walk",
+  "run": "HE_unarmed_run",
+  "work": "HE_kneel_idle",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right"
+ },
+ "anim_note": "Clips are named by IDIOM, not by unit -- one clip serves every unit carrying that class of weapon.  Long arms use the SHOULDERED idle and march (his ruling 2026-08-19) with the rifle carry kept as `ready`."
 }

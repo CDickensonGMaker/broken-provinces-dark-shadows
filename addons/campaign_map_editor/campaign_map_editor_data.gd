@@ -26,7 +26,7 @@ const FACTION_COLORS: Dictionary = {
 	"player": Color(0.2, 0.4, 0.8, 0.7),
 	"empire": Color(0.8, 0.2, 0.2, 0.7),
 	"orcs": Color(0.2, 0.6, 0.2, 0.7),
-	"undead": Color(0.4, 0.2, 0.5, 0.7),
+	"undead": Color(0.72, 0.69, 0.60, 0.7),  # Bone (§A2 — purple is banned)
 	"dwarves": Color(0.7, 0.5, 0.2, 0.7),
 }
 

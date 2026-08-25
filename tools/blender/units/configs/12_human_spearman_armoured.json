@@ -52,5 +52,55 @@
    "t2_bracer_l",
    "t2_bracer_r"
   ]
- }
+ },
+ "grip": {
+  "he_spearman_armoured_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.00023,
+    0.06549,
+    0.00883
+   ],
+   "quat": [
+    0.37175,
+    -0.32461,
+    -0.47317,
+    -0.72976
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_shoulder_idle",
+  "march": "HE_shoulder_march",
+  "ready": "HE_pole_idle",
+  "walk": "HE_pole_walk",
+  "run": "HE_pole_run",
+  "attack": "HE_polearm_thrust__spearman_armoured",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right"
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn.  Support-arm correction by Caleb: his LeftArm change is applied as a DELTA over every frame of the shared clip, so the arm still animates.",
+ "grip_shoulder": {
+  "he_spearman_armoured_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.16363,
+    0.17387,
+    0.74199
+   ],
+   "quat": [
+    0.07494,
+    -0.43749,
+    -0.89072,
+    0.09802
+   ]
+  }
+ },
+ "grip_shoulder_note": "CALEB'S OWN shouldered placements, recovered.  A weapon has ONE matrix_basis, so re-placing it for the attack overwrote the resting hold -- the halberd survived only because he never re-placed it.  `grip` = his ATTACK hold, `grip_shoulder` = his RESTING hold; apply whichever the current animation state calls for."
 }

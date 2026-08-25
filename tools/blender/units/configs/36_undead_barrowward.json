@@ -1,0 +1,255 @@
+{
+  "name": "undead_barrowward",
+  "title": "Barrow Wardens",
+  "roster_id": "barrowward",
+  "blend": "assets/models/units/undead_army/undead_army_units.blend",
+  "body": "ud_barrowward_body",
+  "armature": "PSXRig_barrowward",
+  "material": "ud_bone_mat",
+  "sheet": "assets/textures/units/ud_units_sheet.png",
+  "atlas": "assets/textures/units/ud_units_atlas.json",
+  "bones": 41,
+  "armature_scale": 1.0,
+  "xspan_preserved": true,
+  "skeletal_torso": true,
+  "bone_texture": true,
+  "luminance_ref": 89.1,
+  "exports_glb": false,
+  "x_offset": 4.5,
+  "derive_from": {
+    "blend": "assets/models/units/undead_army/undead_army_units.blend",
+    "body": "ud_revenant_body",
+    "armature": "PSXRig_revenant"
+  },
+  "uv_from": "ud_skeleton_body",
+  "weapons": {
+    "ud_barrowward_sword": 0.958,
+    "ud_barrowward_shield": 0.804
+  },
+  "gear_import": [
+    {
+      "name": "ud_barrowward_sword",
+      "glb": "undead\\rusted_sword.glb",
+      "bone": "mixamorig:RightHand",
+      "location": [
+        -0.6384,
+        0.0141,
+        1.2475
+      ],
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "length": 0.958
+    },
+    {
+      "name": "ud_barrowward_shield",
+      "glb": "undead\\rotted_shield.glb",
+      "bone": "mixamorig:LeftForeArm",
+      "location": [
+        0.6384,
+        -0.03,
+        1.1475
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        180
+      ],
+      "length": 0.804
+    }
+  ],
+  "grip": {
+    "ud_barrowward_sword": {
+      "bone": "mixamorig:RightHand",
+      "loc": [
+        0.00033,
+        -0.04608,
+        -0.01952
+      ],
+      "quat": [
+        0.786158,
+        -0.25377,
+        0.02749,
+        -0.56285
+      ],
+      "source": "he_swordsman_sword (human_swordsman, his hand) -- RUNG 1, VERBATIM",
+      "palm_frame_verified": "2026-08-24: MEASURED AGAINST HIS HAND IN THE PALM FRAME AND LEFT ALONE -- 0.000 deg, inside the 2 deg / 5 mm band.  This rig's bone-to-hand-mesh relationship is identical to the human's (bone midpoint to hand centroid 23.93 mm vs his 23.93), so the verbatim basis it already carried was ALREADY palm-correct. Not re-solved: churning a placement that matches is how a signed grip drifts.",
+      "palm_frame_measured": {
+        "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+        "source": "M_swordsman_sword (human_swordsman, his hand, `grip`)",
+        "angle_deg_vs_his": 0.0,
+        "bone_mid_to_palm_centroid_mm": 23.926982587947883,
+        "his_bone_mid_to_palm_centroid_mm": 23.92687980528623,
+        "palm_to_surface_mm": 7.604560814797878,
+        "his_palm_to_surface_mm_scaled": 7.604316808283329,
+        "bonemid_to_surface_mm": 9.020479395985603,
+        "f_along_shaft": 0.17761434492834705,
+        "his_f": 0.1718733434397431
+      }
+    },
+    "ud_barrowward_shield": {
+      "bone": "mixamorig:LeftForeArm",
+      "loc": [
+        0.000303,
+        -0.06913,
+        -0.049346
+      ],
+      "quat": [
+        0.520689,
+        -0.04256,
+        -0.654229,
+        0.54686
+      ],
+      "source": "he_town_shieldmen_shield (human_town_shieldmen, his hand) -- RUNG 1 basis, plus a translation-only boss-normal snap; see grip_note",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "basis": [
+        [
+          -0.454143375,
+          -0.513800025,
+          -0.727848649,
+          0.000303479
+        ],
+        [
+          0.625176251,
+          0.398265421,
+          -0.671222508,
+          -0.069130048
+        ],
+        [
+          0.63475132,
+          -0.75986445,
+          0.140345871,
+          -0.049346291
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "basis_note": "THE FULL 4x4 IS THE TRUTH: this weapon's basis scale is unity, so loc+quat happen to be sufficient TODAY.  Read `basis` anyway -- three of its siblings' are not.",
+      "provenance": "re-matched to his palm-frame placement, his ruling 8/24",
+      "was": {
+        "angle_deg_vs_his": 0.0,
+        "note": "the placement his eye rejected on 2026-08-24; its angles were transferred in the hand-BONE frame"
+      },
+      "palm_frame_measured": {
+        "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+        "source": "M_town_shieldmen_shield (human_town_shieldmen, his hand, `grip`)",
+        "angle_deg_vs_his": 0.0,
+        "bone_mid_to_palm_centroid_mm": 22.038710916002675,
+        "his_bone_mid_to_palm_centroid_mm": 22.036701565412546,
+        "hold_point_inplane_mm": 0.0002599507997356433,
+        "back_face_err_vs_his_mm": -0.00014435499906539917
+      }
+    }
+  },
+  "grip_note": "SWORD, RUNG 1 VERBATIM.  Measured, not argued: PSXRig_barrowward descends from PSXRig_revenant whose 41 rest-bone matrices are BIT-IDENTICAL to the human spearman's (max delta 0.000000000, measured this build), and rusted_sword is the same geometry as arming_sword (84 tris / 148 verts, pommel local y -0.190, origin y=0 inside the grip).  Both rung-1 conditions hold, so Caleb's he_swordsman_sword matrix_basis is copied unchanged -- the same transplant the signed skeleton warrior already carries and is measured by the same instrument.\n\nSHIELD -- AND THE FEASIBILITY DOC IS WRONG HERE.  race_build_feasibility.md section 5 states 'all three race shields are the SAME mesh as the human's, so one shield placement from Caleb solves undead, horde and shared'.  Measured off the GLBs today that is false in one half: rotted_shield / crude_round_shield / shared round_shield are indeed one mesh (100 tris, 179 verts, 0.804 x 0.115 x 0.804), but NO human unit holds it.  Both shipped human shields are the HEATER (158 tris, 398 verts, 0.5418 x 0.1126 x 0.6927).  So there is no rung-1 donor for a round shield and none can be manufactured by argument.  What IS transferable was measured: both shields put their ORIGIN at the disc centre in X/Z (the boss, i.e. the hold point), so his LeftForeArm basis addresses the same point on both.  The basis is therefore taken VERBATIM and the only correction applied is a TRANSLATION-ONLY snap along the shield's own boss normal (local Y) to land the round shield's surface at the same distance from the forearm his heater sits at -- angles untouched, which is the only correction his floating-weapon ruling permits, and the same translation-only snap his own manifest records at 21.6 / 27.7 / 43.7 mm on three of his swords.  The measured before/after is printed by arm_undead_depth.py and recorded in the roster README.  FLAGGED FOR HIS HAND: a round shield is a class no signed unit holds; if he places one, apply_master_grips.py harvests it and this entry becomes rung 1 outright.",
+  "armour": {
+    "race": "undead",
+    "tier": 3,
+    "prefix": "ud_barrowward",
+    "pieces": [
+      "t3_rib_plate",
+      "t3_spine_plate",
+      "t3_femur_pauldron_l",
+      "t3_femur_pauldron_r",
+      "t3_skull_poleyn_l",
+      "t3_skull_poleyn_r",
+      "t3_bone_tasset",
+      "t3_grave_belt",
+      "t4_grave_gorget"
+    ],
+    "materials": {
+      "rib_plate": "arm_bone",
+      "spine_plate": "arm_bone_grey",
+      "femur_pauldron_l": "arm_bone",
+      "femur_pauldron_r": "arm_bone",
+      "skull_poleyn_l": "arm_bone",
+      "skull_poleyn_r": "arm_bone",
+      "bone_tasset": "arm_bone_grey",
+      "grave_belt": "arm_rag",
+      "grave_gorget": "arm_verdigris"
+    },
+    "oversize": {
+      "bone_tasset": [
+        1.07,
+        1.07,
+        1.0
+      ]
+    },
+    "push_mm": {
+      "rib_plate": 0.5,
+      "skull_poleyn_l": 6.5,
+      "skull_poleyn_r": 1.5
+    },
+    "drop_mm": {
+      "bone_tasset": 7.5
+    },
+    "drop_note": "THE PLAQUE SKIRT HANGS 7.5 mm LOWER, and that is the only lever that reaches it.  Measured: the two verts that stayed inside sit within 12 mm of the Hips bone AXIS, where an XY scale about that axis has essentially no leverage -- a 6 % scale moved them 0.7 mm against a 1.1 mm poke, and scaling FURTHER made the reading worse, not better.  The push lever cannot reach them either, because a wrapping plate's mean outward normal points at its own back.  A 21 x 13 scale-by-drop search found the whole clearing region and the shallowest cell in it is scale 1.07 / drop 7.5 mm, standoff 24.3 mm.  It is also the physically true answer: a belt-hung skirt on a broader pelvis sits lower.  FOR THE RECORD, no library hip piece fits this body as cut -- t3_bone_tasset 5 verts at -2.5 mm, t4_grave_tasset and t5_king_tasset 3 at -1.3 mm, t1_grave_wrap 8 at -3.5 mm -- because all four were conformed to the SKELETON's hips.",
+    "fit_note": "FOUR CORRECTIONS, ALL MEASURED, AND THE REASON IS A FACT ABOUT THE LIBRARY.  Every undead plate in `Asset COllector\\armor` was cut against the SKELETON body.  The barrow warden wears them on the REVENANT's, which differs by 32 verts and up to 25.1 mm -- and those verts are, in the cut config's own words, 'all in the limbs and hips', which is exactly where the poleyns and the tasset hang.  A plate conformed to one body is not conformed to another; run_gates re-measured it on THIS figure and caught four pokes (rib_plate -0.3 mm, skull_poleyn_l -5.1 mm on 17 verts, skull_poleyn_r -0.9 mm, bone_tasset -2.5 mm) that no gate in the library could have seen.\n\nThe corrections use whichever of the two levers the geometry actually admits, chosen by measurement rather than by preference: `push_mm` translates a LIMB plate along the body's own mean outward normal under it (the only direction that means anything on a thigh), and `oversize` XY-scales a WRAPPING plate about its attach bone's head (the only lever that works on the pelvis, where the outward normals of the front and back cancel and a push therefore moves nothing).  Solved by `arm_undead_depth.py -- --solve`, pasted here so the build is deterministic; if the library is ever rebuilt and the fit changes, the gate FAILS instead of a solver quietly absorbing it."
+  },
+  "anim": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+    ]
+  },
+  "anim_note": "The SWORD idiom, unmodified from the human set, on the same grounds the skeleton warrior's is: the 41 bone names and rest matrices are bit-identical to the human's, so an action binds with no retarget and no bake.  RE-POINTED 2026-08-25 to the undead personality set.  Every verb now names its `UD_*` derived clip (1:1 with production/undead_personality_report.json: shamble on walk/run, clumsy on the attacks, slow on the holds, deaths and hit_react verbatim).  The `HE_*` names this map used to carry DO NOT EXIST in undead_army_units.blend -- measured, 23 actions, all `UD_*` -- so they were failing the VAT baker's missing-clip guard (bake_bone_vat.py:134) and silently skipping the torso-pitch and foot-slide gates, which report and pass when the clip is absent (unit_lib.py:1148).",
+  "notes": "AWAITING CALEB'S EYE -- this figure is a PROPOSAL, not an approved unit.  It uses the body he CUT on 2026-08-18 ('drop the revenant... just skeleton lord guy looks good') and his stated reason was that it read as the same unit as the skeleton at battlefield distance.  Fossil law is kept to the letter: ud_revenant_body and PSXRig_revenant are NOT touched, NOT renamed and NOT deleted; 3_undead_revenant.json still ships unchanged and still gates the cut figure.  ud_barrowward_body is a DUPLICATE of that mesh, so the half-rotted mass he modelled is preserved bit-for-bit (vhash identical to the revenant's) while the cut figure itself stays cut.\n\nWHAT ANSWERS HIS OBJECTION, measured rather than asserted: the barrow warden now differs from the skeleton warrior by a full bone-plaque harness (214 tris), two library-oversized femur pauldrons giving the horizontal shoulder shelf research section 1.3 calls one of 'the two most legible additions available at this size', and an 804 mm round shield.  The 44 px silhouette-width and value separations are printed by arm_undead_depth.py and shown in production/undead_army_check.png.  If he still reads them as one unit, the harness is the thing to change, not the body.\n\nTEXTURE: the barrow warden takes the SKELETON's UV layer loop-for-loop (identical topology, 958 loops) so it lands on the compact 256x256 bone atlas and never touches the 2.04 MB legacy sheet the cut revenant still addresses.  Roster: barrowward_regiment.tres, 24 men, armour 6, the heavy rung above skelwar's 40 men at armour 3.  Armour language: research section 1.3 't3 Grave-Goods Legion'.",
+  "grip_note_2026_08_24_correction": "SUPERSEDED IN PART, 2026-08-24, by Caleb's ruling: \"i feel like the weapons arent in the same spots as i had orignally placed in the humans hands.\"  He was right and the note above is where it went wrong.  It claims the transfer 'keeps the hand-relative ANGLES' -- but those angles were kept in the hand-BONE frame, and (a) on the ORC the bone sits 50.48 mm from the hand-mesh centroid against the human's 23.93 with the palm normal 12.5 deg off, so the angles landed 6.671 deg out and the choppa floated 29.44 mm from the visible palm; (b) on the GOBLIN the bone frame was fine, but his he_spearman_spear is a 29-vert box on local Z while the armory shaft is 148 verts on local Y, so a verbatim quaternion carried a 90 deg axis change straight through and pointed the spear at the ground.  Both passed every gate the note quotes, because the instrument was a surface distance from the BONE MIDPOINT and a surface distance cannot see an angle.  The grips are now re-matched in the PALM FRAME (tools/blender/units/palm_frame.py) and the per-hold blocks below carry the measurements.  What SURVIVES from the note above: the fraction-of-length station rule, which was right and is still used.",
+  "helm_rebuild": {
+    "tool": "tools/blender/units/redesign_race_helms.py -- Caleb 2026-08-24, \"the helmets on the orcs, goblins and undead dont really look right nor fit the asthetic\".  THIS PIECE IS NOT A PLAIN LIBRARY IMPORT ANY MORE: it is duplicate-and-edited from a donor and its FIT IS BAKED INTO VERTICES, so obj.scale carries only 1/rig-scale and there is nothing for a bone-parent to wipe (the 8/19 defect class).  ORDER MATTERS -- arm_horde.py and build_unit.py re-import the library piece and would overwrite it, so redesign_race_helms.py must be re-run after either of them.",
+    "objects": [
+      "ud_barrowward_crest_helm"
+    ],
+    "new_piece": "The Barrow Warden shipped with NO head piece at all.  This object is NOT in the armour library manifest, so it is deliberately NOT in the armour.pieces list -- unit_lib.armour_pieces resolves that list against the library and would raise.  It is listed here instead.",
+    "donor": "the same kettle-crown cap as ud_skel_t2_open_helm, built in the skeleton's frame and rebased onto PSXRig_barrowward (he stands 3.0 m along +X; a piece built in a sibling rig's world space and rebased against its own bone lands 3 m away, and armour_fit near: 0 is the tell).",
+    "design": "Brief sec 8.3 t3 / research sec 1.3: same cap + a raised VERDIGRIS brow band + a low straight-topped fore-and-aft crest.  Verdigris (92,128,112) is this race's ONLY chroma and it lives on fittings, never garments -- a brow band is a fitting.  No purple, no bat wings, no crown-and-scythe.",
+    "materials": {
+      "cap": "arm_rust_shell",
+      "brow_band": "arm_verdigris",
+      "crest": "arm_rust_shell"
+    },
+    "measured": {
+      "tris": 82,
+      "verts": 52,
+      "rim_frac": 0.5528,
+      "h_x_head": 0.797,
+      "crest_height_mm": 39.8,
+      "crest_frac_head": 0.17,
+      "brow_band_proud_mm": 6.0,
+      "surface_area_pct": {
+        "arm_rust_shell": 87.1,
+        "arm_verdigris": 12.9
+      },
+      "eye_visible_pct": 100.0,
+      "verts_inside_body": 0,
+      "whole_man_tris": 914,
+      "budget_note": "914 against the undead verifier's own hero-prop ceiling of 1000 (verify_undead_warrior.py), and 11 over the HORDE-only 903 roster register in verify_horde_units.py, which does not read this unit.  Flagged rather than shaved: he carries a 100-tri shield and was the heaviest undead figure before he wore anything on his head."
+    }
+  }
+}

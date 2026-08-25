@@ -22,6 +22,7 @@ Never attach to Caleb's live window. Never save a `.blend1` (every script sets
 | `build_unit.py -- render <cfg> <outdir>` | front / three-quarter / side / back, flat, Standard view transform |
 | `build_undead_sheet.py` | plain CPython + Pillow, no Blender. Composes the compact **256×256** undead bone atlas from `all skin sheets.png` §3/§1 plus the unit's own `.orig`, and writes `ud_units_atlas.json` beside it so the sheet and the mapping are generated from one source and cannot drift apart. |
 | `render_infantry_check.py` | the four-figure comparison + squint test → `production/infantry_check.png` (the revenant is CUT and excluded) |
+| `tone_armour_materials.py` | brings the shared armour library's flat `arm_*` palette into a roster's value band. Absolute sRGB luminance targets, one scalar per material on the LINEAR base colour, `diffuse_color` written to match. Idempotent. **Re-run after any `build` that imports armour.** |
 | `sync_uv.py` | pushes one blend's UV layer onto same-named copies in other blends (see "the drift trap" below) |
 | `fix_horde_sheet.py` | one-shot, already run: relocated the orc face patch off the lizard face atlas |
 | `shrink_unit_sheet.py` | brings a sheet under the 1 MB budget **without moving a single UV** -- see below |
@@ -220,6 +221,36 @@ the race-treatment keys:
 | `uv_retarget` | islands moved as pure PIXEL TRANSLATIONS of the approved wrap: face, clothing, arm, neck. Selection is by *where the UVs currently are*, so a second run is a no-op instead of a double move |
 | `helm` | duplicate-and-edit of the kettle donor: `skirt` / `brim_scale` / `brim_sweep` / `crown_raise` / `comb` / `nasal`. Vertex moves only, so 124 tris in and 124 tris out |
 | `gear_import` | an armory GLB, placed by world matrix, bone-parented, length asserted against the armory's own manifest |
+| `armour` | `{race, tier, prefix, pieces:[...]}`. Piece keys only (`t3_mail_shirt`); **bone, tri count, material and the `oversized` flag come from the LIBRARY's `manifest.json`**, never from the config. Placement is one translation to the attach bone's head, because that is where the library put each piece's origin |
+
+### Worn armour (`D:\Projects\Asset COllector\armor\`, read-only)
+
+Every plate is the race body's own surface pushed out along its own normals, exported with its
+origin on the attach bone's head. So attaching one is:
+
+```python
+world = Matrix.Translation(rig.matrix_world @ rig.data.bones[bone].head_local)
+```
+
+and nothing else — no rotation, no scale, correct on any figure of that race at any roster x.
+`unit_lib.place_armour` calls `view_layer.update()` first (the armature matrix is cached and a
+roster variant has just moved it). **Never an armature modifier on a bone-parented piece**, and
+**never merge armour into the body** — that breaks 263/262/958/34.
+
+`run_gates` re-measures the fit HERE, on the posed roster figure, rather than trusting the
+library's own gate: per piece, signed by the body's surface normal, in world metres, with a 0.20 m
+proximity filter, plus bone identity against the manifest and an exact tri-count match. The
+"is it floating" half is waived **only** by the library's own `oversized` flag, so a piece cannot
+become exempt by being renamed.
+
+**The library's palette is brighter than a painted man** — `arm_steel` ships at sRGB L194.5
+against this roster's L89.1 body benchmark, because the library reviews its work on a flat grey
+stage body and nothing in that process can see the difference. Run `tone_armour_materials.py`
+after any build that imports armour.
+
+**No library helm ships.** Rendered side by side on one head, the 52-tri sallet is a box with a
+slot and the 36-tri kettle hat hides the face entirely; the roster's own 124-tri textured helms
+win from every angle. See the roster README §8.4.
 
 The five named rects **partition the body exactly** -- 42 face + 150 clothing + 62 arm + 8 neck =
 262 polys (`probe_uv_partition.py`). That is what makes retargeting by rect safe: an unclaimed

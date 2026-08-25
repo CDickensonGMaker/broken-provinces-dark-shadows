@@ -1,0 +1,256 @@
+{
+ "name": "lizard_sunscale_vanguard_b",
+ "title": "Sunscale Vanguard -- B",
+ "variant_of": "lizard_sunscale_vanguard",
+ "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+ "body": "lz_sunscale_body",
+ "armature": "PSXRig_sunscale",
+ "material": "lz_units_mat",
+ "sheet": "assets/textures/units/lz_units_sheet.png",
+ "bones": 45,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "anim": {
+  "idle": "LZ_shoulder_idle",
+  "march": "LZ_shoulder_march",
+  "ready": "LZ_pole_idle",
+  "walk": "LZ_pole_walk",
+  "run": "LZ_pole_run",
+  "attack": "LZ_polearm_thrust",
+  "death_front": "LZ_death_front",
+  "death_back": "LZ_death_back",
+  "death_left": "LZ_death_left",
+  "death_right": "LZ_death_right",
+  "hit": "LZ_hit_react",
+  "turn_left": "LZ_turn_left",
+  "turn_right": "LZ_turn_right"
+ },
+ "anim_note": "The POLEARM idiom, unmodified from the human set. An action binds by BONE NAME and this rig's 41 stock names AND rest matrices are bit-identical to the human's (measured, max delta 0.000000000), so there is no retarget and no bake. The four tail bones carry NO mixamorig prefix precisely so no retarget tool maps them; their base layer is the authored 2 s CLIP_tail_sway, played additively under whichever human clip is running.  TAIL RE-POINTED 2026-08-25: the `tail` key (`CLIP_tail_sway`) is DROPPED. It is SUPERSEDED -- the LZ_* clips this map now names have the tail motion BAKED IN (production/lizard_tail_layer_build.json), so playing the additive sway underneath them DOUBLES the wiggle.  The `CLIP_tail_sway` ACTION stays in the blend untouched under fossil law; only the config stops naming it, which also clears the VAT baker's foreign-clip guard (bake_bone_vat.py:145 -- it carries no `LZ_` prefix).",
+ "x_offset": 5.9,
+ "extra_meshes": [
+  "lz_sunscale_snout",
+  "lz_sunscale_tail",
+  "lz_sunscale_spear"
+ ],
+ "weapons": {
+  "lz_sunscale_spear": 2.25,
+  "lz_sunscale_pavise": 1.05
+ },
+ "gear_import": [
+  {
+   "name": "lz_sunscale_pavise",
+   "glb": "shared\\round_shield.glb",
+   "bone": "mixamorig:LeftForeArm",
+   "location": [
+    0.6384,
+    -0.03,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    180
+   ],
+   "length": 1.05,
+   "reshape": "round_shield 0.804 x 0.115 x 0.804 -> tall oval 0.50 x 0.115 x 1.05 by editing the DUPLICATED mesh's own coordinates, so object scale stays identity and obj.dimensions keeps telling the gates the truth. research 3.4: the pavise is the t2 tier's entire 44-px job."
+  }
+ ],
+ "armour": {
+  "race": "lizard",
+  "tier": 3,
+  "prefix": "lz_sunscale_b",
+  "pieces": [
+   "t3_fiber_belt",
+   "t3_hip_wrap",
+   "t3_bone_bracer_r",
+   "t3_bone_pauldron_r"
+  ],
+  "materials": {
+   "fiber_belt": [
+    "arm_fiber"
+   ],
+   "hip_wrap": [
+    "arm_scale"
+   ],
+   "bone_bracer_r": [
+    "arm_bone_tooth"
+   ],
+   "bone_pauldron_r": [
+    "arm_shell"
+   ]
+  },
+  "ops": {
+   "hip_wrap": [
+    [
+     "scale",
+     "z",
+     1.4,
+     "max"
+    ],
+    [
+     "scale",
+     "x",
+     1.1,
+     "zero"
+    ]
+   ],
+   "bone_pauldron_r": [
+    [
+     "outboard",
+     -1,
+     1.15
+    ],
+    [
+     "lift",
+     "z",
+     -0.1,
+     0.55
+    ]
+   ]
+  }
+ },
+ "recut": [
+  {
+   "name": "bog_scale",
+   "object": "lz_sunscale_b_bog_scale",
+   "bone": "mixamorig:Spine1",
+   "donor": "lizard_t4_jade_cuirass",
+   "materials": [
+    "arm_bog_iron",
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "lift",
+     "z",
+     -0.069,
+     0.1
+    ],
+    [
+     "mat_band",
+     "z",
+     0.0,
+     0.1,
+     1
+    ],
+    [
+     "conform",
+     12.0
+    ]
+   ],
+   "harvested_from": "bog iron -- rationed, and the rank itself",
+   "why": "RE-CUT REPLACEMENT for banned stock: `jade_cuirass` is fen-illegal by name and material (SEC.3.6) but its 48-tri shell is the only cuirass cut to this body.  Its hem is raised to the t2 vest's own -0.069 so the PALE BELLY stays bare, and the bottom 17 percent of its polys go to the tooth slot -- a tooth-set hem, which is also the guaranteed light neighbour that makes the dark iron legal at 44 px."
+  },
+  {
+   "name": "sun_browband",
+   "object": "lz_sunscale_b_sun_browband",
+   "bone": "mixamorig:Head",
+   "donor": "lizard_t2_bone_circlet",
+   "materials": [
+    "arm_bog_iron",
+    "arm_ochre_rust"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "scale",
+     "z",
+     0.46,
+     "mid"
+    ],
+    [
+     "scale_neg",
+     "y",
+     0.86
+    ],
+    [
+     "boss",
+     0.05,
+     0.022
+    ],
+    [
+     "mat_front",
+     0.22,
+     1
+    ],
+    [
+     "conform",
+     8.0
+    ]
+   ],
+   "harvested_from": "not harvested -- FORGED.  Bog iron, and the only forged head on the race",
+   "why": "SEC.3.4 gives t3 'a bright warm dot at the head' as half its 44-px job. The disc is the donor's own front verts pushed 22 mm proud and the front 22 percent of its polys moved to the ochre slot."
+  },
+  {
+   "name": "plastron_gorget",
+   "object": "lz_sunscale_b_plastron_gorget",
+   "bone": "mixamorig:Neck",
+   "donor": "lizard_t5_obsidian_gorget",
+   "materials": [
+    "arm_shell",
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "scale",
+     "z",
+     0.88,
+     "min"
+    ],
+    [
+     "mat_band",
+     "z",
+     0.0,
+     0.22,
+     1
+    ]
+   ],
+   "harvested_from": "the PLASTRON -- the flat belly-plate of a marsh turtle",
+   "why": "RE-CUT REPLACEMENT for `obsidian_gorget`: obsidian is the Mesoamerican register SEC.3.6 fences off.  Same shell, cut shallower and re-toned to horn, so the throat piece is an animal and not a mineral."
+  },
+  {
+   "name": "skull_poleyn_l",
+   "object": "lz_sunscale_b_skull_poleyn_l",
+   "bone": "mixamorig:LeftUpLeg",
+   "donor": "undead_t3_skull_poleyn_l",
+   "materials": [
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "conform",
+     11.0
+    ]
+   ],
+   "harvested_from": "the SKULL of a prey animal -- a fen deer -- cupped over the knee",
+   "why": "the only literal skull in the ladder, and the piece Caleb's brief asks for by name.  It is an UNDEAD library piece and the undead body is a shrunken one, so it arrives 10.8 mm INSIDE this body -- measured, then conformed out to the library's own 11 mm stand-off.  Legal below the ribs: SEC.3.4 bars armour over the BELLY, not over the knee."
+  },
+  {
+   "name": "skull_poleyn_r",
+   "object": "lz_sunscale_b_skull_poleyn_r",
+   "bone": "mixamorig:RightUpLeg",
+   "donor": "undead_t3_skull_poleyn_r",
+   "materials": [
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "conform",
+     11.0
+    ]
+   ],
+   "harvested_from": "the SKULL of a prey animal -- a fen deer -- cupped over the knee",
+   "why": "see skull_poleyn_l.  The library ships the pair asymmetric (24 vs 20 tris) and that asymmetry is kept."
+  }
+ ],
+ "recut_law": "RE-CUT, not imported.  Each piece is a library GLB duplicated and then EDITED IN ITS OWN VERTEX COORDINATES (no primitive is created -- the 2026-08-04 no-procedural-geometry ruling), and no op changes topology, so the library's tri count still convicts a drifted re-cut.  The banned lizard stock (jade_*, golden_*, plume_*) is used ONLY as donor geometry and never as a shipped name, material or register: research SEC.3.6 fences off gold, jade/turquoise and feathers outright.  Gated by tools/blender/units/verify_lizard_ladder.py.",
+ "look": "THE HUNTER WHO ROSE: a turtle-plastron throat plate and a pair of deer skulls over the knees, paid for by giving up the left scute and the left bracer.  The knees are the only place in the whole ladder anything sits below the ribs.",
+ "notes": "Sunscale Vanguard rung t3, look 'b'.  Caleb 2026-08-24: \"lizard men have boney scaley armor they make from other dead animals\" and \"make variants of each type of unit ... so its not visually too boring\".  SEC.3.4 t3 and the 8/24 decree's 'iron is a rank': bog-iron scale over the quilt, a crocodile-hide skirt and an iron sun-disc brow-band. The ladder STOPS here -- lighter than the human's t5 by decree.  Built by tools/blender/units/build_lizard_ladder.py; NEVER by build_unit.py -- build."
+}

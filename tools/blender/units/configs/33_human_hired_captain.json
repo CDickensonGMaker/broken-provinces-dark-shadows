@@ -1,0 +1,109 @@
+{
+ "name": "human_hired_captain",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "derive_from": {
+  "blend": "assets/models/units/human_empire/human_empire_units.blend",
+  "body": "he_spearman_body",
+  "armature": "PSXRig_spearman"
+ },
+ "body": "he_hired_captain_body",
+ "armature": "PSXRig_hired_captain",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 35.2,
+ "garment_cell": "set11_cw4",
+ "skin": {
+  "face_cell": "face_r2_c25",
+  "arm_px": [10, 752, 106, 796],
+  "neck_px": [110, 752, 142, 776]
+ },
+ "uv_retarget": [
+  {"name": "face", "from_px": [49, 591, 76, 622], "to_cell": "face_r2_c25"},
+  {"name": "clothing", "from_px": [43, 268, 92, 359], "to_cell": "set11_cw4"},
+  {"name": "arm", "from_px": [40, 700, 136, 744], "to_px": [10, 752, 106, 796]},
+  {"name": "neck", "from_px": [150, 700, 182, 724], "to_px": [110, 752, 142, 776]}
+ ],
+ "gear_import": [
+  {
+   "name": "he_hired_captain_sword",
+   "glb": "human\\arming_sword.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [-0.6384, 0.0141, 1.2475],
+   "rotation_deg": [90, 0, 0],
+   "length": 0.99
+  }
+ ],
+ "notes": "ROSTER ENTRY 15 -- The Hired Captain.  PAID SWORD, one model.  ROSTER_PLAN PART 4: paid swords arrive PRE-EQUIPPED AT A FIXED TIER and never upgrade, so t4 is the whole of his ladder -- there is no t3 or t5 configuration of this unit by design, not by omission.  Deliberately NOT t5: decree section III reserves t5 for the Lord Warden alone, and a hired man in the crown's harness would break the one tier rule the decree marks absolute.  Surcoat cell (set11_cw4) under black-and-orange company colours so he does not read as a crown officer.  Combed sallet: the kettle donor skirted to the neck, crown raised and a fore-aft comb -- captain's presence at 44 px without a new mesh.",
+ "armour": {
+  "race": "human",
+  "tier": 4,
+  "prefix": "he_hired_captain",
+  "pieces": [
+   "t4_cuirass",
+   "t4_gorget",
+   "t4_pauldron_l",
+   "t4_pauldron_r",
+   "t4_tasset",
+   "t4_greave_l",
+   "t4_greave_r",
+   "t3_bracer_l",
+   "t3_bracer_r"
+  ]
+ },
+ "helm": {
+  "name": "he_hired_captain_helm",
+  "from_object": "he_spearman_helm",
+  "kind": "combed_sallet",
+  "bone": "mixamorig:Head",
+  "world": [0.0, -0.02, 1.678],
+  "ops": [
+   {"op": "skirt", "z_max": 0.045, "r_target": 0.1, "z_bottom": -0.055, "keep": 0.12},
+   {"op": "crown_raise", "z_min": 0.045, "factor": 1.3},
+   {"op": "comb", "z_min": 0.055, "x_width": 0.03, "lift": 0.03}
+  ],
+  "fit": {
+   "scale": [1.26, 1.2, 1.1],
+   "world_delta": [0.0, -0.018, -0.02],
+   "hold_front_rim": true,
+   "note": "sized off the knight's great helm (the only other head this roster builds for a plate-armoured man); the front rim is held open because a sallet is not an enclosing helm"
+  }
+ },
+ "grip": {
+  "he_hired_captain_sword": {
+   "bone": "mixamorig:RightHand",
+   "loc": [0.04598, 0.00952, 0.02532],
+   "quat": [0.80784, -0.20987, -0.01863, -0.55045],
+   "source": "BORROWED from human_provincial_swords -- Caleb's own hand placement on the SAME armory GLB (human/arming_sword.glb) and the same 41-bone rig, so the raw matrix_basis transfers.  Same precedent as the mounted knight taking his provincial_spears hold, 8/22.  Not his placement FOR THIS UNIT; his to overrule."
+  }
+ },
+ "anim": {
+  "idle": "HE_sword_idle",
+  "attack": "HE_sword_attack",
+  "walk": "HE_sword_walk",
+  "run": "HE_sword_run",
+  "death_front": "HE_sword_death",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right",
+  "block": "HE_sword_block",
+  "prime": "HE_sword_prime",
+  "attack_variants": [
+   "HE_sword_attack",
+   "HE_sword_attack_b",
+   "HE_sword_attack_c",
+   "HE_sword_attack_d",
+   "HE_sword_attack_e"
+  ]
+ },
+ "anim_note": "the sword idiom's shared clip set -- armour is bone-parented to a rig that never changes, so every clip works on every tier of every unit for free (decree section I)."
+}

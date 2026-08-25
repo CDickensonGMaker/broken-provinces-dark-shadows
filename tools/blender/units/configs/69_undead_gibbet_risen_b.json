@@ -1,0 +1,334 @@
+{
+ "name": "undead_gibbet_risen_b",
+ "title": "Gibbet-Risen -- the long dead (regiment variant b)",
+ "faction": "viktor_east",
+ "blend": "assets/models/units/undead_army/undead_army_units.blend",
+ "body": "ud_gibbet_b_body",
+ "armature": "PSXRig_gibbet_b",
+ "material": "ud_bone_mat",
+ "sheet": "assets/textures/units/ud_units_sheet.png",
+ "atlas": "assets/textures/units/ud_units_atlas.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "bone_texture": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 9.0,
+ "derive_from": {
+  "blend": "C:\\Users\\caleb\\RECONgame\\assets\\zombies\\characters\\zombies.blend",
+  "body": "zed_rotted_body_* (8 split pieces, joined)",
+  "armature": "ZedRig_rotted",
+  "read_only": true
+ },
+ "zombie": {
+  "donor_variant": "rotted",
+  "recon_face_cell": [
+   103,
+   775,
+   185,
+   889
+  ],
+  "recon_face_atlas": "C:\\Users\\caleb\\RECONgame\\assets\\zombies\\characters\\zombie_face_atlas_v1.png",
+  "face_cell": "ZED_FACE_ROTTED",
+  "flesh_cell": "ROT_PALE",
+  "pieces_joined": [
+   "torso",
+   "head",
+   "uparm_l",
+   "uparm_r",
+   "forearm_l",
+   "forearm_r",
+   "leg_l",
+   "leg_r"
+  ],
+  "gore_caps_dropped": true,
+  "why_caps_dropped": "RECON draws a zombie as 8 split pieces plus 8 gore caps so it can gib.  BP's undead do not gib and the caps are 42 tris of bright red wedge that render at the neck and both shoulders on an intact figure (measured, 8/18 survey section 2).  Dropping them is also what keeps the FINGERPRINT LAW satisfiable: the 8 body pieces are disjoint shells sharing no vertices, so they join to exactly 263/262/958/34."
+ },
+ "retexture": {
+  "atlas_size": [
+   256,
+   256
+  ],
+  "islands": [
+   {
+    "name": "torso_front",
+    "groups": [
+     "Spine",
+     "Spine1",
+     "Spine2"
+    ],
+    "facing": [
+     "y-"
+    ],
+    "cell": "ROT_PALE",
+    "symmetric_u": true
+   },
+   {
+    "name": "torso_back",
+    "groups": [
+     "Spine",
+     "Spine1",
+     "Spine2"
+    ],
+    "facing": [
+     "y+"
+    ],
+    "cell": "ROT_PALE",
+    "symmetric_u": true
+   },
+   {
+    "name": "torso_side",
+    "groups": [
+     "Spine",
+     "Spine1",
+     "Spine2"
+    ],
+    "facing": [
+     "x+",
+     "x-"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "torso_cap",
+    "groups": [
+     "Spine",
+     "Spine1",
+     "Spine2"
+    ],
+    "facing": [
+     "z+",
+     "z-"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "pelvis_fb",
+    "groups": [
+     "Hips"
+    ],
+    "facing": [
+     "y-",
+     "y+"
+    ],
+    "cell": "ROT_PALE",
+    "symmetric_u": true
+   },
+   {
+    "name": "pelvis_side",
+    "groups": [
+     "Hips"
+    ],
+    "facing": [
+     "x+",
+     "x-",
+     "z+",
+     "z-"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "neck",
+    "groups": [
+     "Neck"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "uparm_r",
+    "groups": [
+     "RightArm"
+    ],
+    "cell": "ROT_PALE",
+    "axes": [
+     "z",
+     "x"
+    ],
+    "flip_v": true
+   },
+   {
+    "name": "uparm_l",
+    "groups": [
+     "LeftArm"
+    ],
+    "cell": "ROT_PALE",
+    "axes": [
+     "z",
+     "x"
+    ]
+   },
+   {
+    "name": "forearm_r",
+    "groups": [
+     "RightForeArm"
+    ],
+    "cell": "ROT_PALE",
+    "axes": [
+     "z",
+     "x"
+    ],
+    "flip_v": true
+   },
+   {
+    "name": "forearm_l",
+    "groups": [
+     "LeftForeArm"
+    ],
+    "cell": "ROT_PALE",
+    "axes": [
+     "z",
+     "x"
+    ]
+   },
+   {
+    "name": "hands",
+    "groups": [
+     "LeftHand*",
+     "RightHand*"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "thigh_r",
+    "groups": [
+     "RightUpLeg"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "thigh_l",
+    "groups": [
+     "LeftUpLeg"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "shin_r",
+    "groups": [
+     "RightLeg"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "shin_l",
+    "groups": [
+     "LeftLeg"
+    ],
+    "cell": "ROT_PALE"
+   },
+   {
+    "name": "feet",
+    "groups": [
+     "LeftFoot",
+     "RightFoot",
+     "LeftToeBase",
+     "RightToeBase"
+    ],
+    "cell": "ROT_PALE"
+   }
+  ],
+  "head": {
+   "name": "head_face",
+   "groups": [
+    "Head"
+   ],
+   "facing": [
+    "y-"
+   ],
+   "cell": "ZED_FACE_ROTTED",
+   "from_size": [
+    960,
+    896
+   ],
+   "src_px": [
+    103,
+    775,
+    185,
+    889
+   ],
+   "fit": "scale+translate of the FRONT polys' own island bbox onto the new cell -- the island is never re-unwrapped, only registered.  Front-only because the RECON projection is misregistered against its own art: the face is painted in the left 65 % of the cell while the head's front plane samples the middle 40 %, so mapping the whole head put the painted face across one cheek and the dark background across the other."
+  },
+  "head_rest": {
+   "name": "head_sides_back_top",
+   "groups": [
+    "Head"
+   ],
+   "facing": [
+    "y+",
+    "z+",
+    "z-",
+    "x+",
+    "x-"
+   ],
+   "cell": "ROT_PALE",
+   "why": "Everything that is not the face plane is rot flesh.  This is the fix for the donor defect the 8/18 survey recorded as 'the sides and back of the skull are solid black' -- measured here as RGB [0,24,0] on the head's x+ polys."
+  }
+ },
+ "armour": {
+  "race": "undead",
+  "tier": 1,
+  "prefix": "ud_gibbet_b",
+  "pieces": [
+   "t1_grave_wrap",
+   "t1_grave_belt",
+   "t2_strap_harness"
+  ],
+  "materials": {
+   "grave_wrap": "arm_rag",
+   "grave_belt": "arm_rag",
+   "strap_harness": "arm_rag"
+  },
+  "source": "DUPLICATED FROM THE IN-BLEND DONORS, not imported from the library GLBs.  The library's undead pieces were conformed to the SKELETON body, which is up to 95 mm thinner than this one, so every piece is re-conformed to THIS body (build_lizard_ladder.conform_op's instrument, same as the armour-fit gate convicts with) -- positions move, topology does not, so the library tri count still gates it."
+ },
+ "recut": [
+  {
+   "piece": "noose",
+   "donor": "ud_barrowward_grave_gorget",
+   "library": "undead_t4_grave_gorget",
+   "bone": "mixamorig:Neck",
+   "material": "arm_rag",
+   "tris": 19,
+   "oversized": false,
+   "why": "Same slot tell as the base figure -- the regiment is counted by the collar."
+  }
+ ],
+ "recut_law": "RE-CUT, not built.  Donor geometry duplicated and renamed; no op changes topology, so the library's tri count still convicts a drifted re-cut (the pattern the lizard ladder established, 2026-08-24).  No primitive is created -- the 2026-08-04 no-procedural-geometry ruling.",
+ "anim": {
+  "idle": "UD_sword_idle",
+  "prime": "UD_sword_prime",
+  "walk": "UD_sword_walk",
+  "run": "UD_sword_run",
+  "attack": "UD_sword_attack",
+  "block": "UD_sword_block",
+  "hit": "UD_hit_react",
+  "death_front": "UD_sword_death",
+  "death_back": "UD_death_back",
+  "death_left": "UD_death_left",
+  "death_right": "UD_death_right",
+  "turn_left": "UD_turn_left",
+  "turn_right": "UD_turn_right",
+  "attack_variants": [
+   "UD_sword_attack",
+   "UD_sword_attack_b",
+   "UD_sword_attack_c",
+   "UD_sword_attack_d",
+   "UD_sword_attack_e"
+  ]
+ },
+ "look": "LONGER IN THE GROUND.  Green-grey necrotic flesh, a scavenged strap harness over the shoulders and a rusted blade taken off whatever was buried nearest.",
+ "extra_meshes": [
+  "ud_gibbet_b_sword"
+ ],
+ "weapons": {
+  "ud_gibbet_b_sword": 0.958
+ },
+ "grip": {
+  "ud_gibbet_b_sword": {
+   "bone": "mixamorig:RightHand",
+   "source": "ud_skeleton_sword, COPIED BIT-IDENTICALLY (the full 4x4 matrix_basis, not rebuilt from loc+quat)",
+   "law": "grip_law rung 1 -- GRIPS ARE MASTER DATA AND VARIANTS INHERIT (Caleb, 2026-08-24).  This rig's 41 rest bones are bit-identical to PSXRig_skeleton's and the mesh is a copy of the same mesh, so the shipped basis addresses the same point on the same shaft.  No grip is solved by this pass; the verify asserts max delta 0.000000 against the donor, which is stricter than the manifest check."
+  }
+ }
+}

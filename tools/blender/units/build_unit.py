@@ -26,23 +26,92 @@ import os
 import sys
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unit_lib as L                                          # noqa: E402
+import grip_law as GL                                         # noqa: E402
 
 ROOT = r"D:\Projects\BP_RTS_Dark_Shadows"
 ARMORY = r"D:\Projects\Asset COllector\armory\exports"
 CONFIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "configs")
 
+#: Opt-in escape hatch for a genuinely NEW weapon class -- see grip_law.place.
+#: Absent this flag a build that cannot find or inherit a master grip FAILS.
+BOOTSTRAP = "--bootstrap-new-weapon-class" in sys.argv
+
 
 # ------------------------------------------------------------------------- #
+
+def _borrow_clips(cfg):
+    """Append the config's named actions from the blend they actually live in.
+
+    THE TORSO-PITCH AND FOOT-SLIDE ROWS WERE PASSING BY DEFAULT, WHICH IS NOT
+    PASSING.  A race blend that correctly does NOT carry a copy of the 51 `HE_*`
+    clips (the Tegnar deliberately does not -- they are 5.8 MB of hitchhiker and
+    an action binds by BONE NAME, so a copy buys nothing) has no action for those
+    two gates to evaluate, and both printed "no idle clip in this file - not
+    measured" and counted as a PASS.  Two of the three rows added on 8/24 were
+    therefore inert on exactly the unit they were added for.
+
+    So borrow them, read-only, from `derive_from.blend`.  Returns the number
+    appended; a unit whose clips are already local appends nothing.
+
+    OPT-IN, AND THAT IS NOT TIMIDITY -- IT IS A MEASURED FINDING.  Run
+    unconditionally this **crashes Blender** on `36_undead_barrowward`:
+    `EXCEPTION_ACCESS_VIOLATION` inside `wm.append`, every time, against a blend
+    that verifies 84/84 the moment the borrow is skipped.  That blend is the one
+    carrying the 8/18 `he_spearman_*` copy and 2.05 MB of another race's sheet
+    (its own config records the defect), so appending a human action into it
+    lands on top of a duplicate namespace.  Until that blend is cleaned, a config
+    has to ASK for this by setting `verify_borrows_clips`, so the two rows go
+    live only where it has been proven to work."""
+    if not cfg.get("verify_borrows_clips"):
+        return 0
+    src = cfg.get("derive_from", {}).get("blend")
+    anim = cfg.get("anim") or {}
+    if not src or not anim:
+        return 0
+    want = sorted({v for k, v in anim.items() if isinstance(v, str)} |
+                  {v for v in anim.get("attack_variants", [])})
+    want = [n for n in want if n not in bpy.data.actions]
+    if not want:
+        return 0
+    d = os.path.join(ROOT, src) + os.sep + "Action" + os.sep
+    got = 0
+    for n in want:
+        try:
+            bpy.ops.wm.append(directory=d, files=[{"name": n}], link=False)
+            got += 1 if n in bpy.data.actions else 0
+        except RuntimeError:
+            pass
+    return got
+
 
 def cmd_verify(cfg_path):
     cfg = L.load_config(cfg_path)
     bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, cfg["blend"]))
     print(f"=== VERIFY {cfg['name']}  ({cfg['blend']})")
+    nborrow = _borrow_clips(cfg)
+    if nborrow:
+        print(f"  [note] borrowed {nborrow} action datablocks from "
+              f"{cfg['derive_from']['blend']} so the torso-pitch and foot-slide "
+              f"rows measure something instead of skipping")
     ok, rows = L.run_gates(cfg)
+
+    # THE GRIP GATE.  Every weapon THIS config names must still sit exactly on
+    # its manifest master.  Run per-unit rather than blend-wide so a variant is
+    # gated on the same objects its base is -- the delta is 0 by identity, which
+    # is the point: one datablock cannot disagree with itself about where the
+    # sword sits, and if it ever does, both units fail together and loudly.
+    mine = {g["name"] for g in list(cfg.get("gear_import", [])) + list(cfg.get("gear", []))}
+    if mine:
+        gok, grows = GL.verify_objects(mine)
+        rows += grows
+        ok &= gok
+        for label, good, note in grows:
+            print(f"  [{'ok ' if good else 'FAIL'}] {label:34s} {note}")
+
     print(f"=== {cfg['name']}: {'PASS' if ok else 'FAIL'} "
           f"({sum(1 for r in rows if r[1])}/{len(rows)} checks)")
     return ok
@@ -61,6 +130,15 @@ def cmd_gates_all():
 def cmd_build(cfg_path):
     """Derive a new unit from its parent, apply the race treatment, gate, save."""
     cfg = L.load_config(cfg_path)
+    # THE VARIANT GUARD.  An equipment-tier variant names the SAME body, rig, helm
+    # and weapon as the unit it belongs to -- and `build`'s first act below is to
+    # DELETE every object its config names, which on a variant is a figure Caleb
+    # has signed off, with his hand-placed grip on it.  Tier sets are built by
+    # `build_tier_armour.py`, which only ever touches `he_<unit>_t<N>_*`.
+    assert not cfg.get("variant_of"), (
+        "%s is an equipment-tier VARIANT of %s -- `build` would delete that unit's "
+        "signed body, rig, helm and hand-placed weapon.  Use build_tier_armour.py."
+        % (cfg["name"], cfg["variant_of"]))
     src = cfg["derive_from"]
     bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, src["blend"]))
     print(f"=== BUILD {cfg['name']} from {src['body']} in {src['blend']}")
@@ -193,8 +271,23 @@ def cmd_build(cfg_path):
         bpy.context.scene.collection.objects.link(hm)
         if h.get("ops"):
             L.edit_helm(hm, h["ops"])
-        world = Matrix.Translation((h.get("world", [0.0, -0.02, 1.678])[0] + dx,)
-                                   + tuple(h.get("world", [0.0, -0.02, 1.678])[1:]))
+        # THE FIT.  `bone_parent_by_matrix` overwrites `matrix_basis`, so a world
+        # matrix built from a bare Translation SILENTLY DISCARDS the donor's own
+        # scale -- which is why every derived helm shipped 5-10 % smaller than the
+        # kettle hat Caleb approved on the spearman.  Carry the donor's scale by
+        # default; a `fit` block overrides it and may also re-seat the helm.
+        fit = h.get("fit", {})
+        scale = fit.get("scale") or list(donor.matrix_basis.to_scale())
+        delta = fit.get("world_delta", [0.0, 0.0, 0.0])
+        if fit.get("hold_front_rim") and delta[2] < 0.0:
+            n = L.hold_front_rim(hm, -delta[2] / scale[2])
+            print(f"    helm fit  front rim held  {n:3d} verts, "
+                  f"+{-delta[2] * 1000:.0f} mm at the face")
+        base = h.get("world", [0.0, -0.02, 1.678])
+        world = (Matrix.Translation((base[0] + dx + delta[0],
+                                     base[1] + delta[1],
+                                     base[2] + delta[2]))
+                 @ Matrix.Diagonal(Vector(scale).to_4d()))
         L.bone_parent_by_matrix(hm, arm, h.get("bone", "mixamorig:Head"), world)
         t = sum(len(p.vertices) - 2 for p in hm.data.polygons)
         print(f"  helm {hm.name}: {t} tris on {h.get('bone', 'mixamorig:Head')}, "
@@ -203,12 +296,16 @@ def cmd_build(cfg_path):
     # ---- gear from the shared armory --------------------------------------
     # Weapon LOCATIONS in a config are figure-local; the roster's x_offset is
     # added here so a config reads the same whether the man stands at x=0 or x=13.
+    # THE GRIP LAW (Caleb, 2026-08-24).  This loop used to call `L.place_gear`
+    # unconditionally, which re-solved a placement from the config's crude
+    # `location`/`rotation_deg` on EVERY build -- including for weapons he had
+    # already placed by hand.  `grip_law.place` refuses to solve a grip that can
+    # be inherited and applies the manifest master verbatim instead.
     for g in cfg.get("gear_import", []):
         o = L.import_gear(os.path.join(ARMORY, g["glb"]), g["name"])
-        loc = (g["location"][0] + dx, g["location"][1], g["location"][2])
-        L.place_gear(o, arm, g["bone"], loc, g.get("rotation_deg", (0, 0, 0)))
-        print(f"  gear {o.name}: {max(o.dimensions):.4f} m on {g['bone']} at "
-              f"{tuple(round(v,4) for v in loc)} rot {g.get('rotation_deg', (0,0,0))}")
+        GL.place(g["name"], cfg, g, arm, bootstrap=BOOTSTRAP)
+        print(f"  gear {o.name}: {max(o.dimensions):.4f} m on {o.parent_bone} "
+              f"basis {tuple(round(v,4) for v in o.matrix_basis.translation)}")
 
     # ---- worn armour from the shared library ------------------------------
     # 163 pieces existed and not one of them was on a unit (Caleb, 2026-08-19:
@@ -236,6 +333,12 @@ def cmd_build(cfg_path):
     ok, rows = L.run_gates(cfg)
     assert ok, "gates FAILED -- refusing to save. " + \
         "; ".join(f"{n}={v}" for n, p, v in rows if not p)
+
+    # SHIPPING STATE.  Selection is saved in the .blend and the roster render goes
+    # to Caleb's phone; belt and braces against anything that selects as it works.
+    for o in bpy.data.objects:
+        o.select_set(False)
+    bpy.context.view_layer.objects.active = None
 
     out = os.path.join(ROOT, cfg["blend"])
     bpy.context.preferences.filepaths.save_version = 0     # no .blend1 (project rule)
@@ -419,6 +522,13 @@ def main():
     if cmd == "render":
         cmd_render(_cfg(argv[1]), argv[2])
         return
+    if cmd == "export-glb":
+        # EXPORT MODE for the 3D battle renderer (d1 decree section IV names the
+        # command here).  The implementation lives in `export_glb.py`: this is a
+        # front door, not a second copy, so the build pipeline and the export
+        # pipeline can never drift apart.
+        import export_glb                                            # noqa: E402
+        sys.exit(export_glb.main(argv[1:]))
     raise SystemExit(f"unknown command {cmd!r}")
 
 

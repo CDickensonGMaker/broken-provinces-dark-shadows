@@ -1,17 +1,213 @@
 {
-  "name": "orc_bruiser",
-  "blend": "assets/models/units/horde/horde_units.blend",
-  "body": "or_bruiser_body",
-  "armature": "PSXRig_orc",
-  "material": "hd_units_mat",
-  "sheet": "assets/textures/units/hd_units_sheet.png",
-  "bones": 41,
-  "armature_scale": 1.05,
-  "xspan_preserved": false,
-  "skeletal_torso": false,
-  "luminance_ref": 89.1,
-  "exports_glb": false,
-  "x_offset": 1.5,
-  "extra_meshes": ["or_bruiser_tusks"],
-  "notes": "Width+hunch race treatment, armature 1.05. Posture was baked (pose -> bake mesh -> Apply Pose as Rest Pose): rest-bone rotation delivers +1.7 deg of a +16.3 deg lean. Its sheet is the full three-army master; the orc's OWN face atlas is the right third (x 820-1210, y 484-700). The orc's texture footprint is exactly two rects: body (44-115, 271-355) and face (40-119, y 828-879 in the new bottom strip)."
+ "hashes": {
+  "vhash": "bc91f049",
+  "uvhash": "36b2bb0b",
+  "note": "Measured on the body Caleb signed off 2026-08-18 and asserted bit-identical by arm_horde.py end to end AND by verify_horde_units.py from disk.  If arming or armouring a man moved a vertex, that is a bug -- so the number is recorded where both the build stage and the validation stage can see it, not left in a script."
+ },
+ "name": "orc_bruiser",
+ "blend": "assets/models/units/horde/horde_units.blend",
+ "body": "or_bruiser_body",
+ "armature": "PSXRig_orc",
+ "material": "hd_units_mat",
+ "sheet": "assets/textures/units/hd_units_sheet.png",
+ "bones": 41,
+ "armature_scale": 1.05,
+ "xspan_preserved": false,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 1.5,
+ "extra_meshes": [
+  "or_bruiser_tusks"
+ ],
+ "weapons": {
+  "or_bruiser_choppa": 0.835
+ },
+ "gear_import": [
+  {
+   "name": "or_bruiser_choppa",
+   "glb": "horde\\choppa.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 0.835
+  }
+ ],
+ "weapon_note": "The armory's horde hero weapon, at its armory length: 0.795 m of mesh, carried on a rig at object scale 1.05, so `obj.dimensions` -- which multiplies the local bbox by the WORLD scale -- reads 0.835 m.  Both numbers above are that same 0.835 m and NOTHING WAS RESCALED: `set_weapon_length` edits vertex coordinates, which is geometry, and Wave 0 is wiring.  Recorded because it looks like a discrepancy and is not: choppa 0.835 m on a 1.871 m orc is 0.45x his height against the human's 0.99 m on 1.800 m = 0.55x, so he is proportionally shorter-armed than the human swordsman.  That is the shipped armory design; flagged for his eye, not corrected unilaterally.",
+ "grip": {
+  "or_bruiser_choppa": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.022314,
+    0.040862,
+    -0.042685
+   ],
+   "quat": [
+    0.786312,
+    -0.149018,
+    0.073796,
+    -0.59503
+   ],
+   "scale": [
+    1.000002,
+    1.000002,
+    1.0
+   ],
+   "basis": [
+    [
+     0.280986965,
+     0.91376704,
+     0.293394715,
+     0.022313921
+    ],
+    [
+     -0.957754791,
+     0.247466028,
+     0.146527424,
+     0.040862158
+    ],
+    [
+     0.061286565,
+     -0.322172433,
+     0.944695711,
+     -0.042685274
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "basis_note": "THE FULL 4x4 IS THE TRUTH: this weapon's basis scale is unity, so loc+quat happen to be sufficient TODAY.  Read `basis` anyway -- three of its siblings' are not.",
+   "provenance": "re-matched to his palm-frame placement, his ruling 8/24",
+   "was": {
+    "angle_deg_vs_his": 6.670904076668776,
+    "note": "the placement his eye rejected on 2026-08-24; its angles were transferred in the hand-BONE frame"
+   },
+   "palm_frame_measured": {
+    "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+    "source": "M_swordsman_sword (human_swordsman, his hand, `grip`)",
+    "angle_deg_vs_his": 0.0,
+    "bone_mid_to_palm_centroid_mm": 50.47895425896795,
+    "his_bone_mid_to_palm_centroid_mm": 23.92687980528623,
+    "palm_to_surface_mm": 7.984580472111702,
+    "his_palm_to_surface_mm_scaled": 7.984532286095414,
+    "bonemid_to_surface_mm": 42.59707033634186,
+    "f_along_shaft": 0.17187321378346715,
+    "his_f": 0.1718733434397431
+   }
+  }
+ },
+ "grip_note": "RUNG 2 -- FRACTION-OF-LENGTH, from Caleb's own LOCKED hold of he_swordsman_sword (configs/6, `grip`, LOCKED 2026-08-19, his benchmark 9.02 mm).  Rung 1 (verbatim basis) is FORFEIT for this rig and that is measured, not quoted: the 18 deg hunch was baked with `armature_apply`, so these rest bones are NOT bit-identical to the human's -- mixamorig:RightHand diverges 9.288 deg and its head sits 59.28 mm away (worst bone 9.302 deg).  A verbatim loc would address a different point on the haft.  So the transfer keeps the hand-relative ANGLES (his quaternion, byte-identical) and re-solves the TRANSLATION so the hand lands at the SAME FRACTION of this weapon's own long axis as it does on his: f = 0.18646 of a 0.990 m arming sword, applied to the choppa's 0.795 m local span, with his residual hand-to-haft offset carried across in the bone-parent frame (which scales itself by the rig's 1.05).  Measured by BVHTree.find_nearest from the RightHand bone MIDPOINT -- never nearest-vertex, which reads 11.17 mm against the surface's 9.02 on his own sword, 2.15 mm of pure PSX artefact.  This replaces the 73 mm choppa the feasibility audit recorded as the worst weapon fit of the six figures.  No solver may overwrite it; fit_grips.py and fit_shoulder_grips.py both skip anything with a config grip.",
+ "armour": {
+  "race": "orc",
+  "tier": 3,
+  "prefix": "or_bruiser",
+  "pieces": [
+   "t3_lashed_plates",
+   "t3_pauldron_l",
+   "t2_bracer_r",
+   "t3_hide_belt",
+   "t3_crude_cap"
+  ]
+ },
+ "armour_note": "THE HORDE LANGUAGE, research sec 2.3, applied as its own six corruption rules -- not as a tidy tier set.  ASYMMETRY IS THE RULE, NOT DECORATION (rule 1): ONE pauldron, on the left only, a re-riveted dwarf plate worn as a shoulder; ONE bracer, on the RIGHT, and in HIDE against the pauldron's IRON, so the two arms disagree in both shape and material (rules 3 and 4 -- 'rivet pitch tells you who did it', 'straps become lashings').  The chest is t3 `lashed_plates`, the flat plane across the chest that the silhouette words ask for, LASHED rather than buckled.  Tiers are mixed deliberately (t2 bracer against t3 everything else) because the crate-kit read IS mismatch; the library's own uniqueness rule still holds, every piece name is distinct.  NOT USED, and this is the one deviation from the tier table: the Kelly slit-visor BOX HELM.  The only enclosed/open-face orc helm in the library (`t4_crude_helm`) measures z 1.593..1.920 in world -- its rim reaches 72 mm BELOW the painted mouth centre at z 1.665 and comes within 21.2 mm of the tusks -- so it would bury the approved tusk emergence that Caleb specifically asked for on 8/18 ('they don't look like they are coming out of the mouth').  `t3_crude_cap` is used instead: it spans z 1.675..1.899, clears the tusks by 50.1 mm and sits above the mouth line, so it still buys the hard head outline at 44 px without swallowing the face.  Every piece measured on THIS posed figure: 0 verts inside the body on all five, 334/334 armour verts within 200 mm of it.  146 tris.",
+ "armour_head_fit": {
+  "crude_cap": "browbox"
+ },
+ "armour_head_fit_note": "MEASURED, and it is a real defect the render caught after every gate passed.  As the library ships it, `orc_t3_crude_cap` is 0.822x the orc's head in HEIGHT with its rim 77 mm above the chin -- 28% up a 273 mm head, which is BELOW the brow -- so it came down over the eyes and buried the orc's own painted face cell.  Benchmark: Caleb's APPROVED kettle hat on the human spearman, measured live every run, 0.656x the head tall with its rim at 47% up (the brow) and the crown +30 mm clear.  Mode `flatten` puts the height and the rim on his contract and LEAVES WIDTH AND DEPTH EXACTLY AS THE LIBRARY BUILT THEM (1.103x / 1.311x the head).  That is deliberate: the goblin's pot is re-cut to his 1.716x brim ratio, and giving the orc a brim as well would collapse the one silhouette difference the separation table (research sec 5) requires between the two horde bodies.  Orc = tight flat munition cap; goblin = broad brim.  SUPERSEDED FOR THIS PIECE 2026-08-24.  flatten seats the rim at his kettle's 47.5 %, and that is 22 mm BELOW the orc's own painted eye row (measured z 1.7500-1.7690, 55.7-62.7 % of head height).  It works on his kettle because a BRIM flares away from the face; it does not work on a brimless box, which stands 47 mm proud of the face plane and buries the eyes.  Mode browbox: rim = top of the measured eye run + 12 mm = z 1.7810 (67.0 %), crown on the donor's own line.  Judged by eye_visibility(), which fires rays at the painted eye row: 67.9 % visible before, 100.0 % after.",
+ "armour_tone": {
+  "arm_crude_iron": 95.0,
+  "arm_hide": 56.0,
+  "iron_ruling": "L 95 IS CALEB'S OWN PICK, 2026-08-24.  The horde shipped flat iron at L 68 and render_horde_check.py put the open question on the sheets as a four-value ladder (45 / 68 / 95 / 125) at 96 and 44 px; he chose the 95 rung.  Applied by tools/blender/units/apply_horde_tone.py, which runs the same absolute-target solve arm_horde.py does, so re-running either converges rather than lifting twice.  ONE SCALAR ON THE LINEAR COLOUR: hue and saturation are untouched and only V moves, which is the law the garment lift had to learn the hard way.  CONSEQUENCE WORTH KNOWING, measured: at L 68 the iron sat below the hide-vs-iron break of 12 L that carries corruption rules 3 and 4 (iron pauldron on the left arm against hide bracer on the right).  At 95 that break widens to 39 L, so the deliberate asymmetry reads LOUDER.  It is still below the orc's own body at L 111.9, so it does not become the white slab tone_armour_materials.py exists to prevent.  His eye judges the result; the number is one edit here.",
+  "note": "Absolute sRGB luminance targets, therefore IDEMPOTENT.  tools/blender/units/tone_armour_materials.py holds targets for six arm_* materials and not one of them is a horde material, so it cannot tone this blend; the decree forbids a Wave 0 pipeline refactor, so the numbers live here as per-unit data.  As the library ships them these measure L 153.9 and 122.8 against an orc body of L 111.9 -- crude iron would be the BRIGHTEST thing on the man, the exact white-slab defect that tool exists to fix.  IRON = 68: dwarf black munition paint, research sec 2.3 rule 6, lifted from its stated L 40-55 because a flat facet has to average the paint AND the bright-iron wear-through the texture-free library cannot paint.  The SAME 68 is used on the goblin -- one dwarf quartermaster's stores, two bodies.  HIDE = 56, matched to the orc's OWN painted kilt (face x (0.55,0.42,0.38) = (67.8,52.9,30.7), sRGB L 54.4), so his belt and bracer are the leather he already wears; the goblin's hide is 100 instead, because his dress is the miner's habit.  ON THIS FIGURE the value break that carries corruption rules 3 and 4 is IRON 68 on the left pauldron against HIDE 56 on the right bracer -- 12 L and two different materials on opposite arms.  `arm_pitted_iron` (50) is NOT listed here and must not be: no orc piece in this set uses it.  It was here until verify_horde_units.py caught it -- a dead tone target left behind when the t4 box helm was refused, which would have shipped as a config claiming a value the figure does not carry.",
+  "unpaintable_in_wave_0": "The bright-iron EDGE-WEAR at L 160-190 along every plate boundary, rivet head and rim (research sec 2.3 rule 6, and the doc's proposed fix for the dark-blob gate) cannot be delivered here: the armour library is deliberately texture-free -- 17 flat Principled materials, zero images -- so there is no surface on which to put a rim, and cutting one would be new geometry.  Same for the brass/latten accent (RGB 176 141 62), which the language puts in 2-4 px edging strips.  Both need either an armour texture atlas or edging geometry; neither is Wave 0.  Recorded as debt, not silently dropped.  Note the gate it was offered as a fix for does not need it here: the orc's own body sheet was repainted on 8/18 and measures mean L 111.9 with 6.5% below L40, against a floor of 74.1 and a cap of 20.2%.",
+  "arm_bright_iron": 165.0,
+  "bright_iron_ruling": "NEW 2026-08-24 with the redesigned brow bar.  Research sec 2.3 rule 6 asks for bright-iron wear-through at L 160-190 along every plate boundary and rim, and this config previously recorded that as unpaintable_in_wave_0 debt because the armour library is texture-free.  It is now paid in GEOMETRY: the brow bar is the shell's own front band extruded 14 mm proud and given this material, and it measures 9.1 % of the helm's surface area.  A RIM, not a slab -- the white-slab defect tone_armour_materials.py exists to prevent is an AREA problem, and 9 % of one piece is not it.",
+  "arm_crude_iron_b": 104.0,
+  "arm_crude_iron_d": 86.0,
+  "arm_hide_b": 61.3,
+  "arm_hide_d": 50.7,
+  "arm_pitted_iron": 69.9,
+  "arm_pitted_iron_b": 76.5,
+  "arm_pitted_iron_d": 63.3,
+  "ladder_note_2026_08_24": "THE TONE TABLE IS NOW THE WHOLE BLEND'S, not just this man's, and that is forced rather than chosen: both tone gates iterate bpy.data.materials, so a material the equipment ladder puts in this file must have a target here or arming THIS unit fails on a piece he does not wear. Added by tools/blender/units/gen_horde_tier_configs.py. SUPERSEDES the note above that says arm_pitted_iron 'must not be listed' -- that was true of a blend holding one orc in five pieces; the t4 tasset and the t5 warboss pauldrons are pitted iron and they are in this file now. It still holds the measured 0.735 crude:pitted ratio (69.9 / 95.0 = 0.7358). The _d / _b siblings are the INTRA-REGIMENT TONE RUNGS (Caleb 8/24, '2-3 variants so its not visually too boring'): one factor 0.905 / 1.095 on the luminance target, hue and saturation untouched, so every ratio in this table survives on every rung."
+ },
+ "anim": {
+  "idle": "OR_sword_idle",
+  "walk": "OR_sword_walk",
+  "attack": "OR_sword_attack",
+  "attack_variants": [
+   "OR_sword_attack",
+   "OR_sword_attack_warcry"
+  ]
+ },
+ "anim_note": "The three clips this blend already holds (Mixamo Mutant Idle / Walking / Swiping, hips fcurves rescaled x0.010022 at import, fake-user flagged).  VERIFIED 2026-08-24 by evaluating the MESH, not the bones, in a clean room appended from disk -- tools/blender/units/verify_horde_clips.py, which also measures that the 18 deg baked hunch SURVIVES every frame.  The human HE_* library also binds on this rig (41 bone names identical) and was proven on HE_sword_idle in the same harness; gap-filling the death / hit / turn rows from it is a LATER animation pass, deliberately not wired here.  RE-POINTED 2026-08-25 to the horde carriage set (production/horde_carriage_rebake_report.json), Caleb's ruling \"arm and back hunched over pose. have the sword swing stay the same but take those poses i made\".  The `CLIP_*` sources stay in the blend as fossils; the config names the rebased `OR_sword_*` clips so the VAT bakes the carriage he signed off.  `attack_variants` carries the personality beat -- unnamed it would be an orphan (bake_bone_vat.py:151) and never reach the game.",
+ "notes": "Width+hunch race treatment, armature 1.05. Posture was baked (pose -> bake mesh -> Apply Pose as Rest Pose): rest-bone rotation delivers +1.7 deg of a +16.3 deg lean. Its sheet is the full three-army master; the orc's OWN face atlas is the right third (x 820-1210, y 484-700). The orc's texture footprint is exactly two rects: body (44-115, 271-355) and face (40-119, y 828-879 in the new bottom strip).  ARMED AND ARMOURED 2026-08-24 by tools/blender/units/arm_horde.py, which asserts vhash/uvhash/fingerprint bit-identical end to end -- if arming a man moved a vertex, that is a bug.  Whole man 670 tris = 434 body + 6 tusks + 84 choppa + 146 armour (register 434-903).  Body ACCEPTED by Caleb 8/18; do NOT run `build_unit.py -- build` against this config, `build` derives from a parent and would delete the signed body, the hand-placed tusks and this grip.",
+ "rig_fix": {
+  "provenance": "finger fix ordered by Caleb 8/24",
+  "tool": "tools/blender/units/fix_orc_finger_bind.py",
+  "bones": [
+   "LeftHandThumb1",
+   "LeftHandThumb2",
+   "LeftHandThumb3",
+   "LeftHandThumb4",
+   "LeftHandIndex1",
+   "LeftHandIndex2",
+   "LeftHandIndex3",
+   "LeftHandIndex4",
+   "RightHandThumb1",
+   "RightHandThumb2",
+   "RightHandThumb3",
+   "RightHandThumb4",
+   "RightHandIndex1",
+   "RightHandIndex2",
+   "RightHandIndex3",
+   "RightHandIndex4"
+  ],
+  "rig_head_hash": "3e4d3e32",
+  "vhash_unchanged": "bc91f049",
+  "uvhash_unchanged": "36b2bb0b",
+  "note": "BONES moved, NO vertex.  The work order's hypothesis (wrong finger weights) is REFUTED by measurement: 0 of 263 vertices differ in weights from he_spearman_body, and every hand bone is the same rest length on all three rigs.  The real defect is the BIND -- the width race treatment widened the MESH and left the rig behind, so a finger vertex sat 2.5-3.5x too far from the bone that carries it and swung that much further under any curl.  The goblin, same clone same clips, is at exactly 1.000 and has no smear; that control is what makes this a defect.  vhash/uvhash/fingerprint are bit-identical, and the evaluated REST mesh is unchanged to 0 mm, because at rest the skinning term is M @ M^-1 = I whatever M is.  Hand, ForeArm and Arm were left alone on purpose: RightHand carries Caleb's locked choppa grip and the arm bones set a silhouette he has already seen."
+ },
+ "grip_note_2026_08_24_correction": "SUPERSEDED IN PART, 2026-08-24, by Caleb's ruling: \"i feel like the weapons arent in the same spots as i had orignally placed in the humans hands.\"  He was right and the note above is where it went wrong.  It claims the transfer 'keeps the hand-relative ANGLES' -- but those angles were kept in the hand-BONE frame, and (a) on the ORC the bone sits 50.48 mm from the hand-mesh centroid against the human's 23.93 with the palm normal 12.5 deg off, so the angles landed 6.671 deg out and the choppa floated 29.44 mm from the visible palm; (b) on the GOBLIN the bone frame was fine, but his he_spearman_spear is a 29-vert box on local Z while the armory shaft is 148 verts on local Y, so a verbatim quaternion carried a 90 deg axis change straight through and pointed the spear at the ground.  Both passed every gate the note quotes, because the instrument was a surface distance from the BONE MIDPOINT and a surface distance cannot see an angle.  The grips are now re-matched in the PALM FRAME (tools/blender/units/palm_frame.py) and the per-hold blocks below carry the measurements.  What SURVIVES from the note above: the fraction-of-length station rule, which was right and is still used.",
+ "helm_rebuild": {
+  "tool": "tools/blender/units/redesign_race_helms.py -- Caleb 2026-08-24, \"the helmets on the orcs, goblins and undead dont really look right nor fit the asthetic\".  THIS PIECE IS NOT A PLAIN LIBRARY IMPORT ANY MORE: it is duplicate-and-edited from a donor and its FIT IS BAKED INTO VERTICES, so obj.scale carries only 1/rig-scale and there is nothing for a bone-parent to wipe (the 8/19 defect class).  ORDER MATTERS -- arm_horde.py and build_unit.py re-import the library piece and would overwrite it, so redesign_race_helms.py must be re-run after either of them.",
+  "objects": [
+   "or_bruiser_crude_cap"
+  ],
+  "donor": "D:/Projects/Asset COllector/armor/exports/orc/t4_crude_helm.glb",
+  "design": "Brief sec 8.1: hard flat-topped BOX crown, no dome, no brim; one horizontal brow-bar riveted across the front above the eyes; one mismatched plate lapped over the LEFT only (research sec 2.3 rule 1, asymmetry is the rule not decoration).",
+  "measured": {
+   "rim_z": 1.7808,
+   "rim_frac": 0.6697,
+   "crown_mm": 50.6,
+   "w_x_head": 1.142,
+   "d_x_head": 1.148,
+   "h_x_head": 0.516,
+   "tris": 178,
+   "tris_before": 42,
+   "eye_visible_pct": 100.0,
+   "eye_visible_pct_before": 67.9,
+   "tusk_clearance_mm": 52.9,
+   "tusk_clearance_mm_accepted_before": 50.1,
+   "verts_inside_body": 0,
+   "whole_man_tris": 806,
+   "roster_register_ceiling": 903,
+   "verts": 96,
+   "surface_area_pct": {
+    "arm_bright_iron": 9.1,
+    "arm_crude_iron": 90.9
+   }
+  }
+ }
 }

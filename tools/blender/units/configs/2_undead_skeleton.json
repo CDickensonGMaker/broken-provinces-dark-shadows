@@ -19,39 +19,301 @@
     "armature": "PSXRig_spearman"
   },
   "x_offset": 1.5,
-  "retexture": {
-    "atlas_size": [256, 256],
-    "park_legacy": [
-      {"image": "ud_units_sheet", "rename_to": "ud_units_sheet_legacy",
-       "filepath": "assets/textures/units/ud_units_sheet_legacy.png",
-       "expect_size": [1228, 819]}
-    ],
-    "rebind": [
-      {"object": "ud_revenant_body", "material": "ud_units_mat"}
-    ],
-    "translate_islands": [
-      {"name": "head_face", "groups": ["Head"], "cell": "FACE",
-       "from_size": [1228, 819], "src_px": [50, 588]}
-    ],
-    "islands": [
-      {"name": "torso_front", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y-"], "cell": "RIBCAGE_FRONT", "symmetric_u": true},
-      {"name": "torso_back", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["y+"], "cell": "RIBCAGE_BACK", "symmetric_u": true},
-      {"name": "torso_side", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["x+", "x-"], "cell": "RIBCAGE_FRONT"},
-      {"name": "torso_cap", "groups": ["Spine", "Spine1", "Spine2"], "facing": ["z+", "z-"], "cell": "IVORY"},
-      {"name": "pelvis_fb", "groups": ["Hips"], "facing": ["y-", "y+"], "cell": "PELVIS", "symmetric_u": true},
-      {"name": "pelvis_side", "groups": ["Hips"], "facing": ["x+", "x-", "z+", "z-"], "cell": "PELVIS"},
-      {"name": "neck", "groups": ["Neck"], "cell": "GREY_BONE"},
-      {"name": "uparm_r", "groups": ["RightArm"], "cell": "ARM_BONE", "axes": ["z", "x"], "flip_v": true},
-      {"name": "uparm_l", "groups": ["LeftArm"], "cell": "ARM_BONE", "axes": ["z", "x"]},
-      {"name": "forearm_r", "groups": ["RightForeArm"], "cell": "ARM_BONE", "axes": ["z", "x"], "flip_v": true},
-      {"name": "forearm_l", "groups": ["LeftForeArm"], "cell": "ARM_BONE", "axes": ["z", "x"]},
-      {"name": "hands", "groups": ["LeftHand*", "RightHand*"], "cell": "IVORY"},
-      {"name": "thigh_r", "groups": ["RightUpLeg"], "cell": "LEG_BONE"},
-      {"name": "thigh_l", "groups": ["LeftUpLeg"], "cell": "LEG_BONE"},
-      {"name": "shin_r", "groups": ["RightLeg"], "cell": "LEG_BONE"},
-      {"name": "shin_l", "groups": ["LeftLeg"], "cell": "LEG_BONE"},
-      {"name": "feet", "groups": ["LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"], "cell": "IVORY"}
+  "extra_meshes": [
+    "ud_skeleton_sword"
+  ],
+  "weapons": {
+    "ud_skeleton_sword": 0.958
+  },
+  "gear_import": [
+    {
+      "name": "ud_skeleton_sword",
+      "glb": "undead\\rusted_sword.glb",
+      "bone": "mixamorig:RightHand",
+      "location": [
+        -0.6384,
+        0.0141,
+        1.2475
+      ],
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "length": 0.958
+    }
+  ],
+  "grip": {
+    "ud_skeleton_sword": {
+      "bone": "mixamorig:RightHand",
+      "loc": [
+        0.00033,
+        -0.04608,
+        -0.01952
+      ],
+      "quat": [
+        0.78616,
+        -0.25377,
+        0.02749,
+        -0.56285
+      ],
+      "palm_frame_verified": "2026-08-24: MEASURED AGAINST HIS HAND IN THE PALM FRAME AND LEFT ALONE -- 0.000 deg, inside the 2 deg / 5 mm band.  This rig's bone-to-hand-mesh relationship is identical to the human's (bone midpoint to hand centroid 23.93 mm vs his 23.93), so the verbatim basis it already carried was ALREADY palm-correct. Not re-solved: churning a placement that matches is how a signed grip drifts.",
+      "palm_frame_measured": {
+        "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+        "source": "M_swordsman_sword (human_swordsman, his hand, `grip`)",
+        "angle_deg_vs_his": 0.0,
+        "bone_mid_to_palm_centroid_mm": 23.927033675023733,
+        "his_bone_mid_to_palm_centroid_mm": 23.92687980528623,
+        "palm_to_surface_mm": 7.604487240314484,
+        "his_palm_to_surface_mm_scaled": 7.604316808283329,
+        "bonemid_to_surface_mm": 9.020627476274967,
+        "f_along_shaft": 0.177614383409345,
+        "his_f": 0.1718733434397431
+      }
+    }
+  },
+  "grip_note": "TRANSPLANTED from Caleb's own LOCKED placement of he_swordsman_sword (configs/6). Legitimate on two measured grounds, not on argument: (a) the skeleton's 41 rest-bone matrices are BIT-IDENTICAL to the human's, max delta 0.000000, so a pose-independent matrix_basis carries over exactly; (b) arming_sword and rusted_sword are the same weapon geometry - both 84 tris / 148 verts, pommel at local y -0.190, crossguard band y -0.09..+0.10, ORIGIN AT y=0 in the grip - so the basis addresses the same point on the shaft. Proof is the measurement: surface-to-fist 9.02 mm from the RightHand bone MIDPOINT by BVHTree.find_nearest, against 13.76 mm on his own arming sword. No solver may overwrite this; fit_grips.py and fit_shoulder_grips.py both skip anything with a config grip.",
+  "anim": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
     ]
   },
-  "notes": "APPROVED BY CALEB 2026-08-18 ('skeleton lord guy looks good') - silhouette, proportions and head are FROZEN; retexture touches UVs and materials only and asserts vhash unchanged end to end. Skeletal torso targets are ABSOLUTE (unit_lib.SKELETAL_TORSO_TARGETS) and idempotent. Do NOT rebuild from the human donor: 205 of 263 verts carry approved limb work. RIBBING PASS 2026-08-18: the body was sampling the CLOTHING sheet and measured contrast 2.29:1 against bone's >=5:1; it now samples painted bone from 'all skin sheets.png' section 3 UNDEAD BONE & ROT row 5 through the compact 256x256 atlas built by build_undead_sheet.py. The CUT revenant stays in this blend on the legacy 1228x819 sheet (fossil law: stop feeding it, do not destroy it)."
+  "anim_note": "The SWORD idiom, unmodified from the human set. The clip datablocks live in human_empire_units.blend; an action binds by BONE NAME and this rig's 41 names and rest matrices are bit-identical to the human's, so there is no retarget and no bake. VERIFIED 2026-08-24 by evaluating the MESH (not the bones) over HE_sword_idle / HE_sword_attack / HE_sword_walk / HE_death_front in a scratch scene - see tools/blender/units/verify_undead_clips.py. The shamble/gait layer the 8/18 decree calls for is a LATER animation pass and is deliberately not in this set: undead posture is rest-pose-virgin (standing law), so a shamble is additive animation, never a rest-pose edit.  RE-POINTED 2026-08-25 to the undead personality set.  Every verb now names its `UD_*` derived clip (1:1 with production/undead_personality_report.json: shamble on walk/run, clumsy on the attacks, slow on the holds, deaths and hit_react verbatim).  The `HE_*` names this map used to carry DO NOT EXIST in undead_army_units.blend -- measured, 23 actions, all `UD_*` -- so they were failing the VAT baker's missing-clip guard (bake_bone_vat.py:134) and silently skipping the torso-pitch and foot-slide gates, which report and pass when the clip is absent (unit_lib.py:1148).",
+  "retexture": {
+    "atlas_size": [
+      256,
+      256
+    ],
+    "park_legacy": [
+      {
+        "image": "ud_units_sheet",
+        "rename_to": "ud_units_sheet_legacy",
+        "filepath": "assets/textures/units/ud_units_sheet_legacy.png",
+        "expect_size": [
+          1228,
+          819
+        ]
+      }
+    ],
+    "rebind": [
+      {
+        "object": "ud_revenant_body",
+        "material": "ud_units_mat"
+      }
+    ],
+    "translate_islands": [
+      {
+        "name": "head_face",
+        "groups": [
+          "Head"
+        ],
+        "cell": "FACE",
+        "from_size": [
+          1228,
+          819
+        ],
+        "src_px": [
+          50,
+          588
+        ]
+      }
+    ],
+    "islands": [
+      {
+        "name": "torso_front",
+        "groups": [
+          "Spine",
+          "Spine1",
+          "Spine2"
+        ],
+        "facing": [
+          "y-"
+        ],
+        "cell": "RIBCAGE_FRONT",
+        "symmetric_u": true
+      },
+      {
+        "name": "torso_back",
+        "groups": [
+          "Spine",
+          "Spine1",
+          "Spine2"
+        ],
+        "facing": [
+          "y+"
+        ],
+        "cell": "RIBCAGE_BACK",
+        "symmetric_u": true
+      },
+      {
+        "name": "torso_side",
+        "groups": [
+          "Spine",
+          "Spine1",
+          "Spine2"
+        ],
+        "facing": [
+          "x+",
+          "x-"
+        ],
+        "cell": "RIBCAGE_FRONT"
+      },
+      {
+        "name": "torso_cap",
+        "groups": [
+          "Spine",
+          "Spine1",
+          "Spine2"
+        ],
+        "facing": [
+          "z+",
+          "z-"
+        ],
+        "cell": "IVORY"
+      },
+      {
+        "name": "pelvis_fb",
+        "groups": [
+          "Hips"
+        ],
+        "facing": [
+          "y-",
+          "y+"
+        ],
+        "cell": "PELVIS",
+        "symmetric_u": true
+      },
+      {
+        "name": "pelvis_side",
+        "groups": [
+          "Hips"
+        ],
+        "facing": [
+          "x+",
+          "x-",
+          "z+",
+          "z-"
+        ],
+        "cell": "PELVIS"
+      },
+      {
+        "name": "neck",
+        "groups": [
+          "Neck"
+        ],
+        "cell": "GREY_BONE"
+      },
+      {
+        "name": "uparm_r",
+        "groups": [
+          "RightArm"
+        ],
+        "cell": "ARM_BONE",
+        "axes": [
+          "z",
+          "x"
+        ],
+        "flip_v": true
+      },
+      {
+        "name": "uparm_l",
+        "groups": [
+          "LeftArm"
+        ],
+        "cell": "ARM_BONE",
+        "axes": [
+          "z",
+          "x"
+        ]
+      },
+      {
+        "name": "forearm_r",
+        "groups": [
+          "RightForeArm"
+        ],
+        "cell": "ARM_BONE",
+        "axes": [
+          "z",
+          "x"
+        ],
+        "flip_v": true
+      },
+      {
+        "name": "forearm_l",
+        "groups": [
+          "LeftForeArm"
+        ],
+        "cell": "ARM_BONE",
+        "axes": [
+          "z",
+          "x"
+        ]
+      },
+      {
+        "name": "hands",
+        "groups": [
+          "LeftHand*",
+          "RightHand*"
+        ],
+        "cell": "IVORY"
+      },
+      {
+        "name": "thigh_r",
+        "groups": [
+          "RightUpLeg"
+        ],
+        "cell": "LEG_BONE"
+      },
+      {
+        "name": "thigh_l",
+        "groups": [
+          "LeftUpLeg"
+        ],
+        "cell": "LEG_BONE"
+      },
+      {
+        "name": "shin_r",
+        "groups": [
+          "RightLeg"
+        ],
+        "cell": "LEG_BONE"
+      },
+      {
+        "name": "shin_l",
+        "groups": [
+          "LeftLeg"
+        ],
+        "cell": "LEG_BONE"
+      },
+      {
+        "name": "feet",
+        "groups": [
+          "LeftFoot",
+          "RightFoot",
+          "LeftToeBase",
+          "RightToeBase"
+        ],
+        "cell": "IVORY"
+      }
+    ]
+  },
+  "notes": "APPROVED BY CALEB 2026-08-18 ('skeleton lord guy looks good') - silhouette, proportions and head are FROZEN; retexture touches UVs and materials only and asserts vhash unchanged end to end. Skeletal torso targets are ABSOLUTE (unit_lib.SKELETAL_TORSO_TARGETS) and idempotent. Do NOT rebuild from the human donor: 205 of 263 verts carry approved limb work. RIBBING PASS 2026-08-18: the body was sampling the CLOTHING sheet and measured contrast 2.29:1 against bone's >=5:1; it now samples painted bone from 'all skin sheets.png' section 3 UNDEAD BONE & ROT row 5 through the compact 256x256 atlas built by build_undead_sheet.py. The CUT revenant stays in this blend on the legacy 1228x819 sheet (fossil law: stop feeding it, do not destroy it).",
+  "grip_note_2026_08_24_correction": "SUPERSEDED IN PART, 2026-08-24, by Caleb's ruling: \"i feel like the weapons arent in the same spots as i had orignally placed in the humans hands.\"  He was right and the note above is where it went wrong.  It claims the transfer 'keeps the hand-relative ANGLES' -- but those angles were kept in the hand-BONE frame, and (a) on the ORC the bone sits 50.48 mm from the hand-mesh centroid against the human's 23.93 with the palm normal 12.5 deg off, so the angles landed 6.671 deg out and the choppa floated 29.44 mm from the visible palm; (b) on the GOBLIN the bone frame was fine, but his he_spearman_spear is a 29-vert box on local Z while the armory shaft is 148 verts on local Y, so a verbatim quaternion carried a 90 deg axis change straight through and pointed the spear at the ground.  Both passed every gate the note quotes, because the instrument was a surface distance from the BONE MIDPOINT and a surface distance cannot see an angle.  The grips are now re-matched in the PALM FRAME (tools/blender/units/palm_frame.py) and the per-hold blocks below carry the measurements.  What SURVIVES from the note above: the fraction-of-length station rule, which was right and is still used."
 }

@@ -1,0 +1,96 @@
+{
+ "name": "lizard_mistfen_hunter_b",
+ "title": "Mistfen Hunters -- B",
+ "variant_of": "lizard_mistfen_hunter",
+ "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+ "body": "lz_mistfen_body",
+ "armature": "PSXRig_mistfen",
+ "material": "lz_units_mat",
+ "sheet": "assets/textures/units/lz_units_sheet.png",
+ "bones": 45,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "anim": {
+  "idle": "LZ_shoulder_idle",
+  "march": "LZ_shoulder_march",
+  "ready": "LZ_pole_idle",
+  "walk": "LZ_pole_walk",
+  "run": "LZ_pole_run",
+  "attack": "LZ_polearm_thrust",
+  "death_front": "LZ_death_front",
+  "death_back": "LZ_death_back",
+  "death_left": "LZ_death_left",
+  "death_right": "LZ_death_right",
+  "hit": "LZ_hit_react",
+  "turn_left": "LZ_turn_left",
+  "turn_right": "LZ_turn_right"
+ },
+ "anim_note": "The POLEARM idiom, unmodified from the human set. An action binds by BONE NAME and this rig's 41 stock names AND rest matrices are bit-identical to the human's (measured, max delta 0.000000000), so there is no retarget and no bake. The four tail bones carry NO mixamorig prefix precisely so no retarget tool maps them; their base layer is the authored 2 s CLIP_tail_sway, played additively under whichever human clip is running.  TAIL RE-POINTED 2026-08-25: the `tail` key (`CLIP_tail_sway`) is DROPPED. It is SUPERSEDED -- the LZ_* clips this map now names have the tail motion BAKED IN (production/lizard_tail_layer_build.json), so playing the additive sway underneath them DOUBLES the wiggle.  The `CLIP_tail_sway` ACTION stays in the blend untouched under fossil law; only the config stops naming it, which also clears the VAT baker's foreign-clip guard (bake_bone_vat.py:145 -- it carries no `LZ_` prefix).",
+ "x_offset": 3.7,
+ "extra_meshes": [
+  "lz_mistfen_snout",
+  "lz_mistfen_tail",
+  "lz_mistfen_spear"
+ ],
+ "weapons": {
+  "lz_mistfen_spear": 2.25
+ },
+ "armour": {
+  "race": "lizard",
+  "tier": 1,
+  "prefix": "lz_mistfen_b",
+  "pieces": [
+   "t1_fiber_belt",
+   "t1_fiber_wrap",
+   "t2_bone_bracer_r"
+  ],
+  "materials": {
+   "fiber_belt": [
+    "arm_fiber"
+   ],
+   "fiber_wrap": [
+    "arm_scale"
+   ],
+   "bone_bracer_r": [
+    "arm_bone_tooth"
+   ]
+  }
+ },
+ "recut": [
+  {
+   "name": "jaw_fillet",
+   "object": "lz_mistfen_b_jaw_fillet",
+   "bone": "mixamorig:Head",
+   "donor": "lizard_t2_bone_circlet",
+   "materials": [
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "scale",
+     "z",
+     0.5,
+     "mid"
+    ],
+    [
+     "scale_neg",
+     "y",
+     1.22
+    ],
+    [
+     "conform",
+     8.0
+    ]
+   ],
+   "harvested_from": "the LOWER JAW of a young fen-drake, split and worn along the brow",
+   "why": "same donor, opposite proportions: long and low where the fillet is short and low, so two men in one rank do not wear one head."
+  }
+ ],
+ "recut_law": "RE-CUT, not imported.  Each piece is a library GLB duplicated and then EDITED IN ITS OWN VERTEX COORDINATES (no primitive is created -- the 2026-08-04 no-procedural-geometry ruling), and no op changes topology, so the library's tri count still convicts a drifted re-cut.  The banned lizard stock (jade_*, golden_*, plume_*) is used ONLY as donor geometry and never as a shipped name, material or register: research SEC.3.6 fences off gold, jade/turquoise and feathers outright.  Gated by tools/blender/units/verify_lizard_ladder.py.",
+ "look": "ONE bracer, on the spear arm, with no partner -- the library ships bracers as a pair and the asymmetry is the variation.  The head is the drake-jaw fillet, long and low where a's is short.",
+ "notes": "Mistfen Hunters rung t1, look 'b'.  Caleb 2026-08-24: \"lizard men have boney scaley armor they make from other dead animals\" and \"make variants of each type of unit ... so its not visually too boring\".  SEC.3.4 t1: 'fibre cord harness, tooth fillet, bare torso -- narrowest lizard outline; the tail is the whole read'.  NO shield, which is why this rung is a unit and not a variant.  Built by tools/blender/units/build_lizard_ladder.py; NEVER by build_unit.py -- build."
+}

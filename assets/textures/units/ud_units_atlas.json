@@ -106,8 +106,20 @@
    156,
    147,
    247
+  ],
+  "ZED_FACE_RISEN": [
+   150,
+   154,
+   185,
+   216
+  ],
+  "ZED_FACE_ROTTED": [
+   189,
+   154,
+   224,
+   216
   ]
  },
  "source_row": 5,
- "note": "see build_undead_sheet.py"
+ "note": "see build_undead_sheet.py  ZED_FACE_* added 2026-08-25 by paint_zombie_faces.py (free canvas only; no shipped rect moved).  ZED_FACE_* added 2026-08-25 by paint_zombie_faces.py (free canvas only; no shipped rect moved)."
 }

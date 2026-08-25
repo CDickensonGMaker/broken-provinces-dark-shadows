@@ -1,0 +1,54 @@
+{
+ "name": "human_archer_t3",
+ "variant_of": "human_archer",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "body": "he_archer_body",
+ "armature": "PSXRig_archer",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 6.6,
+ "gear_import": [
+  {
+   "name": "he_archer_longbow",
+   "glb": "human\\longbow.glb",
+   "bone": "mixamorig:LeftHand",
+   "location": [
+    0.6384,
+    0.0158,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "length": 1.85
+  }
+ ],
+ "helm": {
+  "name": "he_archer_helm",
+  "bone": "mixamorig:Head",
+  "shared_with": "human_archer"
+ },
+ "armour": {
+  "race": "human",
+  "tier": 3,
+  "prefix": "he_archer_t3",
+  "pieces": [
+   "t3_mail_shirt",
+   "t2_belt",
+   "t3_pauldron_l",
+   "t3_pauldron_r",
+   "t3_bracer_l",
+   "t3_bracer_r"
+  ]
+ },
+ "notes": "EQUIPMENT TIER 3 of human_archer (crown bloc, born t2, caps t3).  Same body, rig, helm and weapon as the base unit -- only the armour object set differs, which is exactly what the model layer swaps on `equipment_tier`.  Built by build_tier_armour.py; NEVER by build_unit.py -- build."
+}

@@ -222,3 +222,48 @@ samples (1.82 % is sampled). RGBA→RGB, alpha was uniformly 255. Blend 4.43 MB 
 **0.25 MB**. Item 4 of "Open items" above is CLOSED for this race.
 Pre-mask sheet kept at
 `production/skin_pass/sheet_backups/lz_units_sheet_full_premask.png`.
+
+---
+
+## 2026-08-24 · THE TIER LADDER AND ITS REGIMENT VARIANTS
+
+Nine configurations, three rungs x three intra-regiment looks.  Source of truth is
+`tools/blender/units/lizard_ladder.py`; configs 60-67 are generated from it, so a
+config and the build cannot drift.  Full write-up in `production/blender_notes.md`
+under this date.  Gates: `verify_lizard_ladder.py` (133 fen checks, PASS) and
+`build_unit.py -- gates-all` (all nine configurations PASS).
+
+| rung | unit | rig / body | looks | armour tris | figure tris |
+|---|---|---|---|---|---|
+| t1 | Mistfen Hunters | `PSXRig_mistfen` / `lz_mistfen_body` | a b c | 66 / 78 / 90 | 643 / 655 / 667 |
+| t2 | Dreadfen Line (**signed**) | `PSXRig_lizard` / `lz_spearman_body` | a b c | 120 / 131 / 168 | 797 / 808 / 845 |
+| t3 | Sunscale Vanguard | `PSXRig_sunscale` / `lz_sunscale_body` | a b c | 218 / 229 / 213 | 895 / 906 / 890 |
+
+**What each piece was harvested from** (the provenance is the flavour, and it is why
+each piece has the silhouette and material it has):
+
+| piece | donor | harvested from |
+|---|---|---|
+| `tooth_fillet` | `lizard_t2_bone_circlet` | marsh-hound canines on a hide browband |
+| `jaw_fillet` | `lizard_t2_bone_circlet` | the lower jaw of a young fen-drake, split |
+| `sun_browband` | `lizard_t2_bone_circlet` | **forged** bog iron + the ochre sun-disc |
+| `fiber_belt` / `fiber_wrap` / `hip_wrap` | library, unedited or scaled | plaited reed cord; eel-hide wrap; crocodilian hide skirt |
+| `scale_vest` (+ tooth hem) | `lizard_t2_scale_vest` | crocodilian hide plates, hem set with teeth |
+| `bone_plates` | `lizard_t3_bone_plates` | a fen-drake calf's ribcage, laced over the quilt |
+| `bone_pauldron_l/r` (domed) | `lizard_t3_bone_pauldron_*` | ONE marsh-turtle carapace scute per shoulder |
+| `bone_bracer_l/r` | `lizard_t*_bone_bracer_*` | drake-rib splints |
+| `tooth_tasset` | `lizard_t4_jade_tasset` | prey teeth strung on a hide apron |
+| `plastron_gorget` | `lizard_t5_obsidian_gorget` | the plastron — a marsh turtle's belly plate |
+| `skull_poleyn_l/r` | `undead_t3_skull_poleyn_*` | the skull of a fen deer, cupped over the knee |
+| `bog_scale` | `lizard_t4_jade_cuirass` | bog iron, rationed — the rank itself |
+| `shell_backboard` | `lizard_t5_plume_cape` | a split marsh-turtle carapace on a reed batten |
+
+**The banned t4/t5 stock is used as DONOR GEOMETRY ONLY.**  `jade_*`, `golden_*`,
+`plume_*` and `obsidian_*` never reach a shipped object name, material or register;
+research SEC.3.6 fences off gold, jade/turquoise and feathers outright, and
+`verify_lizard_ladder.py` asserts no object in the blend is named for or wears one.
+
+**Open, measured, not fixed:** (1) `lz_spearman_fiber_belt` overlaps
+`lz_spearman_tail` in 4 triangle pairs — pre-existing, library piece, inherited by
+every rung; (2) the pavise sits 50.4 deg off vertical on `HE_shoulder_idle` because
+his palm-frame grip was authored on the human's prime guard.  Grips are master data.

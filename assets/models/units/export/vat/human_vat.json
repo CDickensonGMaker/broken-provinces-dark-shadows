@@ -1,0 +1,874 @@
+{
+ "race": "human",
+ "generated": "2026-08-25T04:59:28",
+ "contract": "production/GLB_EXPORT_HANDOFF_2026-08-24.md section 3",
+ "generator": "tools/blender/units/bake_bone_vat.py",
+ "source_blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "note": "humans have no personality layer -- the base HE_* library IS the human clip set (handoff section 3 lists the layers as per-race additions: undead shamble, goblin hop, orc plant+war-cry).",
+ "format": "RGBAHalf",
+ "godot_format": "Image.FORMAT_RGBAH",
+ "bytes_per_texel": 8,
+ "bin": "human_vat.bin",
+ "width": 123,
+ "height": 1463,
+ "bytes": 1439592,
+ "fps": 15.0,
+ "bones": 41,
+ "bone_order": [
+  "mixamorig:Hips",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Spine",
+  "mixamorig:LeftLeg",
+  "mixamorig:RightLeg",
+  "mixamorig:Spine1",
+  "mixamorig:LeftFoot",
+  "mixamorig:RightFoot",
+  "mixamorig:Spine2",
+  "mixamorig:LeftToeBase",
+  "mixamorig:RightToeBase",
+  "mixamorig:LeftShoulder",
+  "mixamorig:Neck",
+  "mixamorig:RightShoulder",
+  "mixamorig:LeftToe_End",
+  "mixamorig:RightToe_End",
+  "mixamorig:LeftArm",
+  "mixamorig:Head",
+  "mixamorig:RightArm",
+  "mixamorig:LeftForeArm",
+  "mixamorig:HeadTop_End",
+  "mixamorig:RightForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:RightHand",
+  "mixamorig:LeftHandIndex1",
+  "mixamorig:LeftHandThumb1",
+  "mixamorig:RightHandIndex1",
+  "mixamorig:RightHandThumb1",
+  "mixamorig:LeftHandIndex2",
+  "mixamorig:LeftHandThumb2",
+  "mixamorig:RightHandIndex2",
+  "mixamorig:RightHandThumb2",
+  "mixamorig:LeftHandIndex3",
+  "mixamorig:LeftHandThumb3",
+  "mixamorig:RightHandIndex3",
+  "mixamorig:RightHandThumb3",
+  "mixamorig:LeftHandIndex4",
+  "mixamorig:LeftHandThumb4",
+  "mixamorig:RightHandIndex4",
+  "mixamorig:RightHandThumb4"
+ ],
+ "load": "Image.create_from_data(width, height, false, Image.FORMAT_RGBAH, FileAccess.get_file_as_bytes(bin))",
+ "matrix_layout": "texel (b*3+k, row) = row k of bone b's 3x4 skinning matrix (pose_world * rest_world^-1).  Rebuild with mat4(vec4(r0.x,r1.x,r2.x,0), vec4(r0.y,r1.y,r2.y,0), vec4(r0.z,r1.z,r2.z,0), vec4(r0.w,r1.w,r2.w,1)).",
+ "space": "glTF / Godot: +Y up, +Z forward.  Identical to the GLB vertex data -- skin the GLB's own rest positions with these matrices.",
+ "bone_index_source": "COLOR_0 on the GLB indexes THIS bone_order array, not the GLB's JOINTS_0 order.",
+ "clip_order": [
+  "HE_bow_aim__archer",
+  "HE_bow_draw",
+  "HE_bow_loose",
+  "HE_death_back",
+  "HE_death_front",
+  "HE_death_left",
+  "HE_death_right",
+  "HE_firearm_fire",
+  "HE_firearm_fire__crossbowman",
+  "HE_firearm_reload",
+  "HE_hit_react",
+  "HE_kneel_idle",
+  "HE_pole_idle",
+  "HE_pole_run",
+  "HE_pole_walk",
+  "HE_polearm_thrust",
+  "HE_polearm_thrust__knight",
+  "HE_polearm_thrust__spearman_armoured",
+  "HE_shoulder_idle",
+  "HE_shoulder_march",
+  "HE_sword_attack",
+  "HE_sword_attack_b",
+  "HE_sword_attack_c",
+  "HE_sword_attack_d",
+  "HE_sword_attack_e",
+  "HE_sword_block",
+  "HE_sword_death",
+  "HE_sword_idle",
+  "HE_sword_prime",
+  "HE_sword_run",
+  "HE_sword_walk",
+  "HE_turn_left",
+  "HE_turn_right",
+  "HE_twohand_attack",
+  "HE_twohand_attack_b",
+  "HE_twohand_attack_c",
+  "HE_twohand_idle_b",
+  "HE_twohand_walk",
+  "HE_unarmed_idle",
+  "HE_unarmed_run",
+  "HE_unarmed_walk"
+ ],
+ "clips": {
+  "HE_bow_aim__archer": {
+   "row": 0,
+   "frames": 56,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 3.75,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -91.2271,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_bow_aim__archer",
+   "source_frame_range": [
+    1.0,
+    91.0
+   ],
+   "source_fps": 24
+  },
+  "HE_bow_draw": {
+   "row": 56,
+   "frames": 16,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.0,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -61.8888,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_bow_draw",
+   "source_frame_range": [
+    1.0,
+    25.0
+   ],
+   "source_fps": 24
+  },
+  "HE_bow_loose": {
+   "row": 72,
+   "frames": 11,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 0.66667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -91.2271,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_bow_loose",
+   "source_frame_range": [
+    1.0,
+    17.0
+   ],
+   "source_fps": 24
+  },
+  "HE_death_back": {
+   "row": 83,
+   "frames": 57,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.70833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_death_back",
+   "source_frame_range": [
+    1.0,
+    90.0
+   ],
+   "source_fps": 24
+  },
+  "HE_death_front": {
+   "row": 140,
+   "frames": 65,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 4.29167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_death_front",
+   "source_frame_range": [
+    1.0,
+    104.0
+   ],
+   "source_fps": 24
+  },
+  "HE_death_left": {
+   "row": 205,
+   "frames": 43,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 2.83333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -61.9283,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_death_left",
+   "source_frame_range": [
+    1.0,
+    69.0
+   ],
+   "source_fps": 24
+  },
+  "HE_death_right": {
+   "row": 248,
+   "frames": 63,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 4.125,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_death_right",
+   "source_frame_range": [
+    1.0,
+    100.0
+   ],
+   "source_fps": 24
+  },
+  "HE_firearm_fire": {
+   "row": 311,
+   "frames": 19,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.16667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -40.1721,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_firearm_fire",
+   "source_frame_range": [
+    1.0,
+    29.0
+   ],
+   "source_fps": 24
+  },
+  "HE_firearm_fire__crossbowman": {
+   "row": 330,
+   "frames": 19,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.16667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -40.1721,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_firearm_fire__crossbowman",
+   "source_frame_range": [
+    1.0,
+    29.0
+   ],
+   "source_fps": 24
+  },
+  "HE_firearm_reload": {
+   "row": 349,
+   "frames": 56,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.66667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -9.7863,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_firearm_reload",
+   "source_frame_range": [
+    1.0,
+    89.0
+   ],
+   "source_fps": 24
+  },
+  "HE_hit_react": {
+   "row": 405,
+   "frames": 23,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.45833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": 3.3651,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_hit_react",
+   "source_frame_range": [
+    1.0,
+    36.0
+   ],
+   "source_fps": 24
+  },
+  "HE_kneel_idle": {
+   "row": 428,
+   "frames": 81,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 5.33333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": 0.5027,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_kneel_idle",
+   "source_frame_range": [
+    1.0,
+    129.0
+   ],
+   "source_fps": 24
+  },
+  "HE_pole_idle": {
+   "row": 509,
+   "frames": 39,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 2.625,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -53.8529,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_pole_idle",
+   "source_frame_range": [
+    1.0,
+    64.0
+   ],
+   "source_fps": 24
+  },
+  "HE_pole_run": {
+   "row": 548,
+   "frames": 9,
+   "loop": true,
+   "stride_m": 0.89312,
+   "duration_s": 0.625,
+   "implied_speed_mps": 1.42899,
+   "pelvis_yaw_deg": -33.7945,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_pole_run",
+   "source_frame_range": [
+    1.0,
+    16.0
+   ],
+   "source_fps": 24
+  },
+  "HE_pole_walk": {
+   "row": 557,
+   "frames": 19,
+   "loop": true,
+   "stride_m": 1.06036,
+   "duration_s": 1.25,
+   "implied_speed_mps": 0.84829,
+   "pelvis_yaw_deg": -39.6827,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_pole_walk",
+   "source_frame_range": [
+    1.0,
+    31.0
+   ],
+   "source_fps": 24
+  },
+  "HE_polearm_thrust": {
+   "row": 576,
+   "frames": 50,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.25,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.5366,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_polearm_thrust",
+   "source_frame_range": [
+    1.0,
+    79.0
+   ],
+   "source_fps": 24
+  },
+  "HE_polearm_thrust__knight": {
+   "row": 626,
+   "frames": 50,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.25,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.5366,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_polearm_thrust__knight",
+   "source_frame_range": [
+    1.0,
+    79.0
+   ],
+   "source_fps": 24
+  },
+  "HE_polearm_thrust__spearman_armoured": {
+   "row": 676,
+   "frames": 50,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.25,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.5366,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_polearm_thrust__spearman_armoured",
+   "source_frame_range": [
+    1.0,
+    79.0
+   ],
+   "source_fps": 24
+  },
+  "HE_shoulder_idle": {
+   "row": 726,
+   "frames": 24,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 1.625,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": 0.0,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_shoulder_idle",
+   "source_frame_range": [
+    1.0,
+    40.0
+   ],
+   "source_fps": 24
+  },
+  "HE_shoulder_march": {
+   "row": 750,
+   "frames": 19,
+   "loop": true,
+   "stride_m": 0.93953,
+   "duration_s": 1.29167,
+   "implied_speed_mps": 0.72738,
+   "pelvis_yaw_deg": 2.6976,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_shoulder_march",
+   "source_frame_range": [
+    1.0,
+    32.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_attack": {
+   "row": 769,
+   "frames": 26,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.66667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4398,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_attack",
+   "source_frame_range": [
+    1.0,
+    41.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_attack_b": {
+   "row": 795,
+   "frames": 54,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.54167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4398,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_attack_b",
+   "source_frame_range": [
+    1.0,
+    86.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_attack_c": {
+   "row": 849,
+   "frames": 37,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 2.41667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -46.7027,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_attack_c",
+   "source_frame_range": [
+    1.0,
+    59.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_attack_d": {
+   "row": 886,
+   "frames": 22,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.375,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -37.4432,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_attack_d",
+   "source_frame_range": [
+    1.0,
+    34.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_attack_e": {
+   "row": 908,
+   "frames": 20,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.29167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -10.6844,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_attack_e",
+   "source_frame_range": [
+    1.0,
+    32.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_block": {
+   "row": 928,
+   "frames": 10,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 0.58333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.904,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_block",
+   "source_frame_range": [
+    1.0,
+    15.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_death": {
+   "row": 938,
+   "frames": 35,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 2.29167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4398,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_death",
+   "source_frame_range": [
+    1.0,
+    56.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_idle": {
+   "row": 973,
+   "frames": 112,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 7.5,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4479,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_idle",
+   "source_frame_range": [
+    1.0,
+    181.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_prime": {
+   "row": 1085,
+   "frames": 19,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.20833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -57.1322,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_prime",
+   "source_frame_range": [
+    1.0,
+    30.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_run": {
+   "row": 1104,
+   "frames": 11,
+   "loop": true,
+   "stride_m": 1.03441,
+   "duration_s": 0.70833,
+   "implied_speed_mps": 1.46034,
+   "pelvis_yaw_deg": -10.6604,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_run",
+   "source_frame_range": [
+    1.0,
+    18.0
+   ],
+   "source_fps": 24
+  },
+  "HE_sword_walk": {
+   "row": 1115,
+   "frames": 16,
+   "loop": true,
+   "stride_m": 0.8555,
+   "duration_s": 1.08333,
+   "implied_speed_mps": 0.78969,
+   "pelvis_yaw_deg": 0.0881,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_sword_walk",
+   "source_frame_range": [
+    1.0,
+    27.0
+   ],
+   "source_fps": 24
+  },
+  "HE_turn_left": {
+   "row": 1131,
+   "frames": 20,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.25,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_turn_left",
+   "source_frame_range": [
+    1.0,
+    31.0
+   ],
+   "source_fps": 24
+  },
+  "HE_turn_right": {
+   "row": 1151,
+   "frames": 20,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.25,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.0483,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_turn_right",
+   "source_frame_range": [
+    1.0,
+    31.0
+   ],
+   "source_fps": 24
+  },
+  "HE_twohand_attack": {
+   "row": 1171,
+   "frames": 53,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.5,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.6885,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_twohand_attack",
+   "source_frame_range": [
+    1.0,
+    85.0
+   ],
+   "source_fps": 24
+  },
+  "HE_twohand_attack_b": {
+   "row": 1224,
+   "frames": 29,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.83333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.6885,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_twohand_attack_b",
+   "source_frame_range": [
+    1.0,
+    45.0
+   ],
+   "source_fps": 24
+  },
+  "HE_twohand_attack_c": {
+   "row": 1253,
+   "frames": 28,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.79167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.6883,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_twohand_attack_c",
+   "source_frame_range": [
+    1.0,
+    44.0
+   ],
+   "source_fps": 24
+  },
+  "HE_twohand_idle_b": {
+   "row": 1281,
+   "frames": 56,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 3.75,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -15.6927,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_twohand_idle_b",
+   "source_frame_range": [
+    1.0,
+    91.0
+   ],
+   "source_fps": 24
+  },
+  "HE_twohand_walk": {
+   "row": 1337,
+   "frames": 20,
+   "loop": true,
+   "stride_m": 0.88314,
+   "duration_s": 1.33333,
+   "implied_speed_mps": 0.66236,
+   "pelvis_yaw_deg": -26.201,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_twohand_walk",
+   "source_frame_range": [
+    1.0,
+    33.0
+   ],
+   "source_fps": 24
+  },
+  "HE_unarmed_idle": {
+   "row": 1357,
+   "frames": 74,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 4.95833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -43.0872,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_unarmed_idle",
+   "source_frame_range": [
+    1.0,
+    120.0
+   ],
+   "source_fps": 24
+  },
+  "HE_unarmed_run": {
+   "row": 1431,
+   "frames": 13,
+   "loop": true,
+   "stride_m": 1.06705,
+   "duration_s": 0.875,
+   "implied_speed_mps": 1.21949,
+   "pelvis_yaw_deg": 2.9753,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_unarmed_run",
+   "source_frame_range": [
+    1.0,
+    22.0
+   ],
+   "source_fps": 24
+  },
+  "HE_unarmed_walk": {
+   "row": 1444,
+   "frames": 19,
+   "loop": true,
+   "stride_m": 0.93476,
+   "duration_s": 1.29167,
+   "implied_speed_mps": 0.72369,
+   "pelvis_yaw_deg": 2.6976,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "HE_unarmed_walk",
+   "source_frame_range": [
+    1.0,
+    32.0
+   ],
+   "source_fps": 24
+  }
+ },
+ "row_order": "Frame 0 of a clip is the FIRST row of the .bin, i.e. texelFetch y = clips[name].row + frame_in_clip, counting UP from y = 0.  The baker applies NO vertical flip anywhere -- byte 0 of the file is texel (0, 0).",
+ "space_note": "The matrices are in the SAME space as the GLB's own vertex data, which is what makes them a ready-to-multiply vertex transform for a bare ArrayMesh in a MultiMesh.  MEASURED: for a SKINNED mesh glTF ignores the node transform, so Blender bakes the armature object's rotation AND scale into the exported positions -- the VAT is baked in that same baked space.  Race scale is therefore in BOTH and must not be applied again on the instance transform.  Humans are 1.0 so nothing bites this wave; goblin 0.70 and Tegnar 1.6256 would.",
+ "clip_key_convention": "FOOT clips are published under their SOURCE ACTION NAME, unchanged -- every unit config names them and renaming them would break the configs. MOUNTED clips are published as `<RACE>_cav_<verb>`, mapped AT EMIT; the source action names in the blends are untouched and each clip carries its own `source_action`.  Tegnar's map is the one already published in tegnar_personality_report.json handoff.manifest_keys_mounted.",
+ "clip_fields": {
+  "stride_m": "worst world-horizontal travel of a foot bone across the sampled frames, in metres.  These clips are IN-PLACE (the hips do not travel and the engine moves the character), so that travel IS the stride by construction.  Present on every LOCOMOTION clip (walk, run, march, scurry, shamble, charge, trot, canter, gallop, hop); null elsewhere.  AS MEASURED -- Caleb ruled 2026-08-25 that stride_scale stays flat 1.6256 and nothing is retuned to hit a number.\nINSTRUMENT NOTE, so the two published figures can be reconciled instead of argued about: this samples the clip at the BAKE fps (15), while `unit_lib.foot_slide_report` walks every SOURCE frame.  The extreme of a stride usually falls between two 15 fps samples, so this number reads ~0.5-1.5 % LOW against unit_lib's -- measured on the same clips: UD_sword_walk 1032.6 here vs 1048.2 there (-1.5 %), TG_sword_walk 1382.3 vs 1398.1 (-1.1 %), LZ_pole_walk 1060.4 vs 1065.4 (-0.5 %), HE_sword_walk 855.5 vs 864.2 (-1.0 %).  THIS one is the right one for the VAT because it is the distance the BAKED ROWS actually cover; use unit_lib's when comparing a race against the human library.",
+  "duration_s": "source frame range / source fps, before the BAKE_FPS resample",
+  "implied_speed_mps": "stride_m / duration_s, for the engine's move-speed sanity",
+  "pelvis_yaw_deg": "FIRST-FRAME yaw of the clip's own pelvis against that bone's REST facing, in degrees.  Measured about world UP (+Z in Blender, +Y in the VAT/glTF space -- a rotation about up survives the (x, z, -y) swap unchanged).  ZERO is the rest facing, which is Blender -Y / glTF +Z.  POSITIVE is COUNTER-CLOCKWISE seen from above, i.e. the figure turning to its own left.  Taken from pose*rest^-1 and projected onto the horizontal plane so pitch and roll cannot leak into it.",
+  "pelvis_bone": "the bone that yaw was measured on",
+  "drives": "foot | mount | rider.  On a merged cavalry rig a mount clip animates the animal with the rider frozen in his seated pose, and a rider clip animates the rider with the animal at rest.  Read off the action's own channels, not from its name.",
+  "source_action": "the action in the blend this row was baked from"
+ },
+ "clip_key_map": {
+  "HE_bow_aim__archer": "HE_bow_aim__archer",
+  "HE_bow_draw": "HE_bow_draw",
+  "HE_bow_loose": "HE_bow_loose",
+  "HE_death_back": "HE_death_back",
+  "HE_death_front": "HE_death_front",
+  "HE_death_left": "HE_death_left",
+  "HE_death_right": "HE_death_right",
+  "HE_firearm_fire": "HE_firearm_fire",
+  "HE_firearm_fire__crossbowman": "HE_firearm_fire__crossbowman",
+  "HE_firearm_reload": "HE_firearm_reload",
+  "HE_hit_react": "HE_hit_react",
+  "HE_kneel_idle": "HE_kneel_idle",
+  "HE_pole_idle": "HE_pole_idle",
+  "HE_pole_run": "HE_pole_run",
+  "HE_pole_walk": "HE_pole_walk",
+  "HE_polearm_thrust": "HE_polearm_thrust",
+  "HE_polearm_thrust__knight": "HE_polearm_thrust__knight",
+  "HE_polearm_thrust__spearman_armoured": "HE_polearm_thrust__spearman_armoured",
+  "HE_shoulder_idle": "HE_shoulder_idle",
+  "HE_shoulder_march": "HE_shoulder_march",
+  "HE_sword_attack": "HE_sword_attack",
+  "HE_sword_attack_b": "HE_sword_attack_b",
+  "HE_sword_attack_c": "HE_sword_attack_c",
+  "HE_sword_attack_d": "HE_sword_attack_d",
+  "HE_sword_attack_e": "HE_sword_attack_e",
+  "HE_sword_block": "HE_sword_block",
+  "HE_sword_death": "HE_sword_death",
+  "HE_sword_idle": "HE_sword_idle",
+  "HE_sword_prime": "HE_sword_prime",
+  "HE_sword_run": "HE_sword_run",
+  "HE_sword_walk": "HE_sword_walk",
+  "HE_turn_left": "HE_turn_left",
+  "HE_turn_right": "HE_turn_right",
+  "HE_twohand_attack": "HE_twohand_attack",
+  "HE_twohand_attack_b": "HE_twohand_attack_b",
+  "HE_twohand_attack_c": "HE_twohand_attack_c",
+  "HE_twohand_idle_b": "HE_twohand_idle_b",
+  "HE_twohand_walk": "HE_twohand_walk",
+  "HE_unarmed_idle": "HE_unarmed_idle",
+  "HE_unarmed_run": "HE_unarmed_run",
+  "HE_unarmed_walk": "HE_unarmed_walk"
+ },
+ "orphan_actions": [
+  "HE_attack_polearm",
+  "HE_attack_sword",
+  "HE_bow_aim",
+  "HE_idle",
+  "HE_pole_march",
+  "HE_pole_turn",
+  "HE_pole_walk_stop",
+  "HE_twohand_idle",
+  "HE_walk",
+  "HE_walk_start"
+ ],
+ "rest_signature": "99df6d5fc38d"
+}

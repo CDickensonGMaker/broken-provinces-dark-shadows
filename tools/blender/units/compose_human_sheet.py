@@ -87,6 +87,141 @@ def lum(x):
     return (x[..., :3] * np.array([0.2126, 0.7152, 0.0722])).sum(-1)
 
 
+WOOL = (96, 88, 74)      # undyed wool / rough leather, measured off the master's levy cells
+
+
+#: LIVERY.  Caleb 2026-08-19: *"anyone with blue as a cloth texture looks like they
+#: have blue jeans on. use easy to read colors like, red, orange, green, black,
+#: gold etc bold colors only"* and *"or stripes of colors too"*.
+#:
+#: Blue is banned outright -- at PSX saturation a mid blue on legs reads as denim,
+#: which is exactly what he saw.  Each unit gets a LIVERY instead, which is also
+#: how real medieval companies were told apart: a bold hue, optionally in vertical
+#: bands.  Parti-colour and striped hose are period, not a stylisation.
+#: Lifted after the first pass FAILED the dark-blob gate on five units.  The gate
+#: wants mean L >= 74 and under 20% of texels below L40; a livery is imposed by
+#: `out = target * (L / mean_L)`, so the resulting mean IS the target's own
+#: luminance -- a colour darker than ~L80 cannot pass, and a true black (L33)
+#: never can.  Bold does not mean dark: these read as red/green/black at RTS
+#: distance while carrying enough light to have structure instead of being a hole.
+LIVERY_COLOURS = {
+    "red":    (188,  52,  44),   # L  95
+    "orange": (210, 112,  30),   # L 117
+    "green":  ( 70, 150,  70),   # L  97 -- lifted again; 83 left 21.5% of the shieldmen below L40
+    "black":  ( 70,  66,  76),   # L  71 -- reads black, is not a blob
+    "gold":   (200, 160,  48),   # L 136
+    "cream":  (206, 194, 160),   # L 187
+    "brown":  (144, 108,  70),   # L 107 -- lifted again for the levy (22.6% below L40)
+}
+#: unit -> (main, stripe or None).  The approved spearman and the siege crew are
+#: deliberately absent: he signed off the spearman's gambeson, and a labour crew in
+#: livery would be a lie about who they are.
+LIVERY = {
+    "human_swordsman":         ("red",    None),
+    "human_provincial_swords": ("orange", None),
+    "human_sword_shield":      ("gold",   None),
+    "human_town_shieldmen":    ("green",  None),
+    "human_longblades":        ("black",  "gold"),
+    "human_archer":            ("green",  None),
+    "human_crossbowman":       ("red",    None),
+    "human_musketeer":         ("orange", "black"),
+    "human_knight":            ("red",    "gold"),
+    "human_hooked_polearms":   ("gold",   "black"),
+    "human_provincial_spears": ("green",  "cream"),
+    "human_village_levy":      ("brown",  None),
+    # 2026-08-23 tier ladder, the two units ROSTER_PLAN PART 3 names and nobody
+    # had built.  Both are ONE MODEL, not a 40-man block, so they may carry the
+    # loudest livery on the roster without turning a whole formation into a flag.
+    "human_lord_warden":       ("red",    "cream"),   # the crown's own colours
+    "human_hired_captain":     ("black",  "orange"),  # a company, not a regiment
+}
+SHADOW_FLOOR = 0.34    # 0 = faithful shading, 1 = flat fill
+STRIPE_PX = 7          # band width in cell texels -- ~4 bands across a 49 px cell
+
+
+def apply_livery(a, rect, main, stripe=None, stripe_px=STRIPE_PX):
+    """Impose a bold hue on a garment cell while KEEPING its shading.
+
+    The cell's luminance carries every fold and shadow the art has, so it is
+    preserved and only the chroma is replaced: out = target * (L / mean_L).  A flat
+    fill would read as a paper cutout at any distance.
+
+    Returns (before_sat, after_sat, mean_L) so the change is reported as numbers
+    rather than asserted.
+    """
+    x0, y0, x1, y1 = rect
+    cell = a[y0:y1, x0:x1, :3]
+    L = cell.mean(axis=2)
+    lit = L > 20
+    if not lit.any():
+        return 0.0, 0.0, 0.0
+    ref = float(L[lit].mean())
+    before = float(_sat(cell))
+    tgt = np.zeros_like(cell)
+    tgt[:, :] = np.array(LIVERY_COLOURS[main], dtype=float)
+    if stripe:
+        cols = np.arange(cell.shape[1])
+        band = ((cols // stripe_px) % 2).astype(bool)
+        tgt[:, band] = np.array(LIVERY_COLOURS[stripe], dtype=float)
+    # COMPRESS THE SHADOW END.  `out = target * (L/ref)` faithfully reproduces the
+    # cell's shading -- including cells whose art is mostly shadow.  The levy's
+    # patched smock kept 21.5% of its texels under L40 no matter how far the HUE was
+    # lifted, because the darkness is in the source's structure, not its colour.
+    # Lifting the floor keeps the folds and stops the garment reading as a hole.
+    ratio = L / max(ref, 1e-6)
+    ratio = SHADOW_FLOOR + (1.0 - SHADOW_FLOOR) * ratio
+    out = tgt * ratio[:, :, None]
+    # keep the unlit surround black instead of tinting the whole rect
+    out = np.where(lit[:, :, None], out, cell)
+    a[y0:y1, x0:x1, :3] = np.clip(out, 0, 255)
+    return before, float(_sat(a[y0:y1, x0:x1, :3])), ref
+
+
+def desaturate_hose(a, rect, hose_frac, desat, tint=0.35, value=0.80):
+    """THE ACCENT LAW: faction colour is a vest, a tabard, a sash -- never the leg.
+
+    Measured 2026-08-19 on the two garments Caleb convicted: `set3_cw1` carries
+    saturation 0.676 on the chest and **0.708 on the hose**, so the legs are the
+    LOUDEST thing on the man -- that is the "red leotard" as a number, and
+    `set8_cw4` does the same in blue.  No cell in the atlas solves it: the best
+    vest-over-hose saturation gap in all 40 garment cells is 0.038, which is
+    nothing.  So the sheet is treated as a palette and not a constraint (RECIPE
+    4b) and the hose is desaturated in the UNIT'S OWN COPY of the cell.
+
+    Saturation only -- luminance is preserved, because the value lift and the
+    dark-blob gate already own value and a second thing moving it would make both
+    unreadable.  Medieval 2 and Shogun 2 both read the way they do because the
+    colour is concentrated, not because it is bright.
+    """
+    x0, y0, x1, y1 = rect
+    cell = a[y0:y1, x0:x1, :3]
+    h = cell.shape[0]
+    cut = int(round(h * (1.0 - hose_frac)))
+    hose = cell[cut:]
+    L = hose.mean(axis=2, keepdims=True)
+    before = float(_sat(hose))
+    out = L + (hose - L) * desat
+    # DESATURATING AT CONSTANT LUMINANCE LANDS THE HOSE ON FLESH TONE.  The first
+    # run of this pass turned the red swordsman's legs pale pink and he read as
+    # trouserless -- a different failure, not a fix.  Cloth has to sit BELOW skin
+    # in value and carry a warm neutral, so the hose is pulled toward undyed wool
+    # and darkened; skin on this roster measures L 90-120, wool sits at ~72.
+    out = out * (1.0 - tint) + np.array(WOOL, dtype=float) * tint
+    out *= value
+    a[y0:y1, x0:x1, :3][cut:] = np.clip(out, 0, 255)
+    res = a[y0:y1, x0:x1, :3][cut:]
+    return before, float(_sat(res)), float(res.mean())
+
+
+def _sat(px):
+    px = px.reshape(-1, 3)
+    px = px[px.mean(axis=1) > 25]
+    if len(px) == 0:
+        return 0.0
+    mx = px.max(axis=1); mn = px.min(axis=1)
+    return float(np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0).mean())
+
+
 def lift_garment(a, rect, target_L, max_frac40, iters=80):
     """Raise a garment cell to the roster's value benchmark, in place, hue intact.
 
@@ -167,6 +302,14 @@ def lift_garment(a, rect, target_L, max_frac40, iters=80):
     return g, before, stats(g)
 
 
+#: Units whose garment paints the LEGS in the faction colour.  Measured, not
+#: guessed: these are the cells whose hose is at least as saturated as the chest.
+ACCENT = {
+    "human_swordsman":    {"hose_frac": 0.55, "desat": 0.26, "tint": 0.45, "value": 0.78},
+    "human_sword_shield": {"hose_frac": 0.55, "desat": 0.30, "tint": 0.40, "value": 0.82},
+}
+
+
 def main():
     units = []
     for f in sorted(os.listdir(CFG_DIR)):
@@ -230,6 +373,22 @@ def main():
         gam, b4, af = lift_garment(a, g, target_L, max_frac40)
         print(f"[garment {n:20s}] cell {g}  footprint L{b4[0]:5.1f}/f{b4[1]:.3f} -> "
               f"L{af[0]:5.1f}/f{af[1]:.3f}  gamma {gam:.3f}")
+        liv = LIVERY.get(n)
+        if liv:
+            b4, af, meanL = apply_livery(a, g, liv[0], liv[1])
+            print(f"[livery  {n:20s}] {liv[0]}{'/' + liv[1] if liv[1] else '':10s} "
+                  f"saturation {b4:.3f} -> {af:.3f}, shading kept (mean L {meanL:.1f})")
+        # The accent pass predates LIVERY and did the same job worse: it desaturated
+        # and DIMMED the hose (value 0.78) to kill the red/blue leotard read.  Livery
+        # now governs colour outright, and running both stacked a darkening on top of
+        # a hue -- it is why the swordsman got DARKER when the shadow floor was
+        # raised.  A unit with a livery does not get an accent.
+        acc = None if LIVERY.get(n) else ACCENT.get(n)
+        if acc:
+            s0, s1, Lh = desaturate_hose(a, g, acc["hose_frac"], acc["desat"],
+                                         acc.get("tint", 0.35), acc.get("value", 0.80))
+            print(f"[accent  {n:20s}] hose saturation {s0:.3f} -> {s1:.3f}, "
+                  f"L now {Lh:.1f} (skin sits at 90-120, so it reads as cloth)")
 
     for name, sk, _ in units:
         face, nf, arm, ga, neck, gn = strips_for(a, sk["face_px"], sk["arm_px"], sk["neck_px"])

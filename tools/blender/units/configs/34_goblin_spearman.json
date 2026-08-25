@@ -1,0 +1,315 @@
+{
+ "hashes": {
+  "vhash": "b2ae9e29",
+  "uvhash": "f897ae88",
+  "note": "Measured on the body Caleb signed off 2026-08-18 and asserted bit-identical by arm_horde.py end to end AND by verify_horde_units.py from disk.  If arming or armouring a man moved a vertex, that is a bug -- so the number is recorded where both the build stage and the validation stage can see it, not left in a script."
+ },
+ "name": "goblin_spearman",
+ "blend": "assets/models/units/horde/goblin_units.blend",
+ "body": "gb_spearman_body",
+ "armature": "PSXRig_goblin",
+ "material": "gb_units_mat",
+ "sheet": "assets/textures/units/gb_units_sheet.png",
+ "bones": 41,
+ "armature_scale": 0.7,
+ "xspan_preserved": false,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 1.5,
+ "extra_meshes": [
+  "gb_spearman_face",
+  "gb_spearman_spear"
+ ],
+ "weapons": {
+  "gb_spearman_spear": 2.05
+ },
+ "ships_on": "grip_shoulder",
+ "config_note": "THE MISSING CONFIG (feasibility audit, Wave 0 step 1).  Until 2026-08-24 the goblin was the only race body with no config: invisible to `gates-all`, `verify`, `render_roster.py` and `dump_roster_facts.py`, and `export_units_glb.py` hand-wrote a GOBLIN_UNIT dict against object names documented only in prose.  Every value here was MEASURED off goblin_units.blend, not copied from the fork's prose: fingerprint 263/262/958/34, vhash b2ae9e29, uvhash f897ae88, raw X span 1.5043 (race-scaled, so xspan_preserved is false), armature object scale 0.70, standing height 1.3254 m = 0.736x the human, body texel mean L 88.9 / spread 169.9 / frac<L40 0.193.  The 15-file / 1,578-line fork in tools/blender/units/goblin/ is NOT extended by this config and NOT deleted (fossil law); the config exists so the generic tools can finally see this unit.",
+ "spear_note": "gb_spearman_spear is NOT re-imported from the armory and must not be.  The fork re-UV'd the armory `crude_spear` onto the wood and iron swatches of gb_units_sheet so the whole goblin stays ONE material / ONE image; a fresh `gear_import` would restore the GLB's own two flat materials and cost that.  So it is declared under `extra_meshes` + `weapons` (the pattern 1_human_spearman.json uses for he_spearman_spear), not under `gear_import`.  Its 2.05 m is the WORLD length: local span 2.400 x basis scale 1.22024 x rig scale 0.70.  Only the grip below was re-solved; no vertex moved (vhash b2ae9e29 asserted unchanged end to end).",
+ "grip": {
+  "gb_spearman_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.042456,
+    0.491655,
+    -0.008157
+   ],
+   "quat": [
+    0.503242,
+    -0.024119,
+    -0.862953,
+    -0.038451
+   ],
+   "basis": [
+    [
+     -0.600772977,
+     0.098019123,
+     -1.057595491,
+     0.042456374
+    ],
+    [
+     0.003572732,
+     1.215215683,
+     0.110602401,
+     0.49165538
+    ],
+    [
+     1.062117815,
+     0.051355615,
+     -0.598587394,
+     -0.008157119
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "basis_note": "THE FULL 4x4 IS THE TRUTH.  loc+quat alone lose this weapon's 1.22024 basis scale, which is 0.37 m of spear.  Any consumer that recomposes from loc+quat MUST re-apply the object's own scale.",
+   "source": "M_spearman_spear_attack (human_spearman, his hand, `grip`)",
+   "provenance": "re-matched to his palm-frame placement, his ruling 8/24",
+   "datum": "PALM FRAME -- palm centroid + PCA of the hand verts. The bone frame is not the datum; see palm_frame.py.",
+   "measured": {
+    "long_axis_deg_vs_his": 0.0,
+    "palm_to_surface_mm": 50.63304305076599,
+    "his_palm_to_surface_mm_scaled": 36.460973446522885,
+    "bonemid_to_surface_mm": 34.493882209062576,
+    "f_along_shaft": -0.019975721839338222,
+    "his_f": -0.0199755863300809,
+    "was_long_axis_deg": 90.00019636793864,
+    "was_palm_to_surface_mm": 32.76406228542328
+   }
+  }
+ },
+ "grip_shoulder": {
+  "gb_spearman_spear": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.022432,
+    -0.036529,
+    0.037364
+   ],
+   "quat": [
+    0.362343,
+    -0.256361,
+    -0.560522,
+    0.699143
+   ],
+   "scale": [
+    1.220261,
+    1.220244,
+    1.220266
+   ],
+   "basis": [
+    [
+     -0.739445746,
+     -0.267559946,
+     -0.933098614,
+     0.022431649
+    ],
+    [
+     0.968949139,
+     -0.133060932,
+     -0.729707003,
+     -0.03652937
+    ],
+    [
+     0.058251522,
+     -1.183089852,
+     0.293092966,
+     0.037364092
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "basis_note": "THE FULL 4x4 IS THE TRUTH: this weapon's basis carries a 1.22024 SCALE.  Rebuilding it from loc+quat drops it, which is 0.22 m of this weapon.",
+   "provenance": "re-matched to his palm-frame placement, his ruling 8/24",
+   "was": {
+    "angle_deg_vs_his": 90.00004951887148,
+    "note": "the placement his eye rejected on 2026-08-24; its angles were transferred in the hand-BONE frame"
+   },
+   "palm_frame_measured": {
+    "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+    "source": "D_lizard_spear (lizardman_spearman, his hand, `grip_shoulder`)",
+    "angle_deg_vs_his": 0.0,
+    "bone_mid_to_palm_centroid_mm": 16.748840474448325,
+    "his_bone_mid_to_palm_centroid_mm": 23.927033675023733,
+    "palm_to_surface_mm": 4.9664536491036415,
+    "his_palm_to_surface_mm_scaled": 4.966458034873722,
+    "bonemid_to_surface_mm": 6.811533588916063,
+    "f_along_shaft": 0.17932576395703625,
+    "his_f": 0.1793258463650927
+   }
+  }
+ },
+ "grip_note": "RUNG 2 -- FRACTION-OF-LENGTH, from BOTH of Caleb's own LOCKED holds of he_spearman_spear (configs/1, LOCKED 2026-08-19).  A weapon has ONE matrix_basis, so this unit inherits both states exactly as its donor records them: `grip` = his ATTACK hold, `grip_shoulder` = his RESTING carry.  THE FIGURE SHIPS ON `grip_shoulder`, which is the state the human spearman himself ships on and the state his roster row is judged in (his own anim.idle is HE_shoulder_idle).  Rung 1 (a verbatim basis) is FORFEIT for this rig and that is MEASURED, not quoted: the 21 deg hunch was baked with `armature_apply`, so these rest bones are not bit-identical to the human's -- mixamorig:RightHand diverges 10.856 deg and its head sits 71.91 mm away (worst bone 10.873 deg, LeftForeArm) -- so a verbatim loc would address a different point on the shaft.  The transfer therefore keeps the hand-relative ANGLES (both quaternions are his, byte-identical) and re-solves each TRANSLATION so the hand lands at the SAME FRACTION of this weapon's own long axis as it does on his: f = +0.18093 (carry) and f = -0.01032 (attack, his rear hand sits just past the butt cap) of a 2.2505 m spear, applied to this weapon's 2.400 m local span, with his residual hand-to-shaft offset carried in the bone-parent frame, which scales itself by the rig's 0.70.  MEASURED by BVHTree.find_nearest from the RightHand bone MIDPOINT: carry 5.99 mm against his 9.63, attack 24.57 mm against his 29.24 -- both tighter than his own, because this shaft was fattened x1.55 by the fork so its surface sits nearer any point.  No slide was applied and none was needed; sliding a weapon that already sits closer than the benchmark would only move the hand off the fraction that IS the transfer.  The ATTACK hold is deliberately NOT gated on fist distance -- his standing amendment, 8/19: a hand past the butt cap of a thrusting spear is the correct reading, not a floating weapon.  Basis SCALE 1.22024 is preserved exactly so the 2.05 m world length does not move.  This replaces the fork's own solver placement (s7_spear.py: a crude +Y->+Z rotate and a hand-typed -0.30 m slide), which the grip law forbids wherever a signed hold can be inherited.  No solver may overwrite these.",
+ "armour": {
+  "race": "goblin",
+  "tier": 4,
+  "prefix": "gb_spearman",
+  "pieces": [
+   "t4_scrap_hauberk",
+   "t4_rag_belt",
+   "t2_pot_helm",
+   "t4_pauldron_l",
+   "t4_pauldron_r",
+   "t3_bracer_l",
+   "t3_bracer_r",
+   "t4_tasset",
+   "t4_greave_l",
+   "t4_greave_r"
+  ]
+ },
+ "armour_note": "THE APPROVED INVERSION (research sec 2.3, decree 8/24 item 2): goblins wear dwarf gear that FITS.  So this set is deliberately COMPLETE, MATCHED and SYMMETRICAL -- corslet, belt, BOTH pauldrons, BOTH bracers, tasset, BOTH greaves -- against the orc's four ill-fitting mismatched scraps.  It is the t4 set with two deliberate substitutions, both forced by rulings: (1) the head is `t2_pot_helm` (helm_cap, 36 tris), never t4 `bucket_helm` or t5 `chief_helm`, because Caleb's eye ruled 'goblin t4/t5 helms swallow the head' and research sec 2.3 proposes NO enclosed helm for goblins at any tier -- measured, big_helm stands 142.2 mm off the body against pot_helm's 105.6 mm, and the pot is a brim that sits AROUND the skull; (2) bracers come from t3 because t4 ships none.  Every piece measured on THIS posed figure: 0 verts inside the body on all ten, 564/564 armour verts within 200 mm of it.  274 tris.",
+ "armour_head_fit": {
+  "pot_helm": "broad"
+ },
+ "armour_head_fit_note": "MEASURED FIX FOR A DEFECT HIS EYE ALREADY CAUGHT ONCE.  As the library ships it, `goblin_t2_pot_helm` is a near-cube 0.314 x 0.333 x 0.325 m -- 1.764x the goblin's head in width, 1.598x in depth and 1.319x IN HEIGHT, with its rim 35 mm BELOW his chin.  It does not sit on his head, it contains him: at 44 px he was a grey box with two feet.  The benchmark is Caleb's own APPROVED kettle hat on the human spearman, measured live from human_empire_units.blend every run rather than hardcoded: 1.716x the head wide, 1.502x deep, 0.656x TALL, rim at 47% up the head (the brow), crown +30 mm.  Mode `broad` puts all three on his ratios and re-seats the rim at the brow, which turns the box into the broad-brimmed pot research sec 2.3 actually asked for -- wide, shallow, sitting AROUND the skull, never over it, and no enclosed helm at any goblin tier.  The ORC deliberately gets mode `flatten` instead (height only, width untouched): the separation table forbids giving both horde bodies a brim, so the orc keeps a tight munition cap and the brim stays the goblin's alone.",
+ "armour_tone": {
+  "arm_crude_iron": 95.0,
+  "arm_pitted_iron": 69.9,
+  "arm_hide": 100.0,
+  "arm_rag": 100.0,
+  "iron_ruling": "L 95 IS CALEB'S OWN PICK, 2026-08-24, and the SHARED-IRON identity is preserved: the goblin's crude iron moves to exactly the same 95 as the orc's, because one dwarf quartermaster's stores dress two bodies.  THE PITTED IRON IS A DECISION AND IT IS FLAGGED.  He picked one rung and this blend carries TWO irons -- crude at 68 on six pieces and pitted at 50 on exactly one, gb_spearman_tasset.  Setting both to 95 would collapse a deliberate two-step into one value and lose the piece; leaving pitted at 50 while crude climbs to 95 turns the tasset into a 45 L hole on the thigh against a body of L 88.9, which is the dark-blob read research sec 2.3 warns about.  So pitted takes the SAME LIFT, not the same value: 95/68 = 1.397, applied to 50, gives 69.9.  The measured ratio between the two irons (0.735) is held exactly, so the pair still reads as one quartermaster's stores in two conditions.  IF HE WANTS BOTH AT 95 IT IS ONE NUMBER HERE and a re-run of apply_horde_tone.py -- the targets are absolute, so nothing has to be undone first.",
+  "note": "Absolute sRGB luminance targets, therefore IDEMPOTENT (the SKELETAL_TORSO_TARGETS pattern).  tools/blender/units/tone_armour_materials.py holds targets for six arm_* materials and NOT ONE of them is a horde material, so it cannot tone this blend -- these live in the config because they are per-unit data and the decree forbids a pipeline refactor in Wave 0.  As the library ships them the four measure L 153.9 / 102.0 / 122.8 / 127.9 against a goblin body of L 88.9: crude iron would be the brightest thing on the man, which is the exact 'white slab stuck to a chest' defect that tool was written for.  IRON IS SHARED WITH THE ORC AT THE SAME VALUES (68 / 50) and that is the identity, not a convenience: one dwarf quartermaster's stores, two bodies.  LEATHER AND RAG ARE NOT shared -- 100 here against the orc's 56 -- because the goblin's dress is the Erzgebirge miner's habit (greased Arschleder and Bergkittel, research anchor sec 2.2, L 90-110) while the orc's belt must match the dark kilt already painted on his own body (L 54.4).",
+  "arm_bright_iron": 165.0,
+  "arm_linen_white": 176.0,
+  "helm_materials_2026_08_24": "Two materials added with the redesigned kettle hat.  arm_bright_iron 165 is the rivet band at the brim junction (research sec 2.3 rule 6, bright-iron wear-through) and arm_linen_white 176 is the Erzgebirge miner's Fahrhaube hood edge at the nape, which sec 2.3 names as the goblin's value identity and the reason he never inherits the orc's dark-blob problem.  The SHARED L 95 crude iron is untouched -- one dwarf quartermaster's stores, two bodies, and that is the joke.",
+  "arm_crude_iron_b": 104.0,
+  "arm_crude_iron_d": 86.0,
+  "arm_hide_b": 109.5,
+  "arm_hide_d": 90.5,
+  "arm_pitted_iron_b": 76.5,
+  "arm_pitted_iron_d": 63.3,
+  "arm_rag_b": 109.5,
+  "arm_rag_d": 90.5,
+  "ladder_note_2026_08_24": "THE TONE TABLE IS NOW THE WHOLE BLEND'S, not just this man's, and that is forced rather than chosen: both tone gates iterate bpy.data.materials, so a material the equipment ladder puts in this file must have a target here or arming THIS unit fails on a piece he does not wear. Added by tools/blender/units/gen_horde_tier_configs.py. SUPERSEDES the note above that says arm_pitted_iron 'must not be listed' -- that was true of a blend holding one orc in five pieces; the t4 tasset and the t5 warboss pauldrons are pitted iron and they are in this file now. It still holds the measured 0.735 crude:pitted ratio (69.9 / 95.0 = 0.7358). The _d / _b siblings are the INTRA-REGIMENT TONE RUNGS (Caleb 8/24, '2-3 variants so its not visually too boring'): one factor 0.905 / 1.095 on the luminance target, hue and saturation untouched, so every ratio in this table survives on every rung."
+ },
+ "anim": {
+  "idle": "GB_spear_idle",
+  "walk": "GB_spear_walk",
+  "run": "GB_spear_scurry",
+  "attack": "GB_spear_attack",
+  "attack_variants": [
+   "GB_spear_attack",
+   "GB_spear_attack_hop"
+  ]
+ },
+ "anim_note": "The four clips this blend already holds (Mixamo, hips fcurves rescaled x0.010022 at import, fake-user flagged).  VERIFIED 2026-08-24 by evaluating the MESH, not the bones, in a clean room appended from disk -- tools/blender/units/verify_horde_clips.py.  The human HE_* library also binds on this rig (41 bone names identical) and was proven on HE_pole_idle in the same harness; gap-filling the death / hit / turn rows from it is a LATER animation pass, deliberately not wired here.  RE-POINTED 2026-08-25 to the horde carriage set (production/horde_carriage_rebake_report.json), Caleb's ruling \"arm and back hunched over pose. have the sword swing stay the same but take those poses i made\".  The `CLIP_*` sources stay in the blend as fossils; the config names the rebased `GB_spear_*` clips so the VAT bakes the carriage he signed off.  `attack_variants` carries the personality beat -- unnamed it would be an orphan (bake_bone_vat.py:151) and never reach the game.",
+ "notes": "Goblin Spearman.  Body ACCEPTED by Caleb 2026-08-18 ('all the other basics for each model looks great') -- silhouette, proportions, face fins and the 21 deg baked hunch are FROZEN.  Do NOT run `build_unit.py -- build` against this config: `build` derives from a parent and would delete this signed body.  Additive objects only (gb_spearman_face 26 tris holds the race read); the 263/262/958/34 fingerprint is the invariant the whole roster hangs on.  Armed and armoured 2026-08-24 by tools/blender/units/arm_horde.py, which asserts vhash/uvhash/fingerprint bit-identical end to end.  Whole man 818 tris = 434 body + 26 face + 84 spear + 274 armour.",
+ "grip_note_2026_08_24_correction": "SUPERSEDED IN PART, 2026-08-24, by Caleb's ruling: \"i feel like the weapons arent in the same spots as i had orignally placed in the humans hands.\"  He was right and the note above is where it went wrong.  It claims the transfer 'keeps the hand-relative ANGLES' -- but those angles were kept in the hand-BONE frame, and (a) on the ORC the bone sits 50.48 mm from the hand-mesh centroid against the human's 23.93 with the palm normal 12.5 deg off, so the angles landed 6.671 deg out and the choppa floated 29.44 mm from the visible palm; (b) on the GOBLIN the bone frame was fine, but his he_spearman_spear is a 29-vert box on local Z while the armory shaft is 148 verts on local Y, so a verbatim quaternion carried a 90 deg axis change straight through and pointed the spear at the ground.  Both passed every gate the note quotes, because the instrument was a surface distance from the BONE MIDPOINT and a surface distance cannot see an angle.  The grips are now re-matched in the PALM FRAME (tools/blender/units/palm_frame.py) and the per-hold blocks below carry the measurements.  What SURVIVES from the note above: the fraction-of-length station rule, which was right and is still used.",
+ "helm_rebuild": {
+  "tool": "tools/blender/units/redesign_race_helms.py -- Caleb 2026-08-24, \"the helmets on the orcs, goblins and undead dont really look right nor fit the asthetic\".  THIS PIECE IS NOT A PLAIN LIBRARY IMPORT ANY MORE: it is duplicate-and-edited from a donor and its FIT IS BAKED INTO VERTICES, so obj.scale carries only 1/rig-scale and there is nothing for a bone-parent to wipe (the 8/19 defect class).  ORDER MATTERS -- arm_horde.py and build_unit.py re-import the library piece and would overwrite it, so redesign_race_helms.py must be re-run after either of them.",
+  "objects": [
+   "gb_spearman_pot_helm"
+  ],
+  "donor": "he_spearman_helm -- CALEB'S OWN APPROVED KETTLE HAT, duplicated from the read-only human spearman that rides along in this blend and asserted bit-identical afterwards.  The reuse IS the design argument: goblins are the ones the dwarf fortress was built for, so they wear its uniform stock and it FITS (research sec 2.3).",
+  "design": "Brief sec 8.2: shallow round crown (never a cone); a real kettle-hat brim sweep that dips fore-and-aft and rises at the sides; one fore-and-aft comb ridge; a rivet band at the brim junction; the white hood edge at the nape.  The broad head-fit is unchanged and lands on his three ratios exactly.",
+  "measured": {
+   "w_x_head": 1.7165,
+   "d_x_head": 1.5021,
+   "h_x_head": 0.6485,
+   "rim_frac": 0.4749,
+   "crown_mm": 30.4,
+   "his_kettle_measured_live": {
+    "w": 1.7165,
+    "d": 1.5021,
+    "h": 0.656,
+    "rim_frac": 0.4749,
+    "crown_mm": 30.4
+   },
+   "tris": 73,
+   "tris_before": 36,
+   "apex_fan_merged_verts": 12,
+   "eye_visible_pct_before": 92.6,
+   "eye_visible_pct_after": 100.0,
+   "ear_verts_inside_helm": 0,
+   "whole_man_tris": 855,
+   "roster_register_ceiling": 903,
+   "verts": 64,
+   "inner_faces_removed": 42,
+   "sweep_amp_chosen": 0.2,
+   "sweep_solve": [
+    {
+     "amp_frac": 0.2,
+     "ears_inside": 5,
+     "ear_worst_mm": -36.5,
+     "body_inside": 0,
+     "body_worst_mm": 0.0
+    },
+    {
+     "amp_frac": 0.16,
+     "ears_inside": 5,
+     "ear_worst_mm": -34.6,
+     "body_inside": 0,
+     "body_worst_mm": 0.0
+    },
+    {
+     "amp_frac": 0.12,
+     "ears_inside": 5,
+     "ear_worst_mm": -32.7,
+     "body_inside": 0,
+     "body_worst_mm": 0.0
+    },
+    {
+     "amp_frac": 0.09,
+     "ears_inside": 7,
+     "ear_worst_mm": -31.2,
+     "body_inside": 0,
+     "body_worst_mm": 0.0
+    },
+    {
+     "amp_frac": 0.06,
+     "ears_inside": 7,
+     "ear_worst_mm": -29.7,
+     "body_inside": 0,
+     "body_worst_mm": 0.0
+    },
+    {
+     "amp_frac": 0.03,
+     "ears_inside": 9,
+     "ear_worst_mm": -59.3,
+     "body_inside": 0,
+     "body_worst_mm": 0.0
+    },
+    {
+     "amp_frac": 0.0,
+     "ears_inside": 9,
+     "ear_worst_mm": -56.3,
+     "body_inside": 1,
+     "body_worst_mm": -1.0
+    }
+   ],
+   "ear_clearance_mm": {
+    "left": 13.4,
+    "right": 13.4,
+    "ear_span": [
+     1.3338,
+     1.6662
+    ],
+    "brim_span": [
+     1.3472,
+     1.6528
+    ]
+   },
+   "ears_behind_shell": {
+    "n": 5,
+    "of": 22,
+    "worst_mm": -36.5,
+    "note": "REPORTED, NOT GATED.  A nearest-surface sign test cannot tell an ear passing UNDER a brim from one passing THROUGH it; the lateral clearance above is the check that can."
+   },
+   "surface_area_pct": {
+    "arm_bright_iron": 13.7,
+    "arm_crude_iron": 71.8,
+    "arm_linen_white": 14.5
+   },
+   "eye_visible_pct_before_note": "measured on the PRISTINE blend before any edit; the build's own `eye_before` reads 100 because by then the file on disk already carried a redesigned helm -- a before/after taken from a re-saved source is not a before."
+  }
+ }
+}

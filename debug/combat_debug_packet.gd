@@ -231,26 +231,34 @@ static func get_unit_type_stats(type_name: String) -> Dictionary:
 
 
 # =====================================
-# ALL UNITS REGISTRY (67 units)
+# ALL UNITS REGISTRY (69 units)
 # Mirrors battle_system/data/regiments/*.tres (id = filename minus "_regiment"),
 # grouped by each resource's `faction` field.
 # =====================================
 
 const FACTIONS: Dictionary = {
-	"human": ["ambwiz", "avengers", "bodygrd", "bram", "brdhrs", "briwiz",
-			  "carlgrd", "celwiz", "dragon", "empsword", "grtcanon", "grtcnwag",
-			  "grtsword", "halberdiers", "hammers", "human_general", "impcanon",
-			  "impcwag", "keelers", "knights", "mccapt", "mcsword", "mercxbow",
-			  "mortar", "mrtwag", "mtdrks", "peasant", "vale9th", "veyran",
-			  "voleygun", "vollywag", "war_wagon", "xbow"],
-	"undead": ["bandit", "barrowward", "gravearch", "graveknight", "skelwar",
-			   "undead_general"],
-	"horde": ["ashgar", "bruisers", "cavehop", "fanatic", "giant", "gloamgob",
-			  "gobarch", "gobsham", "horde_general", "ironback", "orc_reavers",
-			  "stonehurler", "troll", "tuskbow", "tusker", "wolfride", "wyvern"],
-	"lizardman": ["dreadfen_spears", "fen_behemoth", "fenrunner",
-				  "lizard_general", "misthunter", "raptor_rider", "scaleguard",
-				  "sunscale"],
+	# 2026-08-19 scrub: the three colleges of magic and the dragon are PARKED in
+	# _unused/ -- the Human Empire is a low-magic faction with no king and no
+	# academy.  matchlock added; everything else re-blocked crown/provincial/paid.
+	# 2026-08-24 roster decree: five factions; cavehop/fanatic/giant/wyvern/
+	# fenrunner PARKED in _unused/; Vespera's wing, gravclerk, gobguard and the
+	# whole Tegnar roster added.
+	"human": ["avengers", "bodygrd", "bram", "brdhrs", "carlgrd", "empsword",
+			  "grtcanon", "grtcnwag", "grtsword", "halberdiers", "hammers",
+			  "human_general", "impcanon", "impcwag", "keelers", "knights",
+			  "matchlock", "mccapt", "mcsword", "mercxbow", "mortar", "mrtwag",
+			  "mtdrks", "peasant", "vale9th", "veyran", "voleygun", "vollywag",
+			  "war_wagon", "xbow"],
+	"undead": ["bandit", "barrowward", "gravclerk", "gravearch", "graveknight",
+			   "skelwar", "undead_general", "vespera", "vespera_risen",
+			   "vespera_shrouded"],
+	"horde": ["ashgar", "bruisers", "gloamgob", "gobarch", "gobguard", "gobsham",
+			  "horde_general", "ironback", "orc_reavers", "stonehurler", "troll",
+			  "tuskbow", "tusker", "wolfride"],
+	"lizardman": ["dreadfen_spears", "fen_behemoth", "lizard_general",
+				  "misthunter", "raptor_rider", "scaleguard", "sunscale"],
+	"tegnar": ["tegnar_footband", "tegnar_general", "tegnar_outrider",
+			   "tegnar_sworn", "tegnar_tugan"],
 	"neutral": ["caravan", "packpony", "sheep"],
 }
 

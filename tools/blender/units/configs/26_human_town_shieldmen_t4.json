@@ -1,0 +1,73 @@
+{
+ "name": "human_town_shieldmen_t4",
+ "variant_of": "human_town_shieldmen",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "body": "he_town_shieldmen_body",
+ "armature": "PSXRig_town_shieldmen",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 26.4,
+ "gear_import": [
+  {
+   "name": "he_town_shieldmen_sword",
+   "glb": "human\\arming_sword.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 0.99
+  },
+  {
+   "name": "he_town_shieldmen_shield",
+   "glb": "human\\heater_shield.glb",
+   "bone": "mixamorig:LeftForeArm",
+   "location": [
+    0.6384,
+    -0.03,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    180
+   ],
+   "length": 0.7033
+  }
+ ],
+ "helm": {
+  "name": "he_town_shieldmen_helm",
+  "bone": "mixamorig:Head",
+  "shared_with": "human_town_shieldmen"
+ },
+ "armour": {
+  "race": "human",
+  "tier": 4,
+  "prefix": "he_town_shieldmen_t4",
+  "pieces": [
+   "t4_cuirass",
+   "t4_gorget",
+   "t4_pauldron_l",
+   "t4_pauldron_r",
+   "t4_tasset",
+   "t4_greave_l",
+   "t4_greave_r",
+   "t3_bracer_l",
+   "t3_bracer_r"
+  ]
+ },
+ "notes": "EQUIPMENT TIER 4 of human_town_shieldmen (provincial bloc, born t2, caps t4).  Same body, rig, helm and weapon as the base unit -- only the armour object set differs, which is exactly what the model layer swaps on `equipment_tier`.  Built by build_tier_armour.py; NEVER by build_unit.py -- build."
+}

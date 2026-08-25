@@ -1,0 +1,52 @@
+{
+ "name": "human_village_levy_t2",
+ "variant_of": "human_village_levy",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "body": "he_village_levy_body",
+ "armature": "PSXRig_village_levy",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 19.8,
+ "gear_import": [
+  {
+   "name": "he_village_levy_spear",
+   "glb": "human\\spear.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 2.72
+  }
+ ],
+ "helm": {
+  "name": "he_village_levy_helm",
+  "bone": "mixamorig:Head",
+  "shared_with": "human_village_levy"
+ },
+ "armour": {
+  "race": "human",
+  "tier": 2,
+  "prefix": "he_village_levy_t2",
+  "pieces": [
+   "t2_jerkin",
+   "t2_belt",
+   "t2_bracer_l",
+   "t2_bracer_r"
+  ]
+ },
+ "notes": "EQUIPMENT TIER 2 of human_village_levy (provincial bloc, born t1, caps t2).  Same body, rig, helm and weapon as the base unit -- only the armour object set differs, which is exactly what the model layer swaps on `equipment_tier`.  Built by build_tier_armour.py; NEVER by build_unit.py -- build."
+}

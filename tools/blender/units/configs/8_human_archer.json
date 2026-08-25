@@ -104,7 +104,21 @@
     "z_bottom": -0.05,
     "keep": 0.1
    }
-  ]
+  ],
+  "fit": {
+   "scale": [
+    1.40313,
+    1.23063,
+    1.07364
+   ],
+   "world_delta": [
+    -0.001,
+    -0.018,
+    -0.005
+   ],
+   "hold_front_rim": true,
+   "note": "Caleb's swordsman scale; the SEAT is solved for this helm -- a coif has no raised crown and his 40 mm drop buried it 13 mm inside the skull."
+  }
  },
  "gear_import": [
   {
@@ -135,5 +149,57 @@
    "t2_bracer_l",
    "t2_bracer_r"
   ]
- }
+ },
+ "grip": {
+  "he_archer_longbow": {
+   "bone": "mixamorig:LeftHand",
+   "loc": [
+    -0.06989,
+    -0.09883,
+    0.0671
+   ],
+   "quat": [
+    0.09126,
+    0.87111,
+    -0.31452,
+    -0.36594
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_shoulder_idle",
+  "march": "HE_shoulder_march",
+  "ready": "HE_pole_idle",
+  "walk": "HE_pole_walk",
+  "run": "HE_pole_run",
+  "attack": "HE_bow_loose",
+  "aim": "HE_bow_aim__archer",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right",
+  "draw": "HE_bow_draw"
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn.  Support-arm correction by Caleb: his LeftArm change is applied as a DELTA over every frame of the shared clip, so the arm still animates.",
+ "grip_shoulder": {
+  "he_archer_longbow": {
+   "bone": "mixamorig:LeftHand",
+   "loc": [
+    0.12566,
+    0.00311,
+    -0.22161
+   ],
+   "quat": [
+    0.1131,
+    -0.9772,
+    -0.1084,
+    0.1433
+   ]
+  }
+ },
+ "grip_shoulder_note": "CALEB'S OWN shouldered placements, recovered.  A weapon has ONE matrix_basis, so re-placing it for the attack overwrote the resting hold -- the halberd survived only because he never re-placed it.  `grip` = his ATTACK hold, `grip_shoulder` = his RESTING hold; apply whichever the current animation state calls for."
 }

@@ -56,6 +56,22 @@ import unit_lib as L                                            # noqa: E402
 #:   mail    oiled rings read DARKER than plate -- it is the t3 tier's whole read
 #:   leather sits in the cloth band; a jerkin is not meant to out-shout a tabard
 #:   cloth   tabards/cloaks hang over the garment and must not beat it
+#:
+#: THE UNDEAD BLOCK (2026-08-24) comes from `war_room/analysis/race_armor_research.md`
+#: section 1.3, which states its value register in absolute sRGB terms and is
+#: therefore directly expressible here:
+#:   * "Bone stays the brightest thing on the field. L 150-200 highs on the skull
+#:     and ribs" -> the bone PLAQUE armour sits at the bottom of that band (150) so
+#:     it never out-shouts the skull it is worn over, and the duller grey-bone
+#:     pieces separate from it at 112;
+#:   * "ONE dark step only: the iron/stone plate at L 55-75.  Do not add a second
+#:     dark" -> `arm_blacked_iron` 65, and it is the only entry below 100;
+#:   * "Vespera's faction desaturates one step further: linen at L 130-150" ->
+#:     `arm_linen_pale` 140, against Viktor's dirtier grave-cloth at 100;
+#:   * "Verdigris (approx. RGB 92 128 112) is the undead's only chroma and it
+#:     appears on fittings, never on a garment" -> sRGB L 119.2 by that RGB.  The
+#:     HUE is set once by `arm_undead_depth.py`; this pass only moves V, so
+#:     re-running it converges instead of bleaching the accent out.
 TARGET_L = {
     "arm_steel": 130.0,
     "arm_mail": 105.0,
@@ -63,6 +79,77 @@ TARGET_L = {
     "arm_leather_dk": 74.0,
     "arm_cloth": 95.0,
     "arm_gold": 140.0,
+    # undead.  `arm_bone` was 150 for one render and it was wrong: at 150 the
+    # plaque armour out-shone EVERY bone cell on the undead atlas (skull cap
+    # 122.4, leg 135.4, arm 108.3), so the grave-goods harness read brighter than
+    # the man wearing it and section 1.3's "bone stays the brightest thing on the
+    # field" was being satisfied by the ARMOUR instead of by the bone.  134 lands
+    # it just inside the body's own brightest bone cell -- fresh grave-goods
+    # against a weathered skull, which is also the tone-match law's own logic.
+    "arm_bone": 134.0,
+    "arm_bone_grey": 104.0,
+    "arm_rust_shell": 65.0,
+    "arm_blacked_iron": 65.0,
+    "arm_rag": 100.0,
+    "arm_linen_pale": 140.0,
+    "arm_verdigris": 119.2,
+    # --- THE UNDEAD RUST REGISTER (2026-08-24, Caleb: undead tiers are "more rag
+    # tag rusty armor").  Research section 1.3 permits exactly ONE dark step, at
+    # L 55-75, and forbids a second dark.  So the tier ladder is a walk DOWN that
+    # single band and never out of it -- t1 71.5 mean, t2 65.0, t3 60.3 -- with
+    # per-variant jitter inside the rung.  Every entry keeps `arm_rust_shell`'s
+    # ochre hue (sRGB 128,78,46); only V moves, so the bone (104/134) stays the
+    # brightest read and no second chroma enters the race.
+    #   pale 73  the least-corroded piece on the ladder, scrounged at t1
+    #   worn 70  t1c harness / t2b harness
+    #   dark 60  t2c, the warden's one borrowed iron piece, AND the arrow shafts
+    #   deep 56  t3c, the bottom of the permitted band
+    "arm_rust_pale": 73.0,
+    "arm_rust_worn": 70.0,
+    "arm_rust_dark": 60.0,
+    "arm_rust_deep": 56.0,
+    # Vespera's older shroud.  Section 1.3 bands her linen at L 130-150 and the
+    # shipped `arm_linen_pale` sits at 140; 132 is one step older, still inside.
+    "arm_linen_dim": 132.0,
+    # Arrow flights.  `arm_rag`'s value and hue exactly -- the arrows introduce NO
+    # new colour to a fenced palette -- but its own datablock so it can be
+    # double-sided without making every grave-cloth piece double-sided.
+    "arm_fletch": 100.0,
+    # --- LIZARDMEN (2026-08-24), research section 3.4.  The fen register is
+    # "two values, high separation, both against olive": bitumen-black at
+    # L 30-45 and bone/tooth at L 175-200, so the race reads BANDED at 44 px
+    # rather than tinted.  Black is safe here only because a bone edge and the
+    # pale belly are guaranteed light neighbours -- do not copy it to the horde.
+    #
+    # `arm_bone_tooth` EXISTS BECAUSE ONE KEY CANNOT SERVE TWO RACES.  The
+    # library ships lizard bracers/circlet on `arm_bone`, which the undead block
+    # above pins to 150 for a stated reason ("never out-shout the skull").  The
+    # lizard's light step is a DIFFERENT register (tooth and jaw, 175-200) worn
+    # over a mid-olive body, not over bone.  `arm_lizard_spearman.py` renames the
+    # lizard blend's copy on import so both numbers can be right at once.
+    "arm_fiber": 38.0,
+    "arm_scale": 42.0,
+    "arm_bone_tooth": 185.0,
+    #: the t2 reed-bundle pavise, same bitumen register as the quilted jacket
+    "wpn_reed_bitumen": 38.0,
+    # --- the LIZARD LADDER's three additions (2026-08-24, `lizard_ladder.py`).
+    # `arm_shell` is turtle CARAPACE -- keratin horn, not bone -- so it must never
+    # out-shout the tooth trim at 185.  Parked at the bottom of the light band so
+    # the race still reads as TWO values (bitumen ~40, bone 150-200) against a
+    # mid-olive body, rather than as a grey ramp.
+    "arm_shell": 150.0,
+    # bog iron: the only forged metal the fen has, and the rank itself.  BELOW the
+    # body benchmark of 89.1 on purpose -- SEC.3.4 makes the pale belly the outline's
+    # bottom edge, so the cuirass has to be the dark mass sitting above it.  It is
+    # not a second bitumen: 78 against 38 is a full stop of separation, and the
+    # piece always carries a tooth hem, which is its guaranteed light neighbour.
+    "arm_bog_iron": 78.0,
+    # research SEC.3.4 gives this one as a COLOUR, not a value: "the lizard's accent
+    # is OCHRE-RUST (approx. RGB 168 96 44)".  107.6 is that RGB's own sRGB
+    # luminance, so toning to it PINS the research's colour instead of drifting off
+    # it.  Sun-disc brow-band and shield boss ONLY -- it is how a player counts the
+    # Sunscale in a formation.
+    "arm_ochre_rust": 107.6,
 }
 COEF = (0.2126, 0.7152, 0.0722)
 
@@ -138,4 +225,11 @@ def main():
     print(f"[saved] {bpy.data.filepath}")
 
 
-main()
+# GUARDED so `TARGET_L`, `srgb_lum` and `solve_scale` can be IMPORTED.  Bare
+# `main()` at module scope meant `import tone_armour_materials` opened a blend,
+# re-toned it and saved it -- and raised `ValueError: '--' is not in list` first
+# on any caller that had no `--` in argv.  A race build that wants these numbers
+# must be able to read them without running the tool, or the numbers get copied
+# into a second file and the two drift.
+if __name__ == "__main__":
+    main()

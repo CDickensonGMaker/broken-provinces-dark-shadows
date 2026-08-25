@@ -28,7 +28,7 @@ const LARGE_HINTS := ["giant", "dragon", "treeman", "troll", "ogre", "mammoth", 
 const GENERAL_SPELLS := {
 	"empire": ["hold_the_line", "healing_light", "fireball"],
 	"dwarf": ["ancestral_might", "fireball"],
-	"greenskin": ["waaagh", "fireball"],
+	"greenskin": ["war_bellow", "fireball"],
 	"undead": ["dread_aura", "fireball"],
 }
 const SPELL_DIR := "res://battle_system/data/spells/"

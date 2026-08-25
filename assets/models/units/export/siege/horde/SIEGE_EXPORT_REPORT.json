@@ -1,0 +1,1202 @@
+{
+ "generated": "2026-08-25T05:51:08",
+ "contract": "production/GLB_EXPORT_HANDOFF_2026-08-24.md 6a",
+ "decree": "production/war_room/siege_weapons_decree_2026-08-25.md",
+ "spec": "tools/blender/siege/kazan_spec.py",
+ "race": "horde",
+ "px_per_m_at_44px_read": 25.88,
+ "engines": {
+  "stonehurler": {
+   "regiment_tres": "stonehurler_regiment.tres",
+   "display_name": "Kazan Stone-Thrower",
+   "source_glb": "assets/models/3d units/great_catapult.glb",
+   "source_sha256": "0696ed0221c4de044ae8d363a132fa0a39f5f355e449b38131932970fa3a79d5",
+   "source_sha256_after_run": "0696ed0221c4de044ae8d363a132fa0a39f5f355e449b38131932970fa3a79d5",
+   "glb": "assets/models/units/export/siege/horde/stonehurler.glb",
+   "blend": "assets/models/siege/horde/stonehurler.blend",
+   "tris_before": 372,
+   "tris_added_by_dressing": 496,
+   "tris_after": 868,
+   "verts_after": 528,
+   "tri_ceiling": 1000,
+   "under_ceiling": true,
+   "objects_before": 24,
+   "objects_after": 1,
+   "verts_welded_away": 496,
+   "materials_before": [
+    "Rope",
+    "Stone",
+    "Wood_Dark",
+    "Wood_Main"
+   ],
+   "materials_after": [
+    "hd_siege_mat"
+   ],
+   "material_note": "the four flat Model Zoo materials collapse to ONE painted material.  This is the re-dress: the source carried Wood_Main/Wood_Dark/Rope/Stone as untextured base colours, and the class distinction now lives in the sheet instead of in four draw calls.",
+   "scale_applied": 2.4,
+   "scale_rationale": "kazan_spec.py sec 2 -- collision constant, crew stature, sibling engines",
+   "source_forward": "+Y",
+   "yaw_applied_deg": 180.0,
+   "z_lift_m": -0.06478,
+   "dims_m_xyz": [
+    1.9591,
+    2.2979,
+    1.3006
+   ],
+   "bbox_min": [
+    -1.116,
+    -1.1311,
+    0.0
+   ],
+   "bbox_max": [
+    0.8431,
+    1.1668,
+    1.3006
+   ],
+   "arm_trim_z_native": 0.11,
+   "timber_recut": {
+    "members": 19,
+    "thicken": 1.25,
+    "taper": [
+     1.14,
+     0.88
+    ],
+    "worst_vertex_move_m": 0.0204,
+    "rows": [
+     {
+      "object": "AFrame_-1",
+      "long_axis": "z",
+      "t_lo": 0.88,
+      "t_hi": 1.14,
+      "max_vertex_move_m": 0.01275,
+      "dim_before": [
+       0.1425,
+       0.06,
+       0.4506
+      ],
+      "dim_after": [
+       0.1553,
+       0.0855,
+       0.4506
+      ]
+     },
+     {
+      "object": "AFrame_1",
+      "long_axis": "z",
+      "t_lo": 0.88,
+      "t_hi": 1.14,
+      "max_vertex_move_m": 0.01275,
+      "dim_before": [
+       0.1425,
+       0.06,
+       0.4506
+      ],
+      "dim_after": [
+       0.1553,
+       0.0855,
+       0.4506
+      ]
+     },
+     {
+      "object": "CenterBeam",
+      "long_axis": "x",
+      "t_lo": 0.88,
+      "t_hi": 1.14,
+      "max_vertex_move_m": 0.0204,
+      "dim_before": [
+       0.605,
+       0.096,
+       0.078
+      ],
+      "dim_after": [
+       0.605,
+       0.1368,
+       0.1111
+      ]
+     },
+     {
+      "object": "CrossRail_-0.35",
+      "long_axis": "x",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01658,
+      "dim_before": [
+       0.605,
+       0.072,
+       0.078
+      ],
+      "dim_after": [
+       0.605,
+       0.1026,
+       0.1111
+      ]
+     },
+     {
+      "object": "CrossRail_0.35",
+      "long_axis": "x",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01658,
+      "dim_before": [
+       0.605,
+       0.072,
+       0.078
+      ],
+      "dim_after": [
+       0.605,
+       0.1026,
+       0.1111
+      ]
+     },
+     {
+      "object": "DiagBrace_-1",
+      "long_axis": "z",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.00638,
+      "dim_before": [
+       0.03,
+       0.1755,
+       0.178
+      ],
+      "dim_after": [
+       0.0428,
+       0.1811,
+       0.178
+      ]
+     },
+     {
+      "object": "DiagBrace_1",
+      "long_axis": "z",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.00638,
+      "dim_before": [
+       0.03,
+       0.1755,
+       0.178
+      ],
+      "dim_after": [
+       0.0428,
+       0.1811,
+       0.178
+      ]
+     },
+     {
+      "object": "Foot_0",
+      "long_axis": "x",
+      "t_lo": 0.88,
+      "t_hi": 1.14,
+      "max_vertex_move_m": 0.01275,
+      "dim_before": [
+       0.06,
+       0.06,
+       0.04
+      ],
+      "dim_after": [
+       0.06,
+       0.0855,
+       0.057
+      ]
+     },
+     {
+      "object": "Foot_1",
+      "long_axis": "x",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01275,
+      "dim_before": [
+       0.06,
+       0.06,
+       0.04
+      ],
+      "dim_after": [
+       0.06,
+       0.0855,
+       0.057
+      ]
+     },
+     {
+      "object": "Foot_2",
+      "long_axis": "x",
+      "t_lo": 0.88,
+      "t_hi": 1.14,
+      "max_vertex_move_m": 0.01275,
+      "dim_before": [
+       0.06,
+       0.06,
+       0.04
+      ],
+      "dim_after": [
+       0.06,
+       0.0855,
+       0.057
+      ]
+     },
+     {
+      "object": "Foot_3",
+      "long_axis": "x",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01275,
+      "dim_before": [
+       0.06,
+       0.06,
+       0.04
+      ],
+      "dim_after": [
+       0.06,
+       0.0855,
+       0.057
+      ]
+     },
+     {
+      "object": "RearBrace_-1",
+      "long_axis": "y",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.00638,
+      "dim_before": [
+       0.03,
+       0.1486,
+       0.0906
+      ],
+      "dim_after": [
+       0.0428,
+       0.1486,
+       0.0977
+      ]
+     },
+     {
+      "object": "RearBrace_1",
+      "long_axis": "y",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.00638,
+      "dim_before": [
+       0.03,
+       0.1486,
+       0.0906
+      ],
+      "dim_after": [
+       0.0428,
+       0.1486,
+       0.0977
+      ]
+     },
+     {
+      "object": "SideRail_-1",
+      "long_axis": "y",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01658,
+      "dim_before": [
+       0.072,
+       0.88,
+       0.078
+      ],
+      "dim_after": [
+       0.1026,
+       0.88,
+       0.1111
+      ]
+     },
+     {
+      "object": "SideRail_1",
+      "long_axis": "y",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01658,
+      "dim_before": [
+       0.072,
+       0.88,
+       0.078
+      ],
+      "dim_after": [
+       0.1026,
+       0.88,
+       0.1111
+      ]
+     },
+     {
+      "object": "StopBar",
+      "long_axis": "x",
+      "t_lo": 0.88,
+      "t_hi": 1.14,
+      "max_vertex_move_m": 0.01632,
+      "dim_before": [
+       0.384,
+       0.05,
+       0.0768
+      ],
+      "dim_after": [
+       0.384,
+       0.0713,
+       0.1094
+      ]
+     },
+     {
+      "object": "StopSupport_-1",
+      "long_axis": "z",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.0085,
+      "dim_before": [
+       0.03,
+       0.04,
+       0.18
+      ],
+      "dim_after": [
+       0.0428,
+       0.057,
+       0.18
+      ]
+     },
+     {
+      "object": "StopSupport_1",
+      "long_axis": "z",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.0085,
+      "dim_before": [
+       0.03,
+       0.04,
+       0.18
+      ],
+      "dim_after": [
+       0.0428,
+       0.057,
+       0.18
+      ]
+     },
+     {
+      "object": "TopCrossbar",
+      "long_axis": "x",
+      "t_lo": 1.14,
+      "t_hi": 0.88,
+      "max_vertex_move_m": 0.01063,
+      "dim_before": [
+       0.35,
+       0.05,
+       0.05
+      ],
+      "dim_after": [
+       0.35,
+       0.0712,
+       0.0713
+      ]
+     }
+    ]
+   },
+   "dressing": [
+    {
+     "name": "WickerScreen_1",
+     "donor": "CrossRail_0.35",
+     "tris": 12,
+     "cls": "wicker",
+     "size_native": [
+      0.28,
+      0.028,
+      0.233
+     ],
+     "size_world": [
+      0.672,
+      0.0672,
+      0.5592
+     ],
+     "loc_native": [
+      0.0,
+      0.45,
+      0.216
+     ]
+    },
+    {
+     "name": "WickerScreen_0",
+     "donor": "CrossRail_0.35",
+     "tris": 12,
+     "cls": "wicker",
+     "size_native": [
+      0.14,
+      0.028,
+      0.21
+     ],
+     "size_world": [
+      0.3338,
+      0.1811,
+      0.504
+     ],
+     "loc_native": [
+      -0.205,
+      0.424,
+      0.206
+     ]
+    },
+    {
+     "name": "WickerScreen_2",
+     "donor": "CrossRail_0.35",
+     "tris": 12,
+     "cls": "wicker",
+     "size_native": [
+      0.14,
+      0.028,
+      0.21
+     ],
+     "size_world": [
+      0.3338,
+      0.1811,
+      0.504
+     ],
+     "loc_native": [
+      0.205,
+      0.424,
+      0.206
+     ]
+    },
+    {
+     "name": "ScreenPost_0",
+     "donor": "Foot_0",
+     "tris": 12,
+     "cls": "timber",
+     "size_native": [
+      0.038,
+      0.038,
+      0.255
+     ],
+     "size_world": [
+      0.0912,
+      0.0912,
+      0.612
+     ],
+     "loc_native": [
+      -0.145,
+      0.45,
+      0.212
+     ]
+    },
+    {
+     "name": "ScreenPost_1",
+     "donor": "Foot_0",
+     "tris": 12,
+     "cls": "timber",
+     "size_native": [
+      0.038,
+      0.038,
+      0.255
+     ],
+     "size_world": [
+      0.0912,
+      0.0912,
+      0.612
+     ],
+     "loc_native": [
+      0.145,
+      0.45,
+      0.212
+     ]
+    },
+    {
+     "name": "AmmoBasket",
+     "donor": "Spoon.001",
+     "tris": 56,
+     "cls": "wicker",
+     "size_native": [
+      0.24,
+      0.24,
+      0.16
+     ],
+     "size_world": [
+      0.576,
+      0.576,
+      0.384
+     ],
+     "loc_native": [
+      0.0,
+      0.3,
+      0.232
+     ]
+    },
+    {
+     "name": "Stone_0",
+     "donor": "Projectile",
+     "tris": 36,
+     "cls": "stone",
+     "size_native": [
+      0.088,
+      0.088,
+      0.088
+     ],
+     "size_world": [
+      0.2259,
+      0.1949,
+      0.2009
+     ],
+     "loc_native": [
+      -0.055,
+      0.275,
+      0.295
+     ]
+    },
+    {
+     "name": "Stone_1",
+     "donor": "Projectile",
+     "tris": 36,
+     "cls": "stone",
+     "size_native": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "size_world": [
+      0.207,
+      0.1967,
+      0.1989
+     ],
+     "loc_native": [
+      0.058,
+      0.288,
+      0.292
+     ]
+    },
+    {
+     "name": "Stone_2",
+     "donor": "Projectile",
+     "tris": 36,
+     "cls": "stone",
+     "size_native": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "size_world": [
+      0.1603,
+      0.1834,
+      0.1701
+     ],
+     "loc_native": [
+      0.0,
+      0.335,
+      0.3
+     ]
+    },
+    {
+     "name": "WindlassDrum",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "timber",
+     "size_native": [
+      0.09,
+      0.09,
+      0.24
+     ],
+     "size_world": [
+      0.576,
+      0.216,
+      0.216
+     ],
+     "loc_native": [
+      0.0,
+      -0.415,
+      0.205
+     ]
+    },
+    {
+     "name": "WindlassLever_0",
+     "donor": "ThrowingArm",
+     "tris": 12,
+     "cls": "timber",
+     "size_native": [
+      0.026,
+      0.026,
+      0.15
+     ],
+     "size_world": [
+      0.0624,
+      0.1927,
+      0.3572
+     ],
+     "loc_native": [
+      -0.135,
+      -0.446,
+      0.2705
+     ]
+    },
+    {
+     "name": "WindlassLever_1",
+     "donor": "ThrowingArm",
+     "tris": 12,
+     "cls": "timber",
+     "size_native": [
+      0.026,
+      0.026,
+      0.15
+     ],
+     "size_world": [
+      0.0624,
+      0.1927,
+      0.3572
+     ],
+     "loc_native": [
+      0.135,
+      -0.446,
+      0.2705
+     ]
+    },
+    {
+     "name": "CrewStep_0",
+     "donor": "Foot_0",
+     "tris": 12,
+     "cls": "timber",
+     "size_native": [
+      0.13,
+      0.22,
+      0.045
+     ],
+     "size_world": [
+      0.312,
+      0.528,
+      0.108
+     ],
+     "loc_native": [
+      0.4,
+      0.2,
+      0.0635
+     ]
+    },
+    {
+     "name": "CrewStep_1",
+     "donor": "Foot_0",
+     "tris": 12,
+     "cls": "timber",
+     "size_native": [
+      0.13,
+      0.22,
+      0.04
+     ],
+     "size_world": [
+      0.312,
+      0.528,
+      0.096
+     ],
+     "loc_native": [
+      0.375,
+      0.2,
+      0.106
+     ]
+    },
+    {
+     "name": "Lash_0",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "AFrame_-1",
+     "t": 0.07,
+     "section_half_extent_m": 0.0427,
+     "section_half_diagonal_m": 0.0554,
+     "size_world": [
+      0.2388,
+      0.2388,
+      0.132
+     ]
+    },
+    {
+     "name": "Lash_1",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "AFrame_1",
+     "t": 0.07,
+     "section_half_extent_m": 0.0427,
+     "section_half_diagonal_m": 0.0554,
+     "size_world": [
+      0.2388,
+      0.2388,
+      0.132
+     ]
+    },
+    {
+     "name": "Lash_2",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "AFrame_-1",
+     "t": 0.93,
+     "section_half_extent_m": 0.0427,
+     "section_half_diagonal_m": 0.0554,
+     "size_world": [
+      0.2388,
+      0.2388,
+      0.132
+     ]
+    },
+    {
+     "name": "Lash_3",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "AFrame_1",
+     "t": 0.93,
+     "section_half_extent_m": 0.0427,
+     "section_half_diagonal_m": 0.0554,
+     "size_world": [
+      0.2388,
+      0.2388,
+      0.132
+     ]
+    },
+    {
+     "name": "Lash_4",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "StopBar",
+     "t": 0.1,
+     "section_half_extent_m": 0.0547,
+     "section_half_diagonal_m": 0.0653,
+     "size_world": [
+      0.2963,
+      0.2963,
+      0.132
+     ]
+    },
+    {
+     "name": "Lash_5",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "StopBar",
+     "t": 0.9,
+     "section_half_extent_m": 0.0547,
+     "section_half_diagonal_m": 0.0653,
+     "size_world": [
+      0.2963,
+      0.2963,
+      0.132
+     ]
+    },
+    {
+     "name": "Lash_6",
+     "donor": "TorsionBundle",
+     "tris": 28,
+     "cls": "rope",
+     "wraps": "TorsionBundle",
+     "t": 0.5,
+     "section_half_extent_m": 0.06,
+     "section_half_diagonal_m": 0.06,
+     "size_world": [
+      0.3216,
+      0.3216,
+      0.132
+     ]
+    }
+   ],
+   "sheet": {
+    "png": "assets/textures/units/hd_units_sheet.png",
+    "wh": [
+     1228,
+     903
+    ],
+    "cell": [
+     12,
+     396,
+     576,
+     400
+    ],
+    "sha256_before": "1426e7f5f864638230931b010a494904cab7b1ff897c8888ff24e1e0cfd3c2ea",
+    "sha256_after": "4957a1c7ccfe0337d97194a0ae717b574720c0b857197b3ad14b147e87784c94",
+    "bytes_before": 27121,
+    "bytes_after": 36801,
+    "cell_was_blank": true,
+    "pixels_changed": 230400,
+    "pixels_changed_outside_cell": 0,
+    "cell_mean_L": 68.1,
+    "classes_painted": [
+     "rope",
+     "stone",
+     "timber",
+     "timber_dark",
+     "wicker"
+    ],
+    "war_paint": [
+     {
+      "glyph": "rings",
+      "colour": "bone_white",
+      "part": "AFrame_-1",
+      "rect": [
+       94,
+       422,
+       26,
+       26
+      ],
+      "repeat": 0,
+      "area": 0.1243
+     },
+     {
+      "glyph": "rings",
+      "colour": "bone_white",
+      "part": "AFrame_1",
+      "rect": [
+       152,
+       422,
+       26,
+       26
+      ],
+      "repeat": 0,
+      "area": 0.1243
+     },
+     {
+      "glyph": "chevrons",
+      "colour": "brass",
+      "part": "SideRail_-1",
+      "rect": [
+       455,
+       620,
+       19,
+       19
+      ],
+      "repeat": 0,
+      "area": 0.1745
+     },
+     {
+      "glyph": "chevrons",
+      "colour": "brass",
+      "part": "SideRail_-1",
+      "rect": [
+       503,
+       620,
+       19,
+       19
+      ],
+      "repeat": 1,
+      "area": 0.1745
+     },
+     {
+      "glyph": "chevrons",
+      "colour": "brass",
+      "part": "SideRail_-1",
+      "rect": [
+       551,
+       620,
+       19,
+       19
+      ],
+      "repeat": 2,
+      "area": 0.1745
+     },
+     {
+      "glyph": "chevrons",
+      "colour": "brass",
+      "part": "SideRail_1",
+      "rect": [
+       175,
+       645,
+       19,
+       19
+      ],
+      "repeat": 0,
+      "area": 0.1745
+     },
+     {
+      "glyph": "chevrons",
+      "colour": "brass",
+      "part": "SideRail_1",
+      "rect": [
+       223,
+       645,
+       19,
+       19
+      ],
+      "repeat": 1,
+      "area": 0.1745
+     },
+     {
+      "glyph": "chevrons",
+      "colour": "brass",
+      "part": "SideRail_1",
+      "rect": [
+       271,
+       645,
+       19,
+       19
+      ],
+      "repeat": 2,
+      "area": 0.1745
+     },
+     {
+      "glyph": "cross_bars",
+      "colour": "oxblood",
+      "part": "WickerScreen_1",
+      "rect": [
+       62,
+       546,
+       35,
+       35
+      ],
+      "repeat": 0,
+      "area": 0.2
+     }
+    ]
+   },
+   "uv": {
+    "islands": 264,
+    "packed_px_per_m": 67.88,
+    "measured_px_per_m": {
+     "faces": 868,
+     "min": 52.71,
+     "p05": 57.41,
+     "median": 65.65,
+     "p95": 67.88,
+     "max": 67.88
+    },
+    "race_band_px_per_m": [
+     57.7,
+     65.1
+    ],
+    "note": "islands are planar projections grouped by part and face normal, shelf-packed at the highest density that fits the cell -- the density is searched, not chosen.  Faces of one part sharing one normal bucket may overlap inside their own island; that is deliberate and harmless because every face in an island is the same material class."
+   },
+   "contact": {
+    "parts": 45,
+    "tolerance_m": 0.01,
+    "floaters": [],
+    "below_ground": [],
+    "worst_gap_m": 0.0048,
+    "note": "BVH face-face overlap decides contact; the gap is the two-way surface distance and is only reached by a part that overlaps nothing.  Part ids map to names through `dressing` and `kazan_spec.PLACEMENT`; `tools/blender/siege/verify_kazan.py` prints the named table."
+   },
+   "silhouette": {
+    "shape_normalised": {
+     "front": {
+      "px_before": 4069,
+      "px_after": 6071,
+      "delta_frac": 0.492,
+      "added_px": 2705,
+      "lost_px": 703,
+      "iou": 0.4969
+     },
+     "3/4": {
+      "px_before": 5044,
+      "px_after": 7523,
+      "delta_frac": 0.4915,
+      "added_px": 3085,
+      "lost_px": 606,
+      "iou": 0.5459
+     },
+     "side": {
+      "px_before": 3197,
+      "px_after": 5059,
+      "delta_frac": 0.5824,
+      "added_px": 2538,
+      "lost_px": 676,
+      "iou": 0.4396
+     },
+     "top": {
+      "px_before": 3079,
+      "px_after": 3923,
+      "delta_frac": 0.2741,
+      "added_px": 1763,
+      "lost_px": 919,
+      "iou": 0.4461
+     }
+    },
+    "worst_iou": 0.4396,
+    "mean_delta_frac": 0.46,
+    "shipping_size": {
+     "front": {
+      "px_before": 134,
+      "px_after": 890,
+      "delta_frac": 5.6418,
+      "added_px": 781,
+      "lost_px": 25,
+      "iou": 0.1191
+     },
+     "3/4": {
+      "px_before": 167,
+      "px_after": 1323,
+      "delta_frac": 6.9222,
+      "added_px": 1187,
+      "lost_px": 31,
+      "iou": 0.1004
+     },
+     "side": {
+      "px_before": 95,
+      "px_after": 905,
+      "delta_frac": 8.5263,
+      "added_px": 854,
+      "lost_px": 44,
+      "iou": 0.0537
+     },
+     "top": {
+      "px_before": 245,
+      "px_after": 1774,
+      "delta_frac": 6.2408,
+      "added_px": 1635,
+      "lost_px": 106,
+      "iou": 0.0739
+     }
+    },
+    "shipping_size_mean_delta_frac": 6.8328,
+    "note": "shape_normalised scales BOTH silhouettes so the prop's own bbox height is 88 px, which removes the x2.4 scale fix from the comparison and measures only what the dressing changed.  shipping_size is each at its own shipping scale at the project's 25.88 px/m register, which is what a player sees.  Both are measured before the contract yaw so front is front on both."
+   },
+   "glb_facts": {
+    "file_bytes": 98816,
+    "bin_chunk_bytes": 97404,
+    "gltf_version": "2.0",
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "materials": [
+     "hd_siege_mat"
+    ],
+    "images": 1,
+    "embedded_texture_bytes": 36801,
+    "image_mime": [
+     "image/png"
+    ],
+    "animations": 0,
+    "skins": 0,
+    "cameras": 0,
+    "vertex_attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "has_COLOR_0": false,
+    "has_JOINTS_0": false
+   },
+   "reimport": {
+    "mesh_objects": 1,
+    "non_mesh_nodes": [],
+    "tris": 868,
+    "verts": 1731,
+    "armatures": 0,
+    "actions": 0,
+    "images": 1,
+    "color_attributes": 0,
+    "shape_keys": 0,
+    "materials": [
+     "hd_siege_mat"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "dims_m_xyz": [
+     1.9591,
+     2.2979,
+     1.3006
+    ],
+    "base_z": 0.0,
+    "ngons": 0,
+    "loose_verts": 0,
+    "image_bytes": [
+     36801
+    ]
+   },
+   "glb_bytes": 98816,
+   "source_mesh_fingerprint_intact": true,
+   "gates": {
+    "tris_under_ceiling": true,
+    "no_armature": true,
+    "no_actions": true,
+    "no_color0": true,
+    "no_joints": true,
+    "no_shape_keys": true,
+    "texture_under_1mb": true,
+    "single_material": true,
+    "uv_present": true,
+    "no_ngons": true,
+    "base_at_z0": true,
+    "single_mesh": true,
+    "no_loose_verts": true,
+    "source_glb_unchanged": true,
+    "sheet_diff_inside_cell": true,
+    "sheet_cell_was_blank": true,
+    "sheet_under_1mb": true,
+    "cell_above_dark_blob_floor": true,
+    "every_glyph_marked": true,
+    "texel_density_in_race_band": true,
+    "silhouette_changed": true,
+    "fits_collision_box": true,
+    "taller_than_its_crew": true,
+    "no_floating_parts": true,
+    "nothing_below_ground": true
+   },
+   "PASS": true
+  }
+ },
+ "manifest_patch": {
+  "units": {
+   "stonehurler": {
+    "race": "horde",
+    "mount": false,
+    "engine_glb": "res://assets/models/units/export/siege/horde/stonehurler.glb"
+   }
+  }
+ },
+ "language_fences": [
+  {
+   "check": "total tris inside the hero-prop ceiling",
+   "pass": true,
+   "note": "868 of 1000 (+132 spare)"
+  },
+  {
+   "check": "every dressing piece is timber/rope/wicker/stone",
+   "pass": true,
+   "note": "[]"
+  },
+  {
+   "check": "no metal class exists on the engine at all",
+   "pass": true,
+   "note": "['rope', 'stone', 'timber', 'timber_dark', 'wicker']"
+  },
+  {
+   "check": "stone reads below bone_white",
+   "pass": true,
+   "note": "L 116.4 vs 176.1"
+  },
+  {
+   "check": "stone reads clear of the L 40-55 black-paint band",
+   "pass": true,
+   "note": "darkest stone L 88.6"
+  },
+  {
+   "check": "war paint is the GOBLIN glyph set only",
+   "pass": true,
+   "note": "['chevrons', 'cross_bars', 'rings']"
+  },
+  {
+   "check": "scaled engine fits artillery_formation's own collision box",
+   "pass": true,
+   "note": "1.61 x 2.19 x 1.43 m in (2.0, 1.5, 3.0)"
+  },
+  {
+   "check": "engine stands taller than its crew",
+   "pass": true,
+   "note": "1.426 m vs a 1.204 m goblin"
+  },
+  {
+   "check": "paint cell is inside the sheet",
+   "pass": true,
+   "note": "(12, 396, 576, 400) in 1228x903"
+  },
+  {
+   "check": "paint cell clears both used row bands",
+   "pass": true,
+   "note": "rows 396..795 vs used 268-357 and 812-891"
+  }
+ ],
+ "language_fences_pass": true,
+ "wiring_defects": [
+  {
+   "regiment": "stonehurler_regiment.tres",
+   "measured": "artillery_model -> artillery_catapult.tscn (great_catapult.glb) at artillery_model_scale (1,1,1); the source prop is 0.672 x 0.912 x 0.594 m, i.e. 0.91 m long",
+   "expected": "artillery_formation.gd:229-230 sizes every piece's collision as Vector3(2.0, 1.5, 3.0) * model_scale -- 'Artillery is roughly 2x1x3 meters'.  The shipped catapult is 3.3x shorter than the box the engine builds for it and shorter than the 1.204 m goblins crewing it.",
+   "action": "FIXED IN THE MESH here (scale x2.40 baked into the export, kazan_spec.py sec 2), NOT in the .tres -- battle_system/ is read-only to this tool.  A consumer of engine_glb must keep artillery_model_scale at (1,1,1) for this unit or it will double-apply."
+  }
+ ],
+ "contract_notes": [
+  "6a says forward -Y, and artillery_formation.gd already branches on _using_engine_glb to skip the legacy +PI.  This export faces -Y; a consumer must NOT re-add the legacy +PI.",
+  "6a's texture clause is met by PAINTING rather than vacuously: the human guns embed 0 bytes because their whole-square UVs are unpaintable.  This engine is re-unwrapped and carries a real cell in the race sheet, so its embedded texture is the first non-zero one in the siege class.",
+  "`assets/models/units/horde/textures/sheet_orc.png` was bit-identical to `assets/textures/units/hd_units_sheet.png` before this run and is NOT written here (only the path every orc config names is).  The mirror is now one cell behind; nothing samples the engine's cell through it, so no orc unit changes, but the duplicate is worth retiring.",
+  "the engine carries NO crew geometry and NO crew empties -- ArtilleryFormation places the arc procedurally (6a)."
+ ],
+ "seconds": 17.6,
+ "verified": true
+}

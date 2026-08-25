@@ -1,0 +1,90 @@
+{
+ "name": "orc_bruiser_t4b",
+ "variant_of": "orc_bruiser",
+ "tone_rung": "b",
+ "blend": "assets/models/units/horde/horde_units.blend",
+ "body": "or_bruiser_body",
+ "armature": "PSXRig_orc",
+ "material": "hd_units_mat",
+ "sheet": "assets/textures/units/hd_units_sheet.png",
+ "bones": 41,
+ "armature_scale": 1.05,
+ "xspan_preserved": false,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 1.5,
+ "gear_import": [
+  {
+   "name": "or_bruiser_choppa",
+   "glb": "horde\\choppa.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 0.835
+  }
+ ],
+ "weapons": {
+  "or_bruiser_choppa": 0.835
+ },
+ "extra_meshes": [
+  "or_bruiser_tusks"
+ ],
+ "armour": {
+  "race": "orc",
+  "tier": 4,
+  "prefix": "or_bruiser_t4b",
+  "pieces": [
+   "t4_plate_hauberk",
+   "t4_pauldron_l",
+   "t3_pauldron_r",
+   "t4_hide_belt",
+   "t4_tasset",
+   "t3_bracer_r",
+   "t3_crude_cap"
+  ]
+ },
+ "armour_head_fit": {
+  "crude_cap": "prebuilt"
+ },
+ "helm_rebuild": {
+  "tool": "tools/blender/units/build_horde_tiers.py -- the tier ladder.  A horde head piece is NEVER a plain library import: it is either a linked copy of the SIGNED helm (mesh datablock shared, so it cannot drift from his) or a sibling built by the approved helm's own recipe in build_horde_tier_helms.py.  ORDER MATTERS -- arm_horde.py and build_unit.py re-import the library piece and would overwrite it.",
+  "objects": [
+   "or_bruiser_t4b_crude_cap"
+  ],
+  "source": "linked copy of or_bruiser_crude_cap (Caleb's signed helm, 8/24)",
+  "measured": {
+   "tris": 178,
+   "note": "measured on the object build_horde_tiers.py made this run. 178 is the SIGNED helm's own count where the mesh datablock is shared, so this number cannot drift from his without his helm drifting too."
+  }
+ },
+ "armour_tone": {
+  "arm_crude_iron": 95.0,
+  "arm_pitted_iron": 69.9,
+  "arm_hide": 56.0,
+  "arm_bright_iron": 165.0,
+  "arm_crude_iron_d": 86.0,
+  "arm_pitted_iron_d": 63.3,
+  "arm_hide_d": 50.7,
+  "arm_crude_iron_b": 104.0,
+  "arm_pitted_iron_b": 76.5,
+  "arm_hide_b": 61.3,
+  "rung_note": "TONE RUNG 'b'.  One multiplicative factor (0.905) on every jitterable sRGB-L target, so every measured ratio survives by construction -- including the 0.735 crude:pitted ratio Caleb's L 95 ruling preserved. Hue and saturation never move (one scalar on the LINEAR colour). arm_bright_iron and arm_linen_white are NOT jittered: they are the RIM values that carry the race's light end. THE WHOLE BLEND'S TABLE IS CARRIED HERE because both tone gates iterate bpy.data.materials."
+ },
+ "notes": "HORDE EQUIPMENT RUNG t4 (Slab-Lord), intra-regiment look variant 'b' of orc_bruiser.  Same body, rig, weapon and helm datablock as the signed unit -- only the armour object set and its tone rung differ.  Caleb 8/24: 'every unit type gets 2-3 variants so its not visually too boring'. Grammar: orcs never wear a matched pair.  Built by build_horde_tiers.py; NEVER by build_unit.py -- build, whose first act is to delete the objects a config names, which here is a signed body.",
+ "measured": {
+  "armour_tris": 394,
+  "whole_man_tris": 918,
+  "rung_ceiling": 930,
+  "fixed_tris": 524,
+  "note": "whole man = body + extra meshes + weapon + armour, counted off the objects. The rung ceiling replaces the old blanket 434-903 register; see horde_tier_ladder.RUNG_CEILING for why a range measured off line troopers cannot bound a five-rung ladder."
+ }
+}

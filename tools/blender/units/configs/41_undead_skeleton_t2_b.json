@@ -1,0 +1,122 @@
+{
+ "name": "undead_skeleton_t2_b",
+ "variant_of": "undead_skeleton",
+ "title": "Barrow-Sworn -- Unhelmed",
+ "blend": "assets/models/units/undead_army/undead_army_units.blend",
+ "body": "ud_skeleton_body",
+ "armature": "PSXRig_skeleton",
+ "material": "ud_bone_mat",
+ "sheet": "assets/textures/units/ud_units_sheet.png",
+ "atlas": "assets/textures/units/ud_units_atlas.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": true,
+ "bone_texture": true,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 1.5,
+ "gear_import": [
+  {
+   "name": "ud_skeleton_sword",
+   "glb": "undead\\rusted_sword.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 0.958
+  }
+ ],
+ "weapons": {
+  "ud_skeleton_sword": 0.958
+ },
+ "anim": {
+  "idle": "UD_sword_idle",
+  "prime": "UD_sword_prime",
+  "attack": "UD_sword_attack",
+  "walk": "UD_sword_walk",
+  "run": "UD_sword_run",
+  "block": "UD_sword_block",
+  "death_front": "UD_sword_death",
+  "death_back": "UD_death_back",
+  "death_left": "UD_death_left",
+  "death_right": "UD_death_right",
+  "hit": "UD_hit_react",
+  "turn_left": "UD_turn_left",
+  "turn_right": "UD_turn_right",
+  "attack_variants": [
+   "UD_sword_attack",
+   "UD_sword_attack_b",
+   "UD_sword_attack_c",
+   "UD_sword_attack_d",
+   "UD_sword_attack_e"
+  ]
+ },
+ "anim_note": "RE-POINTED 2026-08-25 to the undead personality set.  Every verb now names its `UD_*` derived clip (1:1 with production/undead_personality_report.json: shamble on walk/run, clumsy on the attacks, slow on the holds, deaths and hit_react verbatim).  The `HE_*` names this map used to carry DO NOT EXIST in undead_army_units.blend -- measured, 23 actions, all `UD_*` -- so they were failing the VAT baker's missing-clip guard (bake_bone_vat.py:134) and silently skipping the torso-pitch and foot-slide gates, which report and pass when the clip is absent (unit_lib.py:1148).",
+ "extra_meshes": [
+  "ud_skeleton_sword",
+  "ud_skel_t2b_arrow_1"
+ ],
+ "armour": {
+  "race": "undead",
+  "tier": 2,
+  "prefix": "ud_skel_t2b",
+  "pieces": [
+   "t4_grave_cuirass",
+   "t4_grave_gorget",
+   "t4_grave_tasset",
+   "t4_grave_belt",
+   "t4_rerebrace_l",
+   "t2_pauldron_l"
+  ],
+  "materials": {
+   "grave_cuirass": "arm_rust_worn",
+   "grave_gorget": "arm_verdigris",
+   "grave_tasset": "arm_rust_worn",
+   "grave_belt": "arm_rag",
+   "rerebrace_l": "arm_rust_worn",
+   "pauldron_l": "arm_rust_worn"
+  },
+  "oversize": {
+   "grave_cuirass": [
+    1.12,
+    1.12,
+    1.0
+   ],
+   "grave_tasset": [
+    1.08,
+    1.08,
+    1.0
+   ]
+  }
+ },
+ "arrows": [
+  {
+   "name": "ud_skel_t2b_arrow_1",
+   "suffix": "arrow_1",
+   "target": "ud_skel_t2b_grave_cuirass",
+   "bone": "mixamorig:Spine1",
+   "anchor": [
+    "mixamorig:Spine1",
+    [
+     -0.05,
+     -0.1,
+     0.06
+    ]
+   ],
+   "tilt": [
+    -10.0,
+    26.0
+   ]
+  }
+ ],
+ "arrow_law": "DECORATION, not gear.  Built ONCE by duplicate-edit off he_spearman_spear (build_undead_variants.py: keep the 4-sided head + two shaft quads, delete the rest, move vertices -- no primitive is created, per the 2026-08-04 no-procedural-geometry ruling) and instanced onto the figures.  The entry point and its normal are READ off the target surface with closest_point_on_mesh; the anchor offset only seeds the query.  Bone-parented to the nearest bone so they ride the clips, asserted tip-inside across HE_sword_walk.  Never through the skull: every arrow vertex and every sampled point along the shaft is asserted clear of the skull cells.",
+ "notes": "REGIMENT VARIANT 'b' of the t2 rung -- Caleb 2026-08-24: \"make variants of each type of unit ... so its not visually too boring\" and \"more rag tag rusty armor and maybe some arrows sticking out of them\".  HELM OFF -- the bare skull is this race's frozen identity and taking the helm off a man in the same rank is the cheapest legible variation the ladder owns.  One rerebrace, on the left, and a mismatched leather pauldron over it: the outline still widens at the chest (SEC.1.3's t2 job) but it is no longer symmetric.  One arrow in the cuirass.  Shares the base unit's BODY, RIG, WEAPON and (where named) HELM datablocks -- a variant may not own any of them (grip_law.require_variant_inheritance).  Built by build_undead_variants.py; NEVER by build_unit.py -- build."
+}

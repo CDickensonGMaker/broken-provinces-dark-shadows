@@ -992,6 +992,12 @@ def import_gear(glb_path, name, verbose=True):
     obj.matrix_world = Matrix.Identity(4)          # drop the contact-sheet offset
     obj.name = name
     obj.data.name = name + "_mesh"
+    # `import_scene.gltf` leaves what it imported SELECTED, and selection is saved
+    # in the .blend.  The roster render goes to Caleb's phone and shipping state
+    # means nothing selected -- the last armour piece imported was still carrying
+    # an orange outline in the delivered file.  Deselect at the source rather than
+    # remembering to tidy up per build.
+    obj.select_set(False)
     for i, m in enumerate(list(obj.data.materials)):
         if m is None:
             continue
@@ -1030,6 +1036,29 @@ def place_gear(obj, arm, bone, location, rotation_deg=(0, 0, 0)):
              @ Euler([math.radians(a) for a in rotation_deg], 'XYZ').to_matrix().to_4x4())
     bone_parent_by_matrix(obj, arm, bone, world)
     return world
+
+
+def hold_front_rim(obj, rise, z_max=0.045, power=0.7):
+    """Seating a helm DOWN onto the head buries the face; raise the FRONT rim by
+    the same amount so the aperture holds at the brow line.
+
+    Caleb's 2026-08-19 helm fit moved the nasal+coif 40 mm down -- correct, the
+    helm had been perched 49 mm clear of the skull -- but the coif's front rim
+    went down with it and closed over the eyes.  The drop is azimuth-weighted
+    exactly like the `skirt` op that cut the aperture in the first place, so the
+    back of the coif keeps hanging and only the face side comes back up."""
+    import math
+    n = 0
+    for v in obj.data.vertices:
+        x, y, z = v.co
+        r = math.hypot(x, y)
+        if z <= z_max and r > 1e-6:
+            fr = ((1.0 - y / r) * 0.5) ** power        # 1 at the front (-Y), 0 at the back
+            if fr > 1e-6:
+                v.co.z = z + rise * fr
+                n += 1
+    obj.data.update()
+    return n
 
 
 def bone_parent_by_matrix(obj, arm, bone_name, world=None):
@@ -1091,6 +1120,370 @@ def set_weapon_length(obj, target_len, grip_world=None):
 
 
 # --------------------------------------------------------------- GATES -----
+
+# ------------------------------------------------- THE THREE MISSING GATES --
+#
+# Added 2026-08-24, WAVE 1 (Tegnar), under the decree's ruling: *"the
+# generalisation budget is spent once, on the Tegnar, where nothing approved can
+# break; the three missing gates land as new rows then."*
+#
+# The feasibility audit named the hole and it is the riskiest item in the whole
+# race programme:
+#
+#   > `run_gates` checks fingerprint, degenerate UVs, weight sums, bone count,
+#   > pose_position, object naming, filtering/packing, texture budget, tone rows,
+#   > gear parenting, helm tris, and armour fit.  **It has no gaze check, no
+#   > torso-pitch check and no foot-slide check.**  The +16.29 deg / 0-new-slide
+#   > evidence that unblocked the horde came from ad-hoc harnesses that are not
+#   > part of `gates-all` -- and those harnesses are broken now
+#   > (`goblin/s4_clips.py` imports a `measure` module that does not exist).
+#
+# THREE DESIGN RULES, so this cannot break a signed body:
+#
+#  1. **Additive rows only.**  Nothing existing is renamed, reordered or
+#     re-thresholded.  A unit that passed yesterday passes today plus three.
+#  2. **Every threshold was CALIBRATED by measuring all 33 shipped configs
+#     first** (`tegnar/calibrate_new_gates.py` prints the table).  A threshold
+#     chosen before the measurement is how a refactor destroys approved work.
+#  3. **A gate that cannot be measured REPORTS and PASSES.**  A unit with no
+#     walk clip has no foot slide to check; failing it would be failing it for
+#     the absence of an instrument, not for a defect.
+
+#: The human spearman's REST gaze, measured on the shipped blueprint: which local
+#: axis of `mixamorig:Head` points along the body's front (-Y), and where it
+#: sits.  Filled in by `gaze_vector` on first use rather than hardcoded blind.
+GAZE_BONE = "mixamorig:Head"
+GAZE_TOL_DEG = 15.0        # calibrated: shipped roster spans 0.00-0.00 deg yaw
+GAZE_PITCH_BAND = (-30.0, 30.0)
+
+TORSO_PITCH_BONES = ("mixamorig:Spine", "mixamorig:Spine2")
+TORSO_PITCH_BAND = (-8.0, 32.0)     # upright human .. deepest baked hunch (goblin 21)
+TORSO_PITCH_CLIP_DRIFT = 30.0       # a clip may lean; it may not fold the man over
+
+#: STRIDE, measured on the HUMAN at armature scale 1.0, per clip, by
+#: `tegnar/calibrate_new_gates.py` on 2026-08-24.  These are the reference the
+#: foot-slide gate compares a race against.
+#:
+#: WHY A STRIDE TABLE AND NOT AN ABSOLUTE SLIDE THRESHOLD -- the first version of
+#: this instrument looked for "planted ankle travel" and returned 604-862 mm on
+#: every shipped figure, which looks like catastrophic skating and is nothing of
+#: the kind.  These clips are IN-PLACE: the hips do not travel, the feet swing
+#: back and forth underneath, and the engine moves the character.  So world
+#: ankle travel during stance IS the stride, by construction, on a correct clip.
+#: An absolute millimetre threshold here would have failed all 39 units for a
+#: property they are supposed to have.  That is the "clean answer for the wrong
+#: reason" failure and it was two lines from shipping.
+#:
+#: What IS checkable, and what the feasibility audit says nothing measures:
+#:   > "the human `HE_walk` measures a 527 mm stride.  At 1.3547 the Tegnar's is
+#:   > 714 mm per step at the same cadence... if the RTS move speed is not raised
+#:   > by the same factor, HIS FEET SKATE -- and `run_gates` contains no
+#:   > foot-slide check.  Built, never connected, nothing notices."
+#: The contract that makes that engine number derivable is: **stride divided by
+#: armature scale must equal the human's stride for the SAME clip.**  If that
+#: holds, the engine multiplier is exactly `armature_scale` and can be written
+#: down.  If it drifts, the clip is not applying uniformly and no `.tres` number
+#: can fix it.
+HUMAN_STRIDE_MM = {
+    "HE_pole_walk":    1065.4,
+    "HE_sword_walk":    864.2,
+    "HE_twohand_walk":  890.9,
+    "HE_unarmed_walk":  954.8,
+}
+STRIDE_TOL_FRAC = 0.03      # a clip is deterministic; this is sampling slack only
+
+
+def gaze_vector(arm):
+    """The head's REST gaze direction in world space.
+
+    A Mixamo head bone runs UP the skull, so the bone's own +Y is not the gaze;
+    the gaze is the bone-local axis that points along the body's front.  That is
+    measured here rather than assumed, because assuming a facing is exactly the
+    defect that once rendered a skeleton with its spine down its chest while
+    every gate passed.
+
+    Returns (world direction, yaw off the body front in degrees, pitch off level
+    in degrees)."""
+    import math
+    b = arm.data.bones[GAZE_BONE]
+    M = arm.matrix_world @ b.matrix_local
+    front = Vector((0.0, -1.0, 0.0))              # BODY_FRONT_AXIS
+    # pick the bone-local axis whose world direction is most nearly the front
+    best, bestd = None, -2.0
+    for ax in range(3):
+        for s in (1.0, -1.0):
+            v = Vector((0, 0, 0))
+            v[ax] = s
+            w = (M.to_3x3() @ v).normalized()
+            d = w.dot(front)
+            if d > bestd:
+                best, bestd = w, d
+    yaw = math.degrees(math.atan2(best.x, -best.y))
+    pitch = math.degrees(math.asin(max(-1.0, min(1.0, best.z))))
+    return best, yaw, pitch
+
+
+def torso_pitch_deg(arm):
+    """Forward lean of the spine chain, in degrees, positive = leaning FORWARD.
+
+    Measured on the rest chain `Spine.head -> Spine2.tail` against world +Z and
+    signed along the body's front axis (-Y).  This is the number the horde's
+    hunch bake was judged on (+16.29 deg held on every frame) and until today it
+    lived only in an ad-hoc harness."""
+    import math
+    a = arm.data.bones[TORSO_PITCH_BONES[0]]
+    b = arm.data.bones[TORSO_PITCH_BONES[1]]
+    v = (arm.matrix_world @ b.tail_local) - (arm.matrix_world @ a.head_local)
+    if v.length < 1e-9:
+        return 0.0
+    v.normalize()
+    return math.degrees(math.atan2(-v.y, v.z))
+
+
+def torso_pitch_posed_deg(arm):
+    """The same measurement on the POSED chain, so a clip can be evaluated."""
+    import math
+    pa = arm.pose.bones[TORSO_PITCH_BONES[0]]
+    pb = arm.pose.bones[TORSO_PITCH_BONES[1]]
+    head = arm.matrix_world @ pa.head
+    tail = arm.matrix_world @ (pb.matrix @ Vector((0.0, pb.bone.length, 0.0)))
+    v = tail - head
+    if v.length < 1e-9:
+        return 0.0
+    v.normalize()
+    return math.degrees(math.atan2(-v.y, v.z))
+
+
+def pose_snapshot(arm):
+    """Every pose bone's `matrix_basis`, so a clip evaluation can be UNDONE.
+
+    THE DEFECT THIS EXISTS TO KILL (found 2026-08-24 by the horde tier ladder).
+    Clearing `animation_data.action` does NOT clear the pose: the fcurves have
+    already written into the pose bones' own properties, and with no action
+    assigned a later `frame_set` re-evaluates nothing, so the rig stays standing
+    on the last frame the clip was sampled at.  `run_gates` samples an idle clip
+    and a walk clip and then measures ARMOUR FIT -- so every unit gated after the
+    first one in a session had its plate measured against a man MID-STRIDE.  It
+    was worth 19 of 80 verts "inside the body" on a chest plate that is 0 inside
+    at rest, and 100 mm of "float" on one that stands 40 mm off.  Nothing failed
+    on the shipped roster because each of those runs re-opened its blend first;
+    the ladder builds fourteen figures in one session and it lit up immediately.
+    `build_tier_armour.py` already warns about this hazard in prose ("a rig left
+    on a clip poses the body while the plate stays put") -- this is that hazard,
+    arriving from inside the gate itself."""
+    return [(pb, pb.matrix_basis.copy()) for pb in arm.pose.bones]
+
+
+def pose_restore(snap):
+    for pb, m in snap:
+        pb.matrix_basis = m
+    bpy.context.view_layer.update()
+
+
+def _play(arm, action):
+    if arm.animation_data is None:
+        arm.animation_data_create()
+    arm.animation_data.action = action
+    slot = getattr(arm.animation_data, "action_slot", None)
+    if slot is None and getattr(action, "slots", None):
+        # Blender 5: actions are SLOTTED, and an action assigned without a slot
+        # evaluates to nothing at all -- silently, with no error and no motion.
+        try:
+            arm.animation_data.action_slot = action.slots[0]
+        except Exception:
+            pass
+
+
+def _stop(arm):
+    if arm.animation_data is not None:
+        arm.animation_data.action = None
+
+
+#: RACE CARRIAGE MASTERS -- a hand-placed pose Caleb signed, keyed by the blend
+#: whose rigs wear it.  The horde delta drives seven bones on foot; only the
+#: spine chain reaches the torso-pitch instrument, and the rest are applied
+#: anyway because applying the master verbatim is cheaper to defend than a
+#: subset.
+CARRIAGE_MASTERS = {
+    "horde_units.blend": "production/horde_carriage_delta.json",
+    "goblin_units.blend": "production/horde_carriage_delta.json",
+}
+
+
+def carriage_pitch_deg(cfg, arm):
+    """How much forward pitch does THIS RACE'S APPROVED MASTER POSE add?
+
+    THE GATE THIS EXISTS TO RE-REFERENCE.  `TORSO_PITCH_CLIP_DRIFT` is an
+    ABSOLUTE 30 deg, chosen from a calibration table taken BEFORE the carriage
+    wave: the measured span at the time was 0.00 .. 22.95 deg.  Caleb then placed
+    the orc's hunch by hand -- *"arm and back hunched over pose"* -- and it was
+    baked into the `OR_*` clips, so `4_orc_bruiser` now measures rest +10.78 ->
+    clip mean +57.86, a drift of 47.08, and the gate convicts HIS OWN LOCKED
+    CARRIAGE.  Per this project's precedent (the shouldered-blade ceiling in the
+    Tegnar pass: *"a gate demanding zero convicts his own approved pose"*), the
+    threshold is not raised -- the REFERENCE moves.  The clip is now allowed to
+    sit within 30 deg of EITHER the rig's rest carriage OR the rest carriage plus
+    his signed delta, and the tolerance is untouched at 30.
+
+    A race with no master returns 0.0, which makes the arithmetic and the row's
+    printed text bit-identical to what it has always been.  Humans, undead,
+    lizard and Tegnar are therefore unchanged by this."""
+    src = CARRIAGE_MASTERS.get(os.path.basename(cfg.get("blend", "")))
+    if not src:
+        return 0.0, None
+    path = os.path.join(_root(), src)
+    if not os.path.exists(path):
+        return 0.0, None
+    from mathutils import Quaternion
+    with open(path) as f:
+        doc = json.load(f)
+    rest_from = {bn: Matrix([v[0:3], v[3:6], v[6:9]]).to_3x3()
+                 for bn, v in doc["orc_rest_3x3"].items()}
+    snap = pose_snapshot(arm)
+    applied = []
+    for bn, v in doc["delta"].items():
+        pb = arm.pose.bones.get(bn)
+        if pb is None or bn not in rest_from:
+            continue
+        # D_to = K D_from K^-1, K = M_to^-1 M_from on the bones' REST rotations.
+        # Verbatim from `horde_carriage.transfer_delta`, which is the tool that
+        # authored the derived clips -- one definition, not a re-derivation.
+        K = (arm.data.bones[bn].matrix_local.to_3x3().normalized().inverted()
+             @ rest_from[bn].normalized())
+        kq = K.to_quaternion()
+        d = kq @ Quaternion(v["quat"]) @ kq.inverted()
+        pb.rotation_mode = 'QUATERNION'
+        pb.rotation_quaternion = d
+        applied.append(bn)
+    bpy.context.view_layer.update()
+    pitched = torso_pitch_posed_deg(arm) - torso_pitch_deg(arm)
+    pose_restore(snap)
+    return pitched, dict(master=src, bones=applied,
+                         torso_pitch_added_deg=round(pitched, 4))
+
+
+def _root():
+    return os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        "..", "..", ".."))
+
+
+def torso_pitch_report(cfg, arm):
+    """Rest pitch, plus the pitch across the config's idle clip if it is here."""
+    rest = torso_pitch_deg(arm)
+    carriage, cdoc = carriage_pitch_deg(cfg, arm)
+    out = dict(rest=rest, clip=None, lo=None, hi=None, mean=None, drift=None,
+               carriage_deg=round(carriage, 4), carriage=cdoc,
+               drift_vs_rest=None, drift_vs_carriage=None)
+    name = (cfg.get("anim") or {}).get("idle")
+    act = bpy.data.actions.get(name) if name else None
+    if act is None:
+        return out
+    was = arm.animation_data.action if arm.animation_data else None
+    snap = pose_snapshot(arm)
+    f0, f1 = [int(v) for v in act.frame_range]
+    _play(arm, act)
+    vals = []
+    for f in range(f0, f1 + 1, max(1, (f1 - f0) // 12)):
+        bpy.context.scene.frame_set(f)
+        bpy.context.view_layer.update()
+        vals.append(torso_pitch_posed_deg(arm))
+    if arm.animation_data:
+        arm.animation_data.action = was
+    bpy.context.scene.frame_set(1)
+    pose_restore(snap)
+    mean = sum(vals) / len(vals)
+    d_rest = abs(mean - rest)
+    d_carr = abs(mean - rest - carriage)
+    out.update(clip=name, lo=min(vals), hi=max(vals), mean=mean,
+               drift_vs_rest=d_rest, drift_vs_carriage=d_carr,
+               drift=min(d_rest, d_carr) if carriage else d_rest)
+    return out
+
+
+def foot_slide_report(cfg, arm, clip_key="walk"):
+    """Worst world travel of a PLANTED ankle, in millimetres.
+
+    The instrument, and why each part of it is the way it is:
+
+      * stance is found from the TOE, not from the ankle -- the toe is the part
+        that is actually on the ground, and an ankle's height varies with the
+        gait even when the foot is planted;
+      * a frame counts as stance when the toe is within 20 % of that foot's own
+        vertical travel of its own minimum, so the test adapts to a figure of
+        any scale instead of carrying a hardcoded millimetre;
+      * travel is measured in the HORIZONTAL plane in WORLD metres, because
+        skating is a world-space fact -- and it is measured per CONTIGUOUS
+        stance run, never across the whole clip, or the two separate footfalls
+        of a walk cycle read as one enormous slide.
+
+    A figure at armature scale s covers s x the ground per step at the same
+    cadence, so the returned figure is ALSO reported normalised by the scale --
+    a giant that slides proportionally exactly as much as the human is not
+    sliding any worse, and the raw millimetre would say he was."""
+    name = (cfg.get("anim") or {}).get(clip_key)
+    act = bpy.data.actions.get(name) if name else None
+    if act is None:
+        return dict(clip=None, worst_mm=None, stances=0)
+    was = arm.animation_data.action if arm.animation_data else None
+    snap = pose_snapshot(arm)
+    f0, f1 = [int(v) for v in act.frame_range]
+    _play(arm, act)
+    track = {s: [] for s in ("Left", "Right")}
+    for f in range(f0, f1 + 1):
+        bpy.context.scene.frame_set(f)
+        bpy.context.view_layer.update()
+        for s in track:
+            ank = arm.matrix_world @ arm.pose.bones["mixamorig:%sFoot" % s].head
+            toe = arm.matrix_world @ arm.pose.bones["mixamorig:%sToeBase" % s].head
+            track[s].append((toe.z, Vector((ank.x, ank.y, 0.0))))
+    if arm.animation_data:
+        arm.animation_data.action = was
+    bpy.context.scene.frame_set(1)
+    pose_restore(snap)
+
+    # SECOND instrument failure, and the calibration discipline is the only
+    # reason it did not ship.  The first version windowed each foot's travel to
+    # its own STANCE, detected as "toe within 20 % of that foot's own vertical
+    # travel of its own minimum".  That threshold is per-foot and self-relative,
+    # so a foot whose toe barely lifts gets a stance window covering most of the
+    # cycle while its partner gets a short one -- and the two then report wildly
+    # different distances for legs that are doing the same thing.  It failed
+    # 15 of 39 units including the APPROVED human spearman, at 33-64 % apart.
+    #
+    # An instrument that fails the accepted benchmark is measuring itself.
+    #
+    # Stride on an in-place clip needs no window at all: it is simply the
+    # horizontal extent of the ankle's path over the whole cycle.  Symmetric by
+    # construction on a symmetric walk, and it IS the number the engine's move
+    # speed has to match.
+    per_side, stances = {}, 0
+    for s, rows in track.items():
+        pts = [p for _, p in rows]
+        per_side[s] = 1000.0 * max((a - b).length for a in pts for b in pts)
+        zs = [r[0] for r in rows]
+        lo, hi = min(zs), max(zs)
+        thr = lo + 0.20 * max(1e-6, hi - lo)
+        prev = False
+        for z, _ in rows:
+            cur = z <= thr
+            if cur and not prev:
+                stances += 1
+            prev = cur
+    worst = max(per_side.values()) / 1000.0
+    scale = float(cfg.get("armature_scale", 1.0)) or 1.0
+    norm = worst * 1000.0 / scale
+    ref = HUMAN_STRIDE_MM.get(name)
+    # ASYMMETRY is the one thing that is a defect on its own terms, with no
+    # reference needed: two legs on one figure playing one clip must cover the
+    # same ground.  If they do not, one foot is dragging and no engine speed can
+    # be right for both.
+    asym = (abs(per_side["Left"] - per_side["Right"]) /
+            max(1e-6, max(per_side["Left"], per_side["Right"])))
+    return dict(clip=name, worst_mm=worst * 1000.0, stances=stances,
+                normalised_mm=norm, ref_mm=ref, scale=scale,
+                per_side_mm=per_side, asymmetry=asym,
+                drift_frac=(abs(norm - ref) / ref if ref else None))
+
 
 def run_gates(cfg, verbose=True):
     """Every law in one place.  Returns (ok, rows)."""
@@ -1225,6 +1618,14 @@ def run_gates(cfg, verbose=True):
     #   * nothing floating.  A fitted plate stands 8-14 mm off; the pieces meant
     #     to stand proud are flagged `oversized` by the library and only those are
     #     exempt.  Both halves report the covered total so the denominator shows.
+    # ARMOUR FIT IS A REST-POSE MEASUREMENT.  Warn loudly rather than silently
+    # measuring a plate against a man mid-stride -- see `pose_snapshot`.
+    posed = [pb.name for pb in arm.pose.bones
+             if (pb.matrix_basis - Matrix.Identity(4)).median_scale > 1e-6]
+    if posed and verbose:
+        print(f"  [WARN] {arm.name} is POSED at {len(posed)} bones ({posed[:4]}) -- "
+              f"every armour standoff below is measured against a man mid-stride")
+
     for name, rec in armour_pieces(cfg):
         o = bpy.data.objects.get(name)
         if not o:
@@ -1237,7 +1638,19 @@ def run_gates(cfg, verbose=True):
             not any(m.type == 'ARMATURE' for m in o.modifiers),
             len([m for m in o.modifiers if m.type == 'ARMATURE']))
         t = sum(len(p.vertices) - 2 for p in o.data.polygons)
-        chk(f"{name} {rec['tris']} tris (library)", t == rec["tris"], t)
+        # A piece listed in the config's `helm_rebuild` block is NOT a plain
+        # library import: it is duplicate-and-edited by
+        # tools/blender/units/redesign_race_helms.py (Caleb 2026-08-24, the three
+        # race helmets).  Its tri count is the config's own recorded measurement,
+        # so the gate still convicts a drifted rebuild -- it just stops asserting
+        # a number the piece is deliberately no longer at.
+        hr = cfg.get("helm_rebuild") or {}
+        if name in (hr.get("objects") or []):
+            want = (hr.get("measured") or {}).get("tris")
+            chk(f"{name} {want} tris (helm_rebuild, config-recorded)",
+                want is not None and t == want, t)
+        else:
+            chk(f"{name} {rec['tris']} tris (library)", t == rec["tris"], t)
         f = armour_fit(o, body)
         chk(f"{name} 0 verts inside the body", f["inside"] == 0,
             f"{f['inside']}/{f['near']} near of {f['verts']}  worst in "
@@ -1248,6 +1661,63 @@ def run_gates(cfg, verbose=True):
             f["worst_out_mm"] <= cap and f["near"] == f["verts"],
             f"worst out {f['worst_out_mm']:.1f} mm, {f['near']}/{f['verts']} within "
             f"{ARMOUR_PROXIMITY_M*1000:.0f} mm of the body")
+
+    # ---- THE FACE CONTRACT ------------------------------------------------- #
+    # Caleb rejected the Tegnar face TWICE -- 8/24 "the Tegner just looks like a
+    # bear man", then "still kinda have a dog face and it looks like they have
+    # abs on their face" -- and on the second pass every existing gate was green.
+    # A defect without a guard comes back, so the three quantities that were
+    # actually wrong are now rows here and not just asserts inside one race's
+    # build script.  A config opts in with a `face_contract` block; nothing
+    # without one is affected.
+    fc = cfg.get("face_contract")
+    if fc:
+        import mathutils
+        ys = float(fc.get("body_y_scale", 1.0))
+        hp = select_polys(body, groups=["Head"])
+        hv = {vi for pi in hp for vi in body.data.polygons[pi].vertices}
+        hco = [mathutils.Vector((v.co.x, v.co.y * ys, v.co.z))
+               for v in (body.data.vertices[i] for i in hv)]
+        hz0, hz1 = min(c.z for c in hco), max(c.z for c in hco)
+        hyf, hyb = min(c.y for c in hco), max(c.y for c in hco)
+        head_h = (hz1 - hz0) * 1000.0
+        head_d = (hyb - hyf) * 1000.0
+        fpz = [body.data.vertices[v].co.z
+               for pi in select_polys(body, groups=["Head"], facing=["y-"])
+               for v in body.data.polygons[pi].vertices]
+        isl = max(fpz) - min(fpz)
+        proud = 0.0
+        cov = 0.0
+        for nm in fc.get("objects", []):
+            o = bpy.data.objects.get(nm)
+            if not o:
+                chk(f"face form {nm} present", False, "MISSING")
+                continue
+            co = [mathutils.Vector((v.co.x, v.co.y * ys, v.co.z))
+                  for v in o.data.vertices]
+            pr = (hyf - min(c.y for c in co)) * 1000.0
+            wd = (max(c.x for c in co) - min(c.x for c in co)) * 1000.0
+            zs = max(c.z for c in co) - min(c.z for c in co)
+            proud = max(proud, pr)
+            cov += zs / isl
+            # SHORT AND BROAD.  A snout is narrow and long; a brow shelf and a
+            # pug are wide and shallow.  The 8/24 muzzle measured 109 mm wide
+            # over 103.5 mm proud = 1.05; the covers' own nose is about 2.3.
+            chk(f"{nm} wide-to-proud >= {fc['min_wide_to_proud']} (no snout)",
+                pr <= 0.0 or wd / pr >= fc["min_wide_to_proud"],
+                f"{wd:.1f} mm wide / {pr:.1f} mm proud = "
+                f"{(wd/pr if pr > 0 else 99):.2f}")
+        # THE PAINTED FACE MUST STAY VISIBLE.  The 8/24 mask covered 70 % of the
+        # head's front island, which measurably COST 22 % of the face's own
+        # horizontal structure at 44 px, and it read as a letterbox visor.
+        chk(f"face geometry covers <= {fc['max_island_cover']*100:.0f} % of the "
+            f"head's front island", cov <= fc["max_island_cover"] + 1e-6,
+            f"{cov*100:.1f} %")
+        # A SKULL IS NOT DEEPER THAN IT IS TALL.  Measured off crop_mow_head.png
+        # the covers' ratio is 1.00; the 8/24 blend shipped 1.334.
+        chk(f"head depth with face furniture <= {fc['max_depth_ratio']} x its "
+            f"height", (head_d + proud) / head_h <= fc["max_depth_ratio"] + 1e-6,
+            f"{head_d+proud:.1f} / {head_h:.1f} = {(head_d+proud)/head_h:.3f}")
 
     for wname, wlen in cfg.get("weapons", {}).items():
         o = bpy.data.objects.get(wname)
@@ -1260,6 +1730,60 @@ def run_gates(cfg, verbose=True):
             f"{o.parent_type}/{o.parent_bone}")
         chk(f"{wname} no armature modifier", not any(m.type == 'ARMATURE' for m in o.modifiers),
             len([m for m in o.modifiers if m.type == 'ARMATURE']))
+
+    # ---- THE THREE NEW ROWS (2026-08-24, Tegnar wave 1) ---------------------
+    # Additive.  Every threshold below came off the calibration table printed by
+    # `tegnar/calibrate_new_gates.py` across all shipped configs BEFORE any of
+    # these lines existed.  Measured spans at the time of writing:
+    #     gaze |yaw|        0.000 .. 0.000 deg   (39 units)
+    #     gaze pitch       -8.000 .. +0.000 deg  (orc -8, goblin -3, rest 0)
+    #     torso rest pitch -2.923 .. +12.849 deg (human -2.92, goblin +12.85)
+    #     torso clip drift  0.000 .. 22.948 deg  (orc's idle is the outlier)
+    #     stride/scale      604.3 .. 862.6 mm    (per clip, see HUMAN_STRIDE_MM)
+    _, yaw, gpitch = gaze_vector(arm)
+    chk("gaze yaw within %.0f deg of the body front" % GAZE_TOL_DEG,
+        abs(yaw) <= GAZE_TOL_DEG, f"{yaw:+.2f} deg")
+    chk("gaze pitch in [%.0f, %.0f] deg" % GAZE_PITCH_BAND,
+        GAZE_PITCH_BAND[0] <= gpitch <= GAZE_PITCH_BAND[1], f"{gpitch:+.2f} deg")
+
+    tp = torso_pitch_report(cfg, arm)
+    chk("torso rest pitch in [%.0f, %.0f] deg" % TORSO_PITCH_BAND,
+        TORSO_PITCH_BAND[0] <= tp["rest"] <= TORSO_PITCH_BAND[1],
+        f"{tp['rest']:+.2f} deg")
+    if tp["clip"]:
+        # THE REFERENCE MOVED, THE TOLERANCE DID NOT.  With no race carriage
+        # master this is the identical row it has always been, value text
+        # included.  With one, the drift is measured against whichever of the two
+        # APPROVED carriages -- the rig's rest, or the rest plus his signed delta
+        # -- the clip is nearer to, and the value names both.
+        extra = ("" if not tp["carriage_deg"] else
+                 f" [his carriage +{tp['carriage_deg']:.2f}: vs rest "
+                 f"{tp['drift_vs_rest']:.2f}, vs carriage {tp['drift_vs_carriage']:.2f}]")
+        chk("torso pitch persists across %s (drift <= %.0f deg)"
+            % (tp["clip"], TORSO_PITCH_CLIP_DRIFT),
+            tp["drift"] <= TORSO_PITCH_CLIP_DRIFT,
+            f"rest {tp['rest']:+.2f} -> clip mean {tp['mean']:+.2f} "
+            f"(drift {tp['drift']:.2f}, range {tp['lo']:+.2f}..{tp['hi']:+.2f}){extra}")
+    else:
+        chk("torso pitch across a clip", True, "no idle clip in this file - not measured")
+
+    fs = foot_slide_report(cfg, arm)
+    if fs["clip"] is None:
+        chk("foot slide / stride", True, "no walk clip in this file - not measured")
+    else:
+        chk(f"stride legs symmetric on {fs['clip']} (<= 12%)", fs["asymmetry"] <= 0.12,
+            f"L {fs['per_side_mm']['Left']:.1f} / R {fs['per_side_mm']['Right']:.1f} mm "
+            f"= {fs['asymmetry']*100:.1f}% apart")
+        if fs["ref_mm"]:
+            chk(f"stride/scale matches the human's {fs['clip']} "
+                f"({fs['ref_mm']:.1f} mm, +-{STRIDE_TOL_FRAC*100:.0f}%)",
+                fs["drift_frac"] <= STRIDE_TOL_FRAC,
+                f"{fs['worst_mm']:.1f} mm / {fs['scale']:.4f} = "
+                f"{fs['normalised_mm']:.1f} mm  -> ENGINE MOVE SPEED x{fs['scale']:.4f}")
+        else:
+            chk(f"stride on {fs['clip']} (race clip, no human reference)", True,
+                f"{fs['worst_mm']:.1f} mm / {fs['scale']:.4f} = "
+                f"{fs['normalised_mm']:.1f} mm  -> ENGINE MOVE SPEED x{fs['scale']:.4f}")
 
     if verbose:
         for n, p, v in rows:

@@ -1,0 +1,289 @@
+{
+ "units": {
+  "archer": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "archer_t2": "res://assets/models/units/export/human/archer_t2.glb"
+   }
+  },
+  "barrowward": {
+   "race": "undead",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "barrowward_t3": "res://assets/models/units/export/undead/barrowward_t3.glb",
+    "barrowward_t3_b": "res://assets/models/units/export/undead/barrowward_t3_b.glb",
+    "barrowward_t3_c": "res://assets/models/units/export/undead/barrowward_t3_c.glb"
+   }
+  },
+  "bruisers": {
+   "race": "horde",
+   "armature_scale": 1.05,
+   "mount": false,
+   "models": {
+    "bruisers_t3": "res://assets/models/units/export/horde/bruisers_t3.glb",
+    "bruisers_t3_b": "res://assets/models/units/export/horde/bruisers_t3_b.glb",
+    "bruisers_t3_c": "res://assets/models/units/export/horde/bruisers_t3_c.glb"
+   }
+  },
+  "crossbowman": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "crossbowman_t1": "res://assets/models/units/export/human/crossbowman_t1.glb",
+    "crossbowman_t2": "res://assets/models/units/export/human/crossbowman_t2.glb"
+   }
+  },
+  "dreadfen_spears": {
+   "race": "lizardman",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "dreadfen_spears_t2": "res://assets/models/units/export/lizardman/dreadfen_spears_t2.glb",
+    "dreadfen_spears_t2_b": "res://assets/models/units/export/lizardman/dreadfen_spears_t2_b.glb",
+    "dreadfen_spears_t2_c": "res://assets/models/units/export/lizardman/dreadfen_spears_t2_c.glb"
+   }
+  },
+  "gloamgob": {
+   "race": "horde",
+   "armature_scale": 0.7,
+   "mount": false,
+   "models": {
+    "gloamgob_t1": "res://assets/models/units/export/horde/gloamgob_t1.glb",
+    "gloamgob_t1_b": "res://assets/models/units/export/horde/gloamgob_t1_b.glb",
+    "gloamgob_t2": "res://assets/models/units/export/horde/gloamgob_t2.glb",
+    "gloamgob_t2_b": "res://assets/models/units/export/horde/gloamgob_t2_b.glb",
+    "gloamgob_t2_c": "res://assets/models/units/export/horde/gloamgob_t2_c.glb",
+    "gloamgob_t3": "res://assets/models/units/export/horde/gloamgob_t3.glb",
+    "gloamgob_t3_b": "res://assets/models/units/export/horde/gloamgob_t3_b.glb",
+    "gloamgob_t3_c": "res://assets/models/units/export/horde/gloamgob_t3_c.glb"
+   }
+  },
+  "gobguard": {
+   "race": "horde",
+   "armature_scale": 0.7,
+   "mount": false,
+   "models": {
+    "gobguard_t4": "res://assets/models/units/export/horde/gobguard_t4.glb",
+    "gobguard_t4_b": "res://assets/models/units/export/horde/gobguard_t4_b.glb",
+    "gobguard_t4_c": "res://assets/models/units/export/horde/gobguard_t4_c.glb",
+    "gobguard_t5": "res://assets/models/units/export/horde/gobguard_t5.glb",
+    "gobguard_t5_b": "res://assets/models/units/export/horde/gobguard_t5_b.glb",
+    "gobguard_t5_c": "res://assets/models/units/export/horde/gobguard_t5_c.glb"
+   }
+  },
+  "graveknight": {
+   "race": "undead",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "graveknight_t2": "res://assets/models/units/export/undead/graveknight_t2.glb"
+   }
+  },
+  "ironback": {
+   "race": "horde",
+   "armature_scale": 1.05,
+   "mount": false,
+   "models": {
+    "ironback_t4": "res://assets/models/units/export/horde/ironback_t4.glb",
+    "ironback_t4_b": "res://assets/models/units/export/horde/ironback_t4_b.glb",
+    "ironback_t4_c": "res://assets/models/units/export/horde/ironback_t4_c.glb",
+    "ironback_t5": "res://assets/models/units/export/horde/ironback_t5.glb",
+    "ironback_t5_b": "res://assets/models/units/export/horde/ironback_t5_b.glb",
+    "ironback_t5_c": "res://assets/models/units/export/horde/ironback_t5_c.glb"
+   }
+  },
+  "knight": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "knight_t4": "res://assets/models/units/export/human/knight_t4.glb"
+   }
+  },
+  "misthunter": {
+   "race": "lizardman",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "misthunter_t1": "res://assets/models/units/export/lizardman/misthunter_t1.glb",
+    "misthunter_t1_b": "res://assets/models/units/export/lizardman/misthunter_t1_b.glb",
+    "misthunter_t1_c": "res://assets/models/units/export/lizardman/misthunter_t1_c.glb"
+   }
+  },
+  "orc_reavers": {
+   "race": "horde",
+   "armature_scale": 1.05,
+   "mount": false,
+   "models": {
+    "orc_reavers_t1": "res://assets/models/units/export/horde/orc_reavers_t1.glb",
+    "orc_reavers_t1_b": "res://assets/models/units/export/horde/orc_reavers_t1_b.glb",
+    "orc_reavers_t2": "res://assets/models/units/export/horde/orc_reavers_t2.glb",
+    "orc_reavers_t2_b": "res://assets/models/units/export/horde/orc_reavers_t2_b.glb",
+    "orc_reavers_t2_c": "res://assets/models/units/export/horde/orc_reavers_t2_c.glb"
+   }
+  },
+  "raptor_rider": {
+   "race": "lizardman",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "raptor_rider_t2": "res://assets/models/units/export/lizardman/raptor_rider_t2.glb",
+    "raptor_rider_t2_b": "res://assets/models/units/export/lizardman/raptor_rider_t2_b.glb"
+   }
+  },
+  "road_wardens": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "road_wardens_t2": "res://assets/models/units/export/human/road_wardens_t2.glb"
+   }
+  },
+  "skelwar": {
+   "race": "undead",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "skelwar_t1": "res://assets/models/units/export/undead/skelwar_t1.glb",
+    "skelwar_t1_b": "res://assets/models/units/export/undead/skelwar_t1_b.glb",
+    "skelwar_t1_c": "res://assets/models/units/export/undead/skelwar_t1_c.glb",
+    "skelwar_t2": "res://assets/models/units/export/undead/skelwar_t2.glb",
+    "skelwar_t2_b": "res://assets/models/units/export/undead/skelwar_t2_b.glb",
+    "skelwar_t2_c": "res://assets/models/units/export/undead/skelwar_t2_c.glb"
+   }
+  },
+  "spearman": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "spearman_t2": "res://assets/models/units/export/human/spearman_t2.glb"
+   }
+  },
+  "sunscale": {
+   "race": "lizardman",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "sunscale_t3": "res://assets/models/units/export/lizardman/sunscale_t3.glb",
+    "sunscale_t3_b": "res://assets/models/units/export/lizardman/sunscale_t3_b.glb",
+    "sunscale_t3_c": "res://assets/models/units/export/lizardman/sunscale_t3_c.glb"
+   }
+  },
+  "sword_shield": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "sword_shield_t3": "res://assets/models/units/export/human/sword_shield_t3.glb"
+   }
+  },
+  "swordsman": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "swordsman_t3": "res://assets/models/units/export/human/swordsman_t3.glb"
+   }
+  },
+  "tegnar_footband": {
+   "race": "tegnar",
+   "armature_scale": 1.6256,
+   "mount": false,
+   "models": {
+    "tegnar_footband_t1": "res://assets/models/units/export/tegnar/tegnar_footband_t1.glb",
+    "tegnar_footband_t1_b": "res://assets/models/units/export/tegnar/tegnar_footband_t1_b.glb",
+    "tegnar_footband_t1_c": "res://assets/models/units/export/tegnar/tegnar_footband_t1_c.glb",
+    "tegnar_footband_t2": "res://assets/models/units/export/tegnar/tegnar_footband_t2.glb",
+    "tegnar_footband_t2_b": "res://assets/models/units/export/tegnar/tegnar_footband_t2_b.glb",
+    "tegnar_footband_t2_c": "res://assets/models/units/export/tegnar/tegnar_footband_t2_c.glb",
+    "tegnar_footband_t3": "res://assets/models/units/export/tegnar/tegnar_footband_t3.glb",
+    "tegnar_footband_t3_b": "res://assets/models/units/export/tegnar/tegnar_footband_t3_b.glb",
+    "tegnar_footband_t3_c": "res://assets/models/units/export/tegnar/tegnar_footband_t3_c.glb"
+   }
+  },
+  "tegnar_tugan": {
+   "race": "tegnar",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "tegnar_tugan_t2": "res://assets/models/units/export/tegnar/tegnar_tugan_t2.glb"
+   }
+  },
+  "tusker": {
+   "race": "horde",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "tusker_t3": "res://assets/models/units/export/horde/tusker_t3.glb"
+   }
+  },
+  "undead_gibbet_risen": {
+   "race": "undead",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "undead_gibbet_risen_t1": "res://assets/models/units/export/undead/undead_gibbet_risen_t1.glb",
+    "undead_gibbet_risen_t1_b": "res://assets/models/units/export/undead/undead_gibbet_risen_t1_b.glb"
+   }
+  },
+  "vespera_risen": {
+   "race": "undead",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "vespera_risen_t1": "res://assets/models/units/export/undead/vespera_risen_t1.glb",
+    "vespera_risen_t1_b": "res://assets/models/units/export/undead/vespera_risen_t1_b.glb"
+   }
+  },
+  "vespera_shrouded": {
+   "race": "undead",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {
+    "vespera_shrouded_t2": "res://assets/models/units/export/undead/vespera_shrouded_t2.glb",
+    "vespera_shrouded_t2_b": "res://assets/models/units/export/undead/vespera_shrouded_t2_b.glb"
+   }
+  },
+  "wolfride": {
+   "race": "horde",
+   "armature_scale": 1.0,
+   "mount": true,
+   "models": {
+    "wolfride_t2": "res://assets/models/units/export/horde/wolfride_t2.glb"
+   }
+  },
+  "mortar": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {},
+   "engine_glb": "res://assets/models/units/export/siege/human/mortar.glb"
+  },
+  "grtcanon": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {},
+   "engine_glb": "res://assets/models/units/export/siege/human/grtcanon.glb"
+  },
+  "vollywag": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {},
+   "engine_glb": "res://assets/models/units/export/siege/human/vollywag.glb"
+  },
+  "war_wagon": {
+   "race": "human",
+   "armature_scale": 1.0,
+   "mount": false,
+   "models": {},
+   "engine_glb": "res://assets/models/units/export/siege/human/war_wagon.glb"
+  }
+ }
+}

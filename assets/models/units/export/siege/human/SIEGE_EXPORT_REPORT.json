@@ -1,0 +1,1790 @@
+{
+ "generated": "2026-08-25T02:15:01",
+ "contract": "production/GLB_EXPORT_HANDOFF_2026-08-24.md 6a",
+ "decree": "production/war_room/siege_weapons_decree_2026-08-25.md",
+ "race": "human",
+ "px_per_m_at_44px_read": 25.88,
+ "engines": {
+  "mortar": {
+   "regiment_tres": "mortar_regiment.tres",
+   "display_name": "Crown Mortar",
+   "source_glb": "assets/models/3d units/medieval_mortar.glb",
+   "source_sha256": "cbe5ff3ee2326bf787135beeb6088c2dbbb53226bccf54633f5f99b9f4925082",
+   "glb": "assets/models/units/export/siege/human/mortar.glb",
+   "blend": "assets/models/siege/human/mortar.blend",
+   "tris_before": 1256,
+   "tris_after": 580,
+   "tri_ceiling": 1000,
+   "under_ceiling": true,
+   "objects_before": 23,
+   "objects_after": 1,
+   "verts_welded_away": 2439,
+   "materials_before": [
+    "Bronze.001",
+    "DarkWood.001",
+    "Iron.001"
+   ],
+   "materials_after": [
+    "Bronze.001",
+    "DarkWood.001",
+    "Iron.001"
+   ],
+   "materials_unchanged": true,
+   "embedded_texture_bytes": 0,
+   "source_forward": "+Y",
+   "yaw_applied_deg": 180.0,
+   "z_lift_m": -0.0,
+   "dims_m_xyz": [
+    1.217,
+    1.5774,
+    1.0546
+   ],
+   "bbox_min": [
+    -0.626,
+    -0.7233,
+    0.0
+   ],
+   "bbox_max": [
+    0.591,
+    0.8541,
+    1.0546
+   ],
+   "uv_before": {
+    "parts_measured": 23,
+    "mean_self_overlap": 0.04258,
+    "max_self_overlap": 0.97933,
+    "whole_overlap": 0.98758,
+    "whole_covered_texels": 16262,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "uv_after": {
+    "parts_measured": 1,
+    "mean_self_overlap": 0.97198,
+    "max_self_overlap": 0.97198,
+    "whole_overlap": 0.97198,
+    "whole_covered_texels": 15883,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "culled": [],
+   "culled_tris": 0,
+   "decimated": [
+    {
+     "name": "Band_0",
+     "tris_before": 152,
+     "tris_after": 48,
+     "ratio": 0.3158,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00659,
+     "slip_px": 0.171,
+     "slip_frac": 0.0161
+    },
+    {
+     "name": "Band_1",
+     "tris_before": 152,
+     "tris_after": 48,
+     "ratio": 0.3158,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.0059,
+     "slip_px": 0.153,
+     "slip_frac": 0.0155
+    },
+    {
+     "name": "Band_2",
+     "tris_before": 152,
+     "tris_after": 48,
+     "ratio": 0.3158,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00504,
+     "slip_px": 0.13,
+     "slip_frac": 0.0121
+    },
+    {
+     "name": "MuzzleRing",
+     "tris_before": 152,
+     "tris_after": 48,
+     "ratio": 0.3158,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.01099,
+     "slip_px": 0.284,
+     "slip_frac": 0.0239
+    },
+    {
+     "name": "MortarBarrel",
+     "tris_before": 114,
+     "tris_after": 56,
+     "ratio": 0.4912,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00779,
+     "slip_px": 0.202,
+     "slip_frac": 0.0191
+    },
+    {
+     "name": "Cascabel",
+     "tris_before": 104,
+     "tris_after": 32,
+     "ratio": 0.3077,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00182,
+     "slip_px": 0.047,
+     "slip_frac": 0.0083
+    },
+    {
+     "name": "PivotPost",
+     "tris_before": 56,
+     "tris_after": 24,
+     "ratio": 0.4286,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00237,
+     "slip_px": 0.061,
+     "slip_frac": 0.0202
+    },
+    {
+     "name": "Wheel_2",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.0079,
+     "slip_px": 0.204,
+     "slip_frac": 0.0195
+    },
+    {
+     "name": "Wheel_2.001",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.0079,
+     "slip_px": 0.204,
+     "slip_frac": 0.0195
+    },
+    {
+     "name": "Wheel_2.002",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.0079,
+     "slip_px": 0.204,
+     "slip_frac": 0.0195
+    },
+    {
+     "name": "Wheel_2.003",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.0079,
+     "slip_px": 0.204,
+     "slip_frac": 0.0195
+    },
+    {
+     "name": "MuzzleHollow",
+     "tris_before": 30,
+     "tris_after": 12,
+     "ratio": 0.4,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00252,
+     "slip_px": 0.065,
+     "slip_frac": 0.0063
+    }
+   ],
+   "glb_bytes": 51072,
+   "source_mesh_fingerprint_intact": true,
+   "glb_facts": {
+    "file_bytes": 51072,
+    "bin_chunk_bytes": 47960,
+    "gltf_version": "2.0",
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 3,
+    "materials": [
+     "Bronze.001",
+     "DarkWood.001",
+     "Iron.001"
+    ],
+    "images": 0,
+    "embedded_texture_bytes": 0,
+    "animations": 0,
+    "skins": 0,
+    "cameras": 0,
+    "vertex_attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "has_COLOR_0": false,
+    "has_JOINTS_0": false
+   },
+   "reimport": {
+    "mesh_objects": 1,
+    "tris": 580,
+    "verts": 1390,
+    "armatures": 0,
+    "actions": 0,
+    "images": 0,
+    "color_attributes": 0,
+    "shape_keys": 0,
+    "materials": [
+     "Bronze.001",
+     "DarkWood.001",
+     "Iron.001"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "dims_m_xyz": [
+     1.217,
+     1.5774,
+     1.0546
+    ],
+    "base_z": 0.0,
+    "ngons": 0,
+    "loose_verts": 0
+   },
+   "silhouette": {
+    "px_per_m": 25.88,
+    "tile_px": 112,
+    "tolerance": 0.02,
+    "per_angle": {
+     "front": {
+      "reg_px_before": 631,
+      "reg_px_after": 630,
+      "reg_delta": 0.00158,
+      "big_delta": 0.00156
+     },
+     "3/4": {
+      "reg_px_before": 775,
+      "reg_px_after": 771,
+      "reg_delta": 0.00774,
+      "big_delta": 0.00788
+     },
+     "side": {
+      "reg_px_before": 801,
+      "reg_px_after": 796,
+      "reg_delta": 0.00624,
+      "big_delta": 0.00872
+     },
+     "rear": {
+      "reg_px_before": 682,
+      "reg_px_after": 677,
+      "reg_delta": 0.00733,
+      "big_delta": 0.00247
+     }
+    },
+    "worst_reg_delta": 0.00774,
+    "worst_4x_delta": 0.00872
+   },
+   "gates": {
+    "tris_under_ceiling": true,
+    "no_armature": true,
+    "no_actions": true,
+    "no_color0": true,
+    "no_joints": true,
+    "no_shape_keys": true,
+    "texture_under_1mb": true,
+    "materials_unchanged": true,
+    "uv_present": true,
+    "no_ngons": true,
+    "base_at_z0": true,
+    "single_mesh": true,
+    "silhouette_delta_under_tol": true
+   },
+   "PASS": true
+  },
+  "grtcanon": {
+   "regiment_tres": "grtcanon_regiment.tres",
+   "display_name": "Crown Field Gun",
+   "source_glb": "assets/models/3d units/great_cannon.glb",
+   "source_sha256": "ed801b5469e74548d2965fae3c05b7e8868e78571e3262047bd81a02d6eff108",
+   "glb": "assets/models/units/export/siege/human/grtcanon.glb",
+   "blend": "assets/models/siege/human/grtcanon.blend",
+   "tris_before": 1754,
+   "tris_after": 918,
+   "tri_ceiling": 1000,
+   "under_ceiling": true,
+   "objects_before": 31,
+   "objects_after": 1,
+   "verts_welded_away": 2326,
+   "materials_before": [
+    "Bronze",
+    "DarkWood",
+    "Iron"
+   ],
+   "materials_after": [
+    "Bronze",
+    "DarkWood",
+    "Iron"
+   ],
+   "materials_unchanged": true,
+   "embedded_texture_bytes": 0,
+   "source_forward": "+Y",
+   "yaw_applied_deg": 180.0,
+   "z_lift_m": -0.0,
+   "dims_m_xyz": [
+    1.217,
+    2.5325,
+    0.8489
+   ],
+   "bbox_min": [
+    -0.626,
+    -1.7507,
+    0.0
+   ],
+   "bbox_max": [
+    0.591,
+    0.7817,
+    0.8489
+   ],
+   "uv_before": {
+    "parts_measured": 31,
+    "mean_self_overlap": 0.0001,
+    "max_self_overlap": 0.00325,
+    "whole_overlap": 1.0,
+    "whole_covered_texels": 16384,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "uv_after": {
+    "parts_measured": 1,
+    "mean_self_overlap": 0.995,
+    "max_self_overlap": 0.995,
+    "whole_overlap": 0.995,
+    "whole_covered_texels": 16384,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "culled": [],
+   "culled_tris": 0,
+   "decimated": [
+    {
+     "name": "CannonRing_0",
+     "tris_before": 144,
+     "tris_after": 48,
+     "ratio": 0.3333,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.01123,
+     "slip_px": 0.291,
+     "slip_frac": 0.0234
+    },
+    {
+     "name": "CannonRing_1",
+     "tris_before": 144,
+     "tris_after": 80,
+     "ratio": 0.5633,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00603,
+     "slip_px": 0.156,
+     "slip_frac": 0.1741
+    },
+    {
+     "name": "CannonRing_2",
+     "tris_before": 144,
+     "tris_after": 80,
+     "ratio": 0.5633,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00603,
+     "slip_px": 0.156,
+     "slip_frac": 0.1741
+    },
+    {
+     "name": "CannonRing_3",
+     "tris_before": 144,
+     "tris_after": 80,
+     "ratio": 0.5633,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00603,
+     "slip_px": 0.156,
+     "slip_frac": 0.1741
+    },
+    {
+     "name": "CannonRing_4",
+     "tris_before": 144,
+     "tris_after": 48,
+     "ratio": 0.3333,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.01097,
+     "slip_px": 0.284,
+     "slip_frac": 0.0289
+    },
+    {
+     "name": "CannonRing_5",
+     "tris_before": 144,
+     "tris_after": 80,
+     "ratio": 0.5633,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00603,
+     "slip_px": 0.156,
+     "slip_frac": 0.1741
+    },
+    {
+     "name": "MuzzleRing",
+     "tris_before": 144,
+     "tris_after": 48,
+     "ratio": 0.3333,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00951,
+     "slip_px": 0.246,
+     "slip_frac": 0.183
+    },
+    {
+     "name": "Cascabel",
+     "tris_before": 100,
+     "tris_after": 32,
+     "ratio": 0.32,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00681,
+     "slip_px": 0.176,
+     "slip_frac": 0.0398
+    },
+    {
+     "name": "LiftHandle_-1",
+     "tris_before": 64,
+     "tris_after": 24,
+     "ratio": 0.375,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01225,
+     "slip_px": 0.317,
+     "slip_frac": 0.0943
+    },
+    {
+     "name": "LiftHandle_1",
+     "tris_before": 64,
+     "tris_after": 24,
+     "ratio": 0.375,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01225,
+     "slip_px": 0.317,
+     "slip_frac": 0.0943
+    },
+    {
+     "name": "CannonBarrel",
+     "tris_before": 60,
+     "tris_after": 40,
+     "ratio": 0.6667,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00073,
+     "slip_px": 0.019,
+     "slip_frac": 0.0021
+    },
+    {
+     "name": "CascabelNeck",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00357,
+     "slip_px": 0.092,
+     "slip_frac": 0.0357
+    },
+    {
+     "name": "PivotPost",
+     "tris_before": 56,
+     "tris_after": 24,
+     "ratio": 0.4286,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00237,
+     "slip_px": 0.061,
+     "slip_frac": 0.0202
+    },
+    {
+     "name": "Wheel_2",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00187,
+     "slip_px": 0.048,
+     "slip_frac": 0.0047
+    },
+    {
+     "name": "Wheel_2.001",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00187,
+     "slip_px": 0.048,
+     "slip_frac": 0.0047
+    },
+    {
+     "name": "Wheel_2.002",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00187,
+     "slip_px": 0.048,
+     "slip_frac": 0.0047
+    },
+    {
+     "name": "Wheel_2.003",
+     "tris_before": 46,
+     "tris_after": 26,
+     "ratio": 0.6087,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00187,
+     "slip_px": 0.048,
+     "slip_frac": 0.0047
+    }
+   ],
+   "glb_bytes": 84300,
+   "source_mesh_fingerprint_intact": true,
+   "glb_facts": {
+    "file_bytes": 84300,
+    "bin_chunk_bytes": 81188,
+    "gltf_version": "2.0",
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 3,
+    "materials": [
+     "Bronze",
+     "DarkWood",
+     "Iron"
+    ],
+    "images": 0,
+    "embedded_texture_bytes": 0,
+    "animations": 0,
+    "skins": 0,
+    "cameras": 0,
+    "vertex_attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "has_COLOR_0": false,
+    "has_JOINTS_0": false
+   },
+   "reimport": {
+    "mesh_objects": 1,
+    "tris": 918,
+    "verts": 2365,
+    "armatures": 0,
+    "actions": 0,
+    "images": 0,
+    "color_attributes": 0,
+    "shape_keys": 0,
+    "materials": [
+     "Bronze",
+     "DarkWood",
+     "Iron"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "dims_m_xyz": [
+     1.217,
+     2.5325,
+     0.8489
+    ],
+    "base_z": 0.0,
+    "ngons": 0,
+    "loose_verts": 0
+   },
+   "silhouette": {
+    "px_per_m": 25.88,
+    "tile_px": 112,
+    "tolerance": 0.02,
+    "per_angle": {
+     "front": {
+      "reg_px_before": 1016,
+      "reg_px_after": 1015,
+      "reg_delta": 0.00098,
+      "big_delta": 0.00323
+     },
+     "3/4": {
+      "reg_px_before": 1171,
+      "reg_px_after": 1165,
+      "reg_delta": 0.01025,
+      "big_delta": 0.01103
+     },
+     "side": {
+      "reg_px_before": 1253,
+      "reg_px_after": 1250,
+      "reg_delta": 0.00399,
+      "big_delta": 0.00262
+     },
+     "rear": {
+      "reg_px_before": 1070,
+      "reg_px_after": 1066,
+      "reg_delta": 0.00748,
+      "big_delta": 0.00947
+     }
+    },
+    "worst_reg_delta": 0.01025,
+    "worst_4x_delta": 0.01103
+   },
+   "gates": {
+    "tris_under_ceiling": true,
+    "no_armature": true,
+    "no_actions": true,
+    "no_color0": true,
+    "no_joints": true,
+    "no_shape_keys": true,
+    "texture_under_1mb": true,
+    "materials_unchanged": true,
+    "uv_present": true,
+    "no_ngons": true,
+    "base_at_z0": true,
+    "single_mesh": true,
+    "silhouette_delta_under_tol": true
+   },
+   "PASS": true
+  },
+  "vollywag": {
+   "regiment_tres": "vollywag_regiment.tres",
+   "display_name": "Ribault Wagon",
+   "source_glb": "assets/models/3d units/volley_gun_wagon.glb",
+   "source_sha256": "ffb84e51c5a3a08505d23d4fd8ba1585adc9a3b8512bb2b10e6228dcc6e99dc4",
+   "glb": "assets/models/units/export/siege/human/vollywag.glb",
+   "blend": "assets/models/siege/human/vollywag.blend",
+   "tris_before": 2432,
+   "tris_after": 896,
+   "tri_ceiling": 1000,
+   "under_ceiling": true,
+   "objects_before": 54,
+   "objects_after": 1,
+   "verts_welded_away": 2808,
+   "materials_before": [
+    "Metal",
+    "Wood"
+   ],
+   "materials_after": [
+    "Metal",
+    "Wood"
+   ],
+   "materials_unchanged": true,
+   "embedded_texture_bytes": 0,
+   "source_forward": "-X",
+   "yaw_applied_deg": 90.0,
+   "z_lift_m": -0.0184,
+   "dims_m_xyz": [
+    1.52,
+    3.0406,
+    1.178
+   ],
+   "bbox_min": [
+    -0.7597,
+    -1.6251,
+    0.0
+   ],
+   "bbox_max": [
+    0.7603,
+    1.4155,
+    1.178
+   ],
+   "uv_before": {
+    "parts_measured": 54,
+    "mean_self_overlap": 0.01882,
+    "max_self_overlap": 0.03125,
+    "whole_overlap": 1.0,
+    "whole_covered_texels": 16384,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "uv_after": {
+    "parts_measured": 1,
+    "mean_self_overlap": 0.98949,
+    "max_self_overlap": 0.98949,
+    "whole_overlap": 0.98949,
+    "whole_covered_texels": 16272,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "culled": [
+    {
+     "name": "VolleyGunWagon.007",
+     "tris": 12,
+     "reason": "wheel spoke, 0.02 m (0.5 px) -- 6 spokes/wheel cut to 3"
+    },
+    {
+     "name": "VolleyGunWagon.009",
+     "tris": 12,
+     "reason": "wheel spoke, 0.5 px"
+    },
+    {
+     "name": "VolleyGunWagon.011",
+     "tris": 12,
+     "reason": "wheel spoke, 0.5 px"
+    },
+    {
+     "name": "VolleyGunWagon.016",
+     "tris": 12,
+     "reason": "wheel spoke, 0.5 px"
+    },
+    {
+     "name": "VolleyGunWagon.018",
+     "tris": 12,
+     "reason": "wheel spoke, 0.5 px"
+    },
+    {
+     "name": "VolleyGunWagon.020",
+     "tris": 12,
+     "reason": "wheel spoke, 0.5 px"
+    }
+   ],
+   "culled_tris": 72,
+   "decimated": [
+    {
+     "name": "VolleyGunWagon.006",
+     "tris_before": 192,
+     "tris_after": 64,
+     "ratio": 0.3333,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00808,
+     "slip_px": 0.209,
+     "slip_frac": 0.1865
+    },
+    {
+     "name": "VolleyGunWagon.015",
+     "tris_before": 192,
+     "tris_after": 64,
+     "ratio": 0.3333,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00808,
+     "slip_px": 0.209,
+     "slip_frac": 0.1865
+    },
+    {
+     "name": "VolleyGunWagon.004",
+     "tris_before": 60,
+     "tris_after": 32,
+     "ratio": 0.5333,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.01901,
+     "slip_px": 0.492,
+     "slip_frac": 0.0206
+    },
+    {
+     "name": "VolleyGunWagon.013",
+     "tris_before": 60,
+     "tris_after": 32,
+     "ratio": 0.5333,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.01901,
+     "slip_px": 0.492,
+     "slip_frac": 0.0206
+    },
+    {
+     "name": "VolleyGunWagon.005",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00083,
+     "slip_px": 0.021,
+     "slip_frac": 0.0036
+    },
+    {
+     "name": "VolleyGunWagon.014",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00083,
+     "slip_px": 0.021,
+     "slip_frac": 0.0036
+    },
+    {
+     "name": "VolleyGunWagon.022",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.003,
+     "slip_px": 0.078,
+     "slip_frac": 0.0325
+    },
+    {
+     "name": "VolleyGunWagon.028",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00807,
+     "slip_px": 0.209,
+     "slip_frac": 0.0878
+    },
+    {
+     "name": "VolleyGunWagon.030",
+     "tris_before": 144,
+     "tris_after": 30,
+     "ratio": 0.2167,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00445,
+     "slip_px": 0.115,
+     "slip_frac": 0.047
+    },
+    {
+     "name": "VolleyGunWagon.032",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01279,
+     "slip_px": 0.331,
+     "slip_frac": 0.139
+    },
+    {
+     "name": "VolleyGunWagon.034",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01279,
+     "slip_px": 0.331,
+     "slip_frac": 0.139
+    },
+    {
+     "name": "VolleyGunWagon.036",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01279,
+     "slip_px": 0.331,
+     "slip_frac": 0.139
+    },
+    {
+     "name": "VolleyGunWagon.038",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01279,
+     "slip_px": 0.331,
+     "slip_frac": 0.139
+    },
+    {
+     "name": "VolleyGunWagon.040",
+     "tris_before": 144,
+     "tris_after": 30,
+     "ratio": 0.2167,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00933,
+     "slip_px": 0.242,
+     "slip_frac": 0.1015
+    },
+    {
+     "name": "VolleyGunWagon.027",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00228,
+     "slip_px": 0.059,
+     "slip_frac": 0.038
+    },
+    {
+     "name": "VolleyGunWagon.029",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00228,
+     "slip_px": 0.059,
+     "slip_frac": 0.038
+    },
+    {
+     "name": "VolleyGunWagon.031",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00228,
+     "slip_px": 0.059,
+     "slip_frac": 0.038
+    },
+    {
+     "name": "VolleyGunWagon.033",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00228,
+     "slip_px": 0.059,
+     "slip_frac": 0.038
+    },
+    {
+     "name": "VolleyGunWagon.035",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00228,
+     "slip_px": 0.059,
+     "slip_frac": 0.038
+    },
+    {
+     "name": "VolleyGunWagon.037",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00228,
+     "slip_px": 0.059,
+     "slip_frac": 0.038
+    },
+    {
+     "name": "VolleyGunWagon.039",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00055,
+     "slip_px": 0.014,
+     "slip_frac": 0.0018
+    },
+    {
+     "name": "VolleyGunWagon.044",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.01027,
+     "slip_px": 0.266,
+     "slip_frac": 0.0541
+    }
+   ],
+   "glb_bytes": 77816,
+   "source_mesh_fingerprint_intact": true,
+   "glb_facts": {
+    "file_bytes": 77816,
+    "bin_chunk_bytes": 75840,
+    "gltf_version": "2.0",
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 2,
+    "materials": [
+     "Wood",
+     "Metal"
+    ],
+    "images": 0,
+    "embedded_texture_bytes": 0,
+    "animations": 0,
+    "skins": 0,
+    "cameras": 0,
+    "vertex_attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "has_COLOR_0": false,
+    "has_JOINTS_0": false
+   },
+   "reimport": {
+    "mesh_objects": 1,
+    "tris": 896,
+    "verts": 2202,
+    "armatures": 0,
+    "actions": 0,
+    "images": 0,
+    "color_attributes": 0,
+    "shape_keys": 0,
+    "materials": [
+     "Metal",
+     "Wood"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "dims_m_xyz": [
+     1.52,
+     3.0406,
+     1.178
+    ],
+    "base_z": 0.0,
+    "ngons": 0,
+    "loose_verts": 0
+   },
+   "silhouette": {
+    "px_per_m": 25.88,
+    "tile_px": 112,
+    "tolerance": 0.02,
+    "per_angle": {
+     "front": {
+      "reg_px_before": 944,
+      "reg_px_after": 938,
+      "reg_delta": 0.01059,
+      "big_delta": 0.01108
+     },
+     "3/4": {
+      "reg_px_before": 1272,
+      "reg_px_after": 1268,
+      "reg_delta": 0.00786,
+      "big_delta": 0.0105
+     },
+     "side": {
+      "reg_px_before": 1491,
+      "reg_px_after": 1487,
+      "reg_delta": 0.00537,
+      "big_delta": 0.00863
+     },
+     "rear": {
+      "reg_px_before": 1436,
+      "reg_px_after": 1439,
+      "reg_delta": 0.00348,
+      "big_delta": 0.01007
+     }
+    },
+    "worst_reg_delta": 0.01059,
+    "worst_4x_delta": 0.01108
+   },
+   "gates": {
+    "tris_under_ceiling": true,
+    "no_armature": true,
+    "no_actions": true,
+    "no_color0": true,
+    "no_joints": true,
+    "no_shape_keys": true,
+    "texture_under_1mb": true,
+    "materials_unchanged": true,
+    "uv_present": true,
+    "no_ngons": true,
+    "base_at_z0": true,
+    "single_mesh": true,
+    "silhouette_delta_under_tol": true
+   },
+   "PASS": true
+  },
+  "war_wagon": {
+   "regiment_tres": "war_wagon_regiment.tres",
+   "display_name": "Crown War Wagon",
+   "source_glb": "assets/models/3d units/war_wagon.glb",
+   "source_sha256": "79bf2b1a4a3e0e6c465618dab8e21fa89d33ccb8e9a55b9d3d77483ea9f5f50c",
+   "glb": "assets/models/units/export/siege/human/war_wagon.glb",
+   "blend": "assets/models/siege/human/war_wagon.blend",
+   "tris_before": 3136,
+   "tris_after": 958,
+   "tri_ceiling": 1000,
+   "under_ceiling": true,
+   "objects_before": 105,
+   "objects_after": 1,
+   "verts_welded_away": 2332,
+   "materials_before": [
+    "Metal",
+    "Wood"
+   ],
+   "materials_after": [
+    "Metal",
+    "Wood"
+   ],
+   "materials_unchanged": true,
+   "embedded_texture_bytes": 0,
+   "source_forward": "+Y",
+   "yaw_applied_deg": 180.0,
+   "z_lift_m": 0.0111,
+   "dims_m_xyz": [
+    3.0478,
+    1.79,
+    1.5111
+   ],
+   "bbox_min": [
+    -1.8257,
+    -0.895,
+    0.0
+   ],
+   "bbox_max": [
+    1.2221,
+    0.895,
+    1.5111
+   ],
+   "uv_before": {
+    "parts_measured": 105,
+    "mean_self_overlap": 0.02352,
+    "max_self_overlap": 0.03125,
+    "whole_overlap": 1.0,
+    "whole_covered_texels": 16384,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "uv_after": {
+    "parts_measured": 1,
+    "mean_self_overlap": 0.98895,
+    "max_self_overlap": 0.98895,
+    "whole_overlap": 0.98895,
+    "whole_covered_texels": 16384,
+    "uv_bounds": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "culled": [
+    {
+     "name": "ChainHook_0",
+     "tris": 96,
+     "reason": "0.10 m ring = 2.6 px corner dressing"
+    },
+    {
+     "name": "ChainHook_1",
+     "tris": 96,
+     "reason": "0.10 m ring = 2.6 px corner dressing"
+    },
+    {
+     "name": "ChainHook_2",
+     "tris": 96,
+     "reason": "0.10 m ring = 2.6 px corner dressing"
+    },
+    {
+     "name": "ChainHook_3",
+     "tris": 96,
+     "reason": "0.10 m ring = 2.6 px corner dressing"
+    },
+    {
+     "name": "ShieldBoss_-0.35_-1",
+     "tris": 80,
+     "reason": "0.08 m boss = 2.1 px on a 0.3 m shield"
+    },
+    {
+     "name": "ShieldBoss_-0.35_1",
+     "tris": 80,
+     "reason": "0.08 m boss = 2.1 px"
+    },
+    {
+     "name": "ShieldBoss_0.35_-1",
+     "tris": 80,
+     "reason": "0.08 m boss = 2.1 px"
+    },
+    {
+     "name": "ShieldBoss_0.35_1",
+     "tris": 80,
+     "reason": "0.08 m boss = 2.1 px"
+    },
+    {
+     "name": "Band_-0.7_-0.61",
+     "tris": 12,
+     "reason": "0.02 m proud strapping = 0.5 px"
+    },
+    {
+     "name": "Band_-0.7_0.61",
+     "tris": 12,
+     "reason": "0.02 m proud strapping = 0.5 px"
+    },
+    {
+     "name": "Band_0.7_-0.61",
+     "tris": 12,
+     "reason": "0.02 m proud strapping = 0.5 px"
+    },
+    {
+     "name": "Band_0.7_0.61",
+     "tris": 12,
+     "reason": "0.02 m proud strapping = 0.5 px"
+    },
+    {
+     "name": "Band_0_-0.61",
+     "tris": 12,
+     "reason": "0.02 m proud strapping = 0.5 px"
+    },
+    {
+     "name": "Band_0_0.61",
+     "tris": 12,
+     "reason": "0.02 m proud strapping = 0.5 px"
+    },
+    {
+     "name": "Reinforce_Left_0.15",
+     "tris": 12,
+     "reason": "0.02 m proud batten on the side wall = 0.5 px"
+    },
+    {
+     "name": "Reinforce_Left_0.45",
+     "tris": 12,
+     "reason": "0.02 m proud batten = 0.5 px"
+    },
+    {
+     "name": "Reinforce_Right_0.15",
+     "tris": 12,
+     "reason": "0.02 m proud batten = 0.5 px"
+    },
+    {
+     "name": "Reinforce_Right_0.45",
+     "tris": 12,
+     "reason": "0.02 m proud batten = 0.5 px"
+    },
+    {
+     "name": "FloorPlank_0",
+     "tris": 12,
+     "reason": "0.02 m plank lying on WagonBed, which stays"
+    },
+    {
+     "name": "FloorPlank_1",
+     "tris": 12,
+     "reason": "0.02 m plank on WagonBed"
+    },
+    {
+     "name": "FloorPlank_2",
+     "tris": 12,
+     "reason": "0.02 m plank on WagonBed"
+    },
+    {
+     "name": "FloorPlank_3",
+     "tris": 12,
+     "reason": "0.02 m plank on WagonBed"
+    },
+    {
+     "name": "FloorPlank_4",
+     "tris": 12,
+     "reason": "0.02 m plank on WagonBed"
+    },
+    {
+     "name": "CrossBeam_-0.4",
+     "tris": 12,
+     "reason": "chassis beam UNDER the bed, occluded from every RTS angle"
+    },
+    {
+     "name": "CrossBeam_0.4",
+     "tris": 12,
+     "reason": "chassis beam under the bed"
+    },
+    {
+     "name": "Spine",
+     "tris": 12,
+     "reason": "chassis spine under the bed"
+    },
+    {
+     "name": "BenchSupport_-0.5",
+     "tris": 12,
+     "reason": "leg under the bench, occluded"
+    },
+    {
+     "name": "BenchSupport_0.5",
+     "tris": 12,
+     "reason": "leg under the bench, occluded"
+    },
+    {
+     "name": "Bracket_0",
+     "tris": 12,
+     "reason": "0.1 m corner bracket = 2.6 px"
+    },
+    {
+     "name": "Bracket_1",
+     "tris": 12,
+     "reason": "0.1 m corner bracket = 2.6 px"
+    },
+    {
+     "name": "Bracket_2",
+     "tris": 12,
+     "reason": "0.1 m corner bracket = 2.6 px"
+    },
+    {
+     "name": "Bracket_3",
+     "tris": 12,
+     "reason": "0.1 m corner bracket = 2.6 px"
+    },
+    {
+     "name": "Spoke_0_0",
+     "tris": 12,
+     "reason": "wheel spoke 0.02 m = 0.5 px, 8/wheel cut to 4"
+    },
+    {
+     "name": "Spoke_0_2",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_0_4",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_0_6",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_1_0",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_1_2",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_1_4",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_1_6",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_2_0",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_2_2",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_2_4",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_2_6",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_3_0",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_3_2",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_3_4",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    },
+    {
+     "name": "Spoke_3_6",
+     "tris": 12,
+     "reason": "wheel spoke 0.5 px"
+    }
+   ],
+   "culled_tris": 1184,
+   "decimated": [
+    {
+     "name": "Rim_0",
+     "tris_before": 192,
+     "tris_after": 48,
+     "ratio": 0.25,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.01223,
+     "slip_px": 0.316,
+     "slip_frac": 0.0165
+    },
+    {
+     "name": "Rim_1",
+     "tris_before": 192,
+     "tris_after": 48,
+     "ratio": 0.25,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.0189,
+     "slip_px": 0.489,
+     "slip_frac": 0.0255
+    },
+    {
+     "name": "Rim_2",
+     "tris_before": 192,
+     "tris_after": 62,
+     "ratio": 0.325,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.02164,
+     "slip_px": 0.56,
+     "slip_frac": 0.0292
+    },
+    {
+     "name": "Rim_3",
+     "tris_before": 192,
+     "tris_after": 48,
+     "ratio": 0.25,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.01779,
+     "slip_px": 0.46,
+     "slip_frac": 0.024
+    },
+    {
+     "name": "Wheel_0",
+     "tris_before": 60,
+     "tris_after": 24,
+     "ratio": 0.4,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00824,
+     "slip_px": 0.213,
+     "slip_frac": 0.0118
+    },
+    {
+     "name": "Wheel_1",
+     "tris_before": 60,
+     "tris_after": 24,
+     "ratio": 0.4,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00824,
+     "slip_px": 0.213,
+     "slip_frac": 0.0118
+    },
+    {
+     "name": "Wheel_2",
+     "tris_before": 60,
+     "tris_after": 24,
+     "ratio": 0.4,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.01043,
+     "slip_px": 0.27,
+     "slip_frac": 0.0149
+    },
+    {
+     "name": "Wheel_3",
+     "tris_before": 60,
+     "tris_after": 24,
+     "ratio": 0.4,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.01043,
+     "slip_px": 0.27,
+     "slip_frac": 0.0149
+    },
+    {
+     "name": "Hub_0",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00062,
+     "slip_px": 0.016,
+     "slip_frac": 0.0039
+    },
+    {
+     "name": "Hub_1",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00062,
+     "slip_px": 0.016,
+     "slip_frac": 0.0039
+    },
+    {
+     "name": "Hub_2",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00062,
+     "slip_px": 0.016,
+     "slip_frac": 0.0039
+    },
+    {
+     "name": "Hub_3",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00062,
+     "slip_px": 0.016,
+     "slip_frac": 0.0039
+    },
+    {
+     "name": "HitchRing",
+     "tris_before": 144,
+     "tris_after": 24,
+     "ratio": 0.1667,
+     "action": "collapse",
+     "axis": "z",
+     "slip_m": 0.00969,
+     "slip_px": 0.251,
+     "slip_frac": 0.051
+    },
+    {
+     "name": "Shield_-0.35_-1",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00667,
+     "slip_px": 0.173,
+     "slip_frac": 0.3333
+    },
+    {
+     "name": "Shield_-0.35_1",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00667,
+     "slip_px": 0.173,
+     "slip_frac": 0.3333
+    },
+    {
+     "name": "Shield_0.35_-1",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00667,
+     "slip_px": 0.173,
+     "slip_frac": 0.3333
+    },
+    {
+     "name": "Shield_0.35_1",
+     "tris_before": 44,
+     "tris_after": 20,
+     "ratio": 0.4545,
+     "action": "collapse",
+     "axis": "y",
+     "slip_m": 0.00667,
+     "slip_px": 0.173,
+     "slip_frac": 0.3333
+    },
+    {
+     "name": "Axle_-0.85",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00027,
+     "slip_px": 0.007,
+     "slip_frac": 0.0039
+    },
+    {
+     "name": "Axle_0.85",
+     "tris_before": 28,
+     "tris_after": 16,
+     "ratio": 0.5714,
+     "action": "collapse",
+     "axis": "x",
+     "slip_m": 0.00027,
+     "slip_px": 0.007,
+     "slip_frac": 0.0039
+    }
+   ],
+   "glb_bytes": 81588,
+   "source_mesh_fingerprint_intact": true,
+   "glb_facts": {
+    "file_bytes": 81588,
+    "bin_chunk_bytes": 79604,
+    "gltf_version": "2.0",
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 2,
+    "materials": [
+     "Metal",
+     "Wood"
+    ],
+    "images": 0,
+    "embedded_texture_bytes": 0,
+    "animations": 0,
+    "skins": 0,
+    "cameras": 0,
+    "vertex_attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "has_COLOR_0": false,
+    "has_JOINTS_0": false
+   },
+   "reimport": {
+    "mesh_objects": 1,
+    "tris": 958,
+    "verts": 2308,
+    "armatures": 0,
+    "actions": 0,
+    "images": 0,
+    "color_attributes": 0,
+    "shape_keys": 0,
+    "materials": [
+     "Metal",
+     "Wood"
+    ],
+    "uv_layers": [
+     "UVMap"
+    ],
+    "dims_m_xyz": [
+     3.0478,
+     1.79,
+     1.5111
+    ],
+    "base_z": 0.0,
+    "ngons": 0,
+    "loose_verts": 0
+   },
+   "silhouette": {
+    "px_per_m": 25.88,
+    "tile_px": 112,
+    "tolerance": 0.02,
+    "per_angle": {
+     "front": {
+      "reg_px_before": 2823,
+      "reg_px_after": 2813,
+      "reg_delta": 0.00708,
+      "big_delta": 0.00764
+     },
+     "3/4": {
+      "reg_px_before": 2776,
+      "reg_px_after": 2757,
+      "reg_delta": 0.00973,
+      "big_delta": 0.00765
+     },
+     "side": {
+      "reg_px_before": 2074,
+      "reg_px_after": 2057,
+      "reg_delta": 0.00916,
+      "big_delta": 0.02304
+     },
+     "rear": {
+      "reg_px_before": 2823,
+      "reg_px_after": 2806,
+      "reg_delta": 0.00602,
+      "big_delta": 0.00711
+     }
+    },
+    "worst_reg_delta": 0.00973,
+    "worst_4x_delta": 0.02304
+   },
+   "gates": {
+    "tris_under_ceiling": true,
+    "no_armature": true,
+    "no_actions": true,
+    "no_color0": true,
+    "no_joints": true,
+    "no_shape_keys": true,
+    "texture_under_1mb": true,
+    "materials_unchanged": true,
+    "uv_present": true,
+    "no_ngons": true,
+    "base_at_z0": true,
+    "single_mesh": true,
+    "silhouette_delta_under_tol": true
+   },
+   "PASS": true
+  }
+ },
+ "manifest_patch": {
+  "units": {
+   "mortar": {
+    "race": "human",
+    "mount": false,
+    "engine_glb": "res://assets/models/units/export/siege/human/mortar.glb"
+   },
+   "grtcanon": {
+    "race": "human",
+    "mount": false,
+    "engine_glb": "res://assets/models/units/export/siege/human/grtcanon.glb"
+   },
+   "vollywag": {
+    "race": "human",
+    "mount": false,
+    "engine_glb": "res://assets/models/units/export/siege/human/vollywag.glb"
+   },
+   "war_wagon": {
+    "race": "human",
+    "mount": false,
+    "engine_glb": "res://assets/models/units/export/siege/human/war_wagon.glb"
+   }
+  }
+ },
+ "wiring_defects": [
+  {
+   "regiment": "vollywag_regiment.tres",
+   "measured": "artillery_model -> artillery_great_cannon.tscn (great_cannon.glb) at artillery_model_scale 0.5",
+   "expected": "the Ribault Wagon is volley_gun_wagon.glb; grtcanon and vollywag currently render the SAME prop at two sizes",
+   "action": "engine-side one-liner; battle_system/ is read-only to this tool.  vollywag.glb here is built from volley_gun_wagon.glb, which is what the regiment's name and the decree describe."
+  }
+ ],
+ "contract_notes": [
+  "6a 'sheet-painted' CANNOT be met by these sources as they stand: all four props carry a UVMap in which EVERY part is unwrapped over the whole 0-1 square (measured whole-prop UV overlap 0.988-1.000 BEFORE any edit).  They are unpaintable until someone re-unwraps and packs them; decimation left the overlap unchanged or slightly lower.  Embedded texture bytes are 0, so the <=1 MB clause passes trivially and vacuously.",
+  "6a says 'forward -Y', but the legacy path (artillery_formation.gd:127-129) adds PI to every piece, so the OLD GLBs effectively face +Y.  These exports are turned to face -Y per the contract; a consumer of engine_glb must NOT re-apply the legacy +PI.",
+  "6a fixes a tri ceiling but no vert/draw-call clause.  Each source was 23-105 separate primitive objects (105 draw calls for one war wagon); each export is ONE mesh object with 2-3 material slots."
+ ],
+ "seconds": 28.0,
+ "verified": true
+}

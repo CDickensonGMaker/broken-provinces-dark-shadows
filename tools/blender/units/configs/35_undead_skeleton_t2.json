@@ -1,0 +1,143 @@
+{
+  "name": "undead_skeleton_t2",
+  "variant_of": "undead_skeleton",
+  "title": "Barrow-Sworn",
+  "blend": "assets/models/units/undead_army/undead_army_units.blend",
+  "body": "ud_skeleton_body",
+  "armature": "PSXRig_skeleton",
+  "material": "ud_bone_mat",
+  "sheet": "assets/textures/units/ud_units_sheet.png",
+  "atlas": "assets/textures/units/ud_units_atlas.json",
+  "bones": 41,
+  "armature_scale": 1.0,
+  "xspan_preserved": true,
+  "skeletal_torso": true,
+  "bone_texture": true,
+  "luminance_ref": 89.1,
+  "exports_glb": false,
+  "x_offset": 1.5,
+  "extra_meshes": [
+    "ud_skeleton_sword"
+  ],
+  "weapons": {
+    "ud_skeleton_sword": 0.958
+  },
+  "gear_import": [
+    {
+      "name": "ud_skeleton_sword",
+      "glb": "undead\\rusted_sword.glb",
+      "bone": "mixamorig:RightHand",
+      "location": [
+        -0.6384,
+        0.0141,
+        1.2475
+      ],
+      "rotation_deg": [
+        90,
+        0,
+        0
+      ],
+      "length": 0.958
+    }
+  ],
+  "armour": {
+    "race": "undead",
+    "tier": 2,
+    "prefix": "ud_skel_t2",
+    "pieces": [
+      "t4_grave_cuirass",
+      "t4_grave_gorget",
+      "t4_open_helm",
+      "t4_grave_tasset",
+      "t4_rerebrace_l",
+      "t4_rerebrace_r",
+      "t4_grave_belt"
+    ],
+    "materials": {
+      "grave_cuirass": "arm_rust_shell",
+      "grave_gorget": "arm_verdigris",
+      "open_helm": "arm_rust_shell",
+      "grave_tasset": "arm_rust_shell",
+      "rerebrace_l": "arm_rust_shell",
+      "rerebrace_r": "arm_rust_shell",
+      "grave_belt": "arm_rag"
+    },
+    "oversize": {
+      "grave_cuirass": [
+        1.12,
+        1.12,
+        1.0
+      ],
+      "grave_tasset": [
+        1.08,
+        1.08,
+        1.0
+      ]
+    },
+    "oversize_axis_note": "PER-AXIS, AND THE THIRD NUMBER IS THE POINT.  A uniform 1.09 on the cuirass measured 5 verts INSIDE the belly: scaling about the Spine1 head drags the bottom rim DOWN as well as out, and the body is wider where the rim lands.  Z is pinned at 1.0 so the plate widens without the hem descending -- which is also what section 1.3 actually asks for, 'the outline WIDENS AT THE CHEST'.  Legal on the torso and only on the torso: Spine/Spine1/Hips bone heads sit on the body's central axis, so an XY scale about them is a true radial widening.  It is NOT a legal lever on a limb (see 36_undead_barrowward.json's push_mm).",
+    "oversize_helm_note": "THE HELM IS DELIBERATELY NOT OVER-SIZED.  Measured, the library's open helm already stands 46.4 mm off the skull at x1.00 -- three quarters of run_gates' own 60 mm float cap -- and a 1.05 took it to 54.5.  Caleb's standing complaint on the goblin ladder is 'goblin t4/t5 helms swallow the head'; SEC.1's t2 job is that the outline widens AT THE CHEST, not at the head.  So the gap is bought on the torso, where the language asks for it, and the head is left alone.",
+    "oversize_note": "THE ONE PIECE OF THE SECTION-1 LANGUAGE THAT NEEDS A NUMBER.  'The armour was cut for a living man and there is no longer a man inside it' -- breastplates hang off the ribs and the outline is wider than the bone figure inside it.  The library conforms every plate to the body at an 8-14 mm standoff, which is the opposite read, so the three torso/head plates are scaled about their own attach-bone HEAD (a transform on an imported piece, not new geometry, and the same lever Caleb asked for on the goblin helms).  Numbers chosen by measurement against run_gates' own 60 mm float cap and the 0-verts-inside rule -- see arm_undead_depth.py, which prints the standoff before and after and refuses to save if either is broken.",
+    "material_note": "THE IRON IS RUST, NOT BLACK, AND THE LIBRARY'S NAME FOR IT WAS THE TRAP.  The pieces ship on `arm_blacked_iron`, a neutral blue-black, and the first render of this tier read as a gothic black harness -- which is the one register section 1.4 fences off by name ('no black-and-purple heraldic register').  Section 1.3 is explicit about what undead metal IS: the Illerup bog deposits, where the acid dissolved the iron out and left 'the coherent rust shell that first formed on the surface ... hollow, OCHRE, structurally gone'.  So the t2 harness is remapped to `arm_rust_shell`, an ochre hue at the same sRGB L 65 -- inside section 1.3's stated 55-75 band, and still the ONLY dark step on the figure.  `tone_armour_materials.py` moves V and never H, so re-running it keeps the rust and only ever re-lands the value."
+  },
+  "anim": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+    ]
+  },
+  "anim_note": "RE-POINTED 2026-08-25 to the undead personality set.  Every verb now names its `UD_*` derived clip (1:1 with production/undead_personality_report.json: shamble on walk/run, clumsy on the attacks, slow on the holds, deaths and hit_react verbatim).  The `HE_*` names this map used to carry DO NOT EXIST in undead_army_units.blend -- measured, 23 actions, all `UD_*` -- so they were failing the VAT baker's missing-clip guard (bake_bone_vat.py:134) and silently skipping the torso-pitch and foot-slide gates, which report and pass when the clip is absent (unit_lib.py:1148).",
+  "notes": "EQUIPMENT TIER 2 of undead_skeleton -- research section 1.3, 't2 Barrow-Sworn': 'over-large rust-shell cuirass + rusted nasal helm; outline WIDENS AT THE CHEST; a dark bar appears across the pale figure'.  Deliberately NO pauldrons: the wide shoulder shelf is t3's 44-px job and spending it here would leave t3 with nothing new on the outline.  The gorget is the race's ONLY chroma -- verdigris'd bronze (sRGB 92,128,112), a FITTING and never a garment, per section 1.3.  Everything else is the single permitted dark step (blacked iron, toned to sRGB L 65 inside section 1.3's 55-75 band).  Same body, rig and sword datablock as the signed base unit.  Built by arm_undead_depth.py.",
+  "helm_rebuild": {
+    "tool": "tools/blender/units/redesign_race_helms.py -- Caleb 2026-08-24, \"the helmets on the orcs, goblins and undead dont really look right nor fit the asthetic\".  THIS PIECE IS NOT A PLAIN LIBRARY IMPORT ANY MORE: it is duplicate-and-edited from a donor and its FIT IS BAKED INTO VERTICES, so obj.scale carries only 1/rig-scale and there is nothing for a bone-parent to wipe (the 8/19 defect class).  ORDER MATTERS -- arm_horde.py and build_unit.py re-import the library piece and would overwrite it, so redesign_race_helms.py must be re-run after either of them.",
+    "objects": [
+      "ud_skel_t2_open_helm"
+    ],
+    "donor": "he_spearman_helm crown -- brim removed by RADIUS, apex fan merged.  undead_t4_open_helm was tried first as the brief asks and REFUTED by render: it is a thick shell with a face aperture, so cutting it above the brow opens the front of the crown, and reshaped into four panels it came out a lopsided wedge off the back of the skull.  The kettle crown is closed, symmetric and already signed.",
+    "design": "Brief sec 8.3 / research sec 1.2 (Sutton Hoo, Vendel-Valsgarde): a four-panel spangenhelm with raised seam bands and A SINGLE NASAL BAR splitting the pale eye-void.  Mandible and eye sockets stay uncovered -- the bare skull is this race's frozen identity.",
+    "measured": {
+      "rim_z": 1.694,
+      "rim_frac_of_head": 0.5528,
+      "eye_socket_run_z": [
+        1.675,
+        1.682
+      ],
+      "shipped_before": {
+        "rim_frac": -0.0067,
+        "h_x_head": 1.0745,
+        "note": "the rim sat BELOW the jaw: a bucket"
+      },
+      "w_x_head": 1.108,
+      "d_x_head": 1.153,
+      "h_x_head": 0.725,
+      "crown_mm": 42.0,
+      "tris": 39,
+      "tris_before": 48,
+      "nasal_width_mm": 27.4,
+      "nasal_reaches_z": 1.671,
+      "eye_visible_pct_before": 88.9,
+      "eye_visible_pct_after": 88.88888888888889,
+      "eye_visible_note": "96.3 not 100 BY DESIGN -- the nasal bar is supposed to cross the eye void; that is the read.",
+      "verts_inside_body": 0,
+      "whole_man_tris": 682,
+      "verts": 30,
+      "bbox_rim_frac_note": "The OBJECT's bbox low point reads 0.4546 of head height, not the cap's rim at 0.5528 -- the NASAL BAR hangs below the rim, which is the whole point of it.  Read `rim_z` for the cap and `nasal_reaches_z` for the bar.",
+      "ngons": 0
+    }
+  }
+}

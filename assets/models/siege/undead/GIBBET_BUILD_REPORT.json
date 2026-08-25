@@ -1,0 +1,433 @@
+{
+ "generated": "2026-08-25T05:52:06",
+ "hold": "CALEB'S HOLD 2026-08-25: for his eye only. No GLB, no manifest, no manifest_patch was written by this tool.",
+ "decree": "production/war_room/siege_weapons_decree_2026-08-25.md (UNDEAD)",
+ "blend": "assets/models/siege/undead/gibbet_frame.blend",
+ "object": "gibbet_frame",
+ "px_per_m_at_44px_read": 25.88,
+ "tri_ceiling": 1000,
+ "donors": {
+  "gallows": "assets/models/buildings_joined/gallows.glb",
+  "catapult": "assets/models/3d units/great_catapult.glb",
+  "skeleton": "assets/models/units/undead_army/undead_army_units.blend"
+ },
+ "gallows_donor_source_tris": 228,
+ "parts": [
+  {
+   "part": "post_l",
+   "donor": "POST",
+   "provenance": "gallows.glb loose part, bbox (0.3, 0.3, 4.0)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "gallows upright, 12x12 in oak per the 1886 reference"
+  },
+  {
+   "part": "post_r",
+   "donor": "POST",
+   "provenance": "gallows.glb loose part, bbox (0.3, 0.3, 4.0)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "gallows upright, 12x12 in oak per the 1886 reference"
+  },
+  {
+   "part": "head_beam",
+   "donor": "HEADBEAM",
+   "provenance": "gallows.glb loose part, bbox (2.5, 0.2, 0.2)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "THE T-BAR: the gallows crossbeam, 1.03 m proud of each post"
+  },
+  {
+   "part": "gibbet_arm",
+   "donor": "HEADBEAM",
+   "provenance": "gallows.glb loose part, bbox (2.5, 0.2, 0.2)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "the projecting gibbet arm -- keeps the T readable in side view"
+  },
+  {
+   "part": "sill_l",
+   "donor": "PLATFORM",
+   "provenance": "gallows.glb loose part, bbox (3.0, 3.0, 0.3)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "scaffold block re-cut as a ground sill (no wheels -- see report)"
+  },
+  {
+   "part": "sill_r",
+   "donor": "PLATFORM",
+   "provenance": "gallows.glb loose part, bbox (3.0, 3.0, 0.3)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "scaffold block re-cut as a ground sill (no wheels -- see report)"
+  },
+  {
+   "part": "tie_f",
+   "donor": "STEP",
+   "provenance": "gallows.glb loose part, bbox (1.2, 0.5, 0.2)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "scaffold step re-cut as a cross sill"
+  },
+  {
+   "part": "tie_a",
+   "donor": "STEP",
+   "provenance": "gallows.glb loose part, bbox (1.2, 0.5, 0.2)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "scaffold step re-cut as a cross sill"
+  },
+  {
+   "part": "brace_lf",
+   "donor": "STRINGER",
+   "provenance": "gallows.glb loose part, bbox (1.3, 1.216, 0.447)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "stair stringer re-cut as a knee brace"
+  },
+  {
+   "part": "brace_la",
+   "donor": "STRINGER",
+   "provenance": "gallows.glb loose part, bbox (1.3, 1.216, 0.447)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "stair stringer re-cut as a knee brace"
+  },
+  {
+   "part": "brace_rf",
+   "donor": "STRINGER",
+   "provenance": "gallows.glb loose part, bbox (1.3, 1.216, 0.447)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "stair stringer re-cut as a knee brace"
+  },
+  {
+   "part": "brace_ra",
+   "donor": "STRINGER",
+   "provenance": "gallows.glb loose part, bbox (1.3, 1.216, 0.447)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "stair stringer re-cut as a knee brace"
+  },
+  {
+   "part": "axle",
+   "donor": "STEP",
+   "provenance": "gallows.glb loose part, bbox (1.2, 0.5, 0.2)",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "the arm's pivot axle"
+  },
+  {
+   "part": "iron_band_l",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "iron band under the head beam"
+  },
+  {
+   "part": "axle_collar_l",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "iron pivot collar"
+  },
+  {
+   "part": "iron_band_r",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "iron band under the head beam"
+  },
+  {
+   "part": "axle_collar_r",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "iron pivot collar"
+  },
+  {
+   "part": "throwing_arm",
+   "donor": "ARM",
+   "provenance": "great_catapult.glb :: ThrowingArm",
+   "material": "ud_grave_timber",
+   "tris": 12,
+   "verts": 8,
+   "note": "catapult throwing arm, one rigid member, 3.60:0.70 = 5.14:1"
+  },
+  {
+   "part": "sling_cup",
+   "donor": "SPOON",
+   "provenance": "great_catapult.glb :: Spoon.001",
+   "material": "ud_grave_timber",
+   "tris": 56,
+   "verts": 32,
+   "note": "the sling cup at the long end"
+  },
+  {
+   "part": "grave_shot",
+   "donor": "SHOT",
+   "provenance": "great_catapult.glb :: Projectile",
+   "material": "arm_bone_grey",
+   "tris": 36,
+   "verts": 20,
+   "note": "cairn shot, loaded and sitting proud of the cup"
+  },
+  {
+   "part": "cage_bar_lf",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "corpse-cage upright -- the counterweight IS the cage"
+  },
+  {
+   "part": "cage_bar_la",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "corpse-cage upright -- the counterweight IS the cage"
+  },
+  {
+   "part": "cage_bar_rf",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "corpse-cage upright -- the counterweight IS the cage"
+  },
+  {
+   "part": "cage_bar_ra",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "corpse-cage upright -- the counterweight IS the cage"
+  },
+  {
+   "part": "cage_yoke_l",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage yoke: the cage straddles the arm, as a real counterweight does"
+  },
+  {
+   "part": "cage_yoke_r",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage yoke: the cage straddles the arm, as a real counterweight does"
+  },
+  {
+   "part": "cage_floor",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage floor"
+  },
+  {
+   "part": "cage_ring_f",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage mid ring"
+  },
+  {
+   "part": "cage_ring_a",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage mid ring"
+  },
+  {
+   "part": "cage_ring_l",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage mid ring"
+  },
+  {
+   "part": "cage_ring_r",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "cage mid ring"
+  },
+  {
+   "part": "arm_strap",
+   "donor": "IRONBAR",
+   "provenance": "great_catapult.glb :: StopBar",
+   "material": "arm_rust_dark",
+   "tris": 12,
+   "verts": 8,
+   "note": "iron strap: the cage is bolted to the arm, not slung on a chain"
+  },
+  {
+   "part": "cage_head",
+   "donor": "SKULL",
+   "provenance": "undead_army_units.blend :: ud_gibbet_body head island",
+   "material": "arm_bone",
+   "tris": 56,
+   "verts": 33,
+   "note": "the grave-weight: a head, cut from ud_gibbet_body"
+  },
+  {
+   "part": "cage_bone",
+   "donor": "BONE_L",
+   "provenance": "undead_army_units.blend :: ud_gibbet_body upper-arm island (-x)",
+   "material": "arm_bone_grey",
+   "tris": 22,
+   "verts": 17,
+   "note": "a long bone in the cage floor"
+  },
+  {
+   "part": "bone_strut_l",
+   "donor": "BONE_L",
+   "provenance": "undead_army_units.blend :: ud_gibbet_body upper-arm island (-x)",
+   "material": "arm_bone",
+   "tris": 22,
+   "verts": 17,
+   "note": "SKELETON-LIBRARY BONE STRUT (decree): a long bone lashed as the head-beam knee brace -- the brightest thing on the engine"
+  },
+  {
+   "part": "bone_strut_r",
+   "donor": "BONE_R",
+   "provenance": "undead_army_units.blend :: ud_gibbet_body upper-arm island (+x)",
+   "material": "arm_bone",
+   "tris": 17,
+   "verts": 13,
+   "note": "SKELETON-LIBRARY BONE STRUT (decree): a long bone lashed as the head-beam knee brace -- the brightest thing on the engine"
+  },
+  {
+   "part": "noose_rope",
+   "donor": "ROPE",
+   "provenance": "gallows.glb loose part, bbox (0.052, 0.06, 1.8)",
+   "material": "arm_rag",
+   "tris": 20,
+   "verts": 12,
+   "note": "the gallows' own hanging rope"
+  },
+  {
+   "part": "noose_loop",
+   "donor": "KNOT",
+   "provenance": "gallows.glb loose part, bbox (0.35, 0.05, 0.35)",
+   "material": "arm_rag",
+   "tris": 64,
+   "verts": 32,
+   "note": "the gallows' own noose loop: where the unrited hang"
+  }
+ ],
+ "part_count": 38,
+ "whole": {
+  "tris": 653,
+  "verts": 416,
+  "faces": 615,
+  "loose_verts": 0,
+  "wire_edges": 0,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 41,
+  "ngons": 0,
+  "zero_area_faces": 0,
+  "uv_layers": 0,
+  "color_attrs": 0,
+  "materials": [
+   "ud_grave_timber",
+   "arm_rust_dark",
+   "arm_bone_grey",
+   "arm_bone",
+   "arm_rag"
+  ],
+  "dims_m": [
+   3.3,
+   2.9,
+   5.65
+  ],
+  "bbox_min": [
+   -1.65,
+   -1.45,
+   0.0
+  ],
+  "bbox_max": [
+   1.65,
+   1.45,
+   5.65
+  ]
+ },
+ "height_in_men": 3.32,
+ "height_px_at_register": 146.2,
+ "aspect_h_over_w": 1.712,
+ "arm_ratio": 5.14,
+ "log": [
+  "gallows donor welded: 312 verts removed, 228 tris unchanged",
+  "donor POST           tris=12   verts=8    <- gallows.glb loose part, bbox (0.3, 0.3, 4.0)",
+  "donor HEADBEAM       tris=12   verts=8    <- gallows.glb loose part, bbox (2.5, 0.2, 0.2)",
+  "donor PLATFORM       tris=12   verts=8    <- gallows.glb loose part, bbox (3.0, 3.0, 0.3)",
+  "donor STEP           tris=12   verts=8    <- gallows.glb loose part, bbox (1.2, 0.5, 0.2)",
+  "donor STRINGER       tris=12   verts=8    <- gallows.glb loose part, bbox (1.3, 1.216, 0.447)",
+  "donor ROPE           tris=20   verts=12   <- gallows.glb loose part, bbox (0.052, 0.06, 1.8)",
+  "donor KNOT           tris=64   verts=32   <- gallows.glb loose part, bbox (0.35, 0.05, 0.35)",
+  "donor ARM: welded 16 split verts, 12 tris unchanged",
+  "donor ARM            tris=12   verts=8    <- great_catapult.glb :: ThrowingArm",
+  "donor SPOON: welded 64 split verts, 56 tris unchanged",
+  "donor SPOON          tris=56   verts=32   <- great_catapult.glb :: Spoon.001",
+  "donor SHOT: welded 64 split verts, 36 tris unchanged",
+  "donor SHOT           tris=36   verts=20   <- great_catapult.glb :: Projectile",
+  "donor IRONBAR: welded 16 split verts, 12 tris unchanged",
+  "donor IRONBAR        tris=12   verts=8    <- great_catapult.glb :: StopBar",
+  "skeleton donor split into 9 islands, tris=[56, 17, 22, 48, 46, 36, 34, 66, 109]",
+  "donor SKULL          tris=56   verts=33   <- undead_army_units.blend :: ud_gibbet_body head island",
+  "donor BONE_L         tris=22   verts=17   <- undead_army_units.blend :: ud_gibbet_body upper-arm island (-x)",
+  "donor BONE_R         tris=17   verts=13   <- undead_army_units.blend :: ud_gibbet_body upper-arm island (+x)",
+  "saved [frame] -> assets\\models\\siege\\undead\\gibbet_frame.blend",
+  "saved [arm+cage] -> assets\\models\\siege\\undead\\gibbet_frame.blend",
+  "saved [dressing] -> assets\\models\\siege\\undead\\gibbet_frame.blend",
+  "material arm_bone         rgb=(0.34117,0.22793,0.10453) L=134.00",
+  "material arm_bone_grey    rgb=(0.16059,0.13717,0.09368) L=104.00",
+  "material arm_rag          rgb=(0.13603,0.12716,0.10646) L=100.00",
+  "material arm_rust_dark    rgb=(0.10401,0.03671,0.01316) L=60.00",
+  "material ud_grave_timber  rgb=(0.09363,0.08360,0.06688) L=82.00",
+  "pre-join bbox  x[-1.650,1.650] y[-1.450,1.450] z[0.000,5.650]",
+  "JOINED  tris=653  verts=416  dims=[3.3, 2.9, 5.65]",
+  "saved [final] -> assets\\models\\siege\\undead\\gibbet_frame.blend"
+ ],
+ "seconds": 1.7
+}

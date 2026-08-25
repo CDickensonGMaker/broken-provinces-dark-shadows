@@ -1,32 +1,39 @@
 # Human Empire units — the roster
 
-`human_empire_units.blend` · **7 units**, `build_unit.py -- gates-all` **ROSTER GATE: PASS
-(11 units)** across all four race blends, 2026-08-18 night.
+`human_empire_units.blend` · **8 units**, `build_unit.py -- gates-all` **ROSTER GATE: PASS
+(12 units, 391 checks)** across all four race blends, 2026-08-19.
 
 Sections 1–6 are the CLONE CONTRACT (the spearman blueprint, unchanged). Section 7 is the
-roster built from it.
+roster built from it. **Section 8 is the armour pass** — the headline change of 2026-08-19.
 
 ---
 
 ## 0. The roster
 
 Every unit is the same 434-tri body on the same 41-bone rig, wearing a different garment cell,
-a different face, a differently edited helm and different gear. `verify` result is per unit.
+a different face, a differently edited helm, different gear and **its own armour tier**.
+`verify` result is per unit.
 
-| # | unit | gate | helm (124 tris) | weapon(s) | garment cell | face cell | total tris | vhash | uvhash | x |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **spearman** | 22/22 | kettle hat (donor) | spear 2.25 m (own, on-sheet) | `set8_cw0` cream gambeson | `face_r0_c0` | **608** | `e1409081` | `4d5bdf63` | 0.0 |
-| 2 | **swordsman** | 22/22 | nasal helm + coif | `arming_sword` 0.99 m | `set11_cw1` red tabard/mail | `face_r0_c26` | **642** | `e1409081` | `5399a1d8` | 2.2 |
-| 3 | **sword & shield** | 25/25 | nasal helm + coif | `arming_sword` + `heater_shield` 0.703 m | `set11_cw3` blue tabard/mail | `face_r1_c12` | **702** | `e1409081` | `d1558e5a` | 4.4 |
-| 4 | **archer** | 22/22 | coif, no brim | `longbow` 1.85 m | `set10_cw2` tan jerkin | `face_r1_c17` | **744** | `e1409081` | `0dbcec9c` | 6.6 |
-| 5 | **crossbowman** | 22/22 | coif, crown +8 % | `crossbow` 0.70 m | `set10_cw3` olive jerkin | `face_r0_c22` | **768** | `e1409081` | `4dee533f` | 8.8 |
-| 6 | **musketeer** | 22/22 | broad-brim morion + comb | `musket` 1.455 m | `set13_cw2` green merchant coat | `face_r4_c36` | **678** | `e1409081` | `a6e16122` | 11.0 |
-| 7 | **siege crew** | 19/19 | kettle hat (donor) | **none — hands empty** | `set8_cw2` brown gambeson | `face_r3_c26` | **558** | `e1409081` | `de1f15c0` | 13.2 |
+| # | unit | gate | tier | helm (124 tris) | weapon(s) | garment cell | face cell | total tris | vhash | uvhash | x |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **spearman** | 22/22 | — | kettle hat (donor) | spear 2.25 m (own, on-sheet) | `set8_cw0` cream gambeson | `face_r0_c0` | **608** | `e1409081` | `4d5bdf63` | 0.0 |
+| 2 | **swordsman** | 52/52 | **t3** | nasal helm + coif | `arming_sword` 0.99 m | `set3_cw1` red livery | `face_r0_c26` | **808** | `e1409081` | `e2d5854d` | 2.2 |
+| 3 | **sword & shield** | 60/60 | **t4** | nasal helm + coif | `arming_sword` + `heater_shield` 0.703 m | `set8_cw4` blue hose | `face_r1_c12` | **895** | `e1409081` | `f469468e` | 4.4 |
+| 4 | **archer** | 42/42 | **t2** | coif, no brim | `longbow` 1.85 m | `set2_cw1` cream-tan | `face_r1_c17` | **824** | `e1409081` | `3d464496` | 6.6 |
+| 5 | **crossbowman** | 42/42 | **t2** | coif, crown +8 % | `crossbow` 0.70 m | `set10_cw3` olive jerkin | `face_r0_c22` | **848** | `e1409081` | `4dee533f` | 8.8 |
+| 6 | **musketeer** | 32/32 | **corselet** | broad-brim morion + comb | `musket` 1.455 m | `set13_cw2` green merchant coat | `face_r4_c36` | **745** | `e1409081` | `a6e16122` | 11.0 |
+| 7 | **siege crew** | 24/24 | **t1** | kettle hat (donor) | **none — hands empty** | `set1_cw1` patched smock | `face_r3_c26` | **574** | `e1409081` | `392eaf11` | 13.2 |
+| 8 | **spearman (armoured)** | 40/40 | **t2** | kettle hat (donor) | spear 2.25 m | *inherits unit 1 exactly* | *inherits* | **688** | `e1409081` | `4d5bdf63` | 15.4 |
 
-**The vertex hash is identical on all seven.** That is the fingerprint law working: the body is
+**The vertex hash is identical on all eight.** That is the fingerprint law working: the body is
 bit-identical, the UV hash is what a variant moves, and any future divergence is one `gates-all`
-away from being loud. Objects are named `he_<unit>_{body,helm,<weapon>}` on `PSXRig_<unit>`;
-position is on the ARMATURE OBJECT (`x` above), never in vertex data.
+away from being loud. Objects are named `he_<unit>_{body,helm,<weapon>,<armour piece>}` on
+`PSXRig_<unit>`; position is on the ARMATURE OBJECT (`x` above), never in vertex data.
+
+**Unit 8 is a comparison figure, not a replacement.** Caleb approved the bare spearman, so the
+armoured version is a separate object set standing beside him: same body, same UVs (`uvhash`
+`4d5bdf63`, identical to unit 1), same garment cell, same face, same helm, same spear, plus the
+t2 set. Unit 1 was not edited at all. **Which of the two ships is Caleb's call.**
 
 Renders: `production/human_roster.png` — three-quarter (40° azimuth, **20° elevation**, the RTS
 angle) over front, plus the 44 px squint strip.
@@ -386,3 +393,211 @@ a mis-calibrated gate, so the law keeps its definition and the mask keeps its re
 * **Face atlas rows 5–6 between x 200 and 1030 are gone**, overwritten by skin strips.
 * Band 3 garment cells (sets 12–15) are drawn 2 px shorter than band 2's, so a band-3 garment
   (the musketeer's coat) registers exactly at the collar and loses 2 px at the hem.
+
+---
+
+## 8. The armour pass (2026-08-19)
+
+Caleb: *"not everyones clothes are looking right… and no one really has on armor either."*
+
+He was right on both, and the second was a gap, not an opinion: **163 armour pieces existed in
+`D:\Projects\Asset COllector\armor\` and not one of them was on a unit.** A "swordsman in mail"
+was a man in a painted red tabard.
+
+### 8.1 Tier and pieces per unit
+
+Every piece comes from the shared library unchanged. A config names only `race` + piece keys;
+**tier, bone, tri count, material and the `oversized` flag are read from the library's own
+`manifest.json` at build time and never typed into a config** — a hand-written list is a memory
+test, and the pieces that ship wrong are by definition the ones nobody thought about.
+
+| unit | tier | pieces (bone) | armour tris |
+|---|---|---|---|
+| siege crew | **t1** | `belt` (Spine) | **16** |
+| archer | **t2** | `jerkin` (Spine1) · `belt` (Spine) · `bracer_l/r` (Left/RightForeArm) | **80** |
+| crossbowman | **t2** | same | **80** |
+| spearman (armoured) | **t2** | same | **80** |
+| swordsman | **t3** | `mail_shirt` (Spine1) · `belt` (Spine) · `pauldron_l/r` (Left/RightArm) · `bracer_l/r` (ForeArm) | **166** |
+| sword & shield | **t4** | `cuirass` (Spine1) · `gorget` (Neck) · `pauldron_l/r` (Arm) · `tasset` (Hips) · `greave_l/r` (Leg) | **193** |
+| musketeer | **corselet** | `t4 cuirass` (Spine1) · `t4 gorget` (Neck) | **67** |
+
+**The musketeer is a deliberate deviation.** The brief said t3 for the period seam and t3 is a
+MAIL shirt — mail under a morion is two centuries out. The period-correct answer for a man with a
+matchlock is the **corselet**: breast-and-back plus gorget over the coat, no limb armour. Those
+are t4 pieces on the library's ladder but they are the *lightest* loadout that reads right on
+him. **Open for Caleb** if the tier number matters more than the silhouette.
+
+### 8.2 Attachment — one translation, nothing else
+
+Every plate in the library is the body's own surface pushed out along its own normals, and each
+piece was exported with its **origin on the attach bone's head**. So the whole placement is
+
+```python
+world = Matrix.Translation(rig.matrix_world @ rig.data.bones[bone].head_local)
+bone_parent_by_matrix(piece, rig, bone, world)      # no armature modifier, ever
+```
+
+`unit_lib.place_armour` does exactly that and calls `view_layer.update()` first, which is what
+makes it correct for a roster figure whose armature has just been moved along X. **Armour is
+always separate objects** — merging it into the body would break 263/262/958/34, the law the
+whole roster hangs on.
+
+### 8.3 Verified on the posed roster figure, not inherited from the library
+
+The library's own gate proved the fit **in the library's file**. `run_gates` re-measures it here,
+per piece, against the EVALUATED body, signed by the body's surface normal, in world metres, with
+a 0.20 m proximity filter:
+
+| | result |
+|---|---|
+| pieces attached across the roster | **28**, on 7 units (the library holds 35 human pieces; t5 and `t1_loinwrap` are unused) |
+| vertices inside a body | **0**, on every piece |
+| every armour vertex within 200 mm of the body | **yes** — nothing floats off |
+| measured standoff, fitted pieces | 7.8 mm (belt) – 16.9 mm (gorget) |
+| measured standoff, deliberately proud | mail shirt 24.6, pauldrons 22.5–31.9 mm (`oversized` in the manifest) |
+| tri count vs the library manifest | exact match on all 28 |
+
+A dry run of the same test across **all 35** human pieces on this body, before any of them was
+committed to a unit, returned **0/35 with a vertex inside** and every vertex within 200 mm — so the
+placement rule is proven for the tiers this roster does not yet use.
+
+The float half of the gate is exempted **only** by the library's own `oversized` flag, so a piece
+cannot become exempt by being renamed.
+
+### 8.4 THE HELM CONFLICT — decided by rendering it
+
+The roster carries 124-tri helms that are vertex edits of one kettle-hat donor and are TEXTURED
+off the unit sheet. The library carries its own helms at 36–52 tris, flat-coloured. Both cannot
+ship, so all three were rendered on the same head at front / three-quarter / side:
+
+| | verdict |
+|---|---|
+| **A · roster `nasal_coif`, 124 tris, textured** | **SHIPS.** Domed crown, brow rim, nasal bar, coif skirt down the neck, face reads from every angle |
+| B · library `t4_sallet`, 52 tris, flat | a flat-sided **box with a slot**; from the side it is a cube with a visible gap at the neck |
+| C · library `t2_kettle_hat`, 36 tris, flat | a wide flat disc over a black void — **the face never reads** |
+
+**Roster helms on every unit; no library helm ships.** The library's own README predicted this
+("helms are the weakest read… angular caps rather than shaped headgear"), and this is the render
+that confirms it. If the library ever rebuilds its helms at a higher budget the choice is worth
+re-taking — until then this is settled, with evidence.
+
+### 8.5 The armour palette had to be re-toned for this roster
+
+The library is deliberately texture-free (17 flat `arm_*` materials, zero images — which is why
+every GLB is 2.6–14 KB and it costs the texture budget nothing). Its palette was authored and
+reviewed **against a flat grey stage body**, so nothing in that process could catch how it sits on
+a painted man. Measured on the first armoured render, sRGB luminance:
+
+| material | as shipped by the library | re-toned here | the roster's body benchmark |
+|---|---|---|---|
+| `arm_steel` | **194.5** | **130.0** | 89.1 |
+| `arm_mail` | 158.3 | 105.0 | |
+| `arm_leather` | 127.7 | 92.0 | |
+| `arm_leather_dk` | 98.3 | 74.0 | |
+
+At 2.2× the value of everything it is worn over, a 48-tri cuirass stopped being armour and became
+a blank white slab stuck to a chest — it was the loudest thing on every figure and it flattened
+the two units whose clothing had just been fixed. `tools/blender/units/tone_armour_materials.py`
+solves **one scalar per material on the linear base colour** to an absolute sRGB target (one
+scalar moves V and leaves H and S alone — the lesson the garment lift paid for), writes
+`diffuse_color` to match because Workbench reads the viewport colour for an untextured slot, and
+is idempotent: a second run reports scale 1.000.
+
+**This edits the roster's copy of the materials, not the read-only library.** The proper home for
+these numbers is the library itself, or the shared armoury atlas the weapons pass is deciding on —
+see §8.7.
+
+### 8.6 Rebuilding the armour
+
+Nothing new to run. `build_unit.py -- build <cfg>` does clothes, helm, gear **and** armour in one
+pass and refuses to save if any gate fails. After a rebuild, re-run the palette tone (it is
+absolute, so running it twice is free):
+
+```
+blender -b --factory-startup --python tools/blender/units/tone_armour_materials.py -- \
+        assets/models/units/human_empire/human_empire_units.blend
+```
+
+### 8.7 Debt this pass leaves
+
+* **The armour is untextured against textured men.** That is the library's deliberate design, not
+  a defect in this pass, and the re-tone above makes it sit correctly in value — but a flat plate
+  next to a painted gambeson is still the weakest read on the figure. The fix is the shared
+  armoury texture approach the weapons agent is deciding this session; **extend theirs, do not
+  build a second texture pipeline.** When it lands, `tone_armour_materials.py` becomes obsolete
+  and its targets become the atlas's value spec.
+* **The re-tone lives in the unit blend, so it is per-blend.** The undead, horde and lizard
+  rosters will each need it when they get armour. Push the numbers upstream into the library the
+  first time a second race is armoured, rather than copying the tool's table around.
+* **Bracers barely read at RTS distance** — leather at L92 on a bare arm at ~L100 is a faint band.
+  They are correct and they cost 24 tris a man; whether they earn it is a taste call.
+* **Tri counts rose.** Sword & shield is now **895** against a 702 baseline, and the growth is
+  mostly the 144-tri sword+shield pair, not the 193 tris of plate. If a hard ceiling is wanted for
+  the elite line unit, the cheapest 90 tris are the two greaves (28) and the tasset (18) plus
+  dropping one pauldron detail — but the greaves are what makes him read as armoured at 44 px.
+* **`t1_loinwrap` and every t5 piece are unused.** t5 (tabard, cloak, great helm, gold gorget) is
+  the champion/hero tier and there is no hero unit on this roster yet; it is ready when there is.
+
+---
+
+## 9. The clothing pass (2026-08-19) — four garment cells moved
+
+Caleb: *"not everyones clothes are looking right."* All seven were judged from a fresh render
+before anything was changed; four were convicted, three were left alone.
+
+### 9.1 The defect was structural, not tonal
+
+Every unit already passed the dark-blob value gate, so value was never it. Two things were:
+
+1. **`set11` is a TABARD set.** Its cell paints ONE full-length gown, so the body's LEG islands
+   land on the lower half of the same garment and the man comes out a single unbroken block of
+   colour from collar to ankle. The swordsman and sword-and-shield both wore it — that is exactly
+   why they read as a red leotard and a blue leotard next to the spearman's gambeson. `set3`,
+   `set8`, `set2` and `set1` are **vest-plus-hose** cells with a real break at the waist.
+2. **The value lift costs structure, and how much depends on the cell.** The lift is a gamma
+   below 1 and a gamma below 1 compresses RATIOS. Measured through the clothing islands' own
+   texel footprint AFTER the lift (which is what the man actually wears), against the spearman,
+   who takes no lift and is the accepted benchmark:
+
+| unit | `rel_sd` = sd/mean | `contrast` = p95/p5 | verdict |
+|---|---|---|---|
+| **spearman — benchmark** | **0.472** | **9.35** | — |
+| swordsman `set11_cw1` | 0.398 | **5.16** | convicted |
+| archer `set10_cw2` | 0.408 | **6.49** | convicted |
+| crossbowman `set10_cw3` | 0.415 | 5.43 | left alone — reads well, see below |
+| siege crew `set8_cw2` | 0.433 | 11.85 | convicted on the *pair*, below |
+| sword & shield `set11_cw3` | 0.489 | 12.93 | numbers fine, **the gown was the defect** |
+| musketeer `set13_cw2` | 0.341 | **3.31** | **left alone — the numbers are wrong about him** |
+
+**The musketeer is the honest catch here.** He scores worst on both structure numbers and he
+reads best of the seven — his cell is a full-length coat with gold trim and 1 580 unique colours,
+the most painted detail on the roster. A long coat legitimately has no waist break, which is what
+the numbers are punishing. Changing him because of a statistic would have made the roster worse.
+Same for the crossbowman, whose green jerkin separates cleanly by hue.
+
+### 9.2 What changed
+
+| unit | before | after | `rel_sd` | `contrast` | lift gamma |
+|---|---|---|---|---|---|
+| swordsman | `set11_cw1` red gown | **`set3_cw1`** red vest + belt + hose | 0.398 → **0.483** | 5.16 → **13.06** | 0.476 → 0.341 |
+| sword & shield | `set11_cw3` blue gown | **`set8_cw4`** blue vest + hose | 0.489 → 0.474 | 12.93 → 12.86 | 0.361 → **0.463** |
+| archer | `set10_cw2` mid-brown | **`set2_cw1`** cream-tan jerkin | 0.408 → **0.475** | 6.49 → **14.00** | 0.582 → **0.621** |
+| siege crew | `set8_cw2` mid-brown | **`set1_cw1`** patched labourer smock | 0.433 → **0.476** | 11.85 → **13.34** | 0.540 → 0.479 |
+
+Before/after of the exact texels: **`production/skin_pass/human_garment_before_after.png`**.
+
+**The archer and the siege crew were the same man.** Measured post-lift footprint means:
+archer (123, 90, 54) against siege crew (121, 90, 62) — within 8 per channel. That is what
+"muddy and samey" was. They are now a cream-tan jerkin over a brown leather t2 shell and a pale
+patched smock with nothing but a belt: different value, different hue, different mass.
+
+**Two cells no unit wears any more**: `set11_cw1` and `set11_cw3`. They are still on the master
+and still available; nothing was destroyed.
+
+### 9.3 One guard worth knowing about
+
+A cell whose solved lift gamma falls below **~0.30** is being lifted out of near-black, and the
+result is colour speckle — single red and blue texels pulled out of the cell's dark surround.
+`set0_cw0/1/2/3` all solve to gamma 0.026–0.255 and all show it. They rank at the very top of
+every structure statistic *because of the speckle*. **A gamma floor is the cheap tell**; the
+picture is the confirmation, and the four cells chosen here solve to 0.341–0.621.

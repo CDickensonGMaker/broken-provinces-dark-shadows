@@ -1,0 +1,481 @@
+{
+ "race": "undead_cavalry",
+ "bin": "undead_cavalry_vat.bin",
+ "format": "RGBAHalf",
+ "width": 207,
+ "height": 235,
+ "bytes_per_texel": 8,
+ "row_order": "Frame 0 of a clip is the FIRST row of the .bin, i.e. texelFetch y = clips[name].row + frame_in_clip, counting UP from y = 0.  The baker applies NO vertical flip anywhere -- byte 0 of the file is texel (0, 0).",
+ "decode": "texel (x, y) starts at byte (y*width + x)*bytes_per_texel; 4 components, little-endian IEEE half.  Bone b's matrix rows are texels (b*3+0, y), (b*3+1, y), (b*3+2, y); each texel is (m[k][0], m[k][1], m[k][2], m[k][3]) of the row-major 3x4.",
+ "note": "Values here are the EXACT half-float values in the file, printed as doubles -- a correct loader reproduces them bit-for-bit, not approximately.",
+ "samples": [
+  {
+   "clip": "UD_cav_attack",
+   "row": 0,
+   "frame_in_clip": 0,
+   "bone_index": 0,
+   "bone_name": "root",
+   "first_texel_xy": [
+    0,
+    0
+   ],
+   "byte_offset": 0,
+   "texels": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 0,
+   "frame_in_clip": 0,
+   "bone_index": 34,
+   "bone_name": "Tail4",
+   "first_texel_xy": [
+    102,
+    0
+   ],
+   "byte_offset": 816,
+   "texels": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 0,
+   "frame_in_clip": 0,
+   "bone_index": 68,
+   "bone_name": "mixamorig:RightHandThumb4",
+   "first_texel_xy": [
+    204,
+    0
+   ],
+   "byte_offset": 1632,
+   "texels": [
+    [
+     1.0,
+     1.1920928955078125e-07,
+     -5.960464477539063e-08,
+     -1.7881393432617188e-07
+    ],
+    [
+     -4.76837158203125e-07,
+     1.0,
+     -0.0,
+     -3.5762786865234375e-07
+    ],
+    [
+     5.960464477539063e-08,
+     1.7881393432617188e-07,
+     1.0,
+     -4.172325134277344e-07
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     1.1920928955078125e-07,
+     -5.960464477539063e-08,
+     -1.7881393432617188e-07
+    ],
+    [
+     -4.76837158203125e-07,
+     1.0,
+     -0.0,
+     -3.5762786865234375e-07
+    ],
+    [
+     5.960464477539063e-08,
+     1.7881393432617188e-07,
+     1.0,
+     -4.172325134277344e-07
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 21,
+   "frame_in_clip": 21,
+   "bone_index": 0,
+   "bone_name": "root",
+   "first_texel_xy": [
+    0,
+    21
+   ],
+   "byte_offset": 34776,
+   "texels": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 21,
+   "frame_in_clip": 21,
+   "bone_index": 34,
+   "bone_name": "Tail4",
+   "first_texel_xy": [
+    102,
+    21
+   ],
+   "byte_offset": 35592,
+   "texels": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 21,
+   "frame_in_clip": 21,
+   "bone_index": 68,
+   "bone_name": "mixamorig:RightHandThumb4",
+   "first_texel_xy": [
+    204,
+    21
+   ],
+   "byte_offset": 36408,
+   "texels": [
+    [
+     0.87841796875,
+     -0.2919921875,
+     0.3779296875,
+     0.7529296875
+    ],
+    [
+     0.467041015625,
+     0.35888671875,
+     -0.80810546875,
+     1.1552734375
+    ],
+    [
+     0.1004638671875,
+     0.88671875,
+     0.45166015625,
+     -1.7333984375
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     0.87841796875,
+     -0.2919921875,
+     0.3779296875,
+     0.7529296875
+    ],
+    [
+     0.467041015625,
+     0.35888671875,
+     -0.80810546875,
+     1.1552734375
+    ],
+    [
+     0.1004638671875,
+     0.88671875,
+     0.45166015625,
+     -1.7333984375
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 41,
+   "frame_in_clip": 41,
+   "bone_index": 0,
+   "bone_name": "root",
+   "first_texel_xy": [
+    0,
+    41
+   ],
+   "byte_offset": 67896,
+   "texels": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 41,
+   "frame_in_clip": 41,
+   "bone_index": 34,
+   "bone_name": "Tail4",
+   "first_texel_xy": [
+    102,
+    41
+   ],
+   "byte_offset": 68712,
+   "texels": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "clip": "UD_cav_attack",
+   "row": 41,
+   "frame_in_clip": 41,
+   "bone_index": 68,
+   "bone_name": "mixamorig:RightHandThumb4",
+   "first_texel_xy": [
+    204,
+    41
+   ],
+   "byte_offset": 69528,
+   "texels": [
+    [
+     1.0,
+     1.1920928955078125e-07,
+     -5.960464477539063e-08,
+     -1.7881393432617188e-07
+    ],
+    [
+     -4.76837158203125e-07,
+     1.0,
+     -0.0,
+     -3.5762786865234375e-07
+    ],
+    [
+     5.960464477539063e-08,
+     1.7881393432617188e-07,
+     1.0,
+     -4.172325134277344e-07
+    ]
+   ],
+   "matrix_3x4_row_major": [
+    [
+     1.0,
+     1.1920928955078125e-07,
+     -5.960464477539063e-08,
+     -1.7881393432617188e-07
+    ],
+    [
+     -4.76837158203125e-07,
+     1.0,
+     -0.0,
+     -3.5762786865234375e-07
+    ],
+    [
+     5.960464477539063e-08,
+     1.7881393432617188e-07,
+     1.0,
+     -4.172325134277344e-07
+    ]
+   ]
+  }
+ ]
+}

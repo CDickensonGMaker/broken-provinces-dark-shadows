@@ -124,7 +124,7 @@
  "gear_import": [
   {
    "name": "he_musketeer_musket",
-   "glb": "human\\musket.glb",
+   "glb": "human\\matchlock.glb",
    "bone": "mixamorig:RightHand",
    "location": [
     -0.6384,
@@ -136,17 +136,69 @@
     0,
     0
    ],
-   "length": 1.455
+   "length": 1.476
   }
  ],
- "notes": "HUMAN-EXCLUSIVE unit (his D2 ruling).  Broad-brimmed morion: brim swept up fore and aft plus a fore-aft comb, both from the kettle donor's own verts.  Merchant coat (set 13) is the period seam with the imperial era.  Face r4c36 (bald, dark, warm) replaces r2c32: `face_tone` takes the brighter warm half of the cell, and on a white-bearded face that half IS the beard -- r2c32 measured (138.0,112.8,91.8), R-B 46 against the atlas norm of ~62, and gain-matching arms to it would have painted this man ashen hands.",
+ "notes": "HUMAN-EXCLUSIVE unit (his D2 ruling).  Broad-brimmed morion: brim swept up fore and aft plus a fore-aft comb, both from the kettle donor's own verts.  Merchant coat (set 13) is the period seam with the imperial era.  Face r4c36 (bald, dark, warm) replaces r2c32: `face_tone` takes the brighter warm half of the cell, and on a white-bearded face that half IS the beard -- r2c32 measured (138.0,112.8,91.8), R-B 46 against the atlas norm of ~62, and gain-matching arms to it would have painted this man ashen hands.  2026-08-19: re-armed with the conquistador-pattern MATCHLOCK (dropped Spanish butt + serpentine at the lock) per his ask; the generic musket is kept in the library, unedited.",
  "armour": {
   "race": "human",
-  "tier": 4,
+  "tier": 3,
   "prefix": "he_musketeer",
   "pieces": [
    "t4_cuirass",
    "t4_gorget"
-  ]
- }
+  ],
+  "note": "a CORSELET -- breastplate and gorget, no limb armour.  The pieces are t4 geometry but the protection is a torso only, so it sits at t3 in the ladder; grouping it beside the fully-plated knight misreads the rung."
+ },
+ "grip": {
+  "he_musketeer_musket": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.09053,
+    0.02246,
+    0.07152
+   ],
+   "quat": [
+    0.66779,
+    -0.03513,
+    0.58771,
+    0.45543
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_pole_idle",
+  "march": "HE_shoulder_march",
+  "ready": "HE_pole_idle",
+  "walk": "HE_pole_walk",
+  "run": "HE_pole_run",
+  "attack": "HE_firearm_fire",
+  "reload": "HE_firearm_reload",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right"
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn.",
+ "grip_shoulder": {
+  "he_musketeer_musket": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.05773,
+    0.13261,
+    0.16151
+   ],
+   "quat": [
+    0.70626,
+    -0.07769,
+    0.60734,
+    0.35539
+   ]
+  }
+ },
+ "grip_shoulder_note": "CALEB'S OWN shouldered placements, recovered.  A weapon has ONE matrix_basis, so re-placing it for the attack overwrote the resting hold -- the halberd survived only because he never re-placed it.  `grip` = his ATTACK hold, `grip_shoulder` = his RESTING hold; apply whichever the current animation state calls for."
 }

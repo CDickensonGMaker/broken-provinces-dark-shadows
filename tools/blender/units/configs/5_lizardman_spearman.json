@@ -12,7 +12,186 @@
   "luminance_ref": 89.1,
   "exports_glb": false,
   "x_offset": 1.5,
-  "extra_meshes": ["lz_spearman_snout", "lz_spearman_tail"],
-  "weapons": {"lz_spearman_spear": 2.25},
-  "notes": "45 bones = 41 + tail_01..04, clean names with NO mixamorig prefix so Mixamo clips stay drop-in. Additive race parts (snout 24 tris, tail 35 tris) are their own objects so the body keeps 263/262/958/34. Sheet is 1228x1024 - the canvas was EXTENDED downward so every original cell keeps its pixel coordinates."
+  "extra_meshes": [
+    "lz_spearman_snout",
+    "lz_spearman_tail",
+    "lz_spearman_spear"
+  ],
+  "weapons": {
+    "lz_spearman_spear": 2.25,
+    "lz_spearman_pavise": 1.05
+  },
+  "gear_import": [
+    {
+      "name": "lz_spearman_pavise",
+      "glb": "shared\\round_shield.glb",
+      "bone": "mixamorig:LeftForeArm",
+      "location": [
+        0.6384,
+        -0.03,
+        1.1475
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        180
+      ],
+      "length": 1.05,
+      "reshape": "round_shield 0.804 x 0.115 x 0.804 -> tall oval 0.50 x 0.115 x 1.05 by editing the DUPLICATED mesh's own coordinates, so object scale stays identity and obj.dimensions keeps telling the gates the truth. research 3.4: the pavise is the t2 tier's entire 44-px job."
+    }
+  ],
+  "armour": {
+    "race": "lizard",
+    "tier": 2,
+    "prefix": "lz_spearman",
+    "pieces": [
+      "t2_scale_vest",
+      "t2_fiber_belt",
+      "t2_bone_bracer_l",
+      "t2_bone_bracer_r",
+      "t2_bone_circlet"
+    ]
+  },
+  "armour_note": "t2 DREADFEN LINE, chosen piece by piece against race_armor_research.md section 3.4 and not by tier number. scale_vest = HARVEST (crocodilian hide plates overlapping down); fiber_belt = GROW (plaited fibre, bitumen-sealed); bone bracers = HARVEST, and they are the LIGHT value the banded register needs against a mid-olive body; bone_circlet = an OPEN crown, because 'no enclosed helm at any tier -- the snout forbids it'. DELIBERATELY ABSENT: any hip or tail piece (armour must not cover the tail root; the tail is this race's free 44-px identifier) and any greave (do not armour the belly below the ribs; the pale underside is the outline's bottom edge). NOT WORN, AND FLAGGED: the library's lizard t4/t5 pieces are jade_*, golden_* and plume_cape - gold, turquoise and feathers are banned outright by section 3.6 (ours are FEN, not JUNGLE). They were cut before that fence existed and need re-cutting, not attaching.",
+  "grip": {
+    "lz_spearman_spear": {
+      "bone": "mixamorig:RightHand",
+      "loc": [
+        -0.00914,
+        -0.05474,
+        -0.01822
+      ],
+      "quat": [
+        0.36234,
+        -0.25636,
+        -0.56052,
+        0.69914
+      ],
+      "NOT_AN_ATTACK_HOLD": "2026-08-24: this block is a DUPLICATE of `grip_shoulder`, not a distinct attack hold -- measured 99.6 deg from his own attack hold of he_spearman_spear, which is what a copy of the carry reads as. The goblin's attack hold WAS re-matched (see 34_goblin_spearman); this one is left for Caleb, because authoring a hold the lizard never had is placing a weapon, not re-matching one."
+    },
+    "lz_spearman_pavise": {
+      "bone": "mixamorig:LeftForeArm",
+      "loc": [
+        -0.131355,
+        -0.019222,
+        -0.017853
+      ],
+      "quat": [
+        0.040337,
+        0.587864,
+        0.559249,
+        0.58312
+      ],
+      "scale": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "basis": [
+        [
+          0.305576891,
+          -0.610482275,
+          -0.73070842,
+          -0.131355077
+        ],
+        [
+          -0.704568267,
+          0.371227175,
+          -0.604793012,
+          -0.019222388
+        ],
+        [
+          -0.640474021,
+          -0.699644506,
+          0.316688031,
+          -0.017852558
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "basis_note": "THE FULL 4x4 IS THE TRUTH: this weapon's basis scale is NEGATIVE [-1.0, -1.0, -1.0] -- a point inversion, determinant -1.000.  Rebuilding it from loc+quat un-mirrors the mesh and turns the shield inside out.",
+      "provenance": "re-matched to his palm-frame placement, his ruling 8/24",
+      "was": {
+        "angle_deg_vs_his": 56.525024472487694,
+        "note": "the placement his eye rejected on 2026-08-24; its angles were transferred in the hand-BONE frame"
+      },
+      "palm_frame_measured": {
+        "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+        "source": "M_sword_shield_shield (human_sword_shield, his hand, `grip`)",
+        "angle_deg_vs_his": 0.0,
+        "bone_mid_to_palm_centroid_mm": 22.038710916002675,
+        "his_bone_mid_to_palm_centroid_mm": 22.03830879642055,
+        "hold_point_inplane_mm": 1.666000468656264e-05,
+        "back_face_err_vs_his_mm": 7.078051567077637e-05
+      }
+    }
+  },
+  "grip_shoulder": {
+    "lz_spearman_spear": {
+      "bone": "mixamorig:RightHand",
+      "loc": [
+        -0.00914,
+        -0.05474,
+        -0.01822
+      ],
+      "quat": [
+        0.36234,
+        -0.25636,
+        -0.56052,
+        0.69914
+      ],
+      "palm_frame_verified": "2026-08-24: MEASURED AGAINST HIS HAND IN THE PALM FRAME AND LEFT ALONE -- 0.028 deg, inside the 2 deg / 5 mm band.  This rig's bone-to-hand-mesh relationship is identical to the human's (bone midpoint to hand centroid 23.93 mm vs his 23.93), so the verbatim basis it already carried was ALREADY palm-correct. Not re-solved: churning a placement that matches is how a signed grip drifts.",
+      "palm_frame_measured": {
+        "datum": "PALM FRAME -- palm centroid + PCA of the hand verts, tools/blender/units/palm_frame.py.  The hand-BONE frame is NOT the datum and is only a legal shortcut where palm_matches_bone() proves the bone-to-hand-mesh relationship identical on both figures.",
+        "source": "M_spearman_spear (human_spearman, his hand, `grip_shoulder`)",
+        "angle_deg_vs_his": 0.027976455118293345,
+        "bone_mid_to_palm_centroid_mm": 23.927033675023733,
+        "his_bone_mid_to_palm_centroid_mm": 23.92693089258153,
+        "palm_to_surface_mm": 7.094938308000565,
+        "his_palm_to_surface_mm_scaled": 10.362685658037663,
+        "bonemid_to_surface_mm": 9.620392695069313,
+        "f_along_shaft": 0.17932585613288357,
+        "his_f": 0.17932385123018593
+      }
+    }
+  },
+  "grip_note": "RUNG 2, not rung 1, and the measurement is why. Rung 1 needs BOTH bit-identical rest bones AND identical weapon geometry. Rest bones: MET - the lizard's 41 stock mixamorig matrices are bit-identical to the human spearman's, max delta 0.000000000. Weapon geometry: FAILED - his he_spearman_spear is 50 tris / 29 verts with its long axis on local Z, while lz_spearman_spear is the armory bone_spear at 84 tris / 148 verts on local Y. A raw basis copy would lay the spear across the man at 90 degrees, which is the exact trap the rung law was written after. What transferred is (a) his ANGLES verbatim - the long-axis direction in the pose-independent bone-parent frame, carried across the axis change by one fixed +90 deg X rotation; (b) his hand's station as a FRACTION of the weapon's own length, f = 0.18093; (c) the SURFACE relationship - the perpendicular stand-off re-solved for the fatter bone shaft so the skin sits where his does. Proof is the measurement: surface-to-fist 9.62 mm from the RightHand bone MIDPOINT by BVHTree.find_nearest, against 9.63 mm on his own shouldered spear, inside the 9-14 mm register. This is his RESTING (shouldered) hold, which is the state the human spearman ships in; his ATTACK hold puts the butt cap in the palm and measures 29.24 mm on his own figure, which is a correct reading of a hold, not a defect - it is recorded in the roster README rather than shipped. The PAVISE keeps his he_sword_shield_shield plane normal verbatim and re-solves only the back-face stand-off from the forearm axis; rung 1 was never available there either, because his signed shield is the 158-tri heater, not this 100-tri disc.",
+  "anim": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+  },
+  "anim_note": "The POLEARM idiom, unmodified from the human set. An action binds by BONE NAME and this rig's 41 stock names AND rest matrices are bit-identical to the human's (measured, max delta 0.000000000), so there is no retarget and no bake. The four tail bones carry NO mixamorig prefix precisely so no retarget tool maps them; their base layer is the authored 2 s CLIP_tail_sway, played additively under whichever human clip is running.  TAIL RE-POINTED 2026-08-25: the `tail` key (`CLIP_tail_sway`) is DROPPED. It is SUPERSEDED -- the LZ_* clips this map now names have the tail motion BAKED IN (production/lizard_tail_layer_build.json), so playing the additive sway underneath them DOUBLES the wiggle.  The `CLIP_tail_sway` ACTION stays in the blend untouched under fossil law; only the config stops naming it, which also clears the VAT baker's foreign-clip guard (bake_bone_vat.py:145 -- it carries no `LZ_` prefix).",
+  "notes": "45 bones = 41 + tail_01..04, clean names with NO mixamorig prefix so Mixamo clips stay drop-in. Additive race parts (snout 24 tris, tail 35 tris) are their own objects so the body keeps 263/262/958/34. Sheet is 1228x1024 - the canvas was EXTENDED downward so every original cell keeps its pixel coordinates. ARMED AND ARMOURED 2026-08-24 by tools/blender/units/arm_lizard_spearman.py, which asserts the signed body's fingerprint, vertex hash and UV hash bit-identical end to end and does the same for the snout and tail objects. OPEN, NOT FIXED: this blend still carries a stale he_spearman_* copy and PSXRig_spearman plus the 306 KB human_units_sheet - the same hitchhiker the undead blend carries; removing it changes what Godot imports, so it awaits Caleb's nod exactly as that one does.",
+  "grip_attack_recorded": {
+    "lz_spearman_spear": {
+      "bone": "mixamorig:RightHand",
+      "loc": [
+        0.03652,
+        0.4194,
+        -0.00812
+      ],
+      "quat": [
+        0.50324,
+        -0.02412,
+        -0.86295,
+        -0.03845
+      ]
+    }
+  },
+  "grip_note_2026_08_24_correction": "SUPERSEDED IN PART, 2026-08-24, by Caleb's ruling: \"i feel like the weapons arent in the same spots as i had orignally placed in the humans hands.\"  He was right and the note above is where it went wrong.  It claims the transfer 'keeps the hand-relative ANGLES' -- but those angles were kept in the hand-BONE frame, and (a) on the ORC the bone sits 50.48 mm from the hand-mesh centroid against the human's 23.93 with the palm normal 12.5 deg off, so the angles landed 6.671 deg out and the choppa floated 29.44 mm from the visible palm; (b) on the GOBLIN the bone frame was fine, but his he_spearman_spear is a 29-vert box on local Z while the armory shaft is 148 verts on local Y, so a verbatim quaternion carried a 90 deg axis change straight through and pointed the spear at the ground.  Both passed every gate the note quotes, because the instrument was a surface distance from the BONE MIDPOINT and a surface distance cannot see an angle.  The grips are now re-matched in the PALM FRAME (tools/blender/units/palm_frame.py) and the per-hold blocks below carry the measurements.  What SURVIVES from the note above: the fraction-of-length station rule, which was right and is still used."
 }

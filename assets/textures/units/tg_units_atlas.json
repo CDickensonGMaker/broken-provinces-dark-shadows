@@ -1,0 +1,538 @@
+{
+ "image": "tg_units_sheet.png",
+ "size": [
+  256,
+  256
+ ],
+ "cells": {
+  "HIDE": [
+   2,
+   2,
+   51,
+   79
+  ],
+  "HIDE_BACK": [
+   53,
+   2,
+   100,
+   79
+  ],
+  "HIDE_ARM": [
+   102,
+   2,
+   121,
+   78
+  ],
+  "HIDE_LEG": [
+   128,
+   2,
+   149,
+   79
+  ],
+  "HIDE_DK": [
+   159,
+   2,
+   183,
+   42
+  ],
+  "HAND": [
+   159,
+   44,
+   181,
+   66
+  ],
+  "CLOAK": [
+   185,
+   2,
+   225,
+   62
+  ],
+  "FACE_DK": [
+   185,
+   64,
+   199,
+   76
+  ],
+  "FACE": [
+   2,
+   82,
+   32,
+   136
+  ],
+  "FACE_LIT": [
+   34,
+   82,
+   60,
+   100
+  ],
+  "YOKE": [
+   62,
+   82,
+   106,
+   122
+  ],
+  "HELM": [
+   108,
+   82,
+   142,
+   122
+  ],
+  "LINEN": [
+   144,
+   82,
+   184,
+   128
+  ],
+  "SKULL": [
+   2,
+   140,
+   34,
+   174
+  ],
+  "PLATE": [
+   36,
+   140,
+   76,
+   184
+  ],
+  "BANDS": [
+   78,
+   140,
+   120,
+   188
+  ],
+  "BONE": [
+   122,
+   140,
+   150,
+   170
+  ],
+  "HIDE_B": [
+   152,
+   140,
+   201,
+   217
+  ],
+  "HIDE_C": [
+   204,
+   140,
+   253,
+   217
+  ],
+  "CLOAK_B": [
+   2,
+   194,
+   42,
+   254
+  ],
+  "YOKE_B": [
+   46,
+   194,
+   90,
+   234
+  ]
+ },
+ "sources": {
+  "TORSO_F": [
+   "all skin sheets.png",
+   [
+    36,
+    228,
+    85,
+    305
+   ]
+  ],
+  "TORSO_B": [
+   "all skin sheets.png",
+   [
+    87,
+    228,
+    134,
+    305
+   ]
+  ],
+  "ARM": [
+   "all skin sheets.png",
+   [
+    146,
+    228,
+    170,
+    305
+   ]
+  ],
+  "LEG": [
+   "all skin sheets.png",
+   [
+    186,
+    228,
+    215,
+    305
+   ]
+  ],
+  "PELT": [
+   "all skin sheets.png",
+   [
+    312,
+    639,
+    360,
+    772
+   ]
+  ],
+  "LINEN": [
+   "unit skin sheets humans.png",
+   [
+    660,
+    44,
+    698,
+    74
+   ]
+  ],
+  "OXBLOOD": [
+   "unit skin sheets humans.png",
+   [
+    710,
+    390,
+    750,
+    450
+   ]
+  ],
+  "HELMSRC": [
+   "unit skin sheets humans.png",
+   [
+    91,
+    504,
+    115,
+    522
+   ]
+  ],
+  "ORCFACE": [
+   "other armies textures.png",
+   [
+    1055,
+    533,
+    1093,
+    557
+   ]
+  ],
+  "LAMELLAR": [
+   "all skin sheets.png",
+   [
+    1095,
+    656,
+    1144,
+    741
+   ]
+  ]
+ },
+ "ladder": [
+  [
+   43.0,
+   0.4
+  ],
+  [
+   69.7,
+   0.3
+  ],
+  [
+   114.4,
+   0.19
+  ],
+  [
+   160.4,
+   0.11
+  ]
+ ],
+ "ladder_spread": 8.0,
+ "face_island_aspect": 0.558,
+ "face_paint_rows": [
+  9,
+  42
+ ],
+ "face_paint_stretch": 1.0043,
+ "cell_stats": {
+  "BANDS": {
+   "mean": 71.7803,
+   "p5": 38.702,
+   "p95": 113.11,
+   "spread": 74.408,
+   "contrast": 2.4462,
+   "frac_dark": 0.068
+  },
+  "BONE": {
+   "mean": 198.2999,
+   "p5": 147.0,
+   "p95": 232.1032,
+   "spread": 85.1032,
+   "contrast": 1.5327,
+   "frac_dark": 0.0
+  },
+  "CLOAK": {
+   "mean": 54.2957,
+   "p5": 25.1024,
+   "p95": 79.0196,
+   "spread": 53.9172,
+   "contrast": 2.4244,
+   "frac_dark": 0.1992
+  },
+  "CLOAK_B": {
+   "mean": 49.7127,
+   "p5": 21.4646,
+   "p95": 71.6758,
+   "spread": 50.2112,
+   "contrast": 2.4675,
+   "frac_dark": 0.2313
+  },
+  "FACE": {
+   "mean": 67.8685,
+   "p5": 40.6298,
+   "p95": 158.2148,
+   "spread": 117.585,
+   "contrast": 3.2028,
+   "frac_dark": 0.0333
+  },
+  "FACE_DK": {
+   "mean": 38.1453,
+   "p5": 26.7742,
+   "p95": 53.6928,
+   "spread": 26.9186,
+   "contrast": 1.6811,
+   "frac_dark": 0.619
+  },
+  "FACE_LIT": {
+   "mean": 112.5281,
+   "p5": 79.0,
+   "p95": 155.867,
+   "spread": 76.867,
+   "contrast": 1.8378,
+   "frac_dark": 0.0
+  },
+  "HAND": {
+   "mean": 78.6844,
+   "p5": 34.8464,
+   "p95": 161.0876,
+   "spread": 126.2412,
+   "contrast": 3.6523,
+   "frac_dark": 0.093
+  },
+  "HELM": {
+   "mean": 56.7068,
+   "p5": 30.0,
+   "p95": 107.6928,
+   "spread": 77.6928,
+   "contrast": 2.8174,
+   "frac_dark": 0.1897
+  },
+  "HIDE": {
+   "mean": 77.4137,
+   "p5": 39.9146,
+   "p95": 161.0876,
+   "spread": 121.173,
+   "contrast": 3.3008,
+   "frac_dark": 0.0522
+  },
+  "HIDE_ARM": {
+   "mean": 91.0467,
+   "p5": 39.9186,
+   "p95": 179.5456,
+   "spread": 139.627,
+   "contrast": 3.651,
+   "frac_dark": 0.0568
+  },
+  "HIDE_B": {
+   "mean": 80.833,
+   "p5": 39.9146,
+   "p95": 172.7896,
+   "spread": 132.875,
+   "contrast": 3.523,
+   "frac_dark": 0.0541
+  },
+  "HIDE_BACK": {
+   "mean": 77.4026,
+   "p5": 40.0682,
+   "p95": 160.5128,
+   "spread": 120.4446,
+   "contrast": 3.2804,
+   "frac_dark": 0.0481
+  },
+  "HIDE_C": {
+   "mean": 74.6453,
+   "p5": 41.1364,
+   "p95": 150.4538,
+   "spread": 109.3174,
+   "contrast": 3.0287,
+   "frac_dark": 0.0143
+  },
+  "HIDE_DK": {
+   "mean": 67.3567,
+   "p5": 35.349,
+   "p95": 128.4538,
+   "spread": 93.1048,
+   "contrast": 2.9357,
+   "frac_dark": 0.2448
+  },
+  "HIDE_LEG": {
+   "mean": 91.2885,
+   "p5": 40.4212,
+   "p95": 170.4052,
+   "spread": 129.984,
+   "contrast": 3.4446,
+   "frac_dark": 0.0439
+  },
+  "LINEN": {
+   "mean": 181.3299,
+   "p5": 123.0,
+   "p95": 220.1072,
+   "spread": 97.1072,
+   "contrast": 1.7153,
+   "frac_dark": 0.0
+  },
+  "PLATE": {
+   "mean": 51.0344,
+   "p5": 26.4432,
+   "p95": 98.8332,
+   "spread": 72.39,
+   "contrast": 2.847,
+   "frac_dark": 0.292
+  },
+  "SKULL": {
+   "mean": 56.4291,
+   "p5": 39.8464,
+   "p95": 81.0418,
+   "spread": 41.1954,
+   "contrast": 1.7832,
+   "frac_dark": 0.0717
+  },
+  "YOKE": {
+   "mean": 82.5688,
+   "p5": 43.1272,
+   "p95": 152.4498,
+   "spread": 109.3226,
+   "contrast": 2.9565,
+   "frac_dark": 0.0011
+  },
+  "YOKE_B": {
+   "mean": 80.5511,
+   "p5": 40.9868,
+   "p95": 150.7398,
+   "spread": 109.753,
+   "contrast": 3.0424,
+   "frac_dark": 0.0051
+  }
+ },
+ "cell_hue_deg": {
+  "BANDS": 26.93,
+  "BONE": 36.36,
+  "CLOAK": 6.34,
+  "CLOAK_B": 4.7,
+  "FACE": 24.21,
+  "FACE_DK": 21.97,
+  "FACE_LIT": 26.4,
+  "HAND": 24.5,
+  "HELM": 22.61,
+  "HIDE": 24.16,
+  "HIDE_ARM": 26.09,
+  "HIDE_B": 25.17,
+  "HIDE_BACK": 24.26,
+  "HIDE_C": 24.79,
+  "HIDE_DK": 25.19,
+  "HIDE_LEG": 26.5,
+  "LINEN": 35.49,
+  "PLATE": 22.64,
+  "SKULL": 25.78,
+  "YOKE": 28.26,
+  "YOKE_B": 27.86
+ },
+ "cell_banding": {
+  "BANDS": [
+   1.875,
+   12.1
+  ],
+  "BONE": [
+   3.333,
+   23.58
+  ],
+  "CLOAK": [
+   1.333,
+   4.9
+  ],
+  "CLOAK_B": [
+   0.333,
+   3.84
+  ],
+  "FACE": [
+   1.481,
+   18.3
+  ],
+  "FACE_DK": [
+   1.667,
+   4.43
+  ],
+  "FACE_LIT": [
+   0.0,
+   3.51
+  ],
+  "HAND": [
+   3.182,
+   19.31
+  ],
+  "HELM": [
+   0.0,
+   10.17
+  ],
+  "HIDE": [
+   1.818,
+   25.89
+  ],
+  "HIDE_ARM": [
+   3.816,
+   39.75
+  ],
+  "HIDE_B": [
+   2.078,
+   28.49
+  ],
+  "HIDE_BACK": [
+   2.338,
+   26.44
+  ],
+  "HIDE_C": [
+   1.558,
+   23.43
+  ],
+  "HIDE_DK": [
+   2.25,
+   20.21
+  ],
+  "HIDE_LEG": [
+   2.468,
+   35.31
+  ],
+  "LINEN": [
+   1.304,
+   26.34
+  ],
+  "PLATE": [
+   0.0,
+   9.15
+  ],
+  "SKULL": [
+   0.882,
+   8.56
+  ],
+  "YOKE": [
+   4.25,
+   16.54
+  ],
+  "YOKE_B": [
+   3.75,
+   13.69
+  ]
+ },
+ "face_plane_cells": [
+  "FACE_LIT",
+  "FACE_DK",
+  "SKULL"
+ ],
+ "banding_ceiling_row_sd": 10.11,
+ "note": "FACE FIX + TIER LADDER + VARIANTS 2026-08-24 (his 'dog face' / 'abs on their face'). see tools/blender/units/tegnar/build_tegnar_sheet.py"
+}

@@ -1,0 +1,169 @@
+{
+ "name": "lizardman_spearman_c",
+ "title": "Dreadfen Line -- C",
+ "variant_of": "lizardman_spearman",
+ "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+ "body": "lz_spearman_body",
+ "armature": "PSXRig_lizard",
+ "material": "lz_units_mat",
+ "sheet": "assets/textures/units/lz_units_sheet.png",
+ "bones": 45,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "anim": {
+  "idle": "LZ_shoulder_idle",
+  "march": "LZ_shoulder_march",
+  "ready": "LZ_pole_idle",
+  "walk": "LZ_pole_walk",
+  "run": "LZ_pole_run",
+  "attack": "LZ_polearm_thrust",
+  "death_front": "LZ_death_front",
+  "death_back": "LZ_death_back",
+  "death_left": "LZ_death_left",
+  "death_right": "LZ_death_right",
+  "hit": "LZ_hit_react",
+  "turn_left": "LZ_turn_left",
+  "turn_right": "LZ_turn_right"
+ },
+ "anim_note": "The POLEARM idiom, unmodified from the human set. An action binds by BONE NAME and this rig's 41 stock names AND rest matrices are bit-identical to the human's (measured, max delta 0.000000000), so there is no retarget and no bake. The four tail bones carry NO mixamorig prefix precisely so no retarget tool maps them; their base layer is the authored 2 s CLIP_tail_sway, played additively under whichever human clip is running.  TAIL RE-POINTED 2026-08-25: the `tail` key (`CLIP_tail_sway`) is DROPPED. It is SUPERSEDED -- the LZ_* clips this map now names have the tail motion BAKED IN (production/lizard_tail_layer_build.json), so playing the additive sway underneath them DOUBLES the wiggle.  The `CLIP_tail_sway` ACTION stays in the blend untouched under fossil law; only the config stops naming it, which also clears the VAT baker's foreign-clip guard (bake_bone_vat.py:145 -- it carries no `LZ_` prefix).",
+ "x_offset": 1.5,
+ "extra_meshes": [
+  "lz_spearman_snout",
+  "lz_spearman_tail",
+  "lz_spearman_spear"
+ ],
+ "weapons": {
+  "lz_spearman_spear": 2.25,
+  "lz_spearman_pavise": 1.05
+ },
+ "gear_import": [
+  {
+   "name": "lz_spearman_pavise",
+   "glb": "shared\\round_shield.glb",
+   "bone": "mixamorig:LeftForeArm",
+   "location": [
+    0.6384,
+    -0.03,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    180
+   ],
+   "length": 1.05,
+   "reshape": "round_shield 0.804 x 0.115 x 0.804 -> tall oval 0.50 x 0.115 x 1.05 by editing the DUPLICATED mesh's own coordinates, so object scale stays identity and obj.dimensions keeps telling the gates the truth. research 3.4: the pavise is the t2 tier's entire 44-px job."
+  }
+ ],
+ "armour": {
+  "race": "lizard",
+  "tier": 2,
+  "prefix": "lz_spearman_c",
+  "pieces": [
+   "t2_scale_vest",
+   "t2_fiber_belt",
+   "t2_bone_bracer_l",
+   "t2_bone_bracer_r",
+   "t3_bone_pauldron_l"
+  ],
+  "materials": {
+   "scale_vest": [
+    "arm_scale",
+    "arm_bone_tooth"
+   ],
+   "fiber_belt": [
+    "arm_fiber"
+   ],
+   "bone_bracer_l": [
+    "arm_bone_tooth"
+   ],
+   "bone_bracer_r": [
+    "arm_bone_tooth"
+   ],
+   "bone_pauldron_l": [
+    "arm_shell"
+   ]
+  },
+  "ops": {
+   "scale_vest": [
+    [
+     "mat_band",
+     "z",
+     0.0,
+     0.15,
+     1
+    ]
+   ],
+   "bone_pauldron_l": [
+    [
+     "outboard",
+     1,
+     1.15
+    ],
+    [
+     "lift",
+     "z",
+     -0.1,
+     0.55
+    ]
+   ]
+  }
+ },
+ "recut": [
+  {
+   "name": "tooth_fillet",
+   "object": "lz_spearman_c_tooth_fillet",
+   "bone": "mixamorig:Head",
+   "donor": "lizard_t2_bone_circlet",
+   "materials": [
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "scale",
+     "z",
+     0.62,
+     "mid"
+    ],
+    [
+     "scale_neg",
+     "y",
+     0.75
+    ],
+    [
+     "conform",
+     8.0
+    ]
+   ],
+   "harvested_from": "MARSH-HOUND canines, drilled and lashed to a hide browband",
+   "why": "t1's head piece must read LIGHTER than t2's circlet at 44 px, so the crown is cut down and the brow pulled back off the snout."
+  },
+  {
+   "name": "tooth_tasset",
+   "object": "lz_spearman_c_tooth_tasset",
+   "bone": "mixamorig:Hips",
+   "donor": "lizard_t4_jade_tasset",
+   "materials": [
+    "arm_bone_tooth"
+   ],
+   "oversized": false,
+   "ops": [
+    [
+     "scale",
+     "z",
+     1.18,
+     "max"
+    ]
+   ],
+   "harvested_from": "PREY TEETH strung on a hide apron -- a whole kill's worth, hung",
+   "why": "RE-CUT REPLACEMENT for `golden/jade_tasset`.  The donor is FRONT-ONLY (measured: local y -0.151..-0.016, nothing behind the hips), so it is split at the back BY CONSTRUCTION and the tail root is untouched.  It wears ONE material and that is a measurement, not a preference: the donor is 8 polys, each spanning its whole height, so there is no hem ROW for a tooth band to land on and the `mat_band` selector matched nothing.  A tooth apron -- pale, whole -- is the read the geometry can actually carry, and it gives the black belt above it its light neighbour."
+  }
+ ],
+ "recut_law": "RE-CUT, not imported.  Each piece is a library GLB duplicated and then EDITED IN ITS OWN VERTEX COORDINATES (no primitive is created -- the 2026-08-04 no-procedural-geometry ruling), and no op changes topology, so the library's tri count still convicts a drifted re-cut.  The banned lizard stock (jade_*, golden_*, plume_*) is used ONLY as donor geometry and never as a shipped name, material or register: research SEC.3.6 fences off gold, jade/turquoise and feathers outright.  Gated by tools/blender/units/verify_lizard_ladder.py.",
+ "look": "SHELL AND TEETH: a turtle scute on the left shoulder and a tooth-hung hide tasset at the front of the hips.  Both bracers kept, so b and c are asymmetric in opposite directions.",
+ "notes": "Dreadfen Line rung t2, look 'c'.  Caleb 2026-08-24: \"lizard men have boney scaley armor they make from other dead animals\" and \"make variants of each type of unit ... so its not visually too boring\".  SEC.3.4 t2, and it is the SHIPPED, SIGNED figure.  Variant a is not rebuilt by this pass: its body, rig, weapons and its five armour objects are left exactly as Caleb has them.  Built by tools/blender/units/build_lizard_ladder.py; NEVER by build_unit.py -- build."
+}

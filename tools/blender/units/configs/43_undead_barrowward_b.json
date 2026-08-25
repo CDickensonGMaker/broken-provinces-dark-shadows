@@ -1,0 +1,165 @@
+{
+ "name": "undead_barrowward_b",
+ "variant_of": "undead_barrowward",
+ "title": "Barrow Warden -- Bare-Skulled",
+ "blend": "assets/models/units/undead_army/undead_army_units.blend",
+ "body": "ud_barrowward_body",
+ "armature": "PSXRig_barrowward",
+ "material": "ud_bone_mat",
+ "sheet": "assets/textures/units/ud_units_sheet.png",
+ "atlas": "assets/textures/units/ud_units_atlas.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": true,
+ "bone_texture": true,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 4.5,
+ "gear_import": [
+  {
+   "name": "ud_barrowward_sword",
+   "glb": "undead\\rusted_sword.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.2475
+   ],
+   "rotation_deg": [
+    90,
+    0,
+    0
+   ],
+   "length": 0.958
+  },
+  {
+   "name": "ud_barrowward_shield",
+   "glb": "undead\\rotted_shield.glb",
+   "bone": "mixamorig:LeftForeArm",
+   "location": [
+    0.6384,
+    -0.03,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    180
+   ],
+   "length": 0.804
+  }
+ ],
+ "weapons": {
+  "ud_barrowward_sword": 0.958,
+  "ud_barrowward_shield": 0.804
+ },
+ "anim": {
+  "idle": "UD_sword_idle",
+  "prime": "UD_sword_prime",
+  "attack": "UD_sword_attack",
+  "walk": "UD_sword_walk",
+  "run": "UD_sword_run",
+  "block": "UD_sword_block",
+  "death_front": "UD_sword_death",
+  "death_back": "UD_death_back",
+  "death_left": "UD_death_left",
+  "death_right": "UD_death_right",
+  "hit": "UD_hit_react",
+  "turn_left": "UD_turn_left",
+  "turn_right": "UD_turn_right",
+  "attack_variants": [
+   "UD_sword_attack",
+   "UD_sword_attack_b",
+   "UD_sword_attack_c",
+   "UD_sword_attack_d",
+   "UD_sword_attack_e"
+  ]
+ },
+ "anim_note": "RE-POINTED 2026-08-25 to the undead personality set.  Every verb now names its `UD_*` derived clip (1:1 with production/undead_personality_report.json: shamble on walk/run, clumsy on the attacks, slow on the holds, deaths and hit_react verbatim).  The `HE_*` names this map used to carry DO NOT EXIST in undead_army_units.blend -- measured, 23 actions, all `UD_*` -- so they were failing the VAT baker's missing-clip guard (bake_bone_vat.py:134) and silently skipping the torso-pitch and foot-slide gates, which report and pass when the clip is absent (unit_lib.py:1148).",
+ "extra_meshes": [
+  "ud_bward_b_arrow_1",
+  "ud_bward_b_arrow_2"
+ ],
+ "armour": {
+  "race": "undead",
+  "tier": 3,
+  "prefix": "ud_bward_b",
+  "pieces": [
+   "t3_rib_plate",
+   "t3_spine_plate",
+   "t3_femur_pauldron_l",
+   "t3_femur_pauldron_r",
+   "t3_skull_poleyn_l",
+   "t3_bone_tasset",
+   "t3_grave_belt",
+   "t4_grave_gorget",
+   "t4_rerebrace_r"
+  ],
+  "materials": {
+   "rib_plate": "arm_bone",
+   "spine_plate": "arm_bone_grey",
+   "femur_pauldron_l": "arm_bone",
+   "femur_pauldron_r": "arm_bone",
+   "skull_poleyn_l": "arm_bone",
+   "bone_tasset": "arm_bone_grey",
+   "grave_belt": "arm_rag",
+   "grave_gorget": "arm_verdigris",
+   "rerebrace_r": "arm_rust_dark"
+  },
+  "oversize": {
+   "bone_tasset": [
+    1.07,
+    1.07,
+    1.0
+   ]
+  },
+  "push_mm": {
+   "rib_plate": 0.5,
+   "skull_poleyn_l": 6.5
+  },
+  "drop_mm": {
+   "bone_tasset": 7.5
+  }
+ },
+ "arrows": [
+  {
+   "name": "ud_bward_b_arrow_1",
+   "suffix": "arrow_1",
+   "target": "ud_barrowward_shield",
+   "bone": "mixamorig:LeftForeArm",
+   "anchor": [
+    "mixamorig:LeftForeArm",
+    [
+     0.1,
+     -0.1,
+     -0.05
+    ]
+   ],
+   "tilt": [
+    0.0,
+    16.0
+   ]
+  },
+  {
+   "name": "ud_bward_b_arrow_2",
+   "suffix": "arrow_2",
+   "target": "ud_bward_b_femur_pauldron_l",
+   "bone": "mixamorig:LeftArm",
+   "anchor": [
+    "mixamorig:LeftArm",
+    [
+     0.04,
+     -0.02,
+     0.03
+    ]
+   ],
+   "tilt": [
+    12.0,
+    24.0
+   ]
+  }
+ ],
+ "arrow_law": "DECORATION, not gear.  Built ONCE by duplicate-edit off he_spearman_spear (build_undead_variants.py: keep the 4-sided head + two shaft quads, delete the rest, move vertices -- no primitive is created, per the 2026-08-04 no-procedural-geometry ruling) and instanced onto the figures.  The entry point and its normal are READ off the target surface with closest_point_on_mesh; the anchor offset only seeds the query.  Bone-parented to the nearest bone so they ride the clips, asserted tip-inside across HE_sword_walk.  Never through the skull: every arrow vertex and every sampled point along the shaft is asserted clear of the skull cells.",
+ "notes": "REGIMENT VARIANT 'b' of the t3 rung -- Caleb 2026-08-24: \"make variants of each type of unit ... so its not visually too boring\" and \"more rag tag rusty armor and maybe some arrows sticking out of them\".  CREST HELM OFF and the RIGHT knee-cop gone -- the warden's own rank read (SEC.1.3: the crest is one of 'the two most legible additions available at this size') is spent on variant a and c, so b keeps the shoulder shelf and loses the vertical.  One rusted iron rerebrace among the bone is the rung's rust step (L 60): the warden's kit is grave-goods BONE, so its rust arrives as a single borrowed piece rather than a harness.  Two arrows -- one standing in the shield face, one in the left pauldron.  Shares the base unit's BODY, RIG, WEAPON and (where named) HELM datablocks -- a variant may not own any of them (grip_law.require_variant_inheritance).  Built by build_undead_variants.py; NEVER by build_unit.py -- build."
+}

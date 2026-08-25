@@ -1,0 +1,504 @@
+{
+ "race": "undead",
+ "generated": "2026-08-25T04:59:46",
+ "contract": "production/GLB_EXPORT_HANDOFF_2026-08-24.md section 3",
+ "generator": "tools/blender/units/bake_bone_vat.py",
+ "source_blend": "assets/models/units/undead_army/undead_army_units.blend",
+ "note": "the UD_* personality set (undead_personality_report.json): shamble on walk/run, clumsy on the attacks, slow on the holds.  Gated on the BARROW WARDEN, a different rig from the skeleton it is baked on -- the race-VAT transfer, measured.",
+ "format": "RGBAHalf",
+ "godot_format": "Image.FORMAT_RGBAH",
+ "bytes_per_texel": 8,
+ "bin": "undead_vat.bin",
+ "width": 123,
+ "height": 935,
+ "bytes": 920040,
+ "fps": 15.0,
+ "bones": 41,
+ "bone_order": [
+  "mixamorig:Hips",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Spine",
+  "mixamorig:LeftLeg",
+  "mixamorig:RightLeg",
+  "mixamorig:Spine1",
+  "mixamorig:LeftFoot",
+  "mixamorig:RightFoot",
+  "mixamorig:Spine2",
+  "mixamorig:LeftToeBase",
+  "mixamorig:RightToeBase",
+  "mixamorig:LeftShoulder",
+  "mixamorig:Neck",
+  "mixamorig:RightShoulder",
+  "mixamorig:LeftToe_End",
+  "mixamorig:RightToe_End",
+  "mixamorig:LeftArm",
+  "mixamorig:Head",
+  "mixamorig:RightArm",
+  "mixamorig:LeftForeArm",
+  "mixamorig:HeadTop_End",
+  "mixamorig:RightForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:RightHand",
+  "mixamorig:LeftHandIndex1",
+  "mixamorig:LeftHandThumb1",
+  "mixamorig:RightHandIndex1",
+  "mixamorig:RightHandThumb1",
+  "mixamorig:LeftHandIndex2",
+  "mixamorig:LeftHandThumb2",
+  "mixamorig:RightHandIndex2",
+  "mixamorig:RightHandThumb2",
+  "mixamorig:LeftHandIndex3",
+  "mixamorig:LeftHandThumb3",
+  "mixamorig:RightHandIndex3",
+  "mixamorig:RightHandThumb3",
+  "mixamorig:LeftHandIndex4",
+  "mixamorig:LeftHandThumb4",
+  "mixamorig:RightHandIndex4",
+  "mixamorig:RightHandThumb4"
+ ],
+ "load": "Image.create_from_data(width, height, false, Image.FORMAT_RGBAH, FileAccess.get_file_as_bytes(bin))",
+ "matrix_layout": "texel (b*3+k, row) = row k of bone b's 3x4 skinning matrix (pose_world * rest_world^-1).  Rebuild with mat4(vec4(r0.x,r1.x,r2.x,0), vec4(r0.y,r1.y,r2.y,0), vec4(r0.z,r1.z,r2.z,0), vec4(r0.w,r1.w,r2.w,1)).",
+ "space": "glTF / Godot: +Y up, +Z forward.  Identical to the GLB vertex data -- skin the GLB's own rest positions with these matrices.",
+ "bone_index_source": "COLOR_0 on the GLB indexes THIS bone_order array, not the GLB's JOINTS_0 order.",
+ "clip_order": [
+  "UD_attack_sword",
+  "UD_death_back",
+  "UD_death_front",
+  "UD_death_left",
+  "UD_death_right",
+  "UD_hit_react",
+  "UD_sword_attack",
+  "UD_sword_attack_b",
+  "UD_sword_attack_c",
+  "UD_sword_attack_d",
+  "UD_sword_attack_e",
+  "UD_sword_block",
+  "UD_sword_death",
+  "UD_sword_idle",
+  "UD_sword_prime",
+  "UD_sword_run",
+  "UD_sword_walk",
+  "UD_turn_left",
+  "UD_turn_right",
+  "UD_unarmed_idle",
+  "UD_unarmed_run",
+  "UD_unarmed_walk"
+ ],
+ "clips": {
+  "UD_attack_sword": {
+   "row": 0,
+   "frames": 18,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.125,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": 0.0,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_attack_sword",
+   "source_frame_range": [
+    1.0,
+    28.0
+   ],
+   "source_fps": 24
+  },
+  "UD_death_back": {
+   "row": 18,
+   "frames": 57,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.70833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_death_back",
+   "source_frame_range": [
+    1.0,
+    90.0
+   ],
+   "source_fps": 24
+  },
+  "UD_death_front": {
+   "row": 75,
+   "frames": 65,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 4.29167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_death_front",
+   "source_frame_range": [
+    1.0,
+    104.0
+   ],
+   "source_fps": 24
+  },
+  "UD_death_left": {
+   "row": 140,
+   "frames": 43,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 2.83333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -61.9283,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_death_left",
+   "source_frame_range": [
+    1.0,
+    69.0
+   ],
+   "source_fps": 24
+  },
+  "UD_death_right": {
+   "row": 183,
+   "frames": 63,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 4.125,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_death_right",
+   "source_frame_range": [
+    1.0,
+    100.0
+   ],
+   "source_fps": 24
+  },
+  "UD_hit_react": {
+   "row": 246,
+   "frames": 23,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.45833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": 3.3651,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_hit_react",
+   "source_frame_range": [
+    1.0,
+    36.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_attack": {
+   "row": 269,
+   "frames": 36,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 2.33333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4398,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_attack",
+   "source_frame_range": [
+    1.0,
+    57.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_attack_b": {
+   "row": 305,
+   "frames": 75,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 4.95833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4398,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_attack_b",
+   "source_frame_range": [
+    1.0,
+    120.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_attack_c": {
+   "row": 380,
+   "frames": 52,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 3.41667,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -46.7027,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_attack_c",
+   "source_frame_range": [
+    1.0,
+    83.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_attack_d": {
+   "row": 432,
+   "frames": 30,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.95833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -37.4432,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_attack_d",
+   "source_frame_range": [
+    1.0,
+    48.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_attack_e": {
+   "row": 462,
+   "frames": 29,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.83333,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -10.6844,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_attack_e",
+   "source_frame_range": [
+    1.0,
+    45.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_block": {
+   "row": 491,
+   "frames": 13,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 0.79167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.904,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_block",
+   "source_frame_range": [
+    1.0,
+    20.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_death": {
+   "row": 504,
+   "frames": 35,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 2.29167,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4398,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_death",
+   "source_frame_range": [
+    1.0,
+    56.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_idle": {
+   "row": 539,
+   "frames": 141,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 9.375,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -54.4479,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_idle",
+   "source_frame_range": [
+    1.0,
+    226.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_prime": {
+   "row": 680,
+   "frames": 25,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.625,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -57.1322,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_prime",
+   "source_frame_range": [
+    1.0,
+    40.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_run": {
+   "row": 705,
+   "frames": 13,
+   "loop": true,
+   "stride_m": 0.9415,
+   "duration_s": 0.875,
+   "implied_speed_mps": 1.076,
+   "pelvis_yaw_deg": -2.9204,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_run",
+   "source_frame_range": [
+    1.0,
+    22.0
+   ],
+   "source_fps": 24
+  },
+  "UD_sword_walk": {
+   "row": 718,
+   "frames": 24,
+   "loop": true,
+   "stride_m": 1.03261,
+   "duration_s": 1.625,
+   "implied_speed_mps": 0.63545,
+   "pelvis_yaw_deg": 38.1026,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_sword_walk",
+   "source_frame_range": [
+    1.0,
+    40.0
+   ],
+   "source_fps": 24
+  },
+  "UD_turn_left": {
+   "row": 742,
+   "frames": 27,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.70833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.071,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_turn_left",
+   "source_frame_range": [
+    1.0,
+    42.0
+   ],
+   "source_fps": 24
+  },
+  "UD_turn_right": {
+   "row": 769,
+   "frames": 27,
+   "loop": false,
+   "stride_m": null,
+   "duration_s": 1.70833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -55.0483,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_turn_right",
+   "source_frame_range": [
+    1.0,
+    42.0
+   ],
+   "source_fps": 24
+  },
+  "UD_unarmed_idle": {
+   "row": 796,
+   "frames": 93,
+   "loop": true,
+   "stride_m": null,
+   "duration_s": 6.20833,
+   "implied_speed_mps": null,
+   "pelvis_yaw_deg": -43.0872,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_unarmed_idle",
+   "source_frame_range": [
+    1.0,
+    150.0
+   ],
+   "source_fps": 24
+  },
+  "UD_unarmed_run": {
+   "row": 889,
+   "frames": 17,
+   "loop": true,
+   "stride_m": 0.94623,
+   "duration_s": 1.125,
+   "implied_speed_mps": 0.84109,
+   "pelvis_yaw_deg": -2.753,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_unarmed_run",
+   "source_frame_range": [
+    1.0,
+    28.0
+   ],
+   "source_fps": 24
+  },
+  "UD_unarmed_walk": {
+   "row": 906,
+   "frames": 29,
+   "loop": true,
+   "stride_m": 1.03858,
+   "duration_s": 1.95833,
+   "implied_speed_mps": 0.53034,
+   "pelvis_yaw_deg": 37.3511,
+   "pelvis_bone": "mixamorig:Hips",
+   "drives": "foot",
+   "source_action": "UD_unarmed_walk",
+   "source_frame_range": [
+    1.0,
+    48.0
+   ],
+   "source_fps": 24
+  }
+ },
+ "row_order": "Frame 0 of a clip is the FIRST row of the .bin, i.e. texelFetch y = clips[name].row + frame_in_clip, counting UP from y = 0.  The baker applies NO vertical flip anywhere -- byte 0 of the file is texel (0, 0).",
+ "space_note": "The matrices are in the SAME space as the GLB's own vertex data, which is what makes them a ready-to-multiply vertex transform for a bare ArrayMesh in a MultiMesh.  MEASURED: for a SKINNED mesh glTF ignores the node transform, so Blender bakes the armature object's rotation AND scale into the exported positions -- the VAT is baked in that same baked space.  Race scale is therefore in BOTH and must not be applied again on the instance transform.  Humans are 1.0 so nothing bites this wave; goblin 0.70 and Tegnar 1.6256 would.",
+ "clip_key_convention": "FOOT clips are published under their SOURCE ACTION NAME, unchanged -- every unit config names them and renaming them would break the configs. MOUNTED clips are published as `<RACE>_cav_<verb>`, mapped AT EMIT; the source action names in the blends are untouched and each clip carries its own `source_action`.  Tegnar's map is the one already published in tegnar_personality_report.json handoff.manifest_keys_mounted.",
+ "clip_fields": {
+  "stride_m": "worst world-horizontal travel of a foot bone across the sampled frames, in metres.  These clips are IN-PLACE (the hips do not travel and the engine moves the character), so that travel IS the stride by construction.  Present on every LOCOMOTION clip (walk, run, march, scurry, shamble, charge, trot, canter, gallop, hop); null elsewhere.  AS MEASURED -- Caleb ruled 2026-08-25 that stride_scale stays flat 1.6256 and nothing is retuned to hit a number.\nINSTRUMENT NOTE, so the two published figures can be reconciled instead of argued about: this samples the clip at the BAKE fps (15), while `unit_lib.foot_slide_report` walks every SOURCE frame.  The extreme of a stride usually falls between two 15 fps samples, so this number reads ~0.5-1.5 % LOW against unit_lib's -- measured on the same clips: UD_sword_walk 1032.6 here vs 1048.2 there (-1.5 %), TG_sword_walk 1382.3 vs 1398.1 (-1.1 %), LZ_pole_walk 1060.4 vs 1065.4 (-0.5 %), HE_sword_walk 855.5 vs 864.2 (-1.0 %).  THIS one is the right one for the VAT because it is the distance the BAKED ROWS actually cover; use unit_lib's when comparing a race against the human library.",
+  "duration_s": "source frame range / source fps, before the BAKE_FPS resample",
+  "implied_speed_mps": "stride_m / duration_s, for the engine's move-speed sanity",
+  "pelvis_yaw_deg": "FIRST-FRAME yaw of the clip's own pelvis against that bone's REST facing, in degrees.  Measured about world UP (+Z in Blender, +Y in the VAT/glTF space -- a rotation about up survives the (x, z, -y) swap unchanged).  ZERO is the rest facing, which is Blender -Y / glTF +Z.  POSITIVE is COUNTER-CLOCKWISE seen from above, i.e. the figure turning to its own left.  Taken from pose*rest^-1 and projected onto the horizontal plane so pitch and roll cannot leak into it.",
+  "pelvis_bone": "the bone that yaw was measured on",
+  "drives": "foot | mount | rider.  On a merged cavalry rig a mount clip animates the animal with the rider frozen in his seated pose, and a rider clip animates the rider with the animal at rest.  Read off the action's own channels, not from its name.",
+  "source_action": "the action in the blend this row was baked from"
+ },
+ "clip_key_map": {
+  "UD_attack_sword": "UD_attack_sword",
+  "UD_death_back": "UD_death_back",
+  "UD_death_front": "UD_death_front",
+  "UD_death_left": "UD_death_left",
+  "UD_death_right": "UD_death_right",
+  "UD_hit_react": "UD_hit_react",
+  "UD_sword_attack": "UD_sword_attack",
+  "UD_sword_attack_b": "UD_sword_attack_b",
+  "UD_sword_attack_c": "UD_sword_attack_c",
+  "UD_sword_attack_d": "UD_sword_attack_d",
+  "UD_sword_attack_e": "UD_sword_attack_e",
+  "UD_sword_block": "UD_sword_block",
+  "UD_sword_death": "UD_sword_death",
+  "UD_sword_idle": "UD_sword_idle",
+  "UD_sword_prime": "UD_sword_prime",
+  "UD_sword_run": "UD_sword_run",
+  "UD_sword_walk": "UD_sword_walk",
+  "UD_turn_left": "UD_turn_left",
+  "UD_turn_right": "UD_turn_right",
+  "UD_unarmed_idle": "UD_unarmed_idle",
+  "UD_unarmed_run": "UD_unarmed_run",
+  "UD_unarmed_walk": "UD_unarmed_walk"
+ },
+ "orphan_actions": [
+  "UD_idle"
+ ],
+ "rest_signature": "99df6d5fc38d"
+}

@@ -1,0 +1,423 @@
+{
+ "hold": "CALEB'S HOLD: for his eye only -- this tool writes NO glb, NO manifest, NO manifest_patch.",
+ "gibbet_frame": {
+  "object": "gibbet_frame",
+  "mesh": "gibbet_frame",
+  "tris": 653,
+  "verts": 416,
+  "faces": 615,
+  "tri_ceiling": 1000,
+  "loose_verts": 0,
+  "wire_edges": 0,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 41,
+  "ngons": 0,
+  "zero_area_faces": 0,
+  "uv_layers": 0,
+  "color_attrs": 0,
+  "shape_keys": false,
+  "modifiers": 0,
+  "vertex_groups": 72,
+  "armatures": 0,
+  "images": 0,
+  "materials": [
+   "ud_grave_timber",
+   "arm_rust_dark",
+   "arm_bone_grey",
+   "arm_bone",
+   "arm_rag"
+  ],
+  "dims_m": [
+   3.3,
+   2.9,
+   5.65
+  ],
+  "bbox_min": [
+   -1.65,
+   -1.45,
+   0.0
+  ],
+  "base_z": 0.0,
+  "height_in_men": 3.32,
+  "height_px_at_register": 146.2,
+  "aspect_h_over_w": 1.712,
+  "tones": [
+   {
+    "material": "ud_grave_timber",
+    "L": 82.0,
+    "target_L": 82.0,
+    "delta": -0.0,
+    "tris": 224,
+    "diffuse_L": 82.0
+   },
+   {
+    "material": "arm_rust_dark",
+    "L": 60.0,
+    "target_L": 60.0,
+    "delta": -0.001,
+    "tris": 192,
+    "diffuse_L": 60.0
+   },
+   {
+    "material": "arm_bone_grey",
+    "L": 104.0,
+    "target_L": 104.0,
+    "delta": 0.0,
+    "tris": 58,
+    "diffuse_L": 104.0
+   },
+   {
+    "material": "arm_bone",
+    "L": 134.0,
+    "target_L": 134.0,
+    "delta": -0.0,
+    "tris": 95,
+    "diffuse_L": 134.0
+   },
+   {
+    "material": "arm_rag",
+    "L": 100.0,
+    "target_L": 100.0,
+    "delta": -0.0,
+    "tris": 84,
+    "diffuse_L": 100.0
+   }
+  ],
+  "tris_by_material": {
+   "ud_grave_timber": 224,
+   "arm_rust_dark": 192,
+   "arm_bone_grey": 58,
+   "arm_bone": 95,
+   "arm_rag": 84
+  }
+ },
+ "scale_datum": {
+  "object": "ud_gibbet_body",
+  "height_m": 1.8,
+  "note": "render-only datum; NOT part of the model. The decree puts the crew arc engine-side."
+ },
+ "shaded_tiles": {
+  "front": "production/_gibbet_tiles/shaded_front.png",
+  "three_quarter": "production/_gibbet_tiles/shaded_three_quarter.png",
+  "side": "production/_gibbet_tiles/shaded_side.png",
+  "rear": "production/_gibbet_tiles/shaded_rear.png",
+  "datum": "production/_gibbet_tiles/shaded_datum.png"
+ },
+ "rivals": {
+  "gibbet_frame": {
+   "dims_m": [
+    3.3,
+    2.9,
+    5.65
+   ],
+   "tris": 653,
+   "objects": 1,
+   "height_px_at_register": 146.2
+  },
+  "horde_catapult": {
+   "dims_m": [
+    1.9591,
+    2.4244,
+    1.3006
+   ],
+   "tris": 868,
+   "objects": 1,
+   "height_px_at_register": 33.7
+  },
+  "human_grtcanon": {
+   "dims_m": [
+    1.217,
+    2.5325,
+    0.8489
+   ],
+   "tris": 918,
+   "objects": 1,
+   "height_px_at_register": 22.0
+  }
+ },
+ "silhouette_metrics": {
+  "gibbet_frame/front": {
+   "px_h": 301,
+   "px_w": 184,
+   "aspect": 1.636,
+   "bar_px": 184.0,
+   "trunk_med_px": 88.0,
+   "bar_at": 0.917,
+   "t_ratio": 2.091,
+   "mass_centroid_height": 0.545,
+   "fill": 0.391
+  },
+  "gibbet_frame/three_quarter": {
+   "px_h": 325,
+   "px_w": 176,
+   "aspect": 1.847,
+   "bar_px": 123.0,
+   "trunk_med_px": 102.0,
+   "bar_at": 0.719,
+   "t_ratio": 1.206,
+   "mass_centroid_height": 0.485,
+   "fill": 0.423
+  },
+  "gibbet_frame/side": {
+   "px_h": 309,
+   "px_w": 162,
+   "aspect": 1.907,
+   "bar_px": 108.0,
+   "trunk_med_px": 80.0,
+   "bar_at": 0.75,
+   "t_ratio": 1.35,
+   "mass_centroid_height": 0.369,
+   "fill": 0.392
+  },
+  "gibbet_frame/rear": {
+   "px_h": 332,
+   "px_w": 184,
+   "aspect": 1.804,
+   "bar_px": 184.0,
+   "trunk_med_px": 88.0,
+   "bar_at": 0.831,
+   "t_ratio": 2.091,
+   "mass_centroid_height": 0.519,
+   "fill": 0.346
+  },
+  "gibbet_frame/elev_front": {
+   "px_h": 314,
+   "px_w": 184,
+   "aspect": 1.707,
+   "bar_px": 184.0,
+   "trunk_med_px": 86.0,
+   "bar_at": 0.958,
+   "t_ratio": 2.14,
+   "mass_centroid_height": 0.571,
+   "fill": 0.336
+  },
+  "gibbet_frame/elev_side": {
+   "px_h": 314,
+   "px_w": 162,
+   "aspect": 1.938,
+   "bar_px": 108.0,
+   "trunk_med_px": 63.0,
+   "bar_at": 0.831,
+   "t_ratio": 1.714,
+   "mass_centroid_height": 0.482,
+   "fill": 0.243
+  },
+  "gibbet_frame/noarm_front": {
+   "px_h": 276,
+   "px_w": 184,
+   "aspect": 1.5,
+   "bar_px": 184.0,
+   "trunk_med_px": 88.0,
+   "bar_at": 1.0,
+   "t_ratio": 2.091,
+   "mass_centroid_height": 0.587,
+   "fill": 0.42
+  },
+  "gibbet_frame/noarm_side": {
+   "px_h": 309,
+   "px_w": 162,
+   "aspect": 1.907,
+   "bar_px": 108.0,
+   "trunk_med_px": 80.0,
+   "bar_at": 0.75,
+   "t_ratio": 1.35,
+   "mass_centroid_height": 0.33,
+   "fill": 0.359
+  },
+  "horde_catapult/front": {
+   "px_h": 277,
+   "px_w": 254,
+   "aspect": 1.091,
+   "bar_px": 219.0,
+   "trunk_med_px": 223.0,
+   "bar_at": 0.837,
+   "t_ratio": 0.982,
+   "mass_centroid_height": 0.462,
+   "fill": 0.675
+  },
+  "horde_catapult/three_quarter": {
+   "px_h": 277,
+   "px_w": 331,
+   "aspect": 0.837,
+   "bar_px": 303.0,
+   "trunk_med_px": 280.0,
+   "bar_at": 0.601,
+   "t_ratio": 1.082,
+   "mass_centroid_height": 0.505,
+   "fill": 0.541
+  },
+  "horde_catapult/side": {
+   "px_h": 230,
+   "px_w": 314,
+   "aspect": 0.732,
+   "bar_px": 314.0,
+   "trunk_med_px": 308.0,
+   "bar_at": 0.725,
+   "t_ratio": 1.019,
+   "mass_centroid_height": 0.434,
+   "fill": 0.641
+  },
+  "horde_catapult/rear": {
+   "px_h": 280,
+   "px_w": 254,
+   "aspect": 1.102,
+   "bar_px": 251.0,
+   "trunk_med_px": 217.5,
+   "bar_at": 0.609,
+   "t_ratio": 1.154,
+   "mass_centroid_height": 0.482,
+   "fill": 0.752
+  },
+  "horde_catapult/elev_front": {
+   "px_h": 168,
+   "px_w": 254,
+   "aspect": 0.661,
+   "bar_px": 147.0,
+   "trunk_med_px": 169.0,
+   "bar_at": 0.844,
+   "t_ratio": 0.87,
+   "mass_centroid_height": 0.424,
+   "fill": 0.531
+  },
+  "horde_catapult/elev_side": {
+   "px_h": 168,
+   "px_w": 314,
+   "aspect": 0.535,
+   "bar_px": 160.0,
+   "trunk_med_px": 308.5,
+   "bar_at": 0.904,
+   "t_ratio": 0.519,
+   "mass_centroid_height": 0.355,
+   "fill": 0.445
+  },
+  "human_grtcanon/front": {
+   "px_h": 254,
+   "px_w": 152,
+   "aspect": 1.671,
+   "bar_px": 151.0,
+   "trunk_med_px": 98.5,
+   "bar_at": 0.632,
+   "t_ratio": 1.533,
+   "mass_centroid_height": 0.466,
+   "fill": 0.609
+  },
+  "human_grtcanon/three_quarter": {
+   "px_h": 215,
+   "px_w": 281,
+   "aspect": 0.765,
+   "bar_px": 162.0,
+   "trunk_med_px": 150.0,
+   "bar_at": 0.78,
+   "t_ratio": 1.08,
+   "mass_centroid_height": 0.501,
+   "fill": 0.442
+  },
+  "human_grtcanon/side": {
+   "px_h": 119,
+   "px_w": 314,
+   "aspect": 0.379,
+   "bar_px": 314.0,
+   "trunk_med_px": 313.0,
+   "bar_at": 0.814,
+   "t_ratio": 1.003,
+   "mass_centroid_height": 0.539,
+   "fill": 0.778
+  },
+  "human_grtcanon/rear": {
+   "px_h": 276,
+   "px_w": 152,
+   "aspect": 1.816,
+   "bar_px": 151.0,
+   "trunk_med_px": 86.0,
+   "bar_at": 0.665,
+   "t_ratio": 1.756,
+   "mass_centroid_height": 0.463,
+   "fill": 0.589
+  },
+  "human_grtcanon/elev_front": {
+   "px_h": 106,
+   "px_w": 152,
+   "aspect": 0.697,
+   "bar_px": 59.0,
+   "trunk_med_px": 102.0,
+   "bar_at": 0.676,
+   "t_ratio": 0.578,
+   "mass_centroid_height": 0.469,
+   "fill": 0.423
+  },
+  "human_grtcanon/elev_side": {
+   "px_h": 106,
+   "px_w": 314,
+   "aspect": 0.338,
+   "bar_px": 302.0,
+   "trunk_med_px": 266.0,
+   "bar_at": 0.724,
+   "t_ratio": 1.135,
+   "mass_centroid_height": 0.534,
+   "fill": 0.649
+  }
+ },
+ "shape_only_iou_44px": {
+  "front: gibbet_frame vs horde_catapult": 0.262,
+  "front: gibbet_frame vs human_grtcanon": 0.496,
+  "front: horde_catapult vs human_grtcanon": 0.441,
+  "three_quarter: gibbet_frame vs horde_catapult": 0.262,
+  "three_quarter: gibbet_frame vs human_grtcanon": 0.222,
+  "three_quarter: horde_catapult vs human_grtcanon": 0.482,
+  "side: gibbet_frame vs horde_catapult": 0.178,
+  "side: gibbet_frame vs human_grtcanon": 0.086,
+  "side: horde_catapult vs human_grtcanon": 0.487,
+  "rear: gibbet_frame vs horde_catapult": 0.226,
+  "rear: gibbet_frame vs human_grtcanon": 0.445,
+  "rear: horde_catapult vs human_grtcanon": 0.421
+ },
+ "sil_tiles": {
+  "gibbet_frame|front": "production/_gibbet_tiles/sil_gibbet_frame_front.png",
+  "gibbet_frame|three_quarter": "production/_gibbet_tiles/sil_gibbet_frame_three_quarter.png",
+  "gibbet_frame|side": "production/_gibbet_tiles/sil_gibbet_frame_side.png",
+  "gibbet_frame|rear": "production/_gibbet_tiles/sil_gibbet_frame_rear.png",
+  "gibbet_frame|elev_front": "production/_gibbet_tiles/sil_gibbet_frame_elev_front.png",
+  "gibbet_frame|elev_side": "production/_gibbet_tiles/sil_gibbet_frame_elev_side.png",
+  "gibbet_frame|noarm_front": "production/_gibbet_tiles/sil_gibbet_frame_noarm_front.png",
+  "gibbet_frame|noarm_side": "production/_gibbet_tiles/sil_gibbet_frame_noarm_side.png",
+  "horde_catapult|front": "production/_gibbet_tiles/sil_horde_catapult_front.png",
+  "horde_catapult|three_quarter": "production/_gibbet_tiles/sil_horde_catapult_three_quarter.png",
+  "horde_catapult|side": "production/_gibbet_tiles/sil_horde_catapult_side.png",
+  "horde_catapult|rear": "production/_gibbet_tiles/sil_horde_catapult_rear.png",
+  "horde_catapult|elev_front": "production/_gibbet_tiles/sil_horde_catapult_elev_front.png",
+  "horde_catapult|elev_side": "production/_gibbet_tiles/sil_horde_catapult_elev_side.png",
+  "human_grtcanon|front": "production/_gibbet_tiles/sil_human_grtcanon_front.png",
+  "human_grtcanon|three_quarter": "production/_gibbet_tiles/sil_human_grtcanon_three_quarter.png",
+  "human_grtcanon|side": "production/_gibbet_tiles/sil_human_grtcanon_side.png",
+  "human_grtcanon|rear": "production/_gibbet_tiles/sil_human_grtcanon_rear.png",
+  "human_grtcanon|elev_front": "production/_gibbet_tiles/sil_human_grtcanon_elev_front.png",
+  "human_grtcanon|elev_side": "production/_gibbet_tiles/sil_human_grtcanon_elev_side.png"
+ },
+ "truescale_tiles": {
+  "reg": "production/_gibbet_tiles/truescale_reg.png",
+  "x4": "production/_gibbet_tiles/truescale_x4.png",
+  "shaded": "production/_gibbet_tiles/truescale_shaded.png"
+ },
+ "gates": {
+  "tri_ceiling": true,
+  "single_mesh_object": true,
+  "no_ngons": true,
+  "no_loose_geometry": true,
+  "no_zero_area_faces": true,
+  "no_rig_no_images": true,
+  "base_at_z0": true,
+  "taller_than_wide": true,
+  "two_storeys": true,
+  "tones_on_target": true,
+  "bone_is_brightest": true,
+  "nonbone_under_104": true,
+  "one_dark_step_only": true,
+  "T_read_front": true,
+  "T_read_side": false,
+  "T_read_flat_elevations": true,
+  "T_beats_rivals_every_yaw": true,
+  "shape_iou_all_under_0_60": true
+ },
+ "gates_passed": 17,
+ "gates_total": 18
+}

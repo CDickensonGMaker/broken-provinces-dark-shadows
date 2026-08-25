@@ -109,7 +109,21 @@
     "z_min": 0.045,
     "factor": 1.08
    }
-  ]
+  ],
+  "fit": {
+   "scale": [
+    1.40313,
+    1.23063,
+    1.07364
+   ],
+   "world_delta": [
+    -0.001,
+    -0.018,
+    -0.013
+   ],
+   "hold_front_rim": true,
+   "note": "Caleb's swordsman scale; the SEAT is solved for this helm -- a coif has no raised crown and his 40 mm drop buried it 13 mm inside the skull."
+  }
  },
  "gear_import": [
   {
@@ -126,7 +140,7 @@
     0,
     180
    ],
-   "length": 0.7
+   "length": 0.74
   }
  ],
  "notes": "Open cap, crown 8% taller than the archer's so the two skirmishers are not the same man.  Olive jerkin.  Crossbow held LEVEL and pointing forward (-Y), not stood up like the other weapons: rotated vertically its prod and stock cross at the hand and the silhouette reads as a crucifix, which is what the first roster render showed.",
@@ -140,5 +154,56 @@
    "t2_bracer_l",
    "t2_bracer_r"
   ]
- }
+ },
+ "grip": {
+  "he_crossbowman_crossbow": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.11154,
+    -0.01462,
+    0.12375
+   ],
+   "quat": [
+    0.63735,
+    0.40981,
+    -0.65171,
+    0.03339
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_pole_idle",
+  "march": "HE_shoulder_march",
+  "ready": "HE_pole_idle",
+  "walk": "HE_pole_walk",
+  "run": "HE_pole_run",
+  "attack": "HE_firearm_fire__crossbowman",
+  "reload": "HE_firearm_reload",
+  "death_front": "HE_death_front",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right"
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn.  Support-arm correction by Caleb: his LeftArm change is applied as a DELTA over every frame of the shared clip, so the arm still animates.",
+ "grip_shoulder": {
+  "he_crossbowman_crossbow": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.09767,
+    0.03019,
+    0.13319
+   ],
+   "quat": [
+    0.64682,
+    0.37441,
+    -0.6644,
+    -0.00259
+   ]
+  }
+ },
+ "grip_shoulder_note": "CALEB'S OWN shouldered placements, recovered.  A weapon has ONE matrix_basis, so re-placing it for the attack overwrote the resting hold -- the halberd survived only because he never re-placed it.  `grip` = his ATTACK hold, `grip_shoulder` = his RESTING hold; apply whichever the current animation state calls for."
 }

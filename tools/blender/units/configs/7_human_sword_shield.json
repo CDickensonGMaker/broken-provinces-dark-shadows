@@ -117,7 +117,21 @@
     "y_to": -0.115,
     "z_to": -0.105
    }
-  ]
+  ],
+  "fit": {
+   "scale": [
+    1.40313,
+    1.23063,
+    1.07364
+   ],
+   "world_delta": [
+    -0.001,
+    -0.018,
+    -0.04
+   ],
+   "hold_front_rim": true,
+   "note": "Caleb's own resize of the swordsman helm, measured off his live session 2026-08-19"
+  }
  },
  "gear_import": [
   {
@@ -167,5 +181,59 @@
    "t4_greave_l",
    "t4_greave_r"
   ]
- }
+ },
+ "grip": {
+  "he_sword_shield_shield": {
+   "bone": "mixamorig:LeftForeArm",
+   "loc": [
+    -0.08995,
+    -0.0444,
+    0.0296
+   ],
+   "quat": [
+    0.58786,
+    -0.04034,
+    -0.58312,
+    0.55925
+   ]
+  },
+  "he_sword_shield_sword": {
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.07513,
+    0.01333,
+    0.04053
+   ],
+   "quat": [
+    0.32343,
+    -0.65257,
+    -0.67889,
+    -0.09306
+   ]
+  }
+ },
+ "grip_note": "LOCKED 2026-08-19: every one of these was placed by hand by Caleb -- the shield units against the PRIME GUARD (HE_sword_prime), the rest against their own idle.  matrix_basis is the pose-independent grip socket.  No solver may overwrite them.",
+ "anim": {
+  "idle": "HE_sword_idle",
+  "attack": "HE_sword_attack",
+  "walk": "HE_sword_walk",
+  "run": "HE_sword_run",
+  "death_front": "HE_sword_death",
+  "death_back": "HE_death_back",
+  "death_left": "HE_death_left",
+  "death_right": "HE_death_right",
+  "hit": "HE_hit_react",
+  "turn_left": "HE_turn_left",
+  "turn_right": "HE_turn_right",
+  "block": "HE_sword_block",
+  "prime": "HE_sword_prime",
+  "attack_variants": [
+   "HE_sword_attack",
+   "HE_sword_attack_b",
+   "HE_sword_attack_c",
+   "HE_sword_attack_d",
+   "HE_sword_attack_e"
+  ]
+ },
+ "anim_note": "Clips by IDIOM.  `attack_variants` exists because forty men swinging in perfect unison is what reads as cheap -- pick one per man at spawn."
 }

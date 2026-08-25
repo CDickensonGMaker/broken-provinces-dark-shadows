@@ -1,0 +1,49 @@
+{
+ "name": "human_crossbowman_t1",
+ "variant_of": "human_crossbowman",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "body": "he_crossbowman_body",
+ "armature": "PSXRig_crossbowman",
+ "material": "he_units_mat",
+ "sheet": "assets/textures/units/human_units_sheet.png",
+ "cell_table": "tools/blender/units/human_sheet_cells.json",
+ "bones": 41,
+ "armature_scale": 1.0,
+ "xspan_preserved": true,
+ "skeletal_torso": false,
+ "luminance_ref": 89.1,
+ "exports_glb": false,
+ "x_offset": 8.8,
+ "gear_import": [
+  {
+   "name": "he_crossbowman_crossbow",
+   "glb": "human\\crossbow.glb",
+   "bone": "mixamorig:RightHand",
+   "location": [
+    -0.6384,
+    0.0141,
+    1.1475
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    180
+   ],
+   "length": 0.74
+  }
+ ],
+ "helm": {
+  "name": "he_crossbowman_helm",
+  "bone": "mixamorig:Head",
+  "shared_with": "human_crossbowman"
+ },
+ "armour": {
+  "race": "human",
+  "tier": 1,
+  "prefix": "he_crossbowman_t1",
+  "pieces": [
+   "t1_belt"
+  ]
+ },
+ "notes": "EQUIPMENT TIER 1 of human_crossbowman (provincial bloc, born t1, caps t2).  Same body, rig, helm and weapon as the base unit -- only the armour object set differs, which is exactly what the model layer swaps on `equipment_tier`.  Built by build_tier_armour.py; NEVER by build_unit.py -- build."
+}

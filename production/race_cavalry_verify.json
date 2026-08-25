@@ -1,0 +1,1199 @@
+{
+ "undead_cavalry_skeleton": {
+  "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\undead_army\\undead_cavalry_skeleton.blend",
+  "bytes": 543564,
+  "rider": "PSXRig_skeleton",
+  "mount": "undead_horse",
+  "mount_rig": "undead_horse_rig",
+  "rider_world_scale": 1.0,
+  "parent_bone": "Back",
+  "seat_marker": "SEAT",
+  "seat_err_mm": 0.00021,
+  "rein_elbow_deg": 125.2853,
+  "tris": 1446,
+  "meshes": [
+   "tack_blanket_undead",
+   "tack_bridle_undead",
+   "tack_girth_undead",
+   "tack_reins_undead",
+   "tack_saddle_undead",
+   "tack_stirrup_l_undead",
+   "tack_stirrup_r_undead",
+   "ud_skeleton_body",
+   "ud_skeleton_sword",
+   "undead_horse"
+  ],
+  "actions": [
+   "CAV_BEAT_undead_skeleton_rider",
+   "UD_CAV_BEAT_undead_skeleton_rider",
+   "undead_Death",
+   "undead_Idle",
+   "undead_Run",
+   "undead_Walk",
+   "undead_WalkSlow"
+  ],
+  "images": {
+   "mount_atlas": [
+    [
+     256,
+     512
+    ],
+    71756
+   ],
+   "tack_atlas": [
+    [
+     256,
+     128
+    ],
+    30086
+   ],
+   "ud_units_sheet": [
+    [
+     256,
+     256
+    ],
+    96013
+   ],
+   "weapon_atlas": [
+    [
+     256,
+     256
+    ],
+    26158
+   ]
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.2253,
+    "half": 0.2494,
+    "clear_mm": -24.113,
+    "n": 28,
+    "y": -0.215,
+    "z": 1.2099,
+    "window": 0.16
+   },
+   "Right": {
+    "knee": 0.3159,
+    "half": 0.2494,
+    "clear_mm": 66.4484,
+    "n": 28,
+    "y": -0.2148,
+    "z": 1.2099,
+    "window": 0.16
+   }
+  },
+  "riding_pose_in_file": {
+   "mixamorig:Spine": 0.0,
+   "mixamorig:LeftArm": 0.0,
+   "mixamorig:LeftForeArm": 0.0
+  },
+  "rider_action_in_file": null,
+  "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_undead_cavalry_skeleton_asopened.png",
+  "render_pose_note": "cav_undead_cavalry_skeleton_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+  "beat": "CAV_BEAT_undead_skeleton_rider",
+  "anatomy_bad_frames": [],
+  "images_over_1MB": {},
+  "grip": {
+   "body": "ud_skeleton_body",
+   "weapons": {
+    "ud_skeleton_sword": {
+     "bone": "mixamorig:RightHand",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.00033000000985339284,
+      -0.04608000069856644,
+      -0.019519999623298645
+     ],
+     "rotation_quaternion": [
+      0.7861580848693848,
+      -0.25377026200294495,
+      0.02749014087021351,
+      -0.562850296497345
+     ],
+     "scale": [
+      1.0000016689300537,
+      1.0000020265579224,
+      1.0000003576278687
+     ],
+     "world_len_m": 0.958,
+     "haft_axis": false,
+     "f": 0.177614,
+     "resid_mm": 21.463,
+     "palm_to_surface_mm": 7.604,
+     "nearest_hand_vert_mm": 3.436,
+     "palm_centroid": [
+      -0.46101,
+      0.0643,
+      2.07681
+     ]
+    }
+   }
+  },
+  "gates": [
+   [
+    "seat error 0.00021 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance -24.1 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 66.4 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "ud_skeleton_sword bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "ud_skeleton_sword in QUATERNION mode",
+    true
+   ]
+  ],
+  "verdict": "PASS",
+  "renders": {
+   "front": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_undead_cavalry_skeleton_front.png",
+   "side": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_undead_cavalry_skeleton_side.png",
+   "rts": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_undead_cavalry_skeleton_rts.png",
+   "back": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_undead_cavalry_skeleton_back.png"
+  },
+  "read44": {
+   "size": [
+    44,
+    44
+   ],
+   "area": 208,
+   "width": 20,
+   "height": 26,
+   "mean_cov": 0.10778
+  }
+ },
+ "lizard_cavalry_drake": {
+  "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\lizardmen\\lizard_cavalry_drake.blend",
+  "bytes": 569432,
+  "rider": "PSXRig_lizard",
+  "mount": "fen_drake",
+  "mount_rig": "drake_rig",
+  "rider_world_scale": 1.0,
+  "parent_bone": "Back",
+  "seat_marker": "SEAT",
+  "seat_err_mm": 0.00026,
+  "rein_elbow_deg": 125.2853,
+  "tris": 1475,
+  "meshes": [
+   "fen_drake",
+   "lz_spearman_body",
+   "lz_spearman_bone_bracer_l",
+   "lz_spearman_bone_bracer_r",
+   "lz_spearman_bone_circlet",
+   "lz_spearman_fiber_belt",
+   "lz_spearman_pavise",
+   "lz_spearman_scale_vest",
+   "lz_spearman_snout",
+   "lz_spearman_spear",
+   "lz_spearman_tail"
+  ],
+  "actions": [
+   "CAV_BEAT_lizardman_spearman_rider",
+   "Charge",
+   "Death",
+   "Idle",
+   "LZ_CAV_BEAT_lizardman_spearman_rider",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "images": {
+   "lz_units_sheet": [
+    [
+     1228,
+     1024
+    ],
+    177616
+   ],
+   "mount_atlas": [
+    [
+     256,
+     512
+    ],
+    71756
+   ]
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.249,
+    "half": 0.1961,
+    "clear_mm": 52.897,
+    "n": 5,
+    "y": 0.4623,
+    "z": 0.6839,
+    "window": 0.24
+   },
+   "Right": {
+    "knee": 0.2922,
+    "half": 0.1961,
+    "clear_mm": 96.0466,
+    "n": 5,
+    "y": 0.4625,
+    "z": 0.6839,
+    "window": 0.24
+   }
+  },
+  "riding_pose_in_file": {
+   "mixamorig:Spine": 0.0,
+   "mixamorig:LeftArm": 0.0,
+   "mixamorig:LeftForeArm": 0.0
+  },
+  "rider_action_in_file": null,
+  "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_asopened.png",
+  "render_pose_note": "cav_lizard_cavalry_drake_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+  "beat": "CAV_BEAT_lizardman_spearman_rider",
+  "anatomy_bad_frames": [],
+  "images_over_1MB": {},
+  "grip": {
+   "body": "lz_spearman_body",
+   "weapons": {
+    "lz_spearman_bone_bracer_l": {
+     "bone": "mixamorig:LeftForeArm",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      -7.450580596923828e-09,
+      -0.260358989238739,
+      1.3451790437102318e-07
+     ],
+     "rotation_quaternion": [
+      0.17598973214626312,
+      0.6733075976371765,
+      0.6850643157958984,
+      -0.21534010767936707
+     ],
+     "scale": [
+      0.9999998807907104,
+      1.0000001192092896,
+      0.9999998807907104
+     ],
+     "world_len_m": 0.26147
+    },
+    "lz_spearman_bone_bracer_r": {
+     "bone": "mixamorig:RightForeArm",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      2.7939677238464355e-09,
+      -0.2603619396686554,
+      1.2561213225126266e-07
+     ],
+     "rotation_quaternion": [
+      0.17513056099414825,
+      0.6750927567481995,
+      -0.6832212805747986,
+      0.21630479395389557
+     ],
+     "scale": [
+      1.0,
+      1.0000001192092896,
+      1.0
+     ],
+     "world_len_m": 0.26147
+    },
+    "lz_spearman_bone_circlet": {
+     "bone": "mixamorig:Head",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.0,
+      -0.18280982971191406,
+      4.844480372412363e-10
+     ],
+     "rotation_quaternion": [
+      0.7071067690849304,
+      -0.7071067690849304,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      0.9999998807907104
+     ],
+     "world_len_m": 0.18857
+    },
+    "lz_spearman_fiber_belt": {
+     "bone": "mixamorig:Spine",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      -1.1920928955078125e-07,
+      -0.10666162520647049,
+      0.0
+     ],
+     "rotation_quaternion": [
+      0.724909782409668,
+      -0.688843846321106,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "world_len_m": 0.33593
+    },
+    "lz_spearman_pavise": {
+     "bone": "mixamorig:Spine1",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.033554013818502426,
+      -0.12577401101589203,
+      -0.15727463364601135
+     ],
+     "rotation_quaternion": [
+      0.5595177412033081,
+      -0.8098891973495483,
+      0.0021936497651040554,
+      -0.17610964179039001
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999999403953552,
+      1.0
+     ],
+     "world_len_m": 1.05
+    },
+    "lz_spearman_scale_vest": {
+     "bone": "mixamorig:Spine1",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      -1.1920928955078125e-07,
+      -0.12189846485853195,
+      -1.862645149230957e-09
+     ],
+     "rotation_quaternion": [
+      0.724909782409668,
+      -0.688843846321106,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "world_len_m": 0.41697
+    },
+    "lz_spearman_spear": {
+     "bone": "mixamorig:RightHand",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.21161675453186035,
+      0.21310342848300934,
+      0.1507883071899414
+     ],
+     "rotation_quaternion": [
+      0.34361645579338074,
+      -0.14664462208747864,
+      -0.16924309730529785,
+      0.912019670009613
+     ],
+     "scale": [
+      0.999984860420227,
+      0.9999897480010986,
+      0.999992847442627
+     ],
+     "world_len_m": 2.24998,
+     "haft_axis": false,
+     "f": 0.356693,
+     "resid_mm": 10.746,
+     "palm_to_surface_mm": 0.967,
+     "nearest_hand_vert_mm": 0.086,
+     "palm_centroid": [
+      -0.41243,
+      0.53373,
+      1.22482
+     ]
+    }
+   }
+  },
+  "gates": [
+   [
+    "seat error 0.00026 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance 52.9 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 96.0 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_l bone-parented to mixamorig:LeftForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_l in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_r in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_bone_circlet bone-parented to mixamorig:Head, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_bone_circlet in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_fiber_belt bone-parented to mixamorig:Spine, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_fiber_belt in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_pavise bone-parented to mixamorig:Spine1, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_pavise in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_scale_vest bone-parented to mixamorig:Spine1, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_scale_vest in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_spear bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_spear in QUATERNION mode",
+    true
+   ]
+  ],
+  "verdict": "PASS",
+  "renders": {
+   "front": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_front.png",
+   "side": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_side.png",
+   "rts": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_rts.png",
+   "back": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_back.png"
+  },
+  "read44": {
+   "size": [
+    44,
+    44
+   ],
+   "area": 89,
+   "width": 20,
+   "height": 14,
+   "mean_cov": 0.04482
+  }
+ },
+ "lizard_cavalry_drake_spearonly": {
+  "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\lizardmen\\lizard_cavalry_drake_spearonly.blend",
+  "bytes": 563109,
+  "rider": "PSXRig_lizard",
+  "mount": "fen_drake",
+  "mount_rig": "drake_rig",
+  "rider_world_scale": 1.0,
+  "parent_bone": "Back",
+  "seat_marker": "SEAT",
+  "seat_err_mm": 0.00026,
+  "rein_elbow_deg": 125.2853,
+  "tris": 1375,
+  "meshes": [
+   "fen_drake",
+   "lz_spearman_body",
+   "lz_spearman_bone_bracer_l",
+   "lz_spearman_bone_bracer_r",
+   "lz_spearman_bone_circlet",
+   "lz_spearman_fiber_belt",
+   "lz_spearman_scale_vest",
+   "lz_spearman_snout",
+   "lz_spearman_spear",
+   "lz_spearman_tail"
+  ],
+  "actions": [
+   "CAV_BEAT_lizardman_spearman_rider",
+   "Charge",
+   "Death",
+   "Idle",
+   "LZ_CAV_BEAT_lizardman_spearman_rider",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "images": {
+   "lz_units_sheet": [
+    [
+     1228,
+     1024
+    ],
+    177616
+   ],
+   "mount_atlas": [
+    [
+     256,
+     512
+    ],
+    71756
+   ]
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.249,
+    "half": 0.1961,
+    "clear_mm": 52.897,
+    "n": 5,
+    "y": 0.4623,
+    "z": 0.6839,
+    "window": 0.24
+   },
+   "Right": {
+    "knee": 0.2922,
+    "half": 0.1961,
+    "clear_mm": 96.0466,
+    "n": 5,
+    "y": 0.4625,
+    "z": 0.6839,
+    "window": 0.24
+   }
+  },
+  "riding_pose_in_file": {
+   "mixamorig:Spine": 0.0,
+   "mixamorig:LeftArm": 0.0,
+   "mixamorig:LeftForeArm": 0.0
+  },
+  "rider_action_in_file": null,
+  "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_spearonly_asopened.png",
+  "render_pose_note": "cav_lizard_cavalry_drake_spearonly_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+  "beat": "CAV_BEAT_lizardman_spearman_rider",
+  "anatomy_bad_frames": [],
+  "images_over_1MB": {},
+  "grip": {
+   "body": "lz_spearman_body",
+   "weapons": {
+    "lz_spearman_bone_bracer_l": {
+     "bone": "mixamorig:LeftForeArm",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      -7.450580596923828e-09,
+      -0.260358989238739,
+      1.3451790437102318e-07
+     ],
+     "rotation_quaternion": [
+      0.17598973214626312,
+      0.6733075976371765,
+      0.6850643157958984,
+      -0.21534010767936707
+     ],
+     "scale": [
+      0.9999998807907104,
+      1.0000001192092896,
+      0.9999998807907104
+     ],
+     "world_len_m": 0.26147
+    },
+    "lz_spearman_bone_bracer_r": {
+     "bone": "mixamorig:RightForeArm",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      2.7939677238464355e-09,
+      -0.2603619396686554,
+      1.2561213225126266e-07
+     ],
+     "rotation_quaternion": [
+      0.17513056099414825,
+      0.6750927567481995,
+      -0.6832212805747986,
+      0.21630479395389557
+     ],
+     "scale": [
+      1.0,
+      1.0000001192092896,
+      1.0
+     ],
+     "world_len_m": 0.26147
+    },
+    "lz_spearman_bone_circlet": {
+     "bone": "mixamorig:Head",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.0,
+      -0.18280982971191406,
+      4.844480372412363e-10
+     ],
+     "rotation_quaternion": [
+      0.7071067690849304,
+      -0.7071067690849304,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      0.9999998807907104
+     ],
+     "world_len_m": 0.18857
+    },
+    "lz_spearman_fiber_belt": {
+     "bone": "mixamorig:Spine",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      -1.1920928955078125e-07,
+      -0.10666162520647049,
+      0.0
+     ],
+     "rotation_quaternion": [
+      0.724909782409668,
+      -0.688843846321106,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "world_len_m": 0.33593
+    },
+    "lz_spearman_scale_vest": {
+     "bone": "mixamorig:Spine1",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      -1.1920928955078125e-07,
+      -0.12189846485853195,
+      -1.862645149230957e-09
+     ],
+     "rotation_quaternion": [
+      0.724909782409668,
+      -0.688843846321106,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "world_len_m": 0.41697
+    },
+    "lz_spearman_spear": {
+     "bone": "mixamorig:RightHand",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.21161675453186035,
+      0.21310342848300934,
+      0.1507883071899414
+     ],
+     "rotation_quaternion": [
+      0.34361645579338074,
+      -0.14664462208747864,
+      -0.16924309730529785,
+      0.912019670009613
+     ],
+     "scale": [
+      0.999984860420227,
+      0.9999897480010986,
+      0.999992847442627
+     ],
+     "world_len_m": 2.24998,
+     "haft_axis": false,
+     "f": 0.356693,
+     "resid_mm": 10.746,
+     "palm_to_surface_mm": 0.967,
+     "nearest_hand_vert_mm": 0.086,
+     "palm_centroid": [
+      -0.41243,
+      0.53373,
+      1.22482
+     ]
+    }
+   }
+  },
+  "gates": [
+   [
+    "seat error 0.00026 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance 52.9 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 96.0 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_l bone-parented to mixamorig:LeftForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_l in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_bone_bracer_r in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_bone_circlet bone-parented to mixamorig:Head, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_bone_circlet in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_fiber_belt bone-parented to mixamorig:Spine, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_fiber_belt in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_scale_vest bone-parented to mixamorig:Spine1, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_scale_vest in QUATERNION mode",
+    true
+   ],
+   [
+    "lz_spearman_spear bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "lz_spearman_spear in QUATERNION mode",
+    true
+   ]
+  ],
+  "verdict": "PASS",
+  "renders": {
+   "front": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_spearonly_front.png",
+   "side": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_spearonly_side.png",
+   "rts": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_spearonly_rts.png",
+   "back": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_spearonly_back.png"
+  },
+  "read44": {
+   "size": [
+    44,
+    44
+   ],
+   "area": 82,
+   "width": 19,
+   "height": 14,
+   "mean_cov": 0.04225
+  }
+ },
+ "tegnar_cavalry_umen_rider": {
+  "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\tegnar\\tegnar_cavalry_umen_rider.blend",
+  "bytes": 906645,
+  "rider": "PSXRig_tegnar",
+  "mount": "tg_heavy_horse",
+  "mount_rig": "tg_heavy_horse_rig",
+  "rider_world_scale": 1.6256,
+  "parent_bone": "Back",
+  "seat_marker": "SEAT",
+  "seat_err_mm": 0.00015,
+  "rein_elbow_deg": 125.2853,
+  "tris": 1443,
+  "meshes": [
+   "tg_heavy_horse",
+   "tg_umen_rider_apron",
+   "tg_umen_rider_belt",
+   "tg_umen_rider_body",
+   "tg_umen_rider_cloak",
+   "tg_umen_rider_ears",
+   "tg_umen_rider_helm",
+   "tg_umen_rider_muzzle",
+   "tg_umen_rider_sabre",
+   "tg_umen_rider_tusks",
+   "tg_umen_rider_yoke"
+  ],
+  "actions": [
+   "CAV_BEAT_tegnar_umen_rider_rider",
+   "Charge",
+   "Death",
+   "Idle",
+   "Run",
+   "TG_CAV_BEAT_tegnar_umen_rider_rider",
+   "TG_cav_carry",
+   "TG_cav_carry_b",
+   "Walk",
+   "WalkSlow"
+  ],
+  "images": {
+   "mount_atlas": [
+    [
+     256,
+     512
+    ],
+    71756
+   ],
+   "tg_units_sheet": [
+    [
+     256,
+     256
+    ],
+    70540
+   ],
+   "weapon_atlas": [
+    [
+     256,
+     256
+    ],
+    26158
+   ]
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.4075,
+    "half": 0.3312,
+    "clear_mm": 76.2883,
+    "n": 5,
+    "y": -0.0466,
+    "z": 1.6343,
+    "window": 0.325
+   },
+   "Right": {
+    "knee": 0.4723,
+    "half": 0.3312,
+    "clear_mm": 141.1077,
+    "n": 5,
+    "y": -0.0463,
+    "z": 1.6343,
+    "window": 0.325
+   }
+  },
+  "riding_pose_in_file": {
+   "mixamorig:Spine": 0.0,
+   "mixamorig:LeftArm": 0.0,
+   "mixamorig:LeftForeArm": 0.0
+  },
+  "rider_action_in_file": null,
+  "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_tegnar_cavalry_umen_rider_asopened.png",
+  "render_pose_note": "cav_tegnar_cavalry_umen_rider_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+  "beat": "CAV_BEAT_tegnar_umen_rider_rider",
+  "anatomy_bad_frames": [],
+  "images_over_1MB": {},
+  "grip": {
+   "body": "tg_umen_rider_body",
+   "weapons": {
+    "tg_umen_rider_apron": {
+     "bone": "mixamorig:Hips",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.0,
+      -0.09767603874206543,
+      -1.209727429341001e-09
+     ],
+     "rotation_quaternion": [
+      0.7071067690849304,
+      -0.7071067690849304,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "world_len_m": 0.60259
+    },
+    "tg_umen_rider_belt": {
+     "bone": "mixamorig:Spine",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.0,
+      -0.10666126757860184,
+      7.450580596923828e-09
+     ],
+     "rotation_quaternion": [
+      0.724909782409668,
+      -0.688843846321106,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      0.9999999403953552
+     ],
+     "world_len_m": 0.67278
+    },
+    "tg_umen_rider_cloak": {
+     "bone": "mixamorig:Spine2",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.0,
+      -0.13266003131866455,
+      -2.7939677238464355e-09
+     ],
+     "rotation_quaternion": [
+      0.724909782409668,
+      -0.688843846321106,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      0.9999999403953552
+     ],
+     "world_len_m": 1.64186
+    },
+    "tg_umen_rider_sabre": {
+     "bone": "mixamorig:RightHand",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.09829854220151901,
+      0.0523599311709404,
+      -0.03029680624604225
+     ],
+     "rotation_quaternion": [
+      0.7861576080322266,
+      -0.2537701427936554,
+      0.027490202337503433,
+      -0.5628509521484375
+     ],
+     "scale": [
+      0.6151576638221741,
+      0.6151578426361084,
+      0.6151577234268188
+     ],
+     "world_len_m": 2.48994,
+     "haft_axis": true,
+     "f": 0.161079,
+     "resid_mm": 126.492,
+     "palm_to_surface_mm": 103.906,
+     "nearest_hand_vert_mm": 50.845,
+     "palm_centroid": [
+      -0.75379,
+      0.40741,
+      3.04361
+     ]
+    },
+    "tg_umen_rider_yoke": {
+     "bone": "mixamorig:Neck",
+     "matrix_parent_inverse_identity": true,
+     "rotation_mode": "QUATERNION",
+     "location": [
+      0.0,
+      -0.11689043045043945,
+      6.555964660037716e-10
+     ],
+     "rotation_quaternion": [
+      0.7071067690849304,
+      -0.7071067690849304,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      0.9999998211860657
+     ],
+     "world_len_m": 0.80713
+    }
+   }
+  },
+  "gates": [
+   [
+    "seat error 0.00015 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance 76.3 mm >= -61.3 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 141.1 mm >= -61.3 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "tg_umen_rider_apron bone-parented to mixamorig:Hips, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_apron in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_belt bone-parented to mixamorig:Spine, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_belt in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_cloak bone-parented to mixamorig:Spine2, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_cloak in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_sabre bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_sabre in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_yoke bone-parented to mixamorig:Neck, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_yoke in QUATERNION mode",
+    true
+   ]
+  ],
+  "verdict": "PASS",
+  "renders": {
+   "front": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_tegnar_cavalry_umen_rider_front.png",
+   "side": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_tegnar_cavalry_umen_rider_side.png",
+   "rts": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_tegnar_cavalry_umen_rider_rts.png",
+   "back": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_tegnar_cavalry_umen_rider_back.png"
+  },
+  "read44": {
+   "size": [
+    44,
+    44
+   ],
+   "area": 202,
+   "width": 17,
+   "height": 26,
+   "mean_cov": 0.10711
+  }
+ },
+ "pavise_judgment": {
+  "question": "research 3.4 makes the pavise the Dreadfen line's whole 44-px read -- 'a tall oval slab beside the body, instantly legible, and nothing else on the board has it'.  Mounted, the rein-hand law owns the left hand, so it is either slung or dropped.",
+  "pavise_back": {
+   "size": [
+    44,
+    44
+   ],
+   "area": 89,
+   "width": 20,
+   "height": 14,
+   "mean_cov": 0.04482
+  },
+  "spear_only": {
+   "size": [
+    44,
+    44
+   ],
+   "area": 82,
+   "width": 19,
+   "height": 14,
+   "mean_cov": 0.04225
+  },
+  "area_delta": 7,
+  "area_delta_pct": 8.5,
+  "width_delta": 1,
+  "height_delta": 0
+ }
+}

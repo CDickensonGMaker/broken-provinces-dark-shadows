@@ -1,0 +1,3868 @@
+{
+ "tool": "tools/blender/units/tegnar/build_tegnar_personality.py",
+ "ruling": "Caleb 2026-08-25: Tegnar are 'very similar to the orcs but much larger and also excellent with horsemenship' -- the orc POWER treatment without the orc hunch or war cry, and confident one-handed horsemanship mounted.",
+ "build": {
+  "race": "tegnar",
+  "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\tegnar\\tegnar_units.blend",
+  "rig": "PSXRig_tegnar",
+  "armature_scale": 1.6256,
+  "stature_m": 2.9259,
+  "spec": {
+   "mass_retime": 1.275,
+   "mass_retime_derivation": "sqrt(armature_scale) = sqrt(1.6256); dynamic similarity, every timescale of a figure scaled by s goes as sqrt(s)",
+   "windup_shift": 0.1,
+   "wind_exp": 1.45,
+   "rec_exp": 1.3,
+   "snap_floor": 1.15,
+   "carriage_delta": "NONE, deliberately: the Tegnar carriage is his approved upright 'ultra ripped' build and the 41 rest bones are bit-identical to the human's.  The orc hunch (orc_carriage_master.json) is orc-specific and is NOT transferred.",
+   "war_cry": "NOT transferred -- orc-specific personality.",
+   "overshoot": "NOT transferred -- undead-specific (clumsy) personality; Tegnar weight is the plant + the gather.",
+   "source_scale_channels_max_abs_dev": 2.384185791015625e-07,
+   "source_scale_channels_worst": [
+    "HE_death_back",
+    "mixamorig:LeftUpLeg"
+   ]
+  },
+  "sabre_basis_before": {
+   "loc": [
+    0.09829854220151901,
+    0.0523599311709404,
+    -0.03029680624604225
+   ],
+   "quat": [
+    0.7861576080322266,
+    -0.2537701427936554,
+    0.027490202337503433,
+    -0.5628509521484375
+   ],
+   "scale": [
+    0.6151576638221741,
+    0.6151578426361084,
+    0.6151577234268188
+   ],
+   "bone": "mixamorig:RightHand",
+   "parent_inverse_identity": true,
+   "rotation_mode": "QUATERNION"
+  },
+  "clips": {
+   "TG_shoulder_idle": {
+    "kind": "heavy",
+    "human_src": "HE_shoulder_idle",
+    "src_frames": 40,
+    "out_frames": 51,
+    "retime": 1.275,
+    "looping": true,
+    "sabre_vs_torso_max": 27,
+    "sabre_vs_torso_source": 27,
+    "loop_seam_deg": 0.0,
+    "pelvis_yaw_deg_frame0": 0.0,
+    "source_pelvis_yaw_deg_frame0": 0.0,
+    "chest_yaw_deg_frame0": 0.0
+   },
+   "TG_shoulder_march": {
+    "kind": "heavy",
+    "human_src": "HE_shoulder_march",
+    "src_frames": 32,
+    "out_frames": 41,
+    "retime": 1.275,
+    "looping": true,
+    "sabre_vs_torso_max": 55,
+    "sabre_vs_torso_source": 55,
+    "loop_seam_deg": 0.0,
+    "stride_m": 1.54906,
+    "source_stride_m_on_this_rig": 1.54906,
+    "stride_over_scale_m": 0.95291,
+    "duration_s": 1.66667,
+    "implied_speed_mps": 0.92943,
+    "engine_speed_multiplier_vs_human": 1.27498,
+    "pelvis_yaw_deg_frame0": 2.7255,
+    "source_pelvis_yaw_deg_frame0": 2.7255,
+    "chest_yaw_deg_frame0": 4.4179
+   },
+   "TG_sword_idle": {
+    "kind": "heavy",
+    "human_src": "HE_sword_idle",
+    "src_frames": 181,
+    "out_frames": 231,
+    "retime": 1.275,
+    "looping": true,
+    "sabre_vs_torso_max": 0,
+    "sabre_vs_torso_source": 0,
+    "loop_seam_deg": 0.08847,
+    "pelvis_yaw_deg_frame0": -54.3715,
+    "source_pelvis_yaw_deg_frame0": -54.3715,
+    "chest_yaw_deg_frame0": -48.7705
+   },
+   "TG_sword_walk": {
+    "kind": "heavy",
+    "human_src": "HE_sword_walk",
+    "src_frames": 27,
+    "out_frames": 34,
+    "retime": 1.275,
+    "looping": true,
+    "sabre_vs_torso_max": 15,
+    "sabre_vs_torso_source": 15,
+    "loop_seam_deg": 0.0,
+    "stride_m": 1.39809,
+    "source_stride_m_on_this_rig": 1.39809,
+    "stride_over_scale_m": 0.86004,
+    "duration_s": 1.375,
+    "implied_speed_mps": 1.01679,
+    "engine_speed_multiplier_vs_human": 1.27498,
+    "pelvis_yaw_deg_frame0": 0.1182,
+    "source_pelvis_yaw_deg_frame0": 0.1182,
+    "chest_yaw_deg_frame0": -12.5971
+   },
+   "TG_sword_run": {
+    "kind": "heavy",
+    "human_src": "HE_sword_run",
+    "src_frames": 18,
+    "out_frames": 23,
+    "retime": 1.275,
+    "looping": true,
+    "sabre_vs_torso_max": 0,
+    "sabre_vs_torso_source": 0,
+    "loop_seam_deg": 0.0,
+    "stride_m": 1.77348,
+    "source_stride_m_on_this_rig": 1.77348,
+    "stride_over_scale_m": 1.09097,
+    "duration_s": 0.91667,
+    "implied_speed_mps": 1.93471,
+    "engine_speed_multiplier_vs_human": 1.27498,
+    "pelvis_yaw_deg_frame0": -11.8136,
+    "source_pelvis_yaw_deg_frame0": -11.8136,
+    "chest_yaw_deg_frame0": -0.5693
+   },
+   "TG_sword_block": {
+    "kind": "heavy",
+    "human_src": "HE_sword_block",
+    "src_frames": 15,
+    "out_frames": 19,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 30,
+    "sabre_vs_torso_source": 30,
+    "pelvis_yaw_deg_frame0": -55.8328,
+    "source_pelvis_yaw_deg_frame0": -55.8328,
+    "chest_yaw_deg_frame0": -50.2329
+   },
+   "TG_sword_death": {
+    "kind": "heavy",
+    "human_src": "HE_sword_death",
+    "src_frames": 56,
+    "out_frames": 71,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 0,
+    "sabre_vs_torso_source": 0,
+    "pelvis_yaw_deg_frame0": -54.367,
+    "source_pelvis_yaw_deg_frame0": -54.367,
+    "chest_yaw_deg_frame0": -48.7686
+   },
+   "TG_death_back": {
+    "kind": "heavy",
+    "human_src": "HE_death_back",
+    "src_frames": 90,
+    "out_frames": 115,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 37,
+    "sabre_vs_torso_source": 37,
+    "pelvis_yaw_deg_frame0": -54.8583,
+    "source_pelvis_yaw_deg_frame0": -54.8583,
+    "chest_yaw_deg_frame0": -52.2448
+   },
+   "TG_death_left": {
+    "kind": "heavy",
+    "human_src": "HE_death_left",
+    "src_frames": 69,
+    "out_frames": 88,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 20,
+    "sabre_vs_torso_source": 20,
+    "pelvis_yaw_deg_frame0": -62.0661,
+    "source_pelvis_yaw_deg_frame0": -62.0661,
+    "chest_yaw_deg_frame0": -57.179
+   },
+   "TG_death_right": {
+    "kind": "heavy",
+    "human_src": "HE_death_right",
+    "src_frames": 100,
+    "out_frames": 127,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 23,
+    "sabre_vs_torso_source": 23,
+    "pelvis_yaw_deg_frame0": -54.8583,
+    "source_pelvis_yaw_deg_frame0": -54.8583,
+    "chest_yaw_deg_frame0": -52.2449
+   },
+   "TG_hit_react": {
+    "kind": "heavy",
+    "human_src": "HE_hit_react",
+    "src_frames": 36,
+    "out_frames": 46,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 81,
+    "sabre_vs_torso_source": 81,
+    "pelvis_yaw_deg_frame0": 3.6874,
+    "source_pelvis_yaw_deg_frame0": 3.6874,
+    "chest_yaw_deg_frame0": 3.8256
+   },
+   "TG_turn_left": {
+    "kind": "heavy",
+    "human_src": "HE_turn_left",
+    "src_frames": 31,
+    "out_frames": 40,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 0,
+    "sabre_vs_torso_source": 0,
+    "pelvis_yaw_deg_frame0": -54.8583,
+    "source_pelvis_yaw_deg_frame0": -54.8583,
+    "chest_yaw_deg_frame0": -52.2448
+   },
+   "TG_turn_right": {
+    "kind": "heavy",
+    "human_src": "HE_turn_right",
+    "src_frames": 31,
+    "out_frames": 40,
+    "retime": 1.275,
+    "looping": false,
+    "sabre_vs_torso_max": 12,
+    "sabre_vs_torso_source": 12,
+    "pelvis_yaw_deg_frame0": -54.8356,
+    "source_pelvis_yaw_deg_frame0": -54.8356,
+    "chest_yaw_deg_frame0": -52.2221
+   },
+   "TG_sword_attack": {
+    "kind": "power",
+    "human_src": "HE_sword_attack",
+    "src_frames": 41,
+    "out_frames": 52,
+    "retime": 1.275,
+    "looping": false,
+    "strike_phase_src": 0.5,
+    "strike_phase_out": 0.6,
+    "snap_ds_du_at_strike": 1.4865,
+    "gather_ds_du": 0.8634,
+    "realtime_strike_factor": 1.1659,
+    "planted_bones": [
+     "mixamorig:Hips",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End"
+    ],
+    "plant": {
+     "source": "TG_sword_block",
+     "frame": 13,
+     "stance_span_m": 2.09038,
+     "blade_vs_torso": 0,
+     "source_blade_vs_torso": 0,
+     "ground_datum_z": 0.05211,
+     "lowest_foot_z": 0.06831,
+     "candidates_tried": 1,
+     "candidates_available": 37,
+     "rejected": [],
+     "sources": {
+      "TG_sword_idle": {
+       "frames_scanned": 231,
+       "in_contact": 19,
+       "ground_datum_z": 0.0094,
+       "contact_band_z": 0.03379,
+       "stance_score_range": [
+        -1.74527,
+        -1.62925
+       ]
+      },
+      "TG_shoulder_idle": {
+       "frames_scanned": 51,
+       "in_contact": 51,
+       "ground_datum_z": 0.00322,
+       "contact_band_z": 0.02761,
+       "stance_score_range": [
+        -1.82186,
+        -1.82186
+       ]
+      },
+      "TG_sword_block": {
+       "frames_scanned": 19,
+       "in_contact": 17,
+       "ground_datum_z": 0.05211,
+       "contact_band_z": 0.07649,
+       "stance_score_range": [
+        -1.6648,
+        -1.43972
+       ]
+      }
+     },
+     "aim": {
+      "source_yaw_deg": -54.3669,
+      "donor_yaw_deg": -67.669708,
+      "final_yaw_deg": -54.366942,
+      "turned_deg": 13.3028,
+      "iterations": 2
+     },
+     "levelling": {
+      "datum": 0.0,
+      "lowest_foot_z_before": 0.068314,
+      "lowest_foot_z_after": -0.0,
+      "iterations": 2,
+      "drop_m": 0.068314
+     }
+    },
+    "sabre_vs_torso_max": 0,
+    "sabre_vs_torso_source": 0,
+    "pelvis_yaw_deg_frame0": -54.3669,
+    "source_pelvis_yaw_deg_frame0": -54.3669,
+    "chest_yaw_deg_frame0": -48.8448
+   },
+   "TG_sword_attack_b": {
+    "kind": "power",
+    "human_src": "HE_sword_attack_b",
+    "src_frames": 86,
+    "out_frames": 110,
+    "retime": 1.275,
+    "looping": false,
+    "strike_phase_src": 0.2,
+    "strike_phase_out": 0.30000000000000004,
+    "snap_ds_du_at_strike": 1.2999,
+    "gather_ds_du": 0.6908,
+    "realtime_strike_factor": 1.0196,
+    "planted_bones": [
+     "mixamorig:Hips",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End"
+    ],
+    "plant": {
+     "source": "TG_sword_block",
+     "frame": 10,
+     "stance_span_m": 1.99831,
+     "blade_vs_torso": 6,
+     "source_blade_vs_torso": 13,
+     "ground_datum_z": 0.05211,
+     "lowest_foot_z": 0.07407,
+     "candidates_tried": 8,
+     "candidates_available": 37,
+     "rejected": [
+      {
+       "source": "TG_sword_block",
+       "frame": 13,
+       "stance_span_m": 2.09038,
+       "blade_vs_torso": 22,
+       "source_blade_vs_torso": 13
+      },
+      {
+       "source": "TG_sword_block",
+       "frame": 14,
+       "stance_span_m": 2.0879,
+       "blade_vs_torso": 22,
+       "source_blade_vs_torso": 13
+      },
+      {
+       "source": "TG_sword_block",
+       "frame": 15,
+       "stance_span_m": 2.08206,
+       "blade_vs_torso": 25,
+       "source_blade_vs_torso": 13
+      }
+     ],
+     "sources": {
+      "TG_sword_idle": {
+       "frames_scanned": 231,
+       "in_contact": 19,
+       "ground_datum_z": 0.0094,
+       "contact_band_z": 0.03379,
+       "stance_score_range": [
+        -1.74527,
+        -1.62925
+       ]
+      },
+      "TG_shoulder_idle": {
+       "frames_scanned": 51,
+       "in_contact": 51,
+       "ground_datum_z": 0.00322,
+       "contact_band_z": 0.02761,
+       "stance_score_range": [
+        -1.82186,
+        -1.82186
+       ]
+      },
+      "TG_sword_block": {
+       "frames_scanned": 19,
+       "in_contact": 17,
+       "ground_datum_z": 0.05211,
+       "contact_band_z": 0.07649,
+       "stance_score_range": [
+        -1.6648,
+        -1.43972
+       ]
+      }
+     },
+     "aim": {
+      "source_yaw_deg": -54.3669,
+      "donor_yaw_deg": -67.85095,
+      "final_yaw_deg": -54.366947,
+      "turned_deg": 13.484,
+      "iterations": 2
+     },
+     "levelling": {
+      "datum": 0.0,
+      "lowest_foot_z_before": 0.074068,
+      "lowest_foot_z_after": -0.0,
+      "iterations": 2,
+      "drop_m": 0.074068
+     }
+    },
+    "sabre_vs_torso_max": 6,
+    "sabre_vs_torso_source": 13,
+    "pelvis_yaw_deg_frame0": -54.3669,
+    "source_pelvis_yaw_deg_frame0": -54.3669,
+    "chest_yaw_deg_frame0": -48.8103
+   },
+   "TG_sword_attack_c": {
+    "kind": "power",
+    "human_src": "HE_sword_attack_c",
+    "src_frames": 59,
+    "out_frames": 75,
+    "retime": 1.275,
+    "looping": false,
+    "strike_phase_src": 0.5344827586206896,
+    "strike_phase_out": 0.6344827586206896,
+    "snap_ds_du_at_strike": 1.4413,
+    "gather_ds_du": 0.8772,
+    "realtime_strike_factor": 1.1304,
+    "planted_bones": [
+     "mixamorig:Hips",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End"
+    ],
+    "plant": {
+     "source": "TG_sword_block",
+     "frame": 13,
+     "stance_span_m": 2.09038,
+     "blade_vs_torso": 31,
+     "source_blade_vs_torso": 65,
+     "ground_datum_z": 0.05211,
+     "lowest_foot_z": 0.06831,
+     "candidates_tried": 1,
+     "candidates_available": 37,
+     "rejected": [],
+     "sources": {
+      "TG_sword_idle": {
+       "frames_scanned": 231,
+       "in_contact": 19,
+       "ground_datum_z": 0.0094,
+       "contact_band_z": 0.03379,
+       "stance_score_range": [
+        -1.74527,
+        -1.62925
+       ]
+      },
+      "TG_shoulder_idle": {
+       "frames_scanned": 51,
+       "in_contact": 51,
+       "ground_datum_z": 0.00322,
+       "contact_band_z": 0.02761,
+       "stance_score_range": [
+        -1.82186,
+        -1.82186
+       ]
+      },
+      "TG_sword_block": {
+       "frames_scanned": 19,
+       "in_contact": 17,
+       "ground_datum_z": 0.05211,
+       "contact_band_z": 0.07649,
+       "stance_score_range": [
+        -1.6648,
+        -1.43972
+       ]
+      }
+     },
+     "aim": {
+      "source_yaw_deg": -46.6199,
+      "donor_yaw_deg": -67.669708,
+      "final_yaw_deg": -46.619876,
+      "turned_deg": 21.0498,
+      "iterations": 2
+     },
+     "levelling": {
+      "datum": 0.0,
+      "lowest_foot_z_before": 0.068314,
+      "lowest_foot_z_after": -0.0,
+      "iterations": 2,
+      "drop_m": 0.068314
+     }
+    },
+    "sabre_vs_torso_max": 31,
+    "sabre_vs_torso_source": 65,
+    "pelvis_yaw_deg_frame0": -46.6199,
+    "source_pelvis_yaw_deg_frame0": -46.6199,
+    "chest_yaw_deg_frame0": -41.0977
+   },
+   "TG_sword_attack_d": {
+    "kind": "power",
+    "human_src": "HE_sword_attack_d",
+    "src_frames": 34,
+    "out_frames": 43,
+    "retime": 1.275,
+    "looping": false,
+    "strike_phase_src": 0.42424242424242425,
+    "strike_phase_out": 0.5242424242424243,
+    "snap_ds_du_at_strike": 1.3577,
+    "gather_ds_du": 0.8408,
+    "realtime_strike_factor": 1.0648,
+    "planted_bones": [
+     "mixamorig:Hips",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End"
+    ],
+    "plant": {
+     "source": "TG_sword_block",
+     "frame": 14,
+     "stance_span_m": 2.0879,
+     "blade_vs_torso": 22,
+     "source_blade_vs_torso": 24,
+     "ground_datum_z": 0.05211,
+     "lowest_foot_z": 0.06502,
+     "candidates_tried": 2,
+     "candidates_available": 37,
+     "rejected": [
+      {
+       "source": "TG_sword_block",
+       "frame": 13,
+       "stance_span_m": 2.09038,
+       "blade_vs_torso": 25,
+       "source_blade_vs_torso": 24
+      }
+     ],
+     "sources": {
+      "TG_sword_idle": {
+       "frames_scanned": 231,
+       "in_contact": 19,
+       "ground_datum_z": 0.0094,
+       "contact_band_z": 0.03379,
+       "stance_score_range": [
+        -1.74527,
+        -1.62925
+       ]
+      },
+      "TG_shoulder_idle": {
+       "frames_scanned": 51,
+       "in_contact": 51,
+       "ground_datum_z": 0.00322,
+       "contact_band_z": 0.02761,
+       "stance_score_range": [
+        -1.82186,
+        -1.82186
+       ]
+      },
+      "TG_sword_block": {
+       "frames_scanned": 19,
+       "in_contact": 17,
+       "ground_datum_z": 0.05211,
+       "contact_band_z": 0.07649,
+       "stance_score_range": [
+        -1.6648,
+        -1.43972
+       ]
+      }
+     },
+     "aim": {
+      "source_yaw_deg": -38.7801,
+      "donor_yaw_deg": -67.629538,
+      "final_yaw_deg": -38.780106,
+      "turned_deg": 28.8494,
+      "iterations": 2
+     },
+     "levelling": {
+      "datum": 0.0,
+      "lowest_foot_z_before": 0.06502,
+      "lowest_foot_z_after": -0.0,
+      "iterations": 2,
+      "drop_m": 0.06502
+     }
+    },
+    "sabre_vs_torso_max": 22,
+    "sabre_vs_torso_source": 24,
+    "pelvis_yaw_deg_frame0": -38.7801,
+    "source_pelvis_yaw_deg_frame0": -38.7801,
+    "chest_yaw_deg_frame0": -22.0202
+   },
+   "TG_sword_attack_e": {
+    "kind": "power",
+    "human_src": "HE_sword_attack_e",
+    "src_frames": 32,
+    "out_frames": 41,
+    "retime": 1.275,
+    "looping": false,
+    "strike_phase_src": 0.4838709677419355,
+    "strike_phase_out": 0.5838709677419355,
+    "snap_ds_du_at_strike": 1.3204,
+    "gather_ds_du": 0.8385,
+    "realtime_strike_factor": 1.0356,
+    "planted_bones": [
+     "mixamorig:Hips",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End"
+    ],
+    "plant": {
+     "source": "TG_sword_block",
+     "frame": 13,
+     "stance_span_m": 2.09038,
+     "blade_vs_torso": 0,
+     "source_blade_vs_torso": 0,
+     "ground_datum_z": 0.05211,
+     "lowest_foot_z": 0.06831,
+     "candidates_tried": 1,
+     "candidates_available": 37,
+     "rejected": [],
+     "sources": {
+      "TG_sword_idle": {
+       "frames_scanned": 231,
+       "in_contact": 19,
+       "ground_datum_z": 0.0094,
+       "contact_band_z": 0.03379,
+       "stance_score_range": [
+        -1.74527,
+        -1.62925
+       ]
+      },
+      "TG_shoulder_idle": {
+       "frames_scanned": 51,
+       "in_contact": 51,
+       "ground_datum_z": 0.00322,
+       "contact_band_z": 0.02761,
+       "stance_score_range": [
+        -1.82186,
+        -1.82186
+       ]
+      },
+      "TG_sword_block": {
+       "frames_scanned": 19,
+       "in_contact": 17,
+       "ground_datum_z": 0.05211,
+       "contact_band_z": 0.07649,
+       "stance_score_range": [
+        -1.6648,
+        -1.43972
+       ]
+      }
+     },
+     "aim": {
+      "source_yaw_deg": -11.5442,
+      "donor_yaw_deg": -67.669708,
+      "final_yaw_deg": -11.544176,
+      "turned_deg": 56.1255,
+      "iterations": 2
+     },
+     "levelling": {
+      "datum": 0.0,
+      "lowest_foot_z_before": 0.068314,
+      "lowest_foot_z_after": 0.0,
+      "iterations": 2,
+      "drop_m": 0.068314
+     }
+    },
+    "sabre_vs_torso_max": 0,
+    "sabre_vs_torso_source": 0,
+    "pelvis_yaw_deg_frame0": -11.5442,
+    "source_pelvis_yaw_deg_frame0": -11.5442,
+    "chest_yaw_deg_frame0": -0.3852
+   }
+  },
+  "gates": [
+   {
+    "clip": "TG_death_back",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000384 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "64.869 mm/frame (source 64.869)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0179 m (source -0.0179 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "155 bad frames (source 155)",
+    "note": "[('RightLeg above hips', 59.0), ('RightLeg above hips', 60.0), ('RightLeg above hips', 61.0), ('RightFoot above hips', 62.0)]"
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.0495 m at f61 RightForeArm (source 0.0495 m)",
+    "note": "differential, tolerance 0.0081 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "22 of 115 frames (source 22 of 115)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 115 frames (source 0 of 115)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.8742 m = 0.9625 of reach 0.9083 m (source 0.8742 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 37 tri pairs at f57.0 (source 37)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 7 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.8583 vs -54.8583 (d +0.0000), chest -52.2448 vs -52.2448 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000398 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "51.221 mm/frame (source 51.221)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0196 m (source 0.0196 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "78 bad frames (source 78)",
+    "note": "[('RightLeg above hips', 38.0), ('RightLeg above hips', 39.0), ('RightLeg above hips', 40.0), ('RightFoot above hips', 41.0)]"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.2183 m at f20 LeftForeArm (source 0.2183 m)",
+    "note": "differential, tolerance 0.0218 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "79 of 88 frames (source 79 of 88)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "80 of 88 frames (source 80 of 88)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.8969 m = 0.9874 of reach 0.9083 m (source 0.8969 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 20 tri pairs at f46.0 (source 20)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 5 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -62.0661 vs -62.0661 (d +0.0000), chest -57.1790 vs -57.1790 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000267 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "29.461 mm/frame (source 29.461)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0223 m (source -0.0223 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "93 bad frames (source 93)",
+    "note": "[('RightLeg above hips', 56.0), ('RightLeg above hips', 57.0), ('RightLeg above hips', 58.0), ('RightLeg above hips', 59.0)]"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.0768 m at f22 RightForeArm (source 0.0768 m)",
+    "note": "differential, tolerance 0.0081 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "0 of 127 frames (source 0 of 127)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "5 of 127 frames (source 5 of 127)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.8679 m = 0.9555 of reach 0.9083 m (source 0.8679 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 23 tri pairs at f78.0 (source 23)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 7 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.8583 vs -54.8583 (d +0.0000), chest -52.2449 vs -52.2449 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000308 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "181.864 mm/frame (source 181.864)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0078 m (source -0.0078 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.1386 m at f45 LeftForeArm (source 0.1386 m)",
+    "note": "differential, tolerance 0.0139 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "19 of 46 frames (source 19 of 46)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "26 of 46 frames (source 26 of 46)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.8899 m = 0.9797 of reach 0.9083 m (source 0.8899 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 81 tri pairs at f3.0 (source 81)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips +3.6874 vs +3.6874 (d +0.0000), chest +3.8256 vs +3.8256 (d -0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000000 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "0.000 mm/frame (source 0.000)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0032 m (source 0.0032 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.3919 m at f1 LeftForeArm (source 0.3919 m)",
+    "note": "differential, tolerance 0.0392 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "51 of 51 frames (source 51 of 51)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 51 frames (source 0 of 51)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.3564 m = 0.3924 of reach 0.9083 m (source 0.3564 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 27 tri pairs at f1.0 (source 27)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 3 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg (source 0.00000 deg)",
+    "note": "the VAT drops a looping clip's last frame, so the seam is the join"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips +0.0000 vs +0.0000 (d +0.0000), chest +0.0000 vs +0.0000 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000000 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "100.068 mm/frame (source 100.068)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0143 m (source -0.0143 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.3767 m at f19 LeftForeArm (source 0.3767 m)",
+    "note": "differential, tolerance 0.0377 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "41 of 41 frames (source 41 of 41)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 41 frames (source 0 of 41)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.3564 m = 0.3924 of reach 0.9083 m (source 0.3564 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 55 tri pairs at f3.0 (source 55)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg (source 0.00000 deg)",
+    "note": "the VAT drops a looping clip's last frame, so the seam is the join"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "stride unchanged by the retime",
+    "pass": true,
+    "value": "1.54906 m (source on this rig 1.54906 m, delta 0.00000 mm)",
+    "note": "a uniform reparameterisation samples the SAME poses at different times, so the geometry of the stride cannot move; only its DURATION does (x 1.2750)."
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips +2.7255 vs +2.7255 (d +0.0000), chest +4.4179 vs +4.4179 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "power: strike passes faster than uniform",
+    "pass": true,
+    "value": "ds/du at strike 1.4865 (floor 1.15); gather 0.8634; real-time factor 1.1659 x the human's",
+    "note": "'weighty' must not mean 'slow everywhere': the gather is slower than uniform and the strike is faster, which is what mass does"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000406 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "planted feet: max drift/frame",
+    "pass": true,
+    "value": "0.000000 mm (source 90.161 mm)",
+    "note": "the pelvis and both leg chains are frozen on the MEASURED plant frame, so this is zero BY CONSTRUCTION, not by tuning"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (source -0.0154 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "planted stance stands ON the floor",
+    "pass": true,
+    "value": "lowest foot -0.00000 m vs datum 0.0000 (donor stood at 0.0683, dropped 0.0683 m)",
+    "note": "the plant is a FROZEN stance, so if it floats it floats for the whole clip -- and the sink gate reads a positive number and PASSES.  This is the row that catches it."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.2229 m at f11 RightForeArm (source 0.2229 m)",
+    "note": "differential, tolerance 0.0223 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "11 of 52 frames (source 11 of 52)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 52 frames (source 0 of 52)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9072 m = 0.9987 of reach 0.9083 m (source 0.9072 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs at fNone (source 0)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 3 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.3669 vs -54.3669 (d +0.0000), chest -48.8448 vs -48.7686 (d -0.0762) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "power: strike passes faster than uniform",
+    "pass": true,
+    "value": "ds/du at strike 1.2999 (floor 1.15); gather 0.6908; real-time factor 1.0196 x the human's",
+    "note": "'weighty' must not mean 'slow everywhere': the gather is slower than uniform and the strike is faster, which is what mass does"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000575 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "planted feet: max drift/frame",
+    "pass": true,
+    "value": "0.000000 mm (source 161.583 mm)",
+    "note": "the pelvis and both leg chains are frozen on the MEASURED plant frame, so this is zero BY CONSTRUCTION, not by tuning"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (source -0.0070 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "planted stance stands ON the floor",
+    "pass": true,
+    "value": "lowest foot -0.00000 m vs datum 0.0000 (donor stood at 0.0741, dropped 0.0741 m)",
+    "note": "the plant is a FROZEN stance, so if it floats it floats for the whole clip -- and the sink gate reads a positive number and PASSES.  This is the row that catches it."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 15)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.2469 m at f71 LeftForeArm (source 0.2469 m)",
+    "note": "differential, tolerance 0.0247 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "46 of 110 frames (source 46 of 110)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "12 of 110 frames (source 12 of 110)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9079 m = 0.9995 of reach 0.9083 m (source 0.9079 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 6 tri pairs at f85.0 (source 13)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 6 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.3669 vs -54.3669 (d -0.0000), chest -48.8103 vs -48.7686 (d -0.0417) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "power: strike passes faster than uniform",
+    "pass": true,
+    "value": "ds/du at strike 1.4413 (floor 1.15); gather 0.8772; real-time factor 1.1304 x the human's",
+    "note": "'weighty' must not mean 'slow everywhere': the gather is slower than uniform and the strike is faster, which is what mass does"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000456 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "planted feet: max drift/frame",
+    "pass": true,
+    "value": "0.000000 mm (source 76.967 mm)",
+    "note": "the pelvis and both leg chains are frozen on the MEASURED plant frame, so this is zero BY CONSTRUCTION, not by tuning"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (source -0.0068 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "planted stance stands ON the floor",
+    "pass": true,
+    "value": "lowest foot -0.00000 m vs datum 0.0000 (donor stood at 0.0683, dropped 0.0683 m)",
+    "note": "the plant is a FROZEN stance, so if it floats it floats for the whole clip -- and the sink gate reads a positive number and PASSES.  This is the row that catches it."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 15)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.1166 m at f16 LeftForeArm (source 0.1166 m)",
+    "note": "differential, tolerance 0.0117 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "36 of 75 frames (source 36 of 75)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 75 frames (source 0 of 75)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9032 m = 0.9944 of reach 0.9083 m (source 0.9032 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 31 tri pairs at f57.0 (source 65)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 4 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -46.6199 vs -46.6199 (d +0.0000), chest -41.0977 vs -41.0180 (d -0.0797) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "power: strike passes faster than uniform",
+    "pass": true,
+    "value": "ds/du at strike 1.3577 (floor 1.15); gather 0.8408; real-time factor 1.0648 x the human's",
+    "note": "'weighty' must not mean 'slow everywhere': the gather is slower than uniform and the strike is faster, which is what mass does"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000403 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "planted feet: max drift/frame",
+    "pass": true,
+    "value": "0.000000 mm (source 55.662 mm)",
+    "note": "the pelvis and both leg chains are frozen on the MEASURED plant frame, so this is zero BY CONSTRUCTION, not by tuning"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (source 0.0350 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "planted stance stands ON the floor",
+    "pass": true,
+    "value": "lowest foot -0.00000 m vs datum 0.0000 (donor stood at 0.0650, dropped 0.0650 m)",
+    "note": "the plant is a FROZEN stance, so if it floats it floats for the whole clip -- and the sink gate reads a positive number and PASSES.  This is the row that catches it."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 36)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.1775 m at f41 RightForeArm (source 0.1775 m)",
+    "note": "differential, tolerance 0.0178 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "12 of 43 frames (source 12 of 43)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "22 of 43 frames (source 22 of 43)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.8949 m = 0.9853 of reach 0.9083 m (source 0.8949 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 22 tri pairs at f39.0 (source 24)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -38.7801 vs -38.7801 (d -0.0000), chest -22.0202 vs -22.7245 (d +0.7043) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "power: strike passes faster than uniform",
+    "pass": true,
+    "value": "ds/du at strike 1.3204 (floor 1.15); gather 0.8385; real-time factor 1.0356 x the human's",
+    "note": "'weighty' must not mean 'slow everywhere': the gather is slower than uniform and the strike is faster, which is what mass does"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000441 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "planted feet: max drift/frame",
+    "pass": true,
+    "value": "0.000000 mm (source 315.524 mm)",
+    "note": "the pelvis and both leg chains are frozen on the MEASURED plant frame, so this is zero BY CONSTRUCTION, not by tuning"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (source -0.0090 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "planted stance stands ON the floor",
+    "pass": true,
+    "value": "lowest foot -0.00000 m vs datum 0.0000 (donor stood at 0.0683, dropped 0.0683 m)",
+    "note": "the plant is a FROZEN stance, so if it floats it floats for the whole clip -- and the sink gate reads a positive number and PASSES.  This is the row that catches it."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.1434 m at f1 LeftForeArm (source 0.1434 m)",
+    "note": "differential, tolerance 0.0143 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "14 of 41 frames (source 14 of 41)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "8 of 41 frames (source 8 of 41)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9057 m = 0.9971 of reach 0.9083 m (source 0.9057 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs at fNone (source 0)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -11.5442 vs -11.5442 (d +0.0000), chest -0.3852 vs -0.6571 (d +0.2720) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000167 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "0.000 mm/frame (source 0.000)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0521 m (source 0.0521 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.2512 m at f1 RightForeArm (source 0.2512 m)",
+    "note": "differential, tolerance 0.0251 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "0 of 19 frames (source 0 of 19)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "12 of 19 frames (source 12 of 19)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9015 m = 0.9924 of reach 0.9083 m (source 0.9015 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 30 tri pairs at f9.0 (source 30)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 1 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -55.8328 vs -55.8328 (d +0.0000), chest -50.2329 vs -50.2329 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000404 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "92.849 mm/frame (source 92.849)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0199 m (source -0.0199 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "61 bad frames (source 61)",
+    "note": "[('LeftLeg above hips', 50.0), ('RightLeg above hips', 50.0), ('LeftLeg above hips', 51.0), ('RightLeg above hips', 51.0)]"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.2156 m at f11 LeftForeArm (source 0.2156 m)",
+    "note": "differential, tolerance 0.0216 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "64 of 71 frames (source 64 of 71)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "8 of 71 frames (source 8 of 71)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9081 m = 0.9998 of reach 0.9083 m (source 0.9081 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs at fNone (source 0)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 4 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.3670 vs -54.3670 (d +0.0000), chest -48.7686 vs -48.7686 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000380 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "14.023 mm/frame (source 14.023)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0094 m (source 0.0094 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.1519 m at f124 LeftForeArm (source 0.1519 m)",
+    "note": "differential, tolerance 0.0152 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "150 of 231 frames (source 150 of 231)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "28 of 231 frames (source 28 of 231)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.9036 m = 0.9948 of reach 0.9083 m (source 0.9036 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs at fNone (source 0)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 14 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.08847 deg (source 0.08847 deg)",
+    "note": "the VAT drops a looping clip's last frame, so the seam is the join"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.3715 vs -54.3715 (d +0.0000), chest -48.7705 vs -48.7705 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000235 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "238.033 mm/frame (source 238.032)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0087 m (source -0.0087 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.1420 m at f1 LeftForeArm (source 0.1420 m)",
+    "note": "differential, tolerance 0.0142 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "9 of 23 frames (source 9 of 23)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 23 frames (source 0 of 23)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.7761 m = 0.8545 of reach 0.9083 m (source 0.7761 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs at fNone (source 0)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 1 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg (source 0.00000 deg)",
+    "note": "the VAT drops a looping clip's last frame, so the seam is the join"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "stride unchanged by the retime",
+    "pass": true,
+    "value": "1.77348 m (source on this rig 1.77348 m, delta 0.00000 mm)",
+    "note": "a uniform reparameterisation samples the SAME poses at different times, so the geometry of the stride cannot move; only its DURATION does (x 1.2750)."
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -11.8136 vs -11.8136 (d +0.0000), chest -0.5693 vs -0.5693 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000308 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "95.184 mm/frame (source 95.183)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0083 m (source 0.0083 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.3365 m at f1 RightForeArm (source 0.3365 m)",
+    "note": "differential, tolerance 0.0337 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "0 of 34 frames (source 0 of 34)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 34 frames (source 0 of 34)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.6659 m = 0.7332 of reach 0.9083 m (source 0.6659 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 15 tri pairs at f33.0 (source 15)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg (source 0.00000 deg)",
+    "note": "the VAT drops a looping clip's last frame, so the seam is the join"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "stride unchanged by the retime",
+    "pass": true,
+    "value": "1.39809 m (source on this rig 1.39809 m, delta 0.00013 mm)",
+    "note": "a uniform reparameterisation samples the SAME poses at different times, so the geometry of the stride cannot move; only its DURATION does (x 1.2750)."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "stride / armature_scale == the human's published figure",
+    "pass": true,
+    "value": "1.39809 / 1.6256 = 0.86004 m vs unit_lib 0.8642 m (-0.48 %)",
+    "note": "unit_lib.HUMAN_STRIDE_MM is the reference.  Stride x 1.6256 and duration x 1.2750, so the RTS move-speed multiplier for the TG_* clips is 1.2750 = sqrt(scale) -- NOT the flat 1.6256, which was right only for the un-retimed HE_* clips this config used to name."
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips +0.1182 vs +0.1182 (d +0.0000), chest -12.5971 vs -12.5971 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000356 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "89.011 mm/frame (source 89.011)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0031 m (source 0.0031 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.4502 m at f35 LeftForeArm (source 0.4502 m)",
+    "note": "differential, tolerance 0.0450 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "0 of 40 frames (source 0 of 40)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 40 frames (source 0 of 40)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.5889 m = 0.6483 of reach 0.9083 m (source 0.5889 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs at fNone (source 0)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.8583 vs -54.8583 (d +0.0000), chest -52.2448 vs -52.2448 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "warp: monotone and endpoint-exact",
+    "pass": true,
+    "value": "monotone=True  endpoint err 0.000e+00 frames",
+    "note": "a monotone endpoint-exact reparameterisation changes the SPEED along his arc and cannot change the arc"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "arc: weapon hand in the CHEST frame",
+    "pass": true,
+    "value": "max 0.000264 mm",
+    "note": "exact invariant: nothing at or above Spine2 is touched, so the whole weapon arm rides the chest rigidly.  Tolerance 0.05 mm."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "foot drift: no worse than source",
+    "pass": true,
+    "value": "82.216 mm/frame (source 82.216)",
+    "note": "differential -- the source is mocap and its own footwork is not this task's to fix; a retime may not ADD skate.  Contact band 0.0488 m = 0.03 x rig scale."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0090 m (source 0.0090 m, floor -0.0650)",
+    "note": "law -0.04 m, scaled by the rig"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "anatomy: head up, knees and feet down",
+    "pass": true,
+    "value": "0 bad frames (source 0)",
+    "note": "[]"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "elbow: torso-axis clearance vs source",
+    "pass": true,
+    "value": "min 0.4567 m at f7 LeftForeArm (source 0.4567 m)",
+    "note": "differential, tolerance 0.0457 m = max(5 mm x rig scale, 10 % of source)"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "elbow above hand (chest frame): LeftForeArm",
+    "pass": true,
+    "value": "0 of 40 frames (source 0 of 40)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "elbow above hand (chest frame): RightForeArm",
+    "pass": true,
+    "value": "0 of 40 frames (source 0 of 40)",
+    "note": "measured along the CHEST's own up axis, not world Z: a world-Z read of an untouched arm on a pitched torso measures the lean.  An arm at rest has its elbow above its hand and that is not a defect, which is why this is differential."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "0.5919 m = 0.6517 of reach 0.9083 m (source 0.5919 m)",
+    "note": "reach = his mounted signature 0.558763 m x the race scale; above 0.97 an arm locks out and reads as a mannequin.  Differential ceiling: the human source's own extension, because his clip is master data."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "sabre vs TORSO: no new intersection",
+    "pass": true,
+    "value": "max 12 tri pairs at f15.0 (source 12)",
+    "note": "BVHTree.overlap with the holding arm's own geometry excluded, every 2 frames.  Differential: his 2.49 m blade already grazes the body on his own clip and that is his placement, not this layer's defect."
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "facing: frame-0 yaw matches the source clip",
+    "pass": true,
+    "value": "hips -54.8356 vs -54.8356 (d +0.0000), chest -52.2221 vs -52.2221 (d +0.0000) deg",
+    "note": "freezing Hips freezes its YAW, so a plant inherits the DONOR's facing and turns the whole man -- measured at up to 56 deg before `aim_plant` turned each frozen stance back onto its own source's frame-0 heading.  Every unplanted clip is 0.0000 by construction.  THE HIPS ROW IS THE SOLVED ONE (0.05 deg); the chest is allowed 2 deg because the plant also replaces the pelvis PITCH and ROLL -- which is the entire point of a plant -- and a tilted pelvis moves the chest's PROJECTED yaw a little even when the heading is exact.  Worst measured: 0.70 deg on attack_d."
+   },
+   {
+    "clip": "(file)",
+    "gate": "his LOCKED sabre basis bit-unchanged",
+    "pass": true,
+    "value": "{\"loc\": [0.09829854220151901, 0.0523599311709404, -0.03029680624604225], \"quat\": [0.7861576080322266, -0.2537701427936554, 0.027490202337503433, -0.5628509521484375], \"scale\": [0.6151576638221741, 0.6151578426361084, 0.6151577234268188], \"bone\": \"mixamorig:RightHand\", \"parent_inverse_identity\": true, \"rotation_mode\": \"QUATERNION\"}",
+    "note": "tegnar_war_sabre_grip.json is master data; the clips must not disturb the bone-parented weapon basis.  Compared field by field against the same read taken before any action was written."
+   }
+  ],
+  "fingerprints": {
+   "HE_death_back": {
+    "before": "94e13c8e1ebb60d1",
+    "after": "94e13c8e1ebb60d1",
+    "unchanged": true
+   },
+   "HE_death_left": {
+    "before": "6797d27a8e6de30c",
+    "after": "6797d27a8e6de30c",
+    "unchanged": true
+   },
+   "HE_death_right": {
+    "before": "9d7c9a34881283d2",
+    "after": "9d7c9a34881283d2",
+    "unchanged": true
+   },
+   "HE_hit_react": {
+    "before": "1c6a42218d218734",
+    "after": "1c6a42218d218734",
+    "unchanged": true
+   },
+   "HE_shoulder_idle": {
+    "before": "e4cd43f8cd2ee514",
+    "after": "e4cd43f8cd2ee514",
+    "unchanged": true
+   },
+   "HE_shoulder_march": {
+    "before": "9a124568cf6eb029",
+    "after": "9a124568cf6eb029",
+    "unchanged": true
+   },
+   "HE_sword_attack": {
+    "before": "2f783e14a5913e4f",
+    "after": "2f783e14a5913e4f",
+    "unchanged": true
+   },
+   "HE_sword_attack_b": {
+    "before": "e9ba6f740e0644d8",
+    "after": "e9ba6f740e0644d8",
+    "unchanged": true
+   },
+   "HE_sword_attack_c": {
+    "before": "fe59adf84869d3af",
+    "after": "fe59adf84869d3af",
+    "unchanged": true
+   },
+   "HE_sword_attack_d": {
+    "before": "43b025c46a96786e",
+    "after": "43b025c46a96786e",
+    "unchanged": true
+   },
+   "HE_sword_attack_e": {
+    "before": "3161a9dbb0377871",
+    "after": "3161a9dbb0377871",
+    "unchanged": true
+   },
+   "HE_sword_block": {
+    "before": "9edeffcf592afd63",
+    "after": "9edeffcf592afd63",
+    "unchanged": true
+   },
+   "HE_sword_death": {
+    "before": "cc968b2a13ec39d9",
+    "after": "cc968b2a13ec39d9",
+    "unchanged": true
+   },
+   "HE_sword_idle": {
+    "before": "2666358f04692093",
+    "after": "2666358f04692093",
+    "unchanged": true
+   },
+   "HE_sword_run": {
+    "before": "95d9d18008eaae0a",
+    "after": "95d9d18008eaae0a",
+    "unchanged": true
+   },
+   "HE_sword_walk": {
+    "before": "1e43fccd12f6b5b2",
+    "after": "1e43fccd12f6b5b2",
+    "unchanged": true
+   },
+   "HE_turn_left": {
+    "before": "5f4f89a5e369646c",
+    "after": "5f4f89a5e369646c",
+    "unchanged": true
+   },
+   "HE_turn_right": {
+    "before": "6b04a46813f4b7f3",
+    "after": "6b04a46813f4b7f3",
+    "unchanged": true
+   }
+  },
+  "swept_stale_TG_actions": [],
+  "gate_summary": {
+   "rows": 218,
+   "fails": 0,
+   "failing": []
+  },
+  "immutable_sources": {
+   "human_empire_units.blend": "0da3300382284858 unchanged"
+  }
+ },
+ "summary": {
+  "rows": 250,
+  "fails": 0
+ },
+ "cavalry": {
+  "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\tegnar\\tegnar_cavalry_umen_rider.blend",
+  "rig": "PSXRig_tegnar",
+  "mount": "tg_heavy_horse",
+  "mount_rig": "tg_heavy_horse_rig",
+  "rider_world_scale": 1.6256,
+  "his_bones": [
+   "mixamorig:LeftArm",
+   "mixamorig:LeftForeArm",
+   "mixamorig:Spine"
+  ],
+  "as_opened": {
+   "worst_quat_delta": {
+    "mixamorig:Spine": 0.0,
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0
+   },
+   "rein_elbow_deg": 125.2853,
+   "seat_err_mm": 0.000152,
+   "rider_action": null
+  },
+  "clips": {
+   "TG_cav_carry": {
+    "kind": "mounted carry",
+    "note": "sabre SHOULDERED -- his own HE_shoulder_idle right arm, static",
+    "out_frames": 231,
+    "src_arm": "HE_shoulder_idle",
+    "sway_src": "HE_sword_idle",
+    "sway_retime": 1.275,
+    "sway_amplitude_deg": {
+     "mixamorig:Spine1": 5.0995,
+     "mixamorig:Spine2": 5.1236,
+     "mixamorig:Neck": 12.4906,
+     "mixamorig:Head": 34.6362
+    },
+    "looping": true,
+    "arm_bones": [
+     "mixamorig:RightShoulder",
+     "mixamorig:RightArm",
+     "mixamorig:RightForeArm",
+     "mixamorig:RightHand",
+     "mixamorig:RightHandThumb1",
+     "mixamorig:RightHandThumb2",
+     "mixamorig:RightHandThumb3",
+     "mixamorig:RightHandIndex1",
+     "mixamorig:RightHandIndex2",
+     "mixamorig:RightHandIndex3"
+    ],
+    "sway_bones": [
+     "mixamorig:Spine1",
+     "mixamorig:Spine2",
+     "mixamorig:Neck",
+     "mixamorig:Head"
+    ],
+    "his_bones_untouched": [
+     "mixamorig:LeftArm",
+     "mixamorig:LeftForeArm",
+     "mixamorig:Spine"
+    ],
+    "shouldered": true,
+    "horse_ceiling": 0,
+    "torso_ceiling": 55,
+    "arm_chain_max_dq": 0.0,
+    "loop_seam_deg": 0.07913
+   },
+   "TG_cav_carry_b": {
+    "kind": "mounted carry",
+    "note": "sabre carried LOW -- HE_sword_idle frame 130, picked by measurement",
+    "out_frames": 231,
+    "src_arm": "HE_sword_idle@130",
+    "sway_src": "HE_sword_idle",
+    "sway_retime": 1.275,
+    "sway_amplitude_deg": {
+     "mixamorig:Spine1": 5.0995,
+     "mixamorig:Spine2": 5.1236,
+     "mixamorig:Neck": 12.4906,
+     "mixamorig:Head": 34.6362
+    },
+    "looping": true,
+    "arm_bones": [
+     "mixamorig:RightShoulder",
+     "mixamorig:RightArm",
+     "mixamorig:RightForeArm",
+     "mixamorig:RightHand",
+     "mixamorig:RightHandThumb1",
+     "mixamorig:RightHandThumb2",
+     "mixamorig:RightHandThumb3",
+     "mixamorig:RightHandIndex1",
+     "mixamorig:RightHandIndex2",
+     "mixamorig:RightHandIndex3"
+    ],
+    "sway_bones": [
+     "mixamorig:Spine1",
+     "mixamorig:Spine2",
+     "mixamorig:Neck",
+     "mixamorig:Head"
+    ],
+    "his_bones_untouched": [
+     "mixamorig:LeftArm",
+     "mixamorig:LeftForeArm",
+     "mixamorig:Spine"
+    ],
+    "shouldered": false,
+    "horse_ceiling": 0,
+    "torso_ceiling": 0,
+    "arm_chain_max_dq": 0.0,
+    "low_carry_search": {
+     "candidates": 61,
+     "static_survivors": 16,
+     "step": 3,
+     "sway_samples": 33,
+     "picked": {
+      "frame": 130,
+      "elbow_deg": 93.92,
+      "elbow_over_hand_m": -0.0844,
+      "extension_frac": 0.7324,
+      "hand_z": 2.2753,
+      "sabre_vs_body": 0,
+      "sabre_vs_horse": 0,
+      "static_ok": true,
+      "sway_sabre_vs_horse": 0,
+      "sway_sabre_vs_body": 0
+     },
+     "rejected_for_sway": [
+      {
+       "frame": 124,
+       "elbow_deg": 117.71,
+       "elbow_over_hand_m": 0.0936,
+       "extension_frac": 0.8566,
+       "hand_z": 2.092,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 0,
+       "static_ok": true,
+       "sway_sabre_vs_horse": 31,
+       "sway_sabre_vs_body": 0
+      },
+      {
+       "frame": 127,
+       "elbow_deg": 98.81,
+       "elbow_over_hand_m": -0.0407,
+       "extension_frac": 0.7606,
+       "hand_z": 2.2318,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 0,
+       "static_ok": true,
+       "sway_sabre_vs_horse": 5,
+       "sway_sabre_vs_body": 0
+      },
+      {
+       "frame": 79,
+       "elbow_deg": 114.34,
+       "elbow_over_hand_m": -0.0458,
+       "extension_frac": 0.8411,
+       "hand_z": 2.2643,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 0,
+       "static_ok": true,
+       "sway_sabre_vs_horse": 15,
+       "sway_sabre_vs_body": 0
+      },
+      {
+       "frame": 25,
+       "elbow_deg": 120.99,
+       "elbow_over_hand_m": -0.0592,
+       "extension_frac": 0.8709,
+       "hand_z": 2.2665,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 0,
+       "static_ok": true,
+       "sway_sabre_vs_horse": 9,
+       "sway_sabre_vs_body": 0
+      }
+     ],
+     "rejected_examples": [
+      {
+       "frame": 1,
+       "elbow_deg": 104.41,
+       "elbow_over_hand_m": 0.1156,
+       "extension_frac": 0.7913,
+       "hand_z": 2.1602,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 22,
+       "static_ok": false
+      },
+      {
+       "frame": 4,
+       "elbow_deg": 109.4,
+       "elbow_over_hand_m": 0.1633,
+       "extension_frac": 0.8171,
+       "hand_z": 2.1182,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 12,
+       "static_ok": false
+      },
+      {
+       "frame": 7,
+       "elbow_deg": 113.75,
+       "elbow_over_hand_m": 0.1868,
+       "extension_frac": 0.8383,
+       "hand_z": 2.0914,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 12,
+       "static_ok": false
+      },
+      {
+       "frame": 10,
+       "elbow_deg": 116.94,
+       "elbow_over_hand_m": 0.1485,
+       "extension_frac": 0.8531,
+       "hand_z": 2.0997,
+       "sabre_vs_body": 0,
+       "sabre_vs_horse": 16,
+       "static_ok": false
+      }
+     ]
+    },
+    "loop_seam_deg": 0.07913
+   },
+   "TG_CAV_BEAT_tegnar_umen_rider_rider": {
+    "horse_ceiling": 31,
+    "torso_ceiling": 0,
+    "kind": "mounted strike, power warp",
+    "src": "CAV_BEAT_tegnar_umen_rider_rider",
+    "src_frames": 48,
+    "out_frames": 61,
+    "retime": 1.275,
+    "strike_phase_src": 0.5531914893617021,
+    "strike_phase_out": 0.6531914893617021,
+    "snap_ds_du_at_strike": 1.3996,
+    "gather_ds_du": 0.876,
+    "realtime_strike_factor": 1.0978,
+    "looping": false,
+    "note": "a reparameterisation samples the SAME poses at different times, so it cannot move the rider off the seat; measured anyway"
+   }
+  },
+  "gates": [
+   {
+    "clip": "TG_cav_carry",
+    "gate": "HIS bones untouched on every frame",
+    "pass": true,
+    "value": "worst |dq| 4.368e-10 over 231 frames",
+    "note": "Spine / LeftArm / LeftForeArm are mounted_riding_pose.json's `propagated_bones` -- his hand.  The layer writes only the bones he did NOT place."
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "rein elbow = his 125.2854 deg",
+    "pass": true,
+    "value": "125.2853 .. 125.2854 deg",
+    "note": "an angle is scale-invariant, so a 1.6256x figure keeps his number exactly"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "seat error",
+    "pass": true,
+    "value": "max 0.000152 mm (file as opened 0.000152)",
+    "note": "Hips and both leg chains are never written, so the BUTT cannot drift; law < 1.0 mm"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "anatomy: head up, knees and feet below hips",
+    "pass": true,
+    "value": "0 bad frames []",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "chest stays on his seated placement (<= 8 deg)",
+    "pass": true,
+    "value": "max 2.2111 deg off the file's own chest direction",
+    "note": "the sway is a DEVIATION from the source clip's own mean, so the mean pose is his exactly; this measures the breath, and 8 deg is the ceiling for 'subtle'"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "sabre vs the ANIMAL: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs (ceiling 0)",
+    "note": "a 2.49 m blade on a 2.24 m horse.  A CARRY must be clean (ceiling 0); the STRIKE's ceiling is his own source beat at the same warped times, because the sweep across the animal is his choreography, not this layer's defect.  Sampled every 14 frames."
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "sabre vs his own TORSO: no new intersection",
+    "pass": true,
+    "value": "max 52 tri pairs (ceiling 55)",
+    "note": "holding-arm geometry excluded within 0.16 x scale of the elbow-to-hand segment.  A SHOULDERED blade rests ON the shoulder -- its ceiling is the same carry's own foot clip, which is this figure's shipping idle; a gate demanding zero there convicts his own approved pose."
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "carry elbow: not above the hand (chest frame)",
+    "pass": true,
+    "value": "max -0.1955 m (ceiling 0.1626)",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "shouldered arm chain is the donor's, bit for bit",
+    "pass": true,
+    "value": "worst |dq| 0.000e+00 over 10 bones vs HE_shoulder_idle",
+    "note": "elbow reads 45.58 deg, which is the fold of his own shouldered carry -- the 90-150 band is for a reaching arm"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "sabre arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "max 0.3564 m = 0.3924 of reach 0.9083 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.07913 deg",
+    "note": "inherited from HE_sword_idle's own 0.088 deg seam through a deviation composition, which preserves it"
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "HIS bones untouched on every frame",
+    "pass": true,
+    "value": "worst |dq| 4.368e-10 over 231 frames",
+    "note": "Spine / LeftArm / LeftForeArm are mounted_riding_pose.json's `propagated_bones` -- his hand.  The layer writes only the bones he did NOT place."
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "rein elbow = his 125.2854 deg",
+    "pass": true,
+    "value": "125.2853 .. 125.2854 deg",
+    "note": "an angle is scale-invariant, so a 1.6256x figure keeps his number exactly"
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "seat error",
+    "pass": true,
+    "value": "max 0.000152 mm (file as opened 0.000152)",
+    "note": "Hips and both leg chains are never written, so the BUTT cannot drift; law < 1.0 mm"
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "anatomy: head up, knees and feet below hips",
+    "pass": true,
+    "value": "0 bad frames []",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "chest stays on his seated placement (<= 8 deg)",
+    "pass": true,
+    "value": "max 2.2111 deg off the file's own chest direction",
+    "note": "the sway is a DEVIATION from the source clip's own mean, so the mean pose is his exactly; this measures the breath, and 8 deg is the ceiling for 'subtle'"
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "sabre vs the ANIMAL: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs (ceiling 0)",
+    "note": "a 2.49 m blade on a 2.24 m horse.  A CARRY must be clean (ceiling 0); the STRIKE's ceiling is his own source beat at the same warped times, because the sweep across the animal is his choreography, not this layer's defect.  Sampled every 14 frames."
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "sabre vs his own TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs (ceiling 0)",
+    "note": "holding-arm geometry excluded within 0.16 x scale of the elbow-to-hand segment.  A SHOULDERED blade rests ON the shoulder -- its ceiling is the same carry's own foot clip, which is this figure's shipping idle; a gate demanding zero there convicts his own approved pose."
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "carry elbow: not above the hand (chest frame)",
+    "pass": true,
+    "value": "max -0.0844 m (ceiling 0.1626)",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "carry elbow: bend inside 90-150 deg",
+    "pass": true,
+    "value": "93.92 .. 93.92 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "sabre arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "max 0.6652 m = 0.7324 of reach 0.9083 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.07913 deg",
+    "note": "inherited from HE_sword_idle's own 0.088 deg seam through a deviation composition, which preserves it"
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "HIS bones untouched on every frame",
+    "pass": true,
+    "value": "worst |dq| 4.368e-10 over 61 frames",
+    "note": "Spine / LeftArm / LeftForeArm are mounted_riding_pose.json's `propagated_bones` -- his hand.  The layer writes only the bones he did NOT place."
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "rein elbow = his 125.2854 deg",
+    "pass": true,
+    "value": "125.2853 .. 125.2853 deg",
+    "note": "an angle is scale-invariant, so a 1.6256x figure keeps his number exactly"
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "seat error",
+    "pass": true,
+    "value": "max 0.000152 mm (file as opened 0.000152)",
+    "note": "Hips and both leg chains are never written, so the BUTT cannot drift; law < 1.0 mm"
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "anatomy: head up, knees and feet below hips",
+    "pass": true,
+    "value": "0 bad frames []",
+    "note": ""
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "chest stays on his seated placement (<= 8 deg)",
+    "pass": true,
+    "value": "max 0.0000 deg off the file's own chest direction",
+    "note": "the sway is a DEVIATION from the source clip's own mean, so the mean pose is his exactly; this measures the breath, and 8 deg is the ceiling for 'subtle'"
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "sabre vs the ANIMAL: no new intersection",
+    "pass": true,
+    "value": "max 31 tri pairs at f49 (ceiling 31)",
+    "note": "a 2.49 m blade on a 2.24 m horse.  A CARRY must be clean (ceiling 0); the STRIKE's ceiling is his own source beat at the same warped times, because the sweep across the animal is his choreography, not this layer's defect.  Sampled every 3 frames."
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "sabre vs his own TORSO: no new intersection",
+    "pass": true,
+    "value": "max 0 tri pairs (ceiling 0)",
+    "note": "holding-arm geometry excluded within 0.16 x scale of the elbow-to-hand segment.  A SHOULDERED blade rests ON the shoulder -- its ceiling is the same carry's own foot clip, which is this figure's shipping idle; a gate demanding zero there convicts his own approved pose."
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "sabre arm extension < 0.97 of reach",
+    "pass": true,
+    "value": "max 0.7602 m = 0.8369 of reach 0.9083 m",
+    "note": ""
+   },
+   {
+    "clip": "(file)",
+    "gate": "his riding pose restored before save",
+    "pass": true,
+    "value": "{\"mixamorig:Spine\": 0.0, \"mixamorig:LeftArm\": 0.0, \"mixamorig:LeftForeArm\": 0.0}",
+    "note": "worst per-bone |dq| against mounted_riding_pose.json; the file is saved with the pose it was opened with, never with a zeroed pose"
+   },
+   {
+    "clip": "(file)",
+    "gate": "his LOCKED sabre basis bit-unchanged",
+    "pass": true,
+    "value": "{\"loc\": [0.09829854220151901, 0.0523599311709404, -0.03029680624604225], \"quat\": [0.7861576080322266, -0.2537701427936554, 0.027490202337503433, -0.5628509521484375], \"scale\": [0.6151576638221741, 0.6151578426361084, 0.6151577234268188], \"bone\": \"mixamorig:RightHand\", \"parent_inverse_identity\": true}",
+    "note": "matrix is truth; the stale mm fields in the grip json are a recorded trap and are not read"
+   }
+  ],
+  "shouldered_ceiling_from_foot_pass": 55,
+  "beat_source_fingerprint": {
+   "before": "1b3a5ad725d031c3",
+   "after": "1b3a5ad725d031c3",
+   "unchanged": true
+  },
+  "actions_in_file": [
+   "CAV_BEAT_tegnar_umen_rider_rider",
+   "Charge",
+   "Death",
+   "Idle",
+   "Run",
+   "TG_CAV_BEAT_tegnar_umen_rider_rider",
+   "TG_cav_carry",
+   "TG_cav_carry_b",
+   "Walk",
+   "WalkSlow"
+  ],
+  "gate_summary": {
+   "rows": 32,
+   "fails": 0,
+   "failing": []
+  }
+ },
+ "cleanroom": {
+  "rows": 125,
+  "fails": 0,
+  "gates": [
+   {
+    "clip": "(file)",
+    "gate": "the expected TG_ clips are in the file",
+    "pass": true,
+    "value": "18: ['TG_death_back', 'TG_death_left', 'TG_death_right', 'TG_hit_react', 'TG_shoulder_idle', 'TG_shoulder_march', 'TG_sword_attack', 'TG_sword_attack_b', 'TG_sword_attack_c', 'TG_sword_attack_d', 'TG_sword_attack_e', 'TG_sword_block', 'TG_sword_death', 'TG_sword_idle', 'TG_sword_run', 'TG_sword_walk', 'TG_turn_left', 'TG_turn_right']",
+    "note": ""
+   },
+   {
+    "clip": "(file)",
+    "gate": "armature scale",
+    "pass": true,
+    "value": "1.6256",
+    "note": ""
+   },
+   {
+    "clip": "(file)",
+    "gate": "no packed image over 1 MB",
+    "pass": true,
+    "value": "none",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 115}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 29 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0179 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_back",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "45 of 115 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 88}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 30 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0196 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_left",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "3 of 88 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 127}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 26 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0223 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_death_right",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 127 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 46}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 46 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0078 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_hit_react",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 46 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 51}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 26 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0032 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 51 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_shoulder_idle",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 41}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 41 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0143 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 41 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "stride (VAT formula) and implied speed",
+    "pass": true,
+    "value": "stride 1.54906 m over 1.6667 s = 0.9294 m/s; stride/scale 0.95291 m",
+    "note": "DIAGNOSTIC for the engine: the RTS move-speed multiplier for this clip set is scale/retime = 1.2750"
+   },
+   {
+    "clip": "TG_shoulder_march",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 52}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 26 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 52 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "PLANTED: foot drift per frame",
+    "pass": true,
+    "value": "0.000000000 mm",
+    "note": "frozen stance -- zero by construction"
+   },
+   {
+    "clip": "TG_sword_attack",
+    "gate": "PLANTED: stance stands on the floor",
+    "pass": true,
+    "value": "lowest foot -0.000000 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 110}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 28 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 110 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "PLANTED: foot drift per frame",
+    "pass": true,
+    "value": "0.000000000 mm",
+    "note": "frozen stance -- zero by construction"
+   },
+   {
+    "clip": "TG_sword_attack_b",
+    "gate": "PLANTED: stance stands on the floor",
+    "pass": true,
+    "value": "lowest foot -0.000000 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 75}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 25 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 75 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "PLANTED: foot drift per frame",
+    "pass": true,
+    "value": "0.000000000 mm",
+    "note": "frozen stance -- zero by construction"
+   },
+   {
+    "clip": "TG_sword_attack_c",
+    "gate": "PLANTED: stance stands on the floor",
+    "pass": true,
+    "value": "lowest foot -0.000000 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 43}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 43 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 43 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "PLANTED: foot drift per frame",
+    "pass": true,
+    "value": "0.000000000 mm",
+    "note": "frozen stance -- zero by construction"
+   },
+   {
+    "clip": "TG_sword_attack_d",
+    "gate": "PLANTED: stance stands on the floor",
+    "pass": true,
+    "value": "lowest foot -0.000000 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 41}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 41 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0000 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 41 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "PLANTED: foot drift per frame",
+    "pass": true,
+    "value": "0.000000000 mm",
+    "note": "frozen stance -- zero by construction"
+   },
+   {
+    "clip": "TG_sword_attack_e",
+    "gate": "PLANTED: stance stands on the floor",
+    "pass": true,
+    "value": "lowest foot -0.000000 m",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 19}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 19 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0521 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_block",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 19 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 71}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 36 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0199 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_death",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "4 of 71 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 231}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 26 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0094 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 231 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_idle",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.08847 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 23}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 23 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "-0.0087 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 23 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "stride (VAT formula) and implied speed",
+    "pass": true,
+    "value": "stride 1.77348 m over 0.9167 s = 1.9347 m/s; stride/scale 1.09097 m",
+    "note": "DIAGNOSTIC for the engine: the RTS move-speed multiplier for this clip set is scale/retime = 1.2750"
+   },
+   {
+    "clip": "TG_sword_run",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 34}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 34 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0083 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 34 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "stride (VAT formula) and implied speed",
+    "pass": true,
+    "value": "stride 1.39809 m over 1.3750 s = 1.0168 m/s; stride/scale 0.86004 m",
+    "note": "DIAGNOSTIC for the engine: the RTS move-speed multiplier for this clip set is scale/retime = 1.2750"
+   },
+   {
+    "clip": "TG_sword_walk",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.00000 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 40}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 40 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0031 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_turn_left",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 40 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 40}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 40 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "foot sink below ground",
+    "pass": true,
+    "value": "0.0090 m (floor -0.0650)",
+    "note": ""
+   },
+   {
+    "clip": "TG_turn_right",
+    "gate": "head above hips (deaths and hits excluded)",
+    "pass": true,
+    "value": "0 of 40 frames",
+    "note": "a death puts the head below the hips on purpose"
+   },
+   {
+    "clip": "(file)",
+    "gate": "the expected TG_ clips are in the file",
+    "pass": true,
+    "value": "3: ['TG_CAV_BEAT_tegnar_umen_rider_rider', 'TG_cav_carry', 'TG_cav_carry_b']",
+    "note": ""
+   },
+   {
+    "clip": "(file)",
+    "gate": "armature scale",
+    "pass": true,
+    "value": "1.6256",
+    "note": ""
+   },
+   {
+    "clip": "(file)",
+    "gate": "no packed image over 1 MB",
+    "pass": true,
+    "value": "none",
+    "note": ""
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 61}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 31 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 231}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 26 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_cav_carry",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.07913 deg",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "use_fake_user (a zero-user action is NOT saved)",
+    "pass": true,
+    "value": "True",
+    "note": ""
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "every bone keyed on rotation AND location",
+    "pass": true,
+    "value": "{\"bones_keyed\": 41, \"bones_on_rig\": 41, \"missing_rotation\": [], \"missing_location\": [], \"frames\": 231}",
+    "note": "sparse: []"
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "PERTURBATION: identical from a deliberately wrong pose",
+    "pass": true,
+    "value": "worst bone 0.000000000 mm over 26 frames",
+    "note": "if this fires the clip depends on unkeyed pose state and dies in a clean file"
+   },
+   {
+    "clip": "TG_cav_carry_b",
+    "gate": "loop seam: worst bone, last vs first",
+    "pass": true,
+    "value": "0.07913 deg",
+    "note": ""
+   }
+  ]
+ },
+ "render": {
+  "path": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\tegnar_personality_check.png",
+  "size": [
+   1316,
+   3076
+  ],
+  "bytes": 551832,
+  "rows": [
+   "TG_shoulder_idle",
+   "TG_sword_idle",
+   "TG_sword_walk",
+   "HE_sword_attack",
+   "TG_sword_attack",
+   "TG_cav_carry",
+   "TG_cav_carry_b",
+   "TG_CAV_BEAT_tegnar_umen_rider_rider"
+  ],
+  "shots_per_row": 6,
+  "az": 38.0,
+  "el": 14.0,
+  "squint_px": 44,
+  "shipping_set": [
+   "tg_umen_rider_apron",
+   "tg_umen_rider_belt",
+   "tg_umen_rider_body",
+   "tg_umen_rider_cloak",
+   "tg_umen_rider_ears",
+   "tg_umen_rider_helm",
+   "tg_umen_rider_muzzle",
+   "tg_umen_rider_sabre",
+   "tg_umen_rider_tusks",
+   "tg_umen_rider_yoke"
+  ],
+  "hidden": [
+   "tg_body_b",
+   "tg_body_c",
+   "tg_t1_headwrap",
+   "tg_t3_bracer_l",
+   "tg_t3_bracer_r",
+   "tg_t3_chest_band",
+   "tg_t3_pauldron_l",
+   "tg_t3_pauldron_r",
+   "tg_t3_wide_belt"
+  ]
+ },
+ "handoff": {
+  "clips_foot": [
+   "TG_death_back",
+   "TG_death_left",
+   "TG_death_right",
+   "TG_hit_react",
+   "TG_shoulder_idle",
+   "TG_shoulder_march",
+   "TG_sword_attack",
+   "TG_sword_attack_b",
+   "TG_sword_attack_c",
+   "TG_sword_attack_d",
+   "TG_sword_attack_e",
+   "TG_sword_block",
+   "TG_sword_death",
+   "TG_sword_idle",
+   "TG_sword_run",
+   "TG_sword_walk",
+   "TG_turn_left",
+   "TG_turn_right"
+  ],
+  "clips_mounted": [
+   "TG_CAV_BEAT_tegnar_umen_rider_rider",
+   "TG_cav_carry",
+   "TG_cav_carry_b"
+  ],
+  "manifest_keys_mounted": {
+   "TG_cav_attack": "TG_CAV_BEAT_tegnar_umen_rider_rider",
+   "TG_cav_idle": "TG_cav_carry",
+   "TG_cav_idle_b": "TG_cav_carry_b"
+  },
+  "gates": {
+   "build": {
+    "rows": 218,
+    "fails": 0,
+    "failing": []
+   },
+   "cavalry": {
+    "rows": 32,
+    "fails": 0,
+    "failing": []
+   },
+   "cleanroom": {
+    "rows": 125,
+    "fails": 0
+   }
+  },
+  "stride_for_the_VAT_manifest": {
+   "TG_sword_walk": {
+    "stride_m": 1.39809,
+    "duration_s": 1.375,
+    "implied_speed_mps": 1.01679,
+    "stride_over_scale_m": 0.86004
+   },
+   "TG_sword_run": {
+    "stride_m": 1.77348,
+    "duration_s": 0.91667,
+    "implied_speed_mps": 1.93471,
+    "stride_over_scale_m": 1.09097
+   },
+   "TG_shoulder_march": {
+    "stride_m": 1.54906,
+    "duration_s": 1.66667,
+    "implied_speed_mps": 0.92943,
+    "stride_over_scale_m": 0.95291
+   }
+  },
+  "pelvis_yaw_deg_frame0": {
+   "TG_death_back": -54.8583,
+   "TG_death_left": -62.0661,
+   "TG_death_right": -54.8583,
+   "TG_hit_react": 3.6874,
+   "TG_shoulder_idle": 0.0,
+   "TG_shoulder_march": 2.7255,
+   "TG_sword_attack": -54.3669,
+   "TG_sword_attack_b": -54.3669,
+   "TG_sword_attack_c": -46.6199,
+   "TG_sword_attack_d": -38.7801,
+   "TG_sword_attack_e": -11.5442,
+   "TG_sword_block": -55.8328,
+   "TG_sword_death": -54.367,
+   "TG_sword_idle": -54.3715,
+   "TG_sword_run": -11.8136,
+   "TG_sword_walk": 0.1182,
+   "TG_turn_left": -54.8583,
+   "TG_turn_right": -54.8356
+  },
+  "engine_action_required": [
+   "RTS move-speed multiplier for the TG_* set is scale/retime = 1.6256/1.2750 = 1.2750 = sqrt(1.6256), NOT the flat 1.6256 the old engine_note carried.  Using 1.6256 against a retimed clip skates the feet by 27 %.",
+   "Better: drive locomotion from stride_for_the_VAT_manifest above; the manifest already carries a stride_m field per clip (bake_bone_vat.py:281-286).",
+   "bake_bone_vat.RACES has NO tegnar entry yet -- the config now passes the foreign-clip guard (18 named, 18 present, all TG_ prefixed, zero orphans) but nothing bakes it until a race spec is added with clip_prefix='TG_'."
+  ],
+  "for_his_eye": [
+   "THE PLANT STANCE IS WIDE.  All five attacks freeze on TG_sword_block's brace, ankle-to-ankle span 1.998-2.090 m (1.23-1.29 m human-equivalent).  It was chosen widest-first among his own standing beats subject to a hard gate -- it must not drive the 2.49 m sabre further into his own body than his clip does -- and the guard idle's own stances all failed that gate (+14 tri pairs on attack_c).  If the straddle reads too wide, the fix is one line: cap the stance span in solve_plant.",
+   "TWO MOUNTED CARRIES READ ALIKE AT 44 PX.  Both put the blade up-and-forward.  MEASURED WHY: 61 frames of HE_sword_idle were tried, 16 survived the static gate, and every candidate with a genuinely LOW hand puts 12-31 tri pairs of blade into the horse (frames 1/4/7/10 rejected at 22/12/12 pairs).  On a 2.49 m blade with his locked grip basis and a 2.24 m animal, a blade-down carry is geometrically unavailable.  A visibly different second carry needs a different GRIP, which is his master data and not mine to re-solve.",
+   "DEATHS AND HIT REACTS ARE RETIMED x1.2750 TOO.  This deviates from the undead pass, which kept deaths verbatim so corpses drop out of the way.  Froude scaling applies most strongly to a gravity-driven collapse, and 27 % is a modest stretch -- but it is a gameplay-timing call, so it is flagged.",
+   "TG_shoulder_idle IS A STATIC POSE (his own signed shouldered carry, 0.00 deg of motion across all 40 source frames) and the sabre lies horizontally across the chest rather than resting on the shoulder.  That is the PRE-EXISTING shipping idle of this figure, unchanged by this pass; retiming it 40 -> 51 frames is a no-op that costs 32 VAT rows of identical data.",
+   "THE ATTACK FACINGS ARE HIS LIBRARY'S, NOT MINE.  The five TG_ attacks now start at exactly their sources' headings (-54.4 / -54.4 / -46.6 / -38.8 / -11.5 deg of pelvis yaw), which is the human library's own scatter -- his sword idle sits at -54.4 while his walk sits at +0.1.  I preserved that rather than normalising it, because normalising would change HIS clips' relationship to each other.  If the engine wants one heading for all combat clips, that is a library-wide decision for every race, not a Tegnar one."
+  ],
+  "plant_re_aim_deg": {
+   "TG_sword_attack": 13.3028,
+   "TG_sword_attack_b": 13.484,
+   "TG_sword_attack_c": 21.0498,
+   "TG_sword_attack_d": 28.8494,
+   "TG_sword_attack_e": 56.1255
+  }
+ }
+}

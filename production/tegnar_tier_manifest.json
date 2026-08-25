@@ -1,0 +1,262 @@
+{
+ "unit": "tg_umen_rider",
+ "armature_scale": 1.6256,
+ "stature_m": 2.9259,
+ "ruling": "Caleb 2026-08-24: 'tegners have larger than usual armors they make' and 'every unit type gets 2-3 intra-regiment look variants so its not visually too boring'.",
+ "oversize_target_ratios": {
+  "pauldron": 1.72,
+  "bracer": 1.38,
+  "belt": 1.34,
+  "band": 1.26
+ },
+ "pauldron_proud_of_yoke_m": 0.055,
+ "oversize_measured": [
+  {
+   "piece": "tg_t3_pauldron_l",
+   "region": "pauldron",
+   "tris": 40,
+   "world_girth_mm": 624.4,
+   "world_len_mm": 429.5,
+   "wearer_girth_mm": 363.1,
+   "ratio_to_wearer": 1.72,
+   "target_ratio": 1.72,
+   "solved_scale": 1.1073
+  },
+  {
+   "piece": "tg_t3_pauldron_r",
+   "region": "pauldron",
+   "tris": 40,
+   "world_girth_mm": 624.5,
+   "world_len_mm": 401.4,
+   "wearer_girth_mm": 363.1,
+   "ratio_to_wearer": 1.72,
+   "target_ratio": 1.72,
+   "solved_scale": 1.0336
+  },
+  {
+   "piece": "tg_t3_bracer_l",
+   "region": "bracer",
+   "tris": 12,
+   "world_girth_mm": 242.1,
+   "world_len_mm": 505.4,
+   "wearer_girth_mm": 175.4,
+   "ratio_to_wearer": 1.381,
+   "target_ratio": 1.38,
+   "solved_scale": 1.0386
+  },
+  {
+   "piece": "tg_t3_bracer_r",
+   "region": "bracer",
+   "tris": 12,
+   "world_girth_mm": 242.3,
+   "world_len_mm": 507.7,
+   "wearer_girth_mm": 175.4,
+   "ratio_to_wearer": 1.381,
+   "target_ratio": 1.38,
+   "solved_scale": 1.0422
+  },
+  {
+   "piece": "tg_t3_wide_belt",
+   "region": "belt",
+   "tris": 16,
+   "world_girth_mm": 677.1,
+   "world_len_mm": 317.8,
+   "wearer_girth_mm": 505.5,
+   "ratio_to_wearer": 1.339,
+   "target_ratio": 1.34,
+   "solved_scale": 1.1066
+  },
+  {
+   "piece": "tg_t3_chest_band",
+   "region": "band",
+   "tris": 16,
+   "world_girth_mm": 731.8,
+   "world_len_mm": 343.5,
+   "wearer_girth_mm": 581.1,
+   "ratio_to_wearer": 1.259,
+   "target_ratio": 1.26,
+   "solved_scale": 1.1962
+  }
+ ],
+ "tiers": {
+  "t1": {
+   "name": "Outrider",
+   "kit_width_mm": 1067.7,
+   "head_top_m": 2.946,
+   "kit_width_px_at_44": 16.06,
+   "head_top_px_at_44": 44.3
+  },
+  "t2": {
+   "name": "Umen Rider",
+   "kit_width_mm": 1067.7,
+   "head_top_m": 3.0641,
+   "kit_width_px_at_44": 16.06,
+   "head_top_px_at_44": 46.08
+  },
+  "t3": {
+   "name": "Standard-Sworn",
+   "kit_width_mm": 1153.5,
+   "head_top_m": 3.0641,
+   "kit_width_px_at_44": 17.35,
+   "head_top_px_at_44": 46.08
+  }
+ },
+ "sets": {
+  "t1a": {
+   "objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_t1_headwrap",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt",
+    "tg_umen_rider_cloak"
+   ],
+   "tris": 683
+  },
+  "t1b": {
+   "objects": [
+    "tg_body_b",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_t1_headwrap",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_cloak"
+   ],
+   "tris": 667
+  },
+  "t1c": {
+   "objects": [
+    "tg_body_c",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_t1_headwrap",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt"
+   ],
+   "tris": 674
+  },
+  "t2a": {
+   "objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt",
+    "tg_umen_rider_cloak"
+   ],
+   "tris": 753
+  },
+  "t2b": {
+   "objects": [
+    "tg_body_b",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_cloak"
+   ],
+   "tris": 737
+  },
+  "t2c": {
+   "objects": [
+    "tg_body_c",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt"
+   ],
+   "tris": 744
+  },
+  "t3a": {
+   "objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_t3_wide_belt",
+    "tg_t3_pauldron_l",
+    "tg_t3_pauldron_r",
+    "tg_t3_bracer_l",
+    "tg_t3_bracer_r",
+    "tg_t3_chest_band",
+    "tg_umen_rider_cloak"
+   ],
+   "tris": 873
+  },
+  "t3b": {
+   "objects": [
+    "tg_body_b",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_t3_wide_belt",
+    "tg_t3_pauldron_l",
+    "tg_t3_pauldron_r",
+    "tg_t3_bracer_l",
+    "tg_t3_bracer_r",
+    "tg_umen_rider_cloak"
+   ],
+   "tris": 857
+  },
+  "t3c": {
+   "objects": [
+    "tg_body_c",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_t3_wide_belt",
+    "tg_t3_pauldron_l",
+    "tg_t3_pauldron_r",
+    "tg_t3_bracer_l",
+    "tg_t3_bracer_r",
+    "tg_t3_chest_band"
+   ],
+   "tris": 864
+  }
+ },
+ "cell_swap": {
+  "a": {},
+  "b": {
+   "CLOAK": "CLOAK_B",
+   "YOKE": "YOKE_B"
+  },
+  "c": {
+   "YOKE": "YOKE_B"
+  }
+ },
+ "fences": "no plate cuirass at any tier, no firearm at any tier, matched pairs only (the ORC keeps the single asymmetric pauldron), bone-white on rims and the top tier, oxblood restricted to the cloak and the standard.",
+ "not_built": "the t3 horse-tail STANDARD pole.  t3a is at 873 tris against a 903 roster ceiling and a pole plus tail is ~30 more.  The bone-white accent the decree puts on the standard is carried by the pauldron and chest-band rims instead, and that substitution is flagged here rather than smuggled."
+}

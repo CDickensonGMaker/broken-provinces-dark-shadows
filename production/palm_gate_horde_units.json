@@ -1,0 +1,23 @@
+[
+ {
+  "weapon": "or_bruiser_choppa",
+  "ok": true,
+  "angle": 0.0,
+  "palm_surf": 7.984580472111702,
+  "bone_surf": 42.59706288576126,
+  "checks": [
+   [
+    "angle 0.000 deg",
+    true
+   ],
+   [
+    "stand-off 7.98 mm vs his 7.98",
+    true
+   ],
+   [
+    "18 verts in the body, deepest 19.4 mm vs his 15.7, was 13.4 (allowed 20.7)",
+    true
+   ]
+  ]
+ }
+]

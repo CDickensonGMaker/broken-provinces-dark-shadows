@@ -1,0 +1,1091 @@
+{
+ "scene": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cavalry_attack_review.blend",
+ "his_elbow_deg": 125.2854,
+ "seat_offset_1x_m": [
+  -0.078167,
+  -0.172923,
+  -0.171381
+ ],
+ "riders": {
+  "PSXRig_archer": {
+   "parent": "horse_rig.007",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.007",
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00011,
+   "rein_elbow_deg": 134.8251,
+   "rein_hand_in_seat_frame_m": [
+    0.167,
+    0.41882,
+    -0.56301
+   ],
+   "mount": "horse.007",
+   "knee": {
+    "Left": {
+     "knee": 0.2884,
+     "half": 0.2124,
+     "clear_mm": 76.088,
+     "n": 4,
+     "y": 0.0227,
+     "z": 1.0431
+    },
+    "Right": {
+     "knee": 0.2494,
+     "half": 0.2124,
+     "clear_mm": 36.9911,
+     "n": 4,
+     "y": -0.0377,
+     "z": 1.0441
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     21.7833,
+     0.1941,
+     1.415
+    ],
+    "LeftLeg": [
+     21.9868,
+     0.0227,
+     1.0431
+    ],
+    "LeftFoot": [
+     21.937,
+     0.1315,
+     0.6025
+    ],
+    "LeftToeBase": [
+     21.9618,
+     0.0056,
+     0.5422
+    ],
+    "RightUpLeg": [
+     21.6104,
+     0.1748,
+     1.4153
+    ],
+    "RightLeg": [
+     21.449,
+     -0.0377,
+     1.0441
+    ],
+    "RightFoot": [
+     21.4718,
+     0.0793,
+     0.6033
+    ],
+    "RightToeBase": [
+     21.4754,
+     -0.0497,
+     0.5427
+    ]
+   },
+   "weapons": {
+    "BUTT.007": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_archer_belt": {
+     "bone": "mixamorig:Spine",
+     "len_m": 0.37624
+    },
+    "he_archer_bracer_l": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_archer_bracer_r": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_archer_helm": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.28471
+    },
+    "he_archer_jerkin": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.46701
+    },
+    "he_archer_longbow": {
+     "bone": "mixamorig:LeftHand",
+     "len_m": 1.84999
+    }
+   }
+  },
+  "PSXRig_knight": {
+   "parent": "horse_rig",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT",
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00012,
+   "rein_elbow_deg": 125.2853,
+   "rein_hand_in_seat_frame_m": [
+    0.05398,
+    0.24994,
+    -0.11045
+   ],
+   "mount": "horse",
+   "knee": {
+    "Left": {
+     "knee": 0.2876,
+     "half": 0.2126,
+     "clear_mm": 74.9485,
+     "n": 4,
+     "y": 0.0112,
+     "z": 1.0445
+    },
+    "Right": {
+     "knee": 0.2529,
+     "half": 0.2126,
+     "clear_mm": 40.2782,
+     "n": 4,
+     "y": -0.0146,
+     "z": 1.0329
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     0.0853,
+     0.1881,
+     1.4155
+    ],
+    "LeftLeg": [
+     0.2856,
+     0.0112,
+     1.0445
+    ],
+    "LeftFoot": [
+     0.2527,
+     0.1316,
+     0.6052
+    ],
+    "LeftToeBase": [
+     0.2708,
+     0.0055,
+     0.5429
+    ],
+    "RightUpLeg": [
+     -0.0885,
+     0.1799,
+     1.4118
+    ],
+    "RightLeg": [
+     -0.2548,
+     -0.0146,
+     1.0329
+    ],
+    "RightFoot": [
+     -0.2148,
+     0.1093,
+     0.5952
+    ],
+    "RightToeBase": [
+     -0.218,
+     -0.0185,
+     0.532
+    ]
+   },
+   "weapons": {
+    "BUTT": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_knight_bracer_l": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_bracer_r": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_cuirass": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.56314
+    },
+    "he_knight_cuisse_l": {
+     "bone": "mixamorig:LeftUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_cuisse_r": {
+     "bone": "mixamorig:RightUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_gorget": {
+     "bone": "mixamorig:Neck",
+     "len_m": 0.46981
+    },
+    "he_knight_greave_l": {
+     "bone": "mixamorig:LeftLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_greave_r": {
+     "bone": "mixamorig:RightLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_helm": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.27917
+    },
+    "he_knight_lance": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 3.22
+    },
+    "he_knight_pauldron_l": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28288
+    },
+    "he_knight_pauldron_r": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28262
+    },
+    "he_knight_tasset": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.42847
+    }
+   }
+  },
+  "PSXRig_knight.001": {
+   "parent": "horse_rig.001",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.001",
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 5e-05,
+   "rein_elbow_deg": 125.2853,
+   "rein_hand_in_seat_frame_m": [
+    0.03489,
+    0.25591,
+    -0.11389
+   ],
+   "mount": "horse.001",
+   "knee": {
+    "Left": {
+     "knee": 0.1734,
+     "half": 0.2111,
+     "clear_mm": -37.6542,
+     "n": 5,
+     "y": -0.0102,
+     "z": 1.0266
+    },
+    "Right": {
+     "knee": 0.3607,
+     "half": 0.2111,
+     "clear_mm": 149.632,
+     "n": 5,
+     "y": 0.0767,
+     "z": 1.0255
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     3.1218,
+     0.2089,
+     1.3984
+    ],
+    "LeftLeg": [
+     3.273,
+     -0.0102,
+     1.0266
+    ],
+    "LeftFoot": [
+     3.2563,
+     0.109,
+     0.5861
+    ],
+    "LeftToeBase": [
+     3.2465,
+     -0.0188,
+     0.5255
+    ],
+    "RightUpLeg": [
+     2.9501,
+     0.2369,
+     1.3981
+    ],
+    "RightLeg": [
+     2.7389,
+     0.0767,
+     1.0255
+    ],
+    "RightFoot": [
+     2.7942,
+     0.1842,
+     0.5852
+    ],
+    "RightToeBase": [
+     2.7632,
+     0.0592,
+     0.5242
+    ]
+   },
+   "weapons": {
+    "BUTT.001": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_knight_bracer_l.001": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_bracer_r.001": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_cuirass.001": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.56314
+    },
+    "he_knight_cuisse_l.001": {
+     "bone": "mixamorig:LeftUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_cuisse_r.001": {
+     "bone": "mixamorig:RightUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_gorget.001": {
+     "bone": "mixamorig:Neck",
+     "len_m": 0.46981
+    },
+    "he_knight_greave_l.001": {
+     "bone": "mixamorig:LeftLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_greave_r.001": {
+     "bone": "mixamorig:RightLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_helm.001": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.27917
+    },
+    "he_knight_lance.001": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 3.22
+    },
+    "he_knight_pauldron_l.001": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28288
+    },
+    "he_knight_pauldron_r.001": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28262
+    },
+    "he_knight_tasset.001": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.42847
+    }
+   }
+  },
+  "PSXRig_knight.002": {
+   "parent": "horse_rig.002",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.002",
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00049,
+   "rein_elbow_deg": 125.2853,
+   "rein_hand_in_seat_frame_m": [
+    0.08383,
+    0.24032,
+    -0.11689
+   ],
+   "mount": "horse.002",
+   "knee": {
+    "Left": {
+     "knee": 0.2884,
+     "half": 0.2124,
+     "clear_mm": 76.0894,
+     "n": 4,
+     "y": 0.0227,
+     "z": 1.0431
+    },
+    "Right": {
+     "knee": 0.2494,
+     "half": 0.2124,
+     "clear_mm": 36.9925,
+     "n": 4,
+     "y": -0.0377,
+     "z": 1.0441
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     6.2833,
+     0.1941,
+     1.415
+    ],
+    "LeftLeg": [
+     6.4868,
+     0.0227,
+     1.0431
+    ],
+    "LeftFoot": [
+     6.437,
+     0.1315,
+     0.6025
+    ],
+    "LeftToeBase": [
+     6.4618,
+     0.0056,
+     0.5422
+    ],
+    "RightUpLeg": [
+     6.1104,
+     0.1748,
+     1.4153
+    ],
+    "RightLeg": [
+     5.949,
+     -0.0377,
+     1.0441
+    ],
+    "RightFoot": [
+     5.9718,
+     0.0793,
+     0.6033
+    ],
+    "RightToeBase": [
+     5.9754,
+     -0.0497,
+     0.5427
+    ]
+   },
+   "weapons": {
+    "BUTT.002": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_knight_bracer_l.002": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_bracer_r.002": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_cuirass.002": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.56314
+    },
+    "he_knight_cuisse_l.002": {
+     "bone": "mixamorig:LeftUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_cuisse_r.002": {
+     "bone": "mixamorig:RightUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_gorget.002": {
+     "bone": "mixamorig:Neck",
+     "len_m": 0.46981
+    },
+    "he_knight_greave_l.002": {
+     "bone": "mixamorig:LeftLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_greave_r.002": {
+     "bone": "mixamorig:RightLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_helm.002": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.27917
+    },
+    "he_knight_pauldron_l.002": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28288
+    },
+    "he_knight_pauldron_r.002": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28262
+    },
+    "he_knight_spear": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 2.72
+    },
+    "he_knight_tasset.002": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.42847
+    }
+   }
+  },
+  "PSXRig_knight.003": {
+   "parent": "horse_rig.003",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.003",
+   "butt_in_seat_frame_m": [
+    -0.078168,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00099,
+   "rein_elbow_deg": 125.2854,
+   "rein_hand_in_seat_frame_m": [
+    0.03489,
+    0.25591,
+    -0.11389
+   ],
+   "mount": "horse.003",
+   "knee": {
+    "Left": {
+     "knee": 0.1734,
+     "half": 0.2111,
+     "clear_mm": -37.6549,
+     "n": 5,
+     "y": -0.0102,
+     "z": 1.0266
+    },
+    "Right": {
+     "knee": 0.3607,
+     "half": 0.2111,
+     "clear_mm": 149.6334,
+     "n": 5,
+     "y": 0.0767,
+     "z": 1.0255
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     9.3218,
+     0.2089,
+     1.3984
+    ],
+    "LeftLeg": [
+     9.473,
+     -0.0102,
+     1.0266
+    ],
+    "LeftFoot": [
+     9.4563,
+     0.109,
+     0.5861
+    ],
+    "LeftToeBase": [
+     9.4465,
+     -0.0188,
+     0.5255
+    ],
+    "RightUpLeg": [
+     9.1501,
+     0.2369,
+     1.3981
+    ],
+    "RightLeg": [
+     8.9389,
+     0.0767,
+     1.0255
+    ],
+    "RightFoot": [
+     8.9942,
+     0.1842,
+     0.5852
+    ],
+    "RightToeBase": [
+     8.9632,
+     0.0592,
+     0.5242
+    ]
+   },
+   "weapons": {
+    "BUTT.003": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_knight_bracer_l.003": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_bracer_r.003": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_cuirass.003": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.56314
+    },
+    "he_knight_cuisse_l.003": {
+     "bone": "mixamorig:LeftUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_cuisse_r.003": {
+     "bone": "mixamorig:RightUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_gorget.003": {
+     "bone": "mixamorig:Neck",
+     "len_m": 0.46981
+    },
+    "he_knight_greave_l.003": {
+     "bone": "mixamorig:LeftLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_greave_r.003": {
+     "bone": "mixamorig:RightLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_helm.003": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.27917
+    },
+    "he_knight_pauldron_l.003": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28288
+    },
+    "he_knight_pauldron_r.003": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28262
+    },
+    "he_knight_spear.001": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 2.72
+    },
+    "he_knight_tasset.003": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.42847
+    }
+   }
+  },
+  "PSXRig_knight.004": {
+   "parent": "horse_rig.004",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.004",
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00014,
+   "rein_elbow_deg": 125.2854,
+   "rein_hand_in_seat_frame_m": [
+    0.08383,
+    0.24032,
+    -0.11689
+   ],
+   "mount": "horse.004",
+   "knee": {
+    "Left": {
+     "knee": 0.2884,
+     "half": 0.2124,
+     "clear_mm": 76.0899,
+     "n": 4,
+     "y": 0.0227,
+     "z": 1.0431
+    },
+    "Right": {
+     "knee": 0.2494,
+     "half": 0.2124,
+     "clear_mm": 36.9921,
+     "n": 4,
+     "y": -0.0377,
+     "z": 1.0441
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     12.4833,
+     0.1941,
+     1.415
+    ],
+    "LeftLeg": [
+     12.6868,
+     0.0227,
+     1.0431
+    ],
+    "LeftFoot": [
+     12.637,
+     0.1315,
+     0.6025
+    ],
+    "LeftToeBase": [
+     12.6618,
+     0.0056,
+     0.5422
+    ],
+    "RightUpLeg": [
+     12.3104,
+     0.1748,
+     1.4153
+    ],
+    "RightLeg": [
+     12.149,
+     -0.0377,
+     1.0441
+    ],
+    "RightFoot": [
+     12.1718,
+     0.0793,
+     0.6033
+    ],
+    "RightToeBase": [
+     12.1754,
+     -0.0497,
+     0.5427
+    ]
+   },
+   "weapons": {
+    "BUTT.004": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_knight_arming_sword": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 0.99001
+    },
+    "he_knight_bracer_l.004": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_bracer_r.004": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_cuirass.004": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.56314
+    },
+    "he_knight_cuisse_l.004": {
+     "bone": "mixamorig:LeftUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_cuisse_r.004": {
+     "bone": "mixamorig:RightUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_gorget.004": {
+     "bone": "mixamorig:Neck",
+     "len_m": 0.46981
+    },
+    "he_knight_greave_l.004": {
+     "bone": "mixamorig:LeftLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_greave_r.004": {
+     "bone": "mixamorig:RightLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_helm.004": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.27917
+    },
+    "he_knight_pauldron_l.004": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28288
+    },
+    "he_knight_pauldron_r.004": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28262
+    },
+    "he_knight_tasset.004": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.42847
+    }
+   }
+  },
+  "PSXRig_knight.005": {
+   "parent": "horse_rig.005",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.005",
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00015,
+   "rein_elbow_deg": 125.2854,
+   "rein_hand_in_seat_frame_m": [
+    0.08383,
+    0.24032,
+    -0.11689
+   ],
+   "mount": "horse.005",
+   "knee": {
+    "Left": {
+     "knee": 0.2884,
+     "half": 0.2124,
+     "clear_mm": 76.0899,
+     "n": 4,
+     "y": 0.0227,
+     "z": 1.0431
+    },
+    "Right": {
+     "knee": 0.2494,
+     "half": 0.2124,
+     "clear_mm": 36.9921,
+     "n": 4,
+     "y": -0.0377,
+     "z": 1.0441
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     15.5833,
+     0.1941,
+     1.415
+    ],
+    "LeftLeg": [
+     15.7868,
+     0.0227,
+     1.0431
+    ],
+    "LeftFoot": [
+     15.737,
+     0.1315,
+     0.6025
+    ],
+    "LeftToeBase": [
+     15.7618,
+     0.0056,
+     0.5422
+    ],
+    "RightUpLeg": [
+     15.4104,
+     0.1748,
+     1.4153
+    ],
+    "RightLeg": [
+     15.249,
+     -0.0377,
+     1.0441
+    ],
+    "RightFoot": [
+     15.2718,
+     0.0793,
+     0.6033
+    ],
+    "RightToeBase": [
+     15.2754,
+     -0.0497,
+     0.5427
+    ]
+   },
+   "weapons": {
+    "BUTT.005": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_knight_bracer_l.005": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_bracer_r.005": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_knight_cuirass.005": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.56314
+    },
+    "he_knight_cuisse_l.005": {
+     "bone": "mixamorig:LeftUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_cuisse_r.005": {
+     "bone": "mixamorig:RightUpLeg",
+     "len_m": 0.45501
+    },
+    "he_knight_gorget.005": {
+     "bone": "mixamorig:Neck",
+     "len_m": 0.46981
+    },
+    "he_knight_greave_l.005": {
+     "bone": "mixamorig:LeftLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_greave_r.005": {
+     "bone": "mixamorig:RightLeg",
+     "len_m": 0.52797
+    },
+    "he_knight_helm.005": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.27917
+    },
+    "he_knight_horseman_axe": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 0.78
+    },
+    "he_knight_pauldron_l.005": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28288
+    },
+    "he_knight_pauldron_r.005": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28262
+    },
+    "he_knight_tasset.005": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.42847
+    }
+   }
+  },
+  "PSXRig_provincial_swords": {
+   "parent": "horse_rig.006",
+   "parent_bone": "Back",
+   "world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seat_marker": "SEAT.006",
+   "butt_in_seat_frame_m": [
+    -0.078163,
+    -0.172923,
+    -0.171381
+   ],
+   "seat_err_mm": 0.00382,
+   "rein_elbow_deg": 125.2853,
+   "rein_hand_in_seat_frame_m": [
+    0.08384,
+    0.24032,
+    -0.11689
+   ],
+   "mount": "horse.006",
+   "knee": {
+    "Left": {
+     "knee": 0.2885,
+     "half": 0.2124,
+     "clear_mm": 76.0918,
+     "n": 4,
+     "y": 0.0227,
+     "z": 1.0431
+    },
+    "Right": {
+     "knee": 0.2493,
+     "half": 0.2124,
+     "clear_mm": 36.9873,
+     "n": 4,
+     "y": -0.0377,
+     "z": 1.0441
+    }
+   },
+   "joints": {
+    "LeftUpLeg": [
+     18.6833,
+     0.1941,
+     1.415
+    ],
+    "LeftLeg": [
+     18.8868,
+     0.0227,
+     1.0431
+    ],
+    "LeftFoot": [
+     18.837,
+     0.1315,
+     0.6025
+    ],
+    "LeftToeBase": [
+     18.8618,
+     0.0056,
+     0.5422
+    ],
+    "RightUpLeg": [
+     18.5104,
+     0.1748,
+     1.4153
+    ],
+    "RightLeg": [
+     18.349,
+     -0.0377,
+     1.0441
+    ],
+    "RightFoot": [
+     18.3718,
+     0.0793,
+     0.6033
+    ],
+    "RightToeBase": [
+     18.3754,
+     -0.0497,
+     0.5427
+    ]
+   },
+   "weapons": {
+    "BUTT.006": {
+     "bone": "mixamorig:Hips",
+     "len_m": 0.0
+    },
+    "he_provincial_swords_belt": {
+     "bone": "mixamorig:Spine",
+     "len_m": 0.37624
+    },
+    "he_provincial_swords_bracer_l": {
+     "bone": "mixamorig:LeftForeArm",
+     "len_m": 0.29284
+    },
+    "he_provincial_swords_bracer_r": {
+     "bone": "mixamorig:RightForeArm",
+     "len_m": 0.29284
+    },
+    "he_provincial_swords_helm": {
+     "bone": "mixamorig:Head",
+     "len_m": 0.30975
+    },
+    "he_provincial_swords_mail_shirt": {
+     "bone": "mixamorig:Spine1",
+     "len_m": 0.61803
+    },
+    "he_provincial_swords_pauldron_l": {
+     "bone": "mixamorig:LeftArm",
+     "len_m": 0.28215
+    },
+    "he_provincial_swords_pauldron_r": {
+     "bone": "mixamorig:RightArm",
+     "len_m": 0.28192
+    },
+    "he_provincial_swords_sword": {
+     "bone": "mixamorig:RightHand",
+     "len_m": 0.99
+    }
+   }
+  }
+ }
+}

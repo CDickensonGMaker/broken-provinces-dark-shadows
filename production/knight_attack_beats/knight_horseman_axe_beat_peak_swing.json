@@ -1,0 +1,1018 @@
+{
+ "provenance": "placed by hand, Caleb 2026-08-23, peak swing beat (impact; started from mocap frame 35, corrected by his hand), PSXRig_knight.004 (horseman axe, Run horse), human_review_scene",
+ "beat": "peak_swing",
+ "unit": "knight_horseman_axe",
+ "frame": 0,
+ "object_matrix_world": [
+  [
+   0.9937082529067993,
+   0.001613914966583252,
+   0.11198947578668594,
+   42.56681823730469
+  ],
+  [
+   0.11198766529560089,
+   0.001190871000289917,
+   -0.9937087297439575,
+   0.21128001809120178
+  ],
+  [
+   -0.001737126149237156,
+   0.9999979734420776,
+   0.0010026097297668457,
+   0.39725247025489807
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "bones": {
+  "mixamorig:Hips": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:Spine": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    8.067951284829178e-08,
+    -1.1746343631102718e-07,
+    -3.723700814362019e-08
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    0.9634870886802673,
+    0.2016761749982834,
+    0.11972185224294662,
+    0.12917466461658478
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:Spine1": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:Spine2": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:Neck": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:Head": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:HeadTop_End": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftShoulder": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftArm": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    -1.1347099189151777e-06,
+    -7.304464588742121e-07,
+    5.393091555561114e-07
+   ],
+   "scale": [
+    0.9999999403953552,
+    1.0000001192092896,
+    1.0000001192092896
+   ],
+   "rotation_quaternion": [
+    0.5084352493286133,
+    0.00042110681533813477,
+    0.5951237678527832,
+    0.6223514080047607
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftForeArm": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    -5.462233616526646e-07,
+    -1.195574554913037e-06,
+    -9.881348432827508e-07
+   ],
+   "scale": [
+    0.9999996423721313,
+    1.0000001192092896,
+    0.9999999403953552
+   ],
+   "rotation_quaternion": [
+    -0.31672677397727966,
+    0.2554723024368286,
+    0.8282759189605713,
+    -0.38519755005836487
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHand": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandThumb1": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandThumb2": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandThumb3": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandThumb4": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandIndex1": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandIndex2": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandIndex3": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftHandIndex4": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightShoulder": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    0.6499327421188354,
+    -0.6589844226837158,
+    -2.3283137196017378e-08,
+    -0.3785855174064636
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightArm": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    -2.388629354754812e-06,
+    6.298250809777528e-11,
+    -2.6974823867931264e-06
+   ],
+   "scale": [
+    -1.000000238418579,
+    -1.0000001192092896,
+    -1.0000001192092896
+   ],
+   "rotation_quaternion": [
+    -0.05898895859718323,
+    0.26320984959602356,
+    0.7552077770233154,
+    -0.5974130630493164
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightForeArm": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    2.734059535214328e-06,
+    5.516682904271875e-06,
+    -1.5829269841560745e-06
+   ],
+   "scale": [
+    1.0,
+    0.9999997615814209,
+    0.9999999403953552
+   ],
+   "rotation_quaternion": [
+    0.7995100617408752,
+    0.3714739680290222,
+    -0.2929116189479828,
+    -0.37012654542922974
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHand": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    -1.81603863891322e-18,
+    -1.862645149230957e-09,
+    -2.3283064365386963e-10
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandThumb1": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandThumb2": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandThumb3": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandThumb4": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandIndex1": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandIndex2": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandIndex3": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightHandIndex4": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftUpLeg": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    -2.0000000233721948e-07,
+    0.0
+   ],
+   "scale": [
+    -0.9999936819076538,
+    -0.9999991655349731,
+    -0.9999973177909851
+   ],
+   "rotation_quaternion": [
+    0.16301122307777405,
+    -0.919453501701355,
+    -0.22974516451358795,
+    0.2743169963359833
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftLeg": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.9999929666519165,
+    1.0000038146972656,
+    1.000002384185791
+   ],
+   "rotation_quaternion": [
+    0.8618985414505005,
+    -0.25670531392097473,
+    0.2910805940628052,
+    0.32635167241096497
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftFoot": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    -1.0999999631167157e-06,
+    -6.999999868639861e-07,
+    0.0
+   ],
+   "scale": [
+    0.9999998807907104,
+    0.9999991059303284,
+    1.0000001192092896
+   ],
+   "rotation_quaternion": [
+    0.9790140986442566,
+    0.20162957906723022,
+    -0.02634504809975624,
+    -0.013522742316126823
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftToeBase": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:LeftToe_End": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightUpLeg": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    -2.0000000233721948e-07,
+    -0.0
+   ],
+   "scale": [
+    -0.9999904632568359,
+    -0.9999985098838806,
+    -1.0000001192092896
+   ],
+   "rotation_quaternion": [
+    0.21886871755123138,
+    -0.9593592286109924,
+    0.17734988033771515,
+    -0.01653365232050419
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightLeg": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.9999974966049194,
+    1.0000026226043701,
+    0.9999991655349731
+   ],
+   "rotation_quaternion": [
+    0.8989917039871216,
+    -0.35842207074165344,
+    -0.15286770462989807,
+    -0.19994764029979706
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightFoot": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    4.900000021734741e-06,
+    1.3000000080864993e-06,
+    9.999999974752427e-07
+   ],
+   "scale": [
+    0.9999995231628418,
+    1.0000017881393433,
+    0.9999992251396179
+   ],
+   "rotation_quaternion": [
+    0.9727619886398315,
+    0.20162490010261536,
+    0.06839361786842346,
+    -0.09167260676622391
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightToeBase": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "mixamorig:RightToe_End": {
+   "rotation_mode": "QUATERNION",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

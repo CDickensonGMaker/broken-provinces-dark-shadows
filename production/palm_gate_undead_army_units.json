@@ -1,0 +1,73 @@
+[
+ {
+  "weapon": "ud_skeleton_sword",
+  "ok": true,
+  "angle": 0.0,
+  "palm_surf": 7.604487240314484,
+  "bone_surf": 9.020627476274967,
+  "checks": [
+   [
+    "angle 0.000 deg",
+    true
+   ],
+   [
+    "stand-off 7.60 mm vs his 7.60",
+    true
+   ],
+   [
+    "22 verts in the body, deepest 15.0 mm vs his 15.0, was 15.0 (allowed 20.0)",
+    true
+   ]
+  ]
+ },
+ {
+  "weapon": "ud_barrowward_sword",
+  "ok": true,
+  "angle": 0.0,
+  "palm_surf": 7.604560814797878,
+  "bone_surf": 9.020479395985603,
+  "checks": [
+   [
+    "angle 0.000 deg",
+    true
+   ],
+   [
+    "stand-off 7.60 mm vs his 7.60",
+    true
+   ],
+   [
+    "22 verts in the body, deepest 15.0 mm vs his 15.0, was 15.0 (allowed 20.0)",
+    true
+   ]
+  ]
+ },
+ {
+  "weapon": "ud_barrowward_shield",
+  "ok": true,
+  "angle": 0.0,
+  "palm_surf": 0.37331541534513235,
+  "bone_surf": 3.229498863220215,
+  "checks": [
+   [
+    "angle 0.000 deg",
+    true
+   ],
+   [
+    "hold point in-plane 0.00 mm",
+    true
+   ],
+   [
+    "back face vs his -0.00 mm",
+    true
+   ],
+   [
+    "shield to forearm 39.3 mm vs his 16.7 (reach +55.6)",
+    true
+   ],
+   [
+    "17 verts in the body, deepest 320.7 mm vs his 244.2, was 389.2 (allowed 389.2)",
+    true
+   ]
+  ]
+ }
+]

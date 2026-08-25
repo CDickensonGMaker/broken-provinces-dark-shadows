@@ -1,0 +1,661 @@
+{
+ "undead": {
+  "key": "undead",
+  "race": "undead",
+  "variant": null,
+  "scale": 1.0,
+  "source_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/undead_army/undead_army_units.blend",
+  "source_read_only": true,
+  "palm_broken_reproduction": {
+   "ud_skeleton_sword": {
+    "palm_centroid": [
+     -0.645363,
+     0.020879,
+     1.138333
+    ],
+    "f": 0.220124,
+    "resid_mm": 1308.547,
+    "palm_to_surface_mm": 1395.999,
+    "bonemid_to_surface_mm": 2131.218,
+    "bone_mid_to_centroid_mm": 1600.163,
+    "frame_vs_bone_deg": [
+     38.937,
+     75.26,
+     75.701
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 22,
+    "deepest_in_body_mm": 14.99,
+    "haft_axis": false
+   }
+  },
+  "palm_fixed": {
+   "ud_skeleton_sword": {
+    "palm_centroid": [
+     0.854637,
+     0.023593,
+     1.138333
+    ],
+    "f": 0.177614,
+    "resid_mm": 21.463,
+    "palm_to_surface_mm": 7.604,
+    "bonemid_to_surface_mm": 9.021,
+    "bone_mid_to_centroid_mm": 23.927,
+    "frame_vs_bone_deg": [
+     57.69,
+     72.307,
+     55.368
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 22,
+    "deepest_in_body_mm": 14.99,
+    "haft_axis": false
+   }
+  },
+  "bone_mid_to_centroid_mm_broken": 1600.163,
+  "bone_mid_to_centroid_mm_fixed": 23.927,
+  "bone_mid_to_centroid_ceiling_mm": 191.44,
+  "source_channels": {
+   "ud_skeleton_sword": {
+    "rotation_mode": "QUATERNION",
+    "location": [
+     0.00033000000985339284,
+     -0.04608000069856644,
+     -0.019519999623298645
+    ],
+    "rotation_quaternion": [
+     0.7861580848693848,
+     -0.25377026200294495,
+     0.02749014087021351,
+     -0.562850296497345
+    ],
+    "scale": [
+     1.0000016689300537,
+     1.0000020265579224,
+     1.0000003576278687
+    ],
+    "matrix_basis": [
+     [
+      0.3648882806301117,
+      0.8710280656814575,
+      0.32889264822006226,
+      0.00033000000985339284
+     ],
+     [
+      -0.8989324569702148,
+      0.2376008778810501,
+      0.36806154251098633,
+      -0.04608000069856644
+     ],
+     [
+      0.24244654178619385,
+      -0.42995360493659973,
+      0.8696901798248291,
+      -0.019519999623298645
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "parent_bone": "mixamorig:RightHand",
+    "parent_inverse_identity": true
+   }
+  },
+  "broken_reproduces_published": {
+   "ud_skeleton_sword": "BIT-EXACT"
+  },
+  "grip_master_check_source": {
+   "ud_skeleton_sword": {
+    "master_record": "production\\palm_rematch_undead_army_units.json",
+    "master_verdict": "LEFT ALONE -- already on his palm-frame placement",
+    "left_alone": true,
+    "max_abs_delta_vs_master": 0.0,
+    "palm_to_surface_recorded_mm": 7.604487240314484,
+    "palm_to_surface_target_mm": 7.604316808283329,
+    "palm_to_surface_remeasured_mm": 7.604
+   }
+  }
+ },
+ "lizard:pavise_back": {
+  "key": "lizard:pavise_back",
+  "race": "lizard",
+  "variant": "pavise_back",
+  "scale": 1.0,
+  "source_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/lizardmen/lizardmen_units.blend",
+  "source_read_only": true,
+  "palm_broken_reproduction": {
+   "lz_spearman_spear": {
+    "palm_centroid": [
+     -0.645363,
+     0.020879,
+     1.138333
+    ],
+    "f": 0.20004,
+    "resid_mm": 1308.547,
+    "palm_to_surface_mm": 1351.514,
+    "bonemid_to_surface_mm": 2119.659,
+    "bone_mid_to_centroid_mm": 1600.163,
+    "frame_vs_bone_deg": [
+     38.937,
+     75.26,
+     75.701
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 0,
+    "deepest_in_body_mm": 0.0,
+    "haft_axis": false
+   },
+   "lz_spearman_pavise": {
+    "palm_centroid": [
+     1.947268,
+     0.024097,
+     1.256209
+    ],
+    "f": 0.525937,
+    "resid_mm": 253.946,
+    "palm_to_surface_mm": 166.967,
+    "bonemid_to_surface_mm": 117.001,
+    "bone_mid_to_centroid_mm": 90.4,
+    "frame_vs_bone_deg": [
+     21.589,
+     17.301,
+     23.88
+    ],
+    "n_palm_verts": 7,
+    "parent_bone": "mixamorig:LeftForeArm",
+    "palm_bone": "mixamorig:LeftForeArm",
+    "verts_in_body": 11,
+    "deepest_in_body_mm": 226.05,
+    "haft_axis": false,
+    "shield_datum": {
+     "origin_off_palm": [
+      -0.09566178172826767,
+      0.22643336653709412,
+      -0.013287246227264404
+     ],
+     "back_face_mm": 133.9665,
+     "front_face_mm": 248.9667,
+     "N_palm": [
+      -0.2788738012313843,
+      0.6300255656242371,
+      -0.7247738838195801
+     ],
+     "circular": false
+    },
+    "shield_hold_point_inplane_mm": 224.0988,
+    "shield_back_face_err_mm": 90.008,
+    "shield_ref": "M_sword_shield_shield"
+   }
+  },
+  "palm_fixed": {
+   "lz_spearman_spear": {
+    "palm_centroid": [
+     0.854637,
+     0.023593,
+     1.138333
+    ],
+    "f": 0.179326,
+    "resid_mm": 4.032,
+    "palm_to_surface_mm": 7.095,
+    "bonemid_to_surface_mm": 9.62,
+    "bone_mid_to_centroid_mm": 23.927,
+    "frame_vs_bone_deg": [
+     57.69,
+     72.307,
+     55.368
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 0,
+    "deepest_in_body_mm": 0.0,
+    "haft_axis": false
+   },
+   "lz_spearman_pavise": {
+    "palm_centroid": [
+     2.145363,
+     0.023593,
+     1.138333
+    ],
+    "f": 0.392199,
+    "resid_mm": 101.751,
+    "palm_to_surface_mm": 76.959,
+    "bonemid_to_surface_mm": 61.126,
+    "bone_mid_to_centroid_mm": 22.039,
+    "frame_vs_bone_deg": [
+     63.215,
+     76.207,
+     56.302
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:LeftForeArm",
+    "palm_bone": "mixamorig:LeftHand",
+    "verts_in_body": 11,
+    "deepest_in_body_mm": 226.05,
+    "haft_axis": false,
+    "shield_datum": {
+     "origin_off_palm": [
+      0.01183248683810234,
+      -0.14181838929653168,
+      -0.023081962019205093
+     ],
+     "back_face_mm": 43.9587,
+     "front_face_mm": 158.9588,
+     "N_palm": [
+      0.3226780593395233,
+      -0.4662896394729614,
+      -0.8236825466156006
+     ],
+     "circular": false
+    },
+    "shield_hold_point_inplane_mm": 0.0,
+    "shield_back_face_err_mm": 0.0001,
+    "shield_ref": "M_sword_shield_shield"
+   }
+  },
+  "bone_mid_to_centroid_mm_broken": 1600.163,
+  "bone_mid_to_centroid_mm_fixed": 23.927,
+  "bone_mid_to_centroid_ceiling_mm": 191.44,
+  "source_channels": {
+   "lz_spearman_spear": {
+    "rotation_mode": "QUATERNION",
+    "location": [
+     -0.009139999747276306,
+     -0.054740000516176224,
+     -0.018219999969005585
+    ],
+    "rotation_quaternion": [
+     0.36234402656555176,
+     -0.25636085867881775,
+     -0.5605233311653137,
+     0.6991420388221741
+    ],
+    "scale": [
+     0.9999846816062927,
+     0.99998939037323,
+     0.9999927878379822
+    ],
+    "matrix_basis": [
+     [
+      -0.6059626936912537,
+      -0.21926507353782654,
+      -0.764664351940155,
+      -0.009139999747276306
+     ],
+     [
+      0.7940402030944824,
+      -0.109039805829525,
+      -0.5979849100112915,
+      -0.054740000516176224
+     ],
+     [
+      0.04773852601647377,
+      -0.9695422053337097,
+      0.24018368124961853,
+      -0.018219999969005585
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "parent_bone": "mixamorig:RightHand",
+    "parent_inverse_identity": true
+   },
+   "lz_spearman_pavise": {
+    "rotation_mode": "QUATERNION",
+    "location": [
+     -0.13135507702827454,
+     -0.019222388043999672,
+     -0.017852557823061943
+    ],
+    "rotation_quaternion": [
+     0.04033729434013367,
+     0.5878643989562988,
+     0.5592489838600159,
+     0.5831200480461121
+    ],
+    "scale": [
+     -1.000000238418579,
+     -1.000000238418579,
+     -1.000000238418579
+    ],
+    "matrix_basis": [
+     [
+      0.305576890707016,
+      -0.6104822754859924,
+      -0.7307084202766418,
+      -0.13135507702827454
+     ],
+     [
+      -0.7045682668685913,
+      0.3712271749973297,
+      -0.6047930121421814,
+      -0.019222388043999672
+     ],
+     [
+      -0.6404740214347839,
+      -0.6996445059776306,
+      0.31668803095817566,
+      -0.017852557823061943
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "parent_bone": "mixamorig:LeftForeArm",
+    "parent_inverse_identity": true
+   }
+  },
+  "broken_reproduces_published": {
+   "lz_spearman_spear": "BIT-EXACT",
+   "lz_spearman_pavise": "BIT-EXACT"
+  },
+  "grip_master_check_source": {
+   "lz_spearman_spear": {
+    "master_record": "production\\palm_rematch_lizardmen_units.json",
+    "master_verdict": "LEFT ALONE -- already on his palm-frame placement",
+    "left_alone": true,
+    "max_abs_delta_vs_master": 0.0,
+    "palm_to_surface_recorded_mm": 7.094938308000565,
+    "palm_to_surface_target_mm": 10.362685658037663,
+    "palm_to_surface_remeasured_mm": 7.095
+   },
+   "lz_spearman_pavise": {
+    "master_record": "production\\palm_rematch_lizardmen_units.json",
+    "master_verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+    "left_alone": false,
+    "max_abs_delta_vs_master": 0.0,
+    "palm_to_surface_recorded_mm": 76.95863395929337,
+    "palm_to_surface_target_mm": 0.0,
+    "palm_to_surface_remeasured_mm": 76.959,
+    "hold_point_inplane_recorded_mm": 1.666000468656264e-05,
+    "hold_point_inplane_remeasured_mm": 0.0,
+    "back_face_err_recorded_mm": 7.078051567077637e-05,
+    "back_face_err_remeasured_mm": 0.0001
+   }
+  }
+ },
+ "lizard:spear_only": {
+  "key": "lizard:spear_only",
+  "race": "lizard",
+  "variant": "spear_only",
+  "scale": 1.0,
+  "source_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/lizardmen/lizardmen_units.blend",
+  "source_read_only": true,
+  "palm_broken_reproduction": {
+   "lz_spearman_spear": {
+    "palm_centroid": [
+     -0.645363,
+     0.020879,
+     1.138333
+    ],
+    "f": 0.20004,
+    "resid_mm": 1308.547,
+    "palm_to_surface_mm": 1351.514,
+    "bonemid_to_surface_mm": 2119.659,
+    "bone_mid_to_centroid_mm": 1600.163,
+    "frame_vs_bone_deg": [
+     38.937,
+     75.26,
+     75.701
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 0,
+    "deepest_in_body_mm": 0.0,
+    "haft_axis": false
+   },
+   "lz_spearman_pavise": {
+    "palm_centroid": [
+     1.947268,
+     0.024097,
+     1.256209
+    ],
+    "f": 0.525937,
+    "resid_mm": 253.946,
+    "palm_to_surface_mm": 166.967,
+    "bonemid_to_surface_mm": 117.001,
+    "bone_mid_to_centroid_mm": 90.4,
+    "frame_vs_bone_deg": [
+     21.589,
+     17.301,
+     23.88
+    ],
+    "n_palm_verts": 7,
+    "parent_bone": "mixamorig:LeftForeArm",
+    "palm_bone": "mixamorig:LeftForeArm",
+    "verts_in_body": 11,
+    "deepest_in_body_mm": 226.05,
+    "haft_axis": false,
+    "shield_datum": {
+     "origin_off_palm": [
+      -0.09566178172826767,
+      0.22643336653709412,
+      -0.013287246227264404
+     ],
+     "back_face_mm": 133.9665,
+     "front_face_mm": 248.9667,
+     "N_palm": [
+      -0.2788738012313843,
+      0.6300255656242371,
+      -0.7247738838195801
+     ],
+     "circular": false
+    },
+    "shield_hold_point_inplane_mm": 224.0988,
+    "shield_back_face_err_mm": 90.008,
+    "shield_ref": "M_sword_shield_shield"
+   }
+  },
+  "palm_fixed": {
+   "lz_spearman_spear": {
+    "palm_centroid": [
+     0.854637,
+     0.023593,
+     1.138333
+    ],
+    "f": 0.179326,
+    "resid_mm": 4.032,
+    "palm_to_surface_mm": 7.095,
+    "bonemid_to_surface_mm": 9.62,
+    "bone_mid_to_centroid_mm": 23.927,
+    "frame_vs_bone_deg": [
+     57.69,
+     72.307,
+     55.368
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 0,
+    "deepest_in_body_mm": 0.0,
+    "haft_axis": false
+   },
+   "lz_spearman_pavise": {
+    "palm_centroid": [
+     2.145363,
+     0.023593,
+     1.138333
+    ],
+    "f": 0.392199,
+    "resid_mm": 101.751,
+    "palm_to_surface_mm": 76.959,
+    "bonemid_to_surface_mm": 61.126,
+    "bone_mid_to_centroid_mm": 22.039,
+    "frame_vs_bone_deg": [
+     63.215,
+     76.207,
+     56.302
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:LeftForeArm",
+    "palm_bone": "mixamorig:LeftHand",
+    "verts_in_body": 11,
+    "deepest_in_body_mm": 226.05,
+    "haft_axis": false,
+    "shield_datum": {
+     "origin_off_palm": [
+      0.01183248683810234,
+      -0.14181838929653168,
+      -0.023081962019205093
+     ],
+     "back_face_mm": 43.9587,
+     "front_face_mm": 158.9588,
+     "N_palm": [
+      0.3226780593395233,
+      -0.4662896394729614,
+      -0.8236825466156006
+     ],
+     "circular": false
+    },
+    "shield_hold_point_inplane_mm": 0.0,
+    "shield_back_face_err_mm": 0.0001,
+    "shield_ref": "M_sword_shield_shield"
+   }
+  },
+  "bone_mid_to_centroid_mm_broken": 1600.163,
+  "bone_mid_to_centroid_mm_fixed": 23.927,
+  "bone_mid_to_centroid_ceiling_mm": 191.44,
+  "source_channels": {
+   "lz_spearman_spear": {
+    "rotation_mode": "QUATERNION",
+    "location": [
+     -0.009139999747276306,
+     -0.054740000516176224,
+     -0.018219999969005585
+    ],
+    "rotation_quaternion": [
+     0.36234402656555176,
+     -0.25636085867881775,
+     -0.5605233311653137,
+     0.6991420388221741
+    ],
+    "scale": [
+     0.9999846816062927,
+     0.99998939037323,
+     0.9999927878379822
+    ],
+    "matrix_basis": [
+     [
+      -0.6059626936912537,
+      -0.21926507353782654,
+      -0.764664351940155,
+      -0.009139999747276306
+     ],
+     [
+      0.7940402030944824,
+      -0.109039805829525,
+      -0.5979849100112915,
+      -0.054740000516176224
+     ],
+     [
+      0.04773852601647377,
+      -0.9695422053337097,
+      0.24018368124961853,
+      -0.018219999969005585
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "parent_bone": "mixamorig:RightHand",
+    "parent_inverse_identity": true
+   },
+   "lz_spearman_pavise": {
+    "rotation_mode": "QUATERNION",
+    "location": [
+     -0.13135507702827454,
+     -0.019222388043999672,
+     -0.017852557823061943
+    ],
+    "rotation_quaternion": [
+     0.04033729434013367,
+     0.5878643989562988,
+     0.5592489838600159,
+     0.5831200480461121
+    ],
+    "scale": [
+     -1.000000238418579,
+     -1.000000238418579,
+     -1.000000238418579
+    ],
+    "matrix_basis": [
+     [
+      0.305576890707016,
+      -0.6104822754859924,
+      -0.7307084202766418,
+      -0.13135507702827454
+     ],
+     [
+      -0.7045682668685913,
+      0.3712271749973297,
+      -0.6047930121421814,
+      -0.019222388043999672
+     ],
+     [
+      -0.6404740214347839,
+      -0.6996445059776306,
+      0.31668803095817566,
+      -0.017852557823061943
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "parent_bone": "mixamorig:LeftForeArm",
+    "parent_inverse_identity": true
+   }
+  },
+  "broken_reproduces_published": {
+   "lz_spearman_spear": "BIT-EXACT",
+   "lz_spearman_pavise": "BIT-EXACT"
+  },
+  "grip_master_check_source": {
+   "lz_spearman_spear": {
+    "master_record": "production\\palm_rematch_lizardmen_units.json",
+    "master_verdict": "LEFT ALONE -- already on his palm-frame placement",
+    "left_alone": true,
+    "max_abs_delta_vs_master": 0.0,
+    "palm_to_surface_recorded_mm": 7.094938308000565,
+    "palm_to_surface_target_mm": 10.362685658037663,
+    "palm_to_surface_remeasured_mm": 7.095
+   },
+   "lz_spearman_pavise": {
+    "master_record": "production\\palm_rematch_lizardmen_units.json",
+    "master_verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+    "left_alone": false,
+    "max_abs_delta_vs_master": 0.0,
+    "palm_to_surface_recorded_mm": 76.95863395929337,
+    "palm_to_surface_target_mm": 0.0,
+    "palm_to_surface_remeasured_mm": 76.959,
+    "hold_point_inplane_recorded_mm": 1.666000468656264e-05,
+    "hold_point_inplane_remeasured_mm": 0.0,
+    "back_face_err_recorded_mm": 7.078051567077637e-05,
+    "back_face_err_remeasured_mm": 0.0001
+   }
+  }
+ },
+ "_law": "Nothing here re-solves a grip.  A grip is master data -- Caleb's hand, inherited verbatim -- so the only honest test is a byte diff against the record on disk."
+}

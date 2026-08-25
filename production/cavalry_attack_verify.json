@@ -1,0 +1,170 @@
+[
+ {
+  "tag": "knight_lance",
+  "gate": "shaft",
+  "built_mm": 59.2,
+  "reload_mm": 59.2,
+  "tol_mm": 140.0,
+  "elbow_deg": 70.9,
+  "ext": 0.583,
+  "raise_deg": 0.0,
+  "clip": "HE_polearm_thrust__knight",
+  "frame": 31,
+  "mount": "Idle f75",
+  "seat_drift_mm": 0.0012,
+  "seat_reload": [
+   0.03128,
+   2.35924,
+   -0.75379
+  ],
+  "head_above_hips": true,
+  "grip_source": "his own stored attack grip"
+ },
+ {
+  "tag": "knight_lance_charge",
+  "gate": "shaft",
+  "built_mm": 59.2,
+  "reload_mm": 59.2,
+  "tol_mm": 140.0,
+  "elbow_deg": 79.3,
+  "ext": 0.64,
+  "raise_deg": 0.0,
+  "clip": "-",
+  "frame": "-",
+  "mount": "Charge f11",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.04383,
+   1.84817,
+   -0.89614
+  ],
+  "head_above_hips": true,
+  "grip_source": "as built (couched charge -- his placement, untouched)"
+ },
+ {
+  "tag": "knight_spear",
+  "gate": "shaft",
+  "built_mm": 8.2,
+  "reload_mm": 8.2,
+  "tol_mm": 140.0,
+  "elbow_deg": 70.9,
+  "ext": 0.583,
+  "raise_deg": 0.0,
+  "clip": "HE_polearm_thrust__knight",
+  "frame": 31,
+  "mount": "Idle f75",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ],
+  "head_above_hips": true,
+  "grip_source": "his stored attack grip on the same armory GLB (he_provincial_spears_spear)"
+ },
+ {
+  "tag": "knight_spear_charge",
+  "gate": "shaft",
+  "built_mm": 61.7,
+  "reload_mm": 61.7,
+  "tol_mm": 140.0,
+  "elbow_deg": 79.3,
+  "ext": 0.64,
+  "raise_deg": 0.0,
+  "clip": "-",
+  "frame": "-",
+  "mount": "Charge f11",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.04382,
+   1.84818,
+   -0.89614
+  ],
+  "head_above_hips": true,
+  "grip_source": "as built (couched charge -- his placement, untouched)"
+ },
+ {
+  "tag": "knight_arming_sword",
+  "gate": "nearest",
+  "built_mm": 76.6,
+  "reload_mm": 76.6,
+  "tol_mm": 120.0,
+  "elbow_deg": 93.9,
+  "ext": 0.732,
+  "raise_deg": 22.7,
+  "clip": "HE_sword_attack",
+  "frame": 31,
+  "mount": "Idle f75",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.26554,
+   2.32355,
+   -0.75502
+  ],
+  "head_above_hips": true,
+  "grip_source": "his he_town_shieldmen_sword grip -- most raised of 4 he placed"
+ },
+ {
+  "tag": "knight_horseman_axe",
+  "gate": "nearest",
+  "built_mm": 49.4,
+  "reload_mm": 49.4,
+  "tol_mm": 120.0,
+  "elbow_deg": 108.9,
+  "ext": 0.815,
+  "raise_deg": 0.0,
+  "clip": "HE_sword_attack",
+  "frame": 13,
+  "mount": "Idle f75",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.26554,
+   2.32355,
+   -0.75502
+  ],
+  "head_above_hips": true,
+  "grip_source": "re-solved from his he_swordsman_sword grip, hand 17% up the haft"
+ },
+ {
+  "tag": "provincial_swords",
+  "gate": "nearest",
+  "built_mm": 79.6,
+  "reload_mm": 79.6,
+  "tol_mm": 120.0,
+  "elbow_deg": 88.1,
+  "ext": 0.697,
+  "raise_deg": 56.3,
+  "clip": "HE_sword_attack",
+  "frame": 34,
+  "mount": "Idle f75",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.26556,
+   2.32355,
+   -0.75502
+  ],
+  "head_above_hips": true,
+  "grip_source": "his own stored attack grip"
+ },
+ {
+  "tag": "archer",
+  "gate": "nearest",
+  "built_mm": 127.5,
+  "reload_mm": 127.5,
+  "tol_mm": 160.0,
+  "elbow_deg": 166.3,
+  "ext": 0.993,
+  "raise_deg": 0.0,
+  "clip": "HE_bow_aim__archer",
+  "frame": 32,
+  "mount": "Idle f75",
+  "seat_drift_mm": 0.0003,
+  "seat_reload": [
+   0.26556,
+   2.32355,
+   -0.75502
+  ],
+  "head_above_hips": true,
+  "grip_source": "his own stored attack grip"
+ }
+]

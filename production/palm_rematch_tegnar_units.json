@@ -1,0 +1,95 @@
+[
+ {
+  "weapon": "tg_umen_rider_sabre",
+  "ref": "M_swordsman_sword",
+  "ref_unit": "human_swordsman",
+  "haft_axis": true,
+  "hold": "grip",
+  "hand_scale": 1.62560054840301,
+  "rig_scale": 1.625599980354309,
+  "circular": false,
+  "is_shield": false,
+  "bone_mid_to_centroid_mm": 38.895583412899356,
+  "ref_bone_mid_to_centroid_mm": 23.92687980528623,
+  "dPrimary_before": 0.0,
+  "dLongAxis_before": 0.0,
+  "dRoll_before": 0.0,
+  "f_before": 0.1746386247008934,
+  "f_ref": 0.1718733434397431,
+  "resid_before_mm": 75.46228933906251,
+  "resid_ref_mm": 21.462864189355912,
+  "palm_surf_before": 95.7128182053566,
+  "bone_surf_before": 66.37188047170639,
+  "pos_err_before_mm": 83.35124095120328,
+  "palm_surf_target": 12.361577254153321,
+  "ref_palm_surf": 7.604316808283329,
+  "basis_before": [
+   [
+    0.22446253895759583,
+    0.5358189344406128,
+    0.20232094824314117,
+    0.06892838329076767
+   ],
+   [
+    -0.5529846549034119,
+    0.14616090059280396,
+    0.2264155149459839,
+    0.03741250932216644
+   ],
+   [
+    0.14914268255233765,
+    -0.2644885778427124,
+    0.534996509552002,
+    -0.05960218235850334
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "why": "his ruling 8/24: all races share the human placements, scale-normalised.  Same armory family as his arming sword (148 verts, origin in the grip, long axis local Y), so the palm-frame rotation copy addresses the same point on the haft.",
+  "rotation_touched": true,
+  "standoff_solved_mm": 1.2395433926075107e-13,
+  "standoff_if_hand_scaled_mm": 34.890043796516295,
+  "left_alone": false,
+  "dPrimary_after": 0.0,
+  "dLongAxis_after": 0.0,
+  "dRoll_after": 0.0,
+  "f_after": 0.17187343315268278,
+  "resid_after_mm": 0.00017441362009524742,
+  "pos_err_after_mm": 7.658570531391074,
+  "palm_surf_after": 20.020147785544395,
+  "bone_surf_after": 9.32078342884779,
+  "basis_after": [
+   [
+    0.22446240484714508,
+    0.5358190536499023,
+    0.2023208886384964,
+    0.0859377458691597
+   ],
+   [
+    -0.5529845356941223,
+    0.14616082608699799,
+    0.22641563415527344,
+    -0.004491905681788921
+   ],
+   [
+    0.14914275705814362,
+    -0.26448854804039,
+    0.5349965691566467,
+    -0.04830038920044899
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "moved_mm": 75.77852805431762,
+  "moved_deg": 9.652268774882642e-06,
+  "verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)"
+ }
+]

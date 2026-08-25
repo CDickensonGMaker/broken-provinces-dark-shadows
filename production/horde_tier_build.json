@@ -1,0 +1,411 @@
+{
+ "races": {
+  "goblin": {
+   "variants": [
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t1a",
+     "rung": 1,
+     "var": "a",
+     "armour_tris": 34,
+     "whole": 578,
+     "ceiling": 620,
+     "helm_tris": null,
+     "pieces": [
+      "t1_rag_belt",
+      "t1_rag_wrap"
+     ],
+     "materials": {
+      "arm_rag": "arm_rag"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t1b",
+     "rung": 1,
+     "var": "b",
+     "armour_tris": 49,
+     "whole": 593,
+     "ceiling": 620,
+     "helm_tris": null,
+     "pieces": [
+      "t2_rag_belt",
+      "t1_rag_wrap",
+      "t2_scrap_vest"
+     ],
+     "materials": {
+      "arm_rag": "arm_rag_d",
+      "arm_hide": "arm_hide_d"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t2a",
+     "rung": 2,
+     "var": "a",
+     "armour_tris": 128,
+     "whole": 672,
+     "ceiling": 780,
+     "helm_tris": 73,
+     "pieces": [
+      "t2_scrap_vest",
+      "t2_rag_belt",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_hide": "arm_hide",
+      "arm_rag": "arm_rag",
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t2b",
+     "rung": 2,
+     "var": "b",
+     "armour_tris": 151,
+     "whole": 695,
+     "ceiling": 780,
+     "helm_tris": 73,
+     "pieces": [
+      "t3_scrap_plates",
+      "t2_rag_belt",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_rag": "arm_rag_d",
+      "arm_hide": "arm_hide_d",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t2c",
+     "rung": 2,
+     "var": "c",
+     "armour_tris": 132,
+     "whole": 676,
+     "ceiling": 780,
+     "helm_tris": 73,
+     "pieces": [
+      "t2_scrap_vest",
+      "t3_rag_belt",
+      "t4_greave_l",
+      "t4_greave_r",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_hide": "arm_hide_b",
+      "arm_rag": "arm_rag_b",
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t3a",
+     "rung": 3,
+     "var": "a",
+     "armour_tris": 179,
+     "whole": 723,
+     "ceiling": 850,
+     "helm_tris": 73,
+     "pieces": [
+      "t3_scrap_plates",
+      "t3_rag_belt",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t4_greave_l",
+      "t4_greave_r",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_rag": "arm_rag",
+      "arm_hide": "arm_hide",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t3b",
+     "rung": 3,
+     "var": "b",
+     "armour_tris": 169,
+     "whole": 713,
+     "ceiling": 850,
+     "helm_tris": 73,
+     "pieces": [
+      "t3_scrap_plates",
+      "t3_rag_belt",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t4_tasset",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_rag": "arm_rag_d",
+      "arm_hide": "arm_hide_d",
+      "arm_pitted_iron": "arm_pitted_iron_d",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t3c",
+     "rung": 3,
+     "var": "c",
+     "armour_tris": 173,
+     "whole": 717,
+     "ceiling": 850,
+     "helm_tris": 73,
+     "pieces": [
+      "t3_scrap_plates",
+      "t3_rag_belt",
+      "t4_greave_l",
+      "t4_greave_r",
+      "t4_tasset",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_rag": "arm_rag_b",
+      "arm_pitted_iron": "arm_pitted_iron_b",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t4b",
+     "rung": 4,
+     "var": "b",
+     "armour_tris": 291,
+     "whole": 835,
+     "ceiling": 930,
+     "helm_tris": 73,
+     "pieces": [
+      "t3_scrap_plates",
+      "t4_rag_belt",
+      "t4_pauldron_l",
+      "t4_pauldron_r",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t4_tasset",
+      "t4_greave_l",
+      "t4_greave_r",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_rag": "arm_rag_d",
+      "arm_hide": "arm_hide_d",
+      "arm_pitted_iron": "arm_pitted_iron_d",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t4c",
+     "rung": 4,
+     "var": "c",
+     "armour_tris": 289,
+     "whole": 833,
+     "ceiling": 930,
+     "helm_tris": 73,
+     "pieces": [
+      "t4_scrap_hauberk",
+      "t5_rag_belt",
+      "t5_pauldron_l",
+      "t5_pauldron_r",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t5_tasset",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_rag": "arm_rag_b",
+      "arm_pitted_iron": "arm_pitted_iron_b",
+      "arm_hide": "arm_hide_b",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t5a",
+     "rung": 5,
+     "var": "a",
+     "armour_tris": 342,
+     "whole": 886,
+     "ceiling": 1000,
+     "helm_tris": 73,
+     "pieces": [
+      "t5_chief_plate",
+      "t5_rag_belt",
+      "t5_pauldron_l",
+      "t5_pauldron_r",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t5_tasset",
+      "t5_greave_l",
+      "t5_greave_r",
+      "t5_scrap_cape",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_pitted_iron": "arm_pitted_iron",
+      "arm_rag": "arm_rag",
+      "arm_hide": "arm_hide",
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t5b",
+     "rung": 5,
+     "var": "b",
+     "armour_tris": 342,
+     "whole": 886,
+     "ceiling": 1000,
+     "helm_tris": 73,
+     "pieces": [
+      "t5_chief_plate",
+      "t5_rag_belt",
+      "t5_pauldron_l",
+      "t5_pauldron_r",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t5_tasset",
+      "t5_greave_l",
+      "t5_greave_r",
+      "t5_scrap_cape",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_pitted_iron": "arm_pitted_iron_d",
+      "arm_rag": "arm_rag_d",
+      "arm_hide": "arm_hide_d",
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    },
+    {
+     "race": "goblin",
+     "cfg": "goblin_spearman_t5c",
+     "rung": 5,
+     "var": "c",
+     "armour_tris": 319,
+     "whole": 863,
+     "ceiling": 1000,
+     "helm_tris": 73,
+     "pieces": [
+      "t5_chief_plate",
+      "t4_rag_belt",
+      "t4_pauldron_l",
+      "t4_pauldron_r",
+      "t3_bracer_l",
+      "t3_bracer_r",
+      "t4_tasset",
+      "t5_greave_l",
+      "t5_greave_r",
+      "t2_pot_helm"
+     ],
+     "materials": {
+      "arm_pitted_iron": "arm_pitted_iron_b",
+      "arm_rag": "arm_rag_b",
+      "arm_crude_iron": "arm_crude_iron",
+      "arm_hide": "arm_hide_b",
+      "arm_bright_iron": "arm_bright_iron",
+      "arm_linen_white": "arm_linen_white"
+     }
+    }
+   ],
+   "helm": {},
+   "cfg_updates": {
+    "goblin_spearman_t1a": {
+     "helm_tris": null,
+     "armour_tris": 34,
+     "whole": 578
+    },
+    "goblin_spearman_t1b": {
+     "helm_tris": null,
+     "armour_tris": 49,
+     "whole": 593
+    },
+    "goblin_spearman_t2a": {
+     "helm_tris": 73,
+     "armour_tris": 128,
+     "whole": 672
+    },
+    "goblin_spearman_t2b": {
+     "helm_tris": 73,
+     "armour_tris": 151,
+     "whole": 695
+    },
+    "goblin_spearman_t2c": {
+     "helm_tris": 73,
+     "armour_tris": 132,
+     "whole": 676
+    },
+    "goblin_spearman_t3a": {
+     "helm_tris": 73,
+     "armour_tris": 179,
+     "whole": 723
+    },
+    "goblin_spearman_t3b": {
+     "helm_tris": 73,
+     "armour_tris": 169,
+     "whole": 713
+    },
+    "goblin_spearman_t3c": {
+     "helm_tris": 73,
+     "armour_tris": 173,
+     "whole": 717
+    },
+    "goblin_spearman_t4b": {
+     "helm_tris": 73,
+     "armour_tris": 291,
+     "whole": 835
+    },
+    "goblin_spearman_t4c": {
+     "helm_tris": 73,
+     "armour_tris": 289,
+     "whole": 833
+    },
+    "goblin_spearman_t5a": {
+     "helm_tris": 73,
+     "armour_tris": 342,
+     "whole": 886
+    },
+    "goblin_spearman_t5b": {
+     "helm_tris": 73,
+     "armour_tris": 342,
+     "whole": 886
+    },
+    "goblin_spearman_t5c": {
+     "helm_tris": 73,
+     "armour_tris": 319,
+     "whole": 863
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,472 @@
+{
+ "units": [
+  {
+   "tag": "knight_lance",
+   "rig": "PSXRig_knight",
+   "family": "pole",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 32.88,
+    "Spine2": 9.24,
+    "Head": 71.23,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "residual_cap_deg": 12.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.665,
+    "elbow_above_hand_m": 0.0404
+   },
+   "seat_err_mm": 0.0,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_knight_lance_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     10,
+     "windup"
+    ],
+    [
+     24,
+     "peak"
+    ],
+    [
+     30,
+     "peak"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "knight_lance_charge",
+   "rig": "PSXRig_knight.001",
+   "family": "pole",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 185.77,
+    "Spine2": 109.48,
+    "Head": 225.86,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "residual_cap_deg": 12.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.665,
+    "elbow_above_hand_m": 0.0365
+   },
+   "seat_err_mm": 0.0002,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_knight_lance_charge_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     10,
+     "windup"
+    ],
+    [
+     24,
+     "peak"
+    ],
+    [
+     30,
+     "peak"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "knight_spear",
+   "rig": "PSXRig_knight.002",
+   "family": "pole",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 32.88,
+    "Spine2": 9.24,
+    "Head": 71.23,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "residual_cap_deg": 12.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.665,
+    "elbow_above_hand_m": 0.0357
+   },
+   "seat_err_mm": 0.0005,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_knight_spear_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     10,
+     "windup"
+    ],
+    [
+     24,
+     "peak"
+    ],
+    [
+     30,
+     "peak"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "knight_spear_charge",
+   "rig": "PSXRig_knight.003",
+   "family": "pole",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 185.77,
+    "Spine2": 109.48,
+    "Head": 225.86,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "residual_cap_deg": 12.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.665,
+    "elbow_above_hand_m": 0.0365
+   },
+   "seat_err_mm": 0.0015,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_knight_spear_charge_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     10,
+     "windup"
+    ],
+    [
+     24,
+     "peak"
+    ],
+    [
+     30,
+     "peak"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "knight_arming_sword",
+   "rig": "PSXRig_knight.004",
+   "family": "swing",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm",
+    "RightShoulder"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 14.81,
+    "Spine2": 5.16,
+    "Head": 43.85,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "residual_cap_deg": 8.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.85,
+    "elbow_above_hand_m": 0.0531
+   },
+   "seat_err_mm": 0.001,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_knight_arming_sword_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     8,
+     "windup"
+    ],
+    [
+     20,
+     "mid"
+    ],
+    [
+     27,
+     "peak"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "knight_horseman_axe",
+   "rig": "PSXRig_knight.005",
+   "family": "swing",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm",
+    "RightShoulder"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 4.03,
+    "Spine2": 2.38,
+    "Head": 44.7,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "retrace",
+   "residual_cap_deg": 0.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 1,
+    "ext_max": 0.85,
+    "elbow_above_hand_m": 0.0531
+   },
+   "seat_err_mm": 0.001,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_knight_horseman_axe_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     8,
+     "windup"
+    ],
+    [
+     20,
+     "mid"
+    ],
+    [
+     27,
+     "peak"
+    ],
+    [
+     36,
+     "mid"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "provincial_swords",
+   "rig": "PSXRig_provincial_swords",
+   "family": "swing",
+   "animated_bones": [
+    "RightArm",
+    "RightForeArm",
+    "RightShoulder"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 4.03,
+    "Spine2": 2.38,
+    "Head": 44.7,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "residual_cap_deg": 12.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.85,
+    "elbow_above_hand_m": 0.0531
+   },
+   "seat_err_mm": 0.0019,
+   "seat_moved_mm": 0.0,
+   "action": "CAV_BEAT_provincial_swords_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "windup"
+    ],
+    [
+     8,
+     "windup"
+    ],
+    [
+     20,
+     "mid"
+    ],
+    [
+     27,
+     "peak"
+    ],
+    [
+     48,
+     "windup"
+    ]
+   ]
+  },
+  {
+   "tag": "archer",
+   "rig": "PSXRig_archer",
+   "family": "archer",
+   "beat_apex_to_draw_hand_mm": 0.0,
+   "nock_bow_elbow_flex_deg": -31.5,
+   "nock_bow_elbow_deg": 134.8,
+   "nock_miss_mm": 0.0,
+   "loose_miss_mm": 0.0,
+   "loose_follow_through_mm": [
+    70.0,
+    70.0
+   ],
+   "nock": {
+    "swivel_deg": 130.0,
+    "bend_deg": 122.5
+   },
+   "loose": {
+    "swivel_deg": 155.0,
+    "bend_deg": 37.5
+   },
+   "animated_bones": [
+    "LeftForeArm",
+    "RightArm",
+    "RightForeArm"
+   ],
+   "beat_vs_own_mm": {
+    "LeftHand": 723.45,
+    "Spine2": 44.73,
+    "Head": 84.16,
+    "LeftFoot": 0.0,
+    "RightFoot": 0.0,
+    "Hips": 0.0
+   },
+   "recovery_style": "direct",
+   "string_off_hand_before_resolve_mm": 221.1,
+   "string_off_hand_after_resolve_mm": 0.0,
+   "residual_cap_deg": 12.0,
+   "gate": {
+    "anat": 0,
+    "elbow_in_horse": 0,
+    "elbow_in_torso": 0,
+    "weapon_in_horse_between_beats": 0,
+    "weapon_in_horse_at_his_beats": 0,
+    "ext_max": 0.887,
+    "elbow_above_hand_m": 0.0
+   },
+   "seat_err_mm": 0.0019,
+   "seat_moved_mm": 0.002,
+   "action": "CAV_BEAT_archer_rider",
+   "frames": 48,
+   "beat_frames": [
+    [
+     1,
+     "nock"
+    ],
+    [
+     6,
+     "nock"
+    ],
+    [
+     26,
+     "mid_draw"
+    ],
+    [
+     29,
+     "loose"
+    ],
+    [
+     48,
+     "nock"
+    ]
+   ],
+   "drawn_at_beat": 1.0,
+   "drawn_at_nock": 0.0
+  }
+ ],
+ "notes": [],
+ "ride": {
+  "rider": "CAV_RIDE_lance_couched",
+  "mount": "CAV_RIDE_lance_couched_mount",
+  "frames": 48,
+  "source": "his lance wind-back beat, held; horse WalkSlow 0-47"
+ }
+}

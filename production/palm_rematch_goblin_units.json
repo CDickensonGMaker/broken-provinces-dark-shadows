@@ -1,0 +1,112 @@
+[
+ {
+  "weapon": "gb_spearman_spear",
+  "ref": "D_lizard_spear",
+  "ref_unit": "lizardman_spearman",
+  "hold": "grip_shoulder",
+  "hand_scale": 0.7000002701061889,
+  "rig_scale": 0.699999988079071,
+  "circular": false,
+  "is_shield": false,
+  "bone_mid_to_centroid_mm": 16.748840474448325,
+  "ref_bone_mid_to_centroid_mm": 23.927033675023733,
+  "dPrimary_before": 90.00004951887148,
+  "dLongAxis_before": 90.00004951887148,
+  "dRoll_before": 0.0,
+  "f_before": 0.18031713051298154,
+  "f_ref": 0.1793258463650927,
+  "resid_before_mm": 3.013365887335946,
+  "resid_ref_mm": 4.031859928048098,
+  "palm_surf_before": 2.737608505412936,
+  "bone_surf_before": 5.988808814436197,
+  "pos_err_before_mm": 2.2288495294607857,
+  "palm_surf_target": 4.966458034873722,
+  "ref_palm_surf": 7.094940170645714,
+  "basis_before": [
+   [
+    -0.739446759223938,
+    0.933081865310669,
+    -0.2675620913505554,
+    -0.03720000013709068
+   ],
+   [
+    0.968948483467102,
+    0.7296939492225647,
+    -0.13306476175785065,
+    -0.07932999730110168
+   ],
+   [
+    0.05824889987707138,
+    -0.2930864095687866,
+    -1.1831117868423462,
+    0.014299999922513962
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "why": "same armory shaft as the lizard's, which is itself 0.027 deg from his.  Roll about a square shaft is NOT his data -- his master is a 29-vert box with no head flat to read one from -- so the lizard's roll is adopted and that choice is recorded here, not hidden.",
+  "rotation_touched": true,
+  "standoff_solved_mm": 17.727944068610654,
+  "standoff_if_hand_scaled_mm": 2.822303038663988,
+  "left_alone": false,
+  "dPrimary_after": 0.0,
+  "dLongAxis_after": 0.0,
+  "dRoll_after": 0.019782341029446364,
+  "f_after": 0.17932576395703625,
+  "resid_after_mm": 17.72807223900102,
+  "pos_err_after_mm": 4.3857700804394995e-06,
+  "palm_surf_after": 4.9664536491036415,
+  "bone_surf_after": 6.811533588916063,
+  "basis_after": [
+   [
+    -0.7394457459449768,
+    -0.2675599455833435,
+    -0.9330986142158508,
+    0.022431649267673492
+   ],
+   [
+    0.9689491391181946,
+    -0.13306093215942383,
+    -0.7297070026397705,
+    -0.03652936965227127
+   ],
+   [
+    0.0582515224814415,
+    -1.1830898523330688,
+    0.2930929660797119,
+    0.03736409172415733
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "moved_mm": 53.85810497880487,
+  "moved_deg": 45.0000287998745,
+  "verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+  "loc_after": [
+   0.022432,
+   -0.036529,
+   0.037364
+  ],
+  "quat_after": [
+   0.362343,
+   -0.256361,
+   -0.560522,
+   0.699143
+  ],
+  "scale_after": [
+   1.220261,
+   1.220244,
+   1.220266
+  ],
+  "det_after": 1.8169947862625122,
+  "det_before": 1.816994547843933
+ }
+]

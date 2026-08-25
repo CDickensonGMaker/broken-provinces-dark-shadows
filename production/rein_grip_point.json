@@ -1,0 +1,75 @@
+{
+ "note": "Left (rein) hand station for every mounted human unit.  The reins terminate here.  mount_local is the world point with the row offset removed, i.e. the horse standing at the origin facing -Y.",
+ "law": "RIDING HAND LAW, Caleb 2026-08-22: on every mounted unit except the archer the free hand holds reins above the pommel and never floats off to the side.",
+ "shared": [
+  0.14021,
+  -0.45149,
+  1.686
+ ],
+ "shared_note": "One point for the tack to terminate at, the median of the per-unit stations.  They differ by up to 60 mm only because the rider is not centred on the horse -- hip x is +26 mm on the lance and +85 mm on the spear -- and because the charge variants sit on a different gait.",
+ "units": {
+  "knight_lance": {
+   "mount_local": [
+    0.08299,
+    -0.53391,
+    1.75123
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 100.9
+  },
+  "knight_lance_charge": {
+   "mount_local": [
+    0.00515,
+    -0.21239,
+    1.50893
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 99.3
+  },
+  "knight_spear": {
+   "mount_local": [
+    0.14021,
+    -0.49149,
+    1.75123
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 100.6
+  },
+  "knight_spear_charge": {
+   "mount_local": [
+    0.00515,
+    -0.21239,
+    1.50893
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 99.3
+  },
+  "knight_arming_sword": {
+   "mount_local": [
+    0.14021,
+    -0.45149,
+    1.686
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 99.6
+  },
+  "knight_horseman_axe": {
+   "mount_local": [
+    0.14021,
+    -0.51149,
+    1.75123
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 100.1
+  },
+  "provincial_swords": {
+   "mount_local": [
+    0.14021,
+    -0.44149,
+    1.686
+   ],
+   "miss_mm": 0.0,
+   "elbow_deg": 98.6
+  }
+ }
+}

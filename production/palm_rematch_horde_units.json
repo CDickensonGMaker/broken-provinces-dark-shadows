@@ -1,0 +1,112 @@
+[
+ {
+  "weapon": "or_bruiser_choppa",
+  "ref": "M_swordsman_sword",
+  "ref_unit": "human_swordsman",
+  "hold": "grip",
+  "hand_scale": 1.2308326862016608,
+  "rig_scale": 1.0499999523162842,
+  "circular": false,
+  "is_shield": false,
+  "bone_mid_to_centroid_mm": 50.47895425896795,
+  "ref_bone_mid_to_centroid_mm": 23.92687980528623,
+  "dPrimary_before": 6.670904076668776,
+  "dLongAxis_before": 6.670904076668776,
+  "dRoll_before": 11.904721517024976,
+  "f_before": 0.18704570029171438,
+  "f_ref": 0.1718733434397431,
+  "resid_before_mm": 63.00128665736769,
+  "resid_ref_mm": 21.462864189355912,
+  "palm_surf_before": 29.44430708885193,
+  "bone_surf_before": 7.36004626378417,
+  "pos_err_before_mm": 21.459774802756513,
+  "palm_surf_target": 7.984532286095414,
+  "ref_palm_surf": 7.604316808283329,
+  "basis_before": [
+   [
+    0.3648882806301117,
+    0.8710280656814575,
+    0.32889264822006226,
+    0.027799999341368675
+   ],
+   [
+    -0.8989324569702148,
+    0.2376008778810501,
+    0.36806154251098633,
+    -0.02710000053048134
+   ],
+   [
+    0.24244654178619385,
+    -0.4299536347389221,
+    0.8696901798248291,
+    -0.037939999252557755
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "why": "choppa and arming sword are the same armory family -- 148 verts, origin in the grip, pommel at local y -0.190 on BOTH -- so a palm-frame rotation copy addresses the same point on the haft.",
+  "rotation_touched": true,
+  "standoff_solved_mm": 16.16306509822608,
+  "standoff_if_hand_scaled_mm": 26.417194783766366,
+  "left_alone": false,
+  "dPrimary_after": 0.0,
+  "dLongAxis_after": 0.0,
+  "dRoll_after": 0.0,
+  "f_after": 0.17187321378346715,
+  "resid_after_mm": 16.163211059982007,
+  "pos_err_after_mm": 4.818601628819863e-05,
+  "palm_surf_after": 7.984580472111702,
+  "bone_surf_after": 42.59707033634186,
+  "basis_after": [
+   [
+    0.2809869647026062,
+    0.9137670397758484,
+    0.29339471459388733,
+    0.02231392078101635
+   ],
+   [
+    -0.9577547907829285,
+    0.24746602773666382,
+    0.14652742445468903,
+    0.04086215794086456
+   ],
+   [
+    0.0612865649163723,
+    -0.3221724331378937,
+    0.9446957111358643,
+    -0.04268527403473854
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "moved_mm": 71.7655579912604,
+  "moved_deg": 6.820259343981459,
+  "verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+  "loc_after": [
+   0.022314,
+   0.040862,
+   -0.042685
+  ],
+  "quat_after": [
+   0.786312,
+   -0.149018,
+   0.073796,
+   -0.59503
+  ],
+  "scale_after": [
+   1.000002,
+   1.000002,
+   1.0
+  ],
+  "det_after": 1.0000046491622925,
+  "det_before": 1.0000041723251343
+ }
+]

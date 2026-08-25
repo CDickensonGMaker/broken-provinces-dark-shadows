@@ -207,6 +207,12 @@ func _create_human_regiments() -> Array:
 	archers.set_meta("upkeep_cost", 18)
 	regiments.append(archers)
 
+	# 8/24 decree: code-built armies must ship explicit tiers or the refit
+	# FAIL-on-unset gate names them the moment the tab opens.
+	for r: RegimentData in regiments:
+		r.equipment_tier = 2
+		r.equipment_tier_cap = 4
+
 	return regiments
 
 
@@ -214,7 +220,7 @@ func _create_orc_regiments() -> Array:
 	var regiments: Array = []
 
 	var orc_boyz := RegimentData.new()
-	orc_boyz.regiment_name = "Orc Boyz"
+	orc_boyz.regiment_name = "Gate-Breakers"
 	orc_boyz.unit_type = UnitType.Type.INFANTRY
 	orc_boyz.max_soldiers = 50
 	orc_boyz.current_soldiers = 50
@@ -225,12 +231,12 @@ func _create_orc_regiments() -> Array:
 	orc_boyz.armor = 4
 	orc_boyz.charge_bonus = 6
 	orc_boyz.base_morale = 80.0
-	orc_boyz.faction_color = Color(0.4, 0.6, 0.3)
+	orc_boyz.faction_color = Color(0.55, 0.34, 0.14)
 	orc_boyz.set_meta("upkeep_cost", 12)
 	regiments.append(orc_boyz)
 
 	var big_uns := RegimentData.new()
-	big_uns.regiment_name = "Big 'Uns"
+	big_uns.regiment_name = "Span-Holders"
 	big_uns.unit_type = UnitType.Type.INFANTRY
 	big_uns.max_soldiers = 30
 	big_uns.current_soldiers = 30
@@ -241,12 +247,12 @@ func _create_orc_regiments() -> Array:
 	big_uns.armor = 6
 	big_uns.charge_bonus = 10
 	big_uns.base_morale = 90.0
-	big_uns.faction_color = Color(0.4, 0.6, 0.3)
+	big_uns.faction_color = Color(0.55, 0.34, 0.14)
 	big_uns.set_meta("upkeep_cost", 20)
 	regiments.append(big_uns)
 
 	var goblins := RegimentData.new()
-	goblins.regiment_name = "Goblin Arrerz"
+	goblins.regiment_name = "Hold Crossbows"
 	goblins.unit_type = UnitType.Type.RANGED
 	goblins.max_soldiers = 40
 	goblins.current_soldiers = 40
@@ -260,8 +266,13 @@ func _create_orc_regiments() -> Array:
 	goblins.current_ammo = 20
 	goblins.range_distance = 35.0
 	goblins.base_morale = 40.0
-	goblins.faction_color = Color(0.4, 0.6, 0.3)
+	goblins.faction_color = Color(0.55, 0.34, 0.14)
 	goblins.set_meta("upkeep_cost", 8)
 	regiments.append(goblins)
+
+	# 8/24 decree: explicit tiers for the refit gate (horde caps at t5).
+	for r: RegimentData in regiments:
+		r.equipment_tier = 2
+		r.equipment_tier_cap = 5
 
 	return regiments

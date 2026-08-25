@@ -1,0 +1,15 @@
+{
+ "ruling": "Caleb 2026-08-23: 'knight lance 2 and knight spear 2 have their spears wrong it needs to match the other ones who have it correctly.' All pole carriers of the same weapon carry at the SAME angle - the reference carries are he_knight_lance.001 (PSXRig_knight.001) and he_knight_spear (PSXRig_knight.002).",
+ "fixed_in": "production/human_review_scene.blend 2026-08-23 (live)",
+ "method": {
+  "identical_meshes": "raw matrix_basis copy (lance pair)",
+  "different_meshes": "world-relationship transfer (spear pair): shaft direction + fist fraction (0.66) expressed in the RightHand bone frame, re-solved onto the target's own mesh axis. TIP IDENTIFICATION MATTERS: find the tip by smaller cross-section near the end, NOT by height or by max-along-axis - the two spear meshes store the head at opposite local ends, and the naive read had the ends backwards (true carry is tip UP +8.4 deg, z 1.58)."
+ },
+ "reference_carry": {"tip_elevation_deg": 8.4, "tip_z_world": 1.58, "fist_fraction_from_butt": 0.66},
+ "STILL_CARRIES_THE_OLD_DROOP": [
+  "production/cavalry_attack_review.blend (he_knight_lance/spear copies there)",
+  "assets/models/units/human_empire/human_cavalry_knight_lance.blend + human_cavalry_knight_spear.blend (whichever of each pair drooped)",
+  "any GLB exports built before 2026-08-23"
+ ],
+ "note": "apply this unification in the next rebuild/refit pass alongside mounted_riding_pose.json"
+}

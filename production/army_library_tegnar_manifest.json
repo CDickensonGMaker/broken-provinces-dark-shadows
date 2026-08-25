@@ -1,0 +1,791 @@
+{
+ "aabb_overlaps": [],
+ "action_names": [
+  "CAV_BEAT_tegnar_umen_rider_rider",
+  "TG_CAV_BEAT_tegnar_umen_rider_rider",
+  "TG_cav_carry",
+  "TG_cav_carry_b",
+  "TG_death_back",
+  "TG_death_left",
+  "TG_death_right",
+  "TG_hit_react",
+  "TG_shoulder_idle",
+  "TG_shoulder_march",
+  "TG_sword_attack",
+  "TG_sword_attack_b",
+  "TG_sword_attack_c",
+  "TG_sword_attack_d",
+  "TG_sword_attack_e",
+  "TG_sword_block",
+  "TG_sword_death",
+  "TG_sword_idle",
+  "TG_sword_run",
+  "TG_sword_walk",
+  "TG_turn_left",
+  "TG_turn_right",
+  "tg_heavy_horse_Charge",
+  "tg_heavy_horse_Death",
+  "tg_heavy_horse_Idle",
+  "tg_heavy_horse_Run",
+  "tg_heavy_horse_Walk",
+  "tg_heavy_horse_WalkSlow"
+ ],
+ "actions": 28,
+ "actions_without_fake_user": [],
+ "armatures": 2,
+ "bytes": 3485710,
+ "dedupe": {
+  "actions_kept_distinct": [],
+  "actions_merged": [],
+  "armature_data_kept_distinct": [],
+  "armature_data_merged": [
+   [
+    "PSXRig_tegnar_data.001",
+    "PSXRig_tegnar_data"
+   ]
+  ],
+  "images_kept_distinct": [],
+  "images_merged": [
+   [
+    "tg_units_sheet.001",
+    "tg_units_sheet"
+   ],
+   [
+    "weapon_atlas.001",
+    "weapon_atlas"
+   ]
+  ],
+  "materials_kept_distinct": [],
+  "materials_merged": [
+   [
+    "tg_units_mat.001",
+    "tg_units_mat"
+   ],
+   [
+    "wpn_atlas.001",
+    "wpn_atlas"
+   ]
+  ],
+  "meshes_kept_distinct": [],
+  "meshes_merged": [
+   [
+    "tg_umen_rider_apron_mesh.001",
+    "tg_umen_rider_apron_mesh"
+   ],
+   [
+    "tg_umen_rider_belt_mesh.001",
+    "tg_umen_rider_belt_mesh"
+   ],
+   [
+    "tg_umen_rider_body_mesh.001",
+    "tg_umen_rider_body_mesh"
+   ],
+   [
+    "tg_umen_rider_cloak_mesh.001",
+    "tg_umen_rider_cloak_mesh"
+   ],
+   [
+    "tg_umen_rider_ears_mesh.001",
+    "tg_umen_rider_ears_mesh"
+   ],
+   [
+    "tg_umen_rider_helm_mesh.001",
+    "tg_umen_rider_helm_mesh"
+   ],
+   [
+    "tg_umen_rider_muzzle_mesh.001",
+    "tg_umen_rider_muzzle_mesh"
+   ],
+   [
+    "tg_umen_rider_sabre_mesh.001",
+    "tg_umen_rider_sabre_mesh"
+   ],
+   [
+    "tg_umen_rider_tusks_mesh.001",
+    "tg_umen_rider_tusks_mesh"
+   ],
+   [
+    "tg_umen_rider_yoke_mesh.001",
+    "tg_umen_rider_yoke_mesh"
+   ]
+  ],
+  "mount_clips_folded_identical": [],
+  "mount_clips_renamed": [
+   [
+    "Charge",
+    "tg_heavy_horse_Charge",
+    "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend"
+   ],
+   [
+    "Death",
+    "tg_heavy_horse_Death",
+    "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend"
+   ],
+   [
+    "Idle",
+    "tg_heavy_horse_Idle",
+    "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend"
+   ],
+   [
+    "Run",
+    "tg_heavy_horse_Run",
+    "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend"
+   ],
+   [
+    "Walk",
+    "tg_heavy_horse_Walk",
+    "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend"
+   ],
+   [
+    "WalkSlow",
+    "tg_heavy_horse_WalkSlow",
+    "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend"
+   ]
+  ],
+  "mount_clips_same_name_different_content": []
+ },
+ "duplicate_named_datablocks": [],
+ "figures": {
+  "tegnar_cavalry_umen_rider": {
+   "aabb": [
+    [
+     -0.0,
+     2.89477,
+     0.00243
+    ],
+    [
+     1.39682,
+     6.63637,
+     3.87313
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend",
+   "collection": "tegnar_cavalry_umen_rider",
+   "config": null,
+   "group": "tegnar",
+   "key": "tegnar_cavalry_umen_rider",
+   "kind": "cavalry",
+   "min_z": 0.00243,
+   "object_names": [
+    "tegnar_cavalry_umen_rider__mount_rig",
+    "tegnar_cavalry_umen_rider__rider_rig",
+    "tegnar_cavalry_umen_rider__tg_heavy_horse",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_apron",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_belt",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_body",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_cloak",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_ears",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_helm",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_muzzle",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_sabre",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_tusks",
+    "tegnar_cavalry_umen_rider__tg_umen_rider_yoke"
+   ],
+   "objects": 13,
+   "source_objects": [
+    "tg_heavy_horse",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt",
+    "tg_umen_rider_body",
+    "tg_umen_rider_cloak",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_yoke"
+   ],
+   "tier": null,
+   "tris": 1443,
+   "unit_id": "tegnar_cavalry_umen_rider",
+   "variant": ""
+  },
+  "tegnar_umen_rider_signed": {
+   "aabb": [
+    [
+     28.08892,
+     -0.0,
+     -0.00018
+    ],
+    [
+     30.80991,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_signed",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_signed",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_signed__rig",
+    "tegnar_umen_rider_signed__tg_umen_rider_apron",
+    "tegnar_umen_rider_signed__tg_umen_rider_belt",
+    "tegnar_umen_rider_signed__tg_umen_rider_body",
+    "tegnar_umen_rider_signed__tg_umen_rider_cloak",
+    "tegnar_umen_rider_signed__tg_umen_rider_ears",
+    "tegnar_umen_rider_signed__tg_umen_rider_helm",
+    "tegnar_umen_rider_signed__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_signed__tg_umen_rider_sabre",
+    "tegnar_umen_rider_signed__tg_umen_rider_tusks",
+    "tegnar_umen_rider_signed__tg_umen_rider_yoke"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_cloak",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt",
+    "tg_umen_rider_sabre"
+   ],
+   "tier": null,
+   "tris": 753,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "signed"
+  },
+  "tegnar_umen_rider_t1a": {
+   "aabb": [
+    [
+     0.0,
+     -0.0,
+     -0.00018
+    ],
+    [
+     2.72099,
+     2.49477,
+     2.94604
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t1a",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t1a",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t1a__rig",
+    "tegnar_umen_rider_t1a__tg_t1_headwrap",
+    "tegnar_umen_rider_t1a__tg_umen_rider_apron",
+    "tegnar_umen_rider_t1a__tg_umen_rider_belt",
+    "tegnar_umen_rider_t1a__tg_umen_rider_body",
+    "tegnar_umen_rider_t1a__tg_umen_rider_cloak",
+    "tegnar_umen_rider_t1a__tg_umen_rider_ears",
+    "tegnar_umen_rider_t1a__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t1a__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t1a__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t1a__tg_umen_rider_yoke"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_t1_headwrap",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt",
+    "tg_umen_rider_cloak"
+   ],
+   "tier": 1,
+   "tris": 683,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "a"
+  },
+  "tegnar_umen_rider_t1b": {
+   "aabb": [
+    [
+     3.12099,
+     -0.0,
+     -0.00018
+    ],
+    [
+     5.84198,
+     2.49477,
+     2.94604
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t1b",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t1b",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t1b__rig",
+    "tegnar_umen_rider_t1b__tg_body_b",
+    "tegnar_umen_rider_t1b__tg_t1_headwrap",
+    "tegnar_umen_rider_t1b__tg_umen_rider_apron",
+    "tegnar_umen_rider_t1b__tg_umen_rider_cloak",
+    "tegnar_umen_rider_t1b__tg_umen_rider_ears",
+    "tegnar_umen_rider_t1b__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t1b__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t1b__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t1b__tg_umen_rider_yoke"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "tg_body_b",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_t1_headwrap",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_cloak"
+   ],
+   "tier": 1,
+   "tris": 667,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "b"
+  },
+  "tegnar_umen_rider_t1c": {
+   "aabb": [
+    [
+     6.24198,
+     -0.0,
+     -0.00018
+    ],
+    [
+     8.96297,
+     2.49477,
+     2.94604
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t1c",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t1c",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t1c__rig",
+    "tegnar_umen_rider_t1c__tg_body_c",
+    "tegnar_umen_rider_t1c__tg_t1_headwrap",
+    "tegnar_umen_rider_t1c__tg_umen_rider_apron",
+    "tegnar_umen_rider_t1c__tg_umen_rider_belt",
+    "tegnar_umen_rider_t1c__tg_umen_rider_ears",
+    "tegnar_umen_rider_t1c__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t1c__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t1c__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t1c__tg_umen_rider_yoke"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "tg_body_c",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_t1_headwrap",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt"
+   ],
+   "tier": 1,
+   "tris": 674,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "c"
+  },
+  "tegnar_umen_rider_t2a": {
+   "aabb": [
+    [
+     9.36297,
+     -0.0,
+     -0.00018
+    ],
+    [
+     12.08397,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t2a",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t2a",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t2a__rig",
+    "tegnar_umen_rider_t2a__tg_umen_rider_apron",
+    "tegnar_umen_rider_t2a__tg_umen_rider_belt",
+    "tegnar_umen_rider_t2a__tg_umen_rider_body",
+    "tegnar_umen_rider_t2a__tg_umen_rider_cloak",
+    "tegnar_umen_rider_t2a__tg_umen_rider_ears",
+    "tegnar_umen_rider_t2a__tg_umen_rider_helm",
+    "tegnar_umen_rider_t2a__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t2a__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t2a__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t2a__tg_umen_rider_yoke"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt",
+    "tg_umen_rider_cloak"
+   ],
+   "tier": 2,
+   "tris": 753,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "a"
+  },
+  "tegnar_umen_rider_t2b": {
+   "aabb": [
+    [
+     12.48396,
+     -0.0,
+     -0.00018
+    ],
+    [
+     15.20496,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t2b",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t2b",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t2b__rig",
+    "tegnar_umen_rider_t2b__tg_body_b",
+    "tegnar_umen_rider_t2b__tg_umen_rider_apron",
+    "tegnar_umen_rider_t2b__tg_umen_rider_cloak",
+    "tegnar_umen_rider_t2b__tg_umen_rider_ears",
+    "tegnar_umen_rider_t2b__tg_umen_rider_helm",
+    "tegnar_umen_rider_t2b__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t2b__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t2b__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t2b__tg_umen_rider_yoke"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "tg_body_b",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_cloak"
+   ],
+   "tier": 2,
+   "tris": 737,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "b"
+  },
+  "tegnar_umen_rider_t2c": {
+   "aabb": [
+    [
+     15.60496,
+     -0.0,
+     -0.00018
+    ],
+    [
+     18.32595,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t2c",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t2c",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t2c__rig",
+    "tegnar_umen_rider_t2c__tg_body_c",
+    "tegnar_umen_rider_t2c__tg_umen_rider_apron",
+    "tegnar_umen_rider_t2c__tg_umen_rider_belt",
+    "tegnar_umen_rider_t2c__tg_umen_rider_ears",
+    "tegnar_umen_rider_t2c__tg_umen_rider_helm",
+    "tegnar_umen_rider_t2c__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t2c__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t2c__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t2c__tg_umen_rider_yoke"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "tg_body_c",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_umen_rider_belt"
+   ],
+   "tier": 2,
+   "tris": 744,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "c"
+  },
+  "tegnar_umen_rider_t3a": {
+   "aabb": [
+    [
+     18.72595,
+     -0.0,
+     -0.00018
+    ],
+    [
+     21.44694,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t3a",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t3a",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t3a__rig",
+    "tegnar_umen_rider_t3a__tg_t3_bracer_l",
+    "tegnar_umen_rider_t3a__tg_t3_bracer_r",
+    "tegnar_umen_rider_t3a__tg_t3_chest_band",
+    "tegnar_umen_rider_t3a__tg_t3_pauldron_l",
+    "tegnar_umen_rider_t3a__tg_t3_pauldron_r",
+    "tegnar_umen_rider_t3a__tg_t3_wide_belt",
+    "tegnar_umen_rider_t3a__tg_umen_rider_apron",
+    "tegnar_umen_rider_t3a__tg_umen_rider_body",
+    "tegnar_umen_rider_t3a__tg_umen_rider_cloak",
+    "tegnar_umen_rider_t3a__tg_umen_rider_ears",
+    "tegnar_umen_rider_t3a__tg_umen_rider_helm",
+    "tegnar_umen_rider_t3a__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t3a__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t3a__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t3a__tg_umen_rider_yoke"
+   ],
+   "objects": 16,
+   "source_objects": [
+    "tg_umen_rider_body",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_t3_wide_belt",
+    "tg_t3_pauldron_l",
+    "tg_t3_pauldron_r",
+    "tg_t3_bracer_l",
+    "tg_t3_bracer_r",
+    "tg_t3_chest_band",
+    "tg_umen_rider_cloak"
+   ],
+   "tier": 3,
+   "tris": 873,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "a"
+  },
+  "tegnar_umen_rider_t3b": {
+   "aabb": [
+    [
+     21.84694,
+     -0.0,
+     -0.00018
+    ],
+    [
+     24.56793,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t3b",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t3b",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t3b__rig",
+    "tegnar_umen_rider_t3b__tg_body_b",
+    "tegnar_umen_rider_t3b__tg_t3_bracer_l",
+    "tegnar_umen_rider_t3b__tg_t3_bracer_r",
+    "tegnar_umen_rider_t3b__tg_t3_pauldron_l",
+    "tegnar_umen_rider_t3b__tg_t3_pauldron_r",
+    "tegnar_umen_rider_t3b__tg_t3_wide_belt",
+    "tegnar_umen_rider_t3b__tg_umen_rider_apron",
+    "tegnar_umen_rider_t3b__tg_umen_rider_cloak",
+    "tegnar_umen_rider_t3b__tg_umen_rider_ears",
+    "tegnar_umen_rider_t3b__tg_umen_rider_helm",
+    "tegnar_umen_rider_t3b__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t3b__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t3b__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t3b__tg_umen_rider_yoke"
+   ],
+   "objects": 15,
+   "source_objects": [
+    "tg_body_b",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_t3_wide_belt",
+    "tg_t3_pauldron_l",
+    "tg_t3_pauldron_r",
+    "tg_t3_bracer_l",
+    "tg_t3_bracer_r",
+    "tg_umen_rider_cloak"
+   ],
+   "tier": 3,
+   "tris": 857,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "b"
+  },
+  "tegnar_umen_rider_t3c": {
+   "aabb": [
+    [
+     24.96793,
+     -0.0,
+     -0.00018
+    ],
+    [
+     27.68892,
+     2.49477,
+     3.06409
+    ]
+   ],
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "collection": "tegnar_umen_rider_t3c",
+   "config": "34_tegnar_umen_rider.json",
+   "group": "tegnar",
+   "key": "tegnar_umen_rider_t3c",
+   "kind": "foot",
+   "min_z": -0.00018,
+   "object_names": [
+    "tegnar_umen_rider_t3c__rig",
+    "tegnar_umen_rider_t3c__tg_body_c",
+    "tegnar_umen_rider_t3c__tg_t3_bracer_l",
+    "tegnar_umen_rider_t3c__tg_t3_bracer_r",
+    "tegnar_umen_rider_t3c__tg_t3_chest_band",
+    "tegnar_umen_rider_t3c__tg_t3_pauldron_l",
+    "tegnar_umen_rider_t3c__tg_t3_pauldron_r",
+    "tegnar_umen_rider_t3c__tg_t3_wide_belt",
+    "tegnar_umen_rider_t3c__tg_umen_rider_apron",
+    "tegnar_umen_rider_t3c__tg_umen_rider_ears",
+    "tegnar_umen_rider_t3c__tg_umen_rider_helm",
+    "tegnar_umen_rider_t3c__tg_umen_rider_muzzle",
+    "tegnar_umen_rider_t3c__tg_umen_rider_sabre",
+    "tegnar_umen_rider_t3c__tg_umen_rider_tusks",
+    "tegnar_umen_rider_t3c__tg_umen_rider_yoke"
+   ],
+   "objects": 15,
+   "source_objects": [
+    "tg_body_c",
+    "tg_umen_rider_muzzle",
+    "tg_umen_rider_ears",
+    "tg_umen_rider_tusks",
+    "tg_umen_rider_sabre",
+    "tg_umen_rider_helm",
+    "tg_umen_rider_yoke",
+    "tg_umen_rider_apron",
+    "tg_t3_wide_belt",
+    "tg_t3_pauldron_l",
+    "tg_t3_pauldron_r",
+    "tg_t3_bracer_l",
+    "tg_t3_bracer_r",
+    "tg_t3_chest_band"
+   ],
+   "tier": 3,
+   "tris": 864,
+   "unit_id": "tegnar_umen_rider",
+   "variant": "c"
+  }
+ },
+ "figures_built": 11,
+ "figures_expected": 11,
+ "images": [
+  [
+   "mount_atlas",
+   256,
+   512
+  ],
+  [
+   "tg_units_sheet",
+   256,
+   256
+  ],
+  [
+   "weapon_atlas",
+   256,
+   256
+  ]
+ ],
+ "load_diff": [
+  {
+   "actions": 18,
+   "blend": "assets/models/units/tegnar/tegnar_units.blend",
+   "objects": 20
+  },
+  {
+   "actions": 10,
+   "blend": "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend",
+   "objects": 14
+  }
+ ],
+ "materials": [
+  "mount_mat",
+  "tg_units_mat",
+  "wpn_atlas"
+ ],
+ "mb": 3.324,
+ "meshes": 20,
+ "objects": 132,
+ "path": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\libraries\\tegnar_army_library.blend",
+ "riding_pose": [
+  {
+   "blend": "assets/models/units/tegnar/tegnar_cavalry_umen_rider.blend",
+   "elbow_deg": 125.2853,
+   "elbow_signature_deg": 125.2854,
+   "figure": "tegnar_cavalry_umen_rider",
+   "mode": "checked, not written",
+   "per_bone": {
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0,
+    "mixamorig:Spine": 0.0
+   },
+   "result": "PASS -- his seated pose is in the file",
+   "rider": "tegnar_cavalry_umen_rider",
+   "worst_quat_delta": 0.0
+  }
+ ],
+ "seconds": 5.0,
+ "source_named_datablocks_kept": []
+}

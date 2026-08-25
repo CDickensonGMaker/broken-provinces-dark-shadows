@@ -1,0 +1,462 @@
+{
+ "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\siege\\horde\\stonehurler.blend",
+ "glb": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\export\\siege\\horde\\stonehurler.glb",
+ "tris": 868,
+ "contact_tol_m": 0.01,
+ "parts": 45,
+ "floaters": [],
+ "below_ground": [],
+ "rows": [
+  {
+   "part": "AFrame_-1",
+   "id": 0,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.10743,
+   "overlaps": 113,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "AFrame_1",
+   "id": 1,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.10743,
+   "overlaps": 104,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "CenterBeam",
+   "id": 2,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.08504,
+   "overlaps": 157,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "CrossRail_-0.35",
+   "id": 3,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.08504,
+   "overlaps": 68,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "CrossRail_0.35",
+   "id": 4,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.08504,
+   "overlaps": 103,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "DiagBrace_-1",
+   "id": 5,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.10452,
+   "overlaps": 32,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "DiagBrace_1",
+   "id": 6,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.10452,
+   "overlaps": 38,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "Foot_0",
+   "id": 7,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.02437,
+   "overlaps": 26,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "Foot_1",
+   "id": 8,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.02437,
+   "overlaps": 22,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "Foot_2",
+   "id": 9,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.01919,
+   "overlaps": 20,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "Foot_3",
+   "id": 10,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.0,
+   "overlaps": 20,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "Projectile",
+   "id": 11,
+   "tris": 36,
+   "gap_m": 0.0,
+   "min_z": 1.05739,
+   "overlaps": 37,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "RearBrace_-1",
+   "id": 12,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.11126,
+   "overlaps": 8,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "RearBrace_1",
+   "id": 13,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.11126,
+   "overlaps": 10,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "SideRail_-1",
+   "id": 14,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.08504,
+   "overlaps": 105,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "SideRail_1",
+   "id": 15,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.08504,
+   "overlaps": 120,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "Spoon.001",
+   "id": 16,
+   "tris": 56,
+   "gap_m": 0.0,
+   "min_z": 0.9241,
+   "overlaps": 51,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "StopBar",
+   "id": 17,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.45341,
+   "overlaps": 124,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "StopSupport_-1",
+   "id": 18,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.15122,
+   "overlaps": 38,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "StopSupport_1",
+   "id": 19,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.15122,
+   "overlaps": 37,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "ThrowingArm",
+   "id": 20,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.19922,
+   "overlaps": 102,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "ThrowingArm.001",
+   "id": 21,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.06089,
+   "overlaps": 111,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "TopCrossbar",
+   "id": 22,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 1.09061,
+   "overlaps": 68,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "TorsionBundle",
+   "id": 23,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.31922,
+   "overlaps": 108,
+   "attached": true,
+   "dressing": false
+  },
+  {
+   "part": "WickerScreen_1",
+   "id": 24,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.17402,
+   "overlaps": 55,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "WickerScreen_0",
+   "id": 25,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.17762,
+   "overlaps": 42,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "WickerScreen_2",
+   "id": 26,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.17762,
+   "overlaps": 57,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "ScreenPost_0",
+   "id": 27,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.13802,
+   "overlaps": 47,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "ScreenPost_1",
+   "id": 28,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.13802,
+   "overlaps": 45,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "AmmoBasket",
+   "id": 29,
+   "tris": 56,
+   "gap_m": 0.0,
+   "min_z": 0.30002,
+   "overlaps": 116,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Stone_0",
+   "id": 30,
+   "tris": 36,
+   "gap_m": 0.0,
+   "min_z": 0.54276,
+   "overlaps": 47,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Stone_1",
+   "id": 31,
+   "tris": 36,
+   "gap_m": 0.0,
+   "min_z": 0.53657,
+   "overlaps": 39,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Stone_2",
+   "id": 32,
+   "tris": 36,
+   "gap_m": 0.0,
+   "min_z": 0.57014,
+   "overlaps": 54,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "WindlassDrum",
+   "id": 33,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.31922,
+   "overlaps": 11,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "WindlassLever_0",
+   "id": 34,
+   "tris": 12,
+   "gap_m": 0.0048,
+   "min_z": 0.40584,
+   "overlaps": 0,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "WindlassLever_1",
+   "id": 35,
+   "tris": 12,
+   "gap_m": 0.0048,
+   "min_z": 0.40584,
+   "overlaps": 0,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "CrewStep_0",
+   "id": 36,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.03362,
+   "overlaps": 9,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "CrewStep_1",
+   "id": 37,
+   "tris": 12,
+   "gap_m": 0.0,
+   "min_z": 0.14162,
+   "overlaps": 10,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_0",
+   "id": 38,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.10447,
+   "overlaps": 63,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_1",
+   "id": 39,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.10447,
+   "overlaps": 50,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_2",
+   "id": 40,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 1.01297,
+   "overlaps": 64,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_3",
+   "id": 41,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 1.01297,
+   "overlaps": 60,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_4",
+   "id": 42,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.43661,
+   "overlaps": 55,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_5",
+   "id": 43,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.43661,
+   "overlaps": 74,
+   "attached": true,
+   "dressing": true
+  },
+  {
+   "part": "Lash_6",
+   "id": 44,
+   "tris": 28,
+   "gap_m": 0.0,
+   "min_z": 0.30242,
+   "overlaps": 112,
+   "attached": true,
+   "dressing": true
+  }
+ ],
+ "PASS": true
+}

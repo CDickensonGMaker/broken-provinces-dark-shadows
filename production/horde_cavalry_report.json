@@ -1,0 +1,1721 @@
+{
+ "wolf": {
+  "race": "wolf",
+  "title": "Goblin wolf rider -- spearman on the dire wolf",
+  "scale": 0.7,
+  "mount_blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_wolf.blend",
+  "flags": [
+   "the dire wolf is a REPROPORTIONED clone of the shipping horse (bp_mounts_rig4.blend), not a rescale; its SEAT value was re-derived by measurement and published in wolf_seat.json.",
+   "CRUDE HORDE TACK IS NOT BUILT.  bp_mounts_tack.blend's saddle, girth, bridle, reins and stirrups are the HUMAN set, authored to the horse's own topline and to a knight's measured foot height; none of that transfers to a 1.20 m reproportioned animal, and the horde register wants rope and hide rather than that saddle anyway.  The rider therefore sits BAREBACK and REIN_GRIP is the marker a rope rein would hang from."
+  ],
+  "clips_present": [
+   "Charge",
+   "Death",
+   "Idle",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "clips_missing": [],
+  "seat_world": [
+   0.04464,
+   0.15946,
+   1.0213
+  ],
+  "mount_rig_object_scale": 0.189512,
+  "rider_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/horde/goblin_units.blend",
+  "rider_objects": [
+   "gb_spearman_body",
+   "gb_spearman_face",
+   "gb_spearman_spear",
+   "gb_spearman_scrap_hauberk",
+   "gb_spearman_rag_belt",
+   "gb_spearman_pot_helm",
+   "gb_spearman_pauldron_l",
+   "gb_spearman_pauldron_r",
+   "gb_spearman_bracer_l",
+   "gb_spearman_bracer_r",
+   "gb_spearman_tasset",
+   "gb_spearman_greave_l",
+   "gb_spearman_greave_r"
+  ],
+  "rider_world_scale": 0.7,
+  "thigh_aim": [
+   0.4,
+   -0.42,
+   -0.81
+  ],
+  "thigh_resolved": false,
+  "knee_before_splay": {
+   "Left": 45.5,
+   "Right": 65.6
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.1793,
+    "half": 0.1339,
+    "clear_mm": 45.4534,
+    "n": 5,
+    "y": 0.1564,
+    "z": 0.8299,
+    "window": 0.112
+   },
+   "Right": {
+    "knee": 0.1995,
+    "half": 0.1339,
+    "clear_mm": 65.6075,
+    "n": 5,
+    "y": 0.1566,
+    "z": 0.8299,
+    "window": 0.112
+   }
+  },
+  "inside_probe": [
+   0.0,
+   0.1595,
+   0.7765
+  ],
+  "inside_mount": {
+   "LeftUpLeg": 0.0,
+   "LeftLeg": 0.0,
+   "LeftFoot": 0.0,
+   "LeftToeBase": 0.0,
+   "RightUpLeg": 0.0,
+   "RightLeg": 0.0,
+   "RightFoot": 0.0,
+   "RightToeBase": 0.0
+  },
+  "seat_err_mm": 8e-05,
+  "butt_in_seat_frame_m": [
+   -0.054717,
+   -0.121046,
+   -0.119967
+  ],
+  "butt_target_m": [
+   -0.054717,
+   -0.121046,
+   -0.119967
+  ],
+  "hips_world": [
+   -0.01008,
+   0.29417,
+   1.12569
+  ],
+  "hips_world_expected": [
+   -0.01803,
+   0.30639,
+   1.10205
+  ],
+  "hips_world_err_mm": 27.779,
+  "rein_elbow_deg": 125.2853,
+  "rein_hand_world": [
+   -0.03374,
+   0.1506,
+   1.00943
+  ],
+  "rein_hand_in_seat_frame_m": [
+   -0.07838,
+   0.00735,
+   0.01286
+  ],
+  "rein_hand_vs_his_mm": 231.59,
+  "rein_grip_marker": [
+   0.10332,
+   0.0024,
+   1.12294
+  ],
+  "rein_hand_to_grip_mm": 231.6,
+  "carry": {
+   "toe_z": 0.479,
+   "gb_spearman_spear": {
+    "kind": "pole",
+    "len_m": 2.05,
+    "bone": "mixamorig:RightHand",
+    "butt_z": 0.507,
+    "tip_z": 2.557,
+    "action": "stood vertical, butt slid to the stirrup",
+    "shaft_miss_mm": 22.3,
+    "basis_before": [
+     [
+      -0.7394457459449768,
+      -0.2675599455833435,
+      -0.9330986142158508,
+      0.022431649267673492
+     ],
+     [
+      0.9689491391181946,
+      -0.13306093215942383,
+      -0.7297070026397705,
+      -0.03652936965227127
+     ],
+     [
+      0.0582515224814415,
+      -1.1830898523330688,
+      0.2930929660797119,
+      0.03736409172415733
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "basis_after": [
+     [
+      -0.25476497411727905,
+      -1.1629881858825684,
+      0.26749372482299805,
+      0.510706901550293
+     ],
+     [
+      1.1243443489074707,
+      -0.32559165358543396,
+      -0.3447819948196411,
+      0.09723204374313354
+     ],
+     [
+      0.3999766707420349,
+      0.17448139190673828,
+      1.139570713043213,
+      -0.09765833616256714
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "basis_moved": true
+   }
+  },
+  "shin": {
+   "gb_spearman_greave_l": 26.6,
+   "gb_spearman_greave_r": 26.3
+  },
+  "ride": {
+   "Idle": {
+    "seat_err_max_mm": 0.00018,
+    "gap_min": 0.1974,
+    "gap_max": 0.1974,
+    "flex_mm": 0.0
+   },
+   "Walk": {
+    "seat_err_max_mm": 0.00018,
+    "gap_min": 0.1988,
+    "gap_max": 0.226,
+    "flex_mm": 27.2
+   },
+   "WalkSlow": {
+    "seat_err_max_mm": 0.00014,
+    "gap_min": 0.1952,
+    "gap_max": 0.229,
+    "flex_mm": 33.8
+   },
+   "Run": {
+    "seat_err_max_mm": 0.00021,
+    "gap_min": 0.2009,
+    "gap_max": 0.2346,
+    "flex_mm": 33.6
+   },
+   "Charge": {
+    "seat_err_max_mm": 0.00023,
+    "gap_min": 0.1997,
+    "gap_max": 0.2332,
+    "flex_mm": 33.5
+   },
+   "Death": {
+    "seat_err_max_mm": 0.00021,
+    "gap_min": -0.185,
+    "gap_max": 0.1891,
+    "flex_mm": 374.1
+   }
+  },
+  "beat": "CAV_BEAT_knight_spear_rider",
+  "beat_action": "CAV_BEAT_goblin_cavalry_wolf_rider",
+  "beat_frames": [
+   1,
+   48
+  ],
+  "anatomy_bad_frames": [],
+  "beat_seat_err_max_mm": 8e-05,
+  "beat_rein_elbow": [
+   125.2853,
+   125.2853
+  ],
+  "tris_total": 1533,
+  "objects": [
+   "PSXRig_goblin",
+   "REIN_GRIP",
+   "SEAT",
+   "dire_wolf",
+   "dire_wolf_rig",
+   "gb_spearman_body",
+   "gb_spearman_bracer_l",
+   "gb_spearman_bracer_r",
+   "gb_spearman_face",
+   "gb_spearman_greave_l",
+   "gb_spearman_greave_r",
+   "gb_spearman_pauldron_l",
+   "gb_spearman_pauldron_r",
+   "gb_spearman_pot_helm",
+   "gb_spearman_rag_belt",
+   "gb_spearman_scrap_hauberk",
+   "gb_spearman_spear",
+   "gb_spearman_tasset"
+  ],
+  "out": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\horde\\goblin_cavalry_wolf.blend",
+  "saved_bytes": 371010,
+  "palm": {
+   "gb_spearman_spear": {
+    "palm_centroid": [
+     1.075612,
+     0.049438,
+     0.769753
+    ],
+    "f": 0.179326,
+    "resid_mm": 17.728,
+    "palm_to_surface_mm": 4.966,
+    "bonemid_to_surface_mm": 6.812,
+    "bone_mid_to_centroid_mm": 16.749,
+    "frame_vs_bone_deg": [
+     57.69,
+     72.307,
+     55.368
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 0,
+    "deepest_in_body_mm": 0.0,
+    "haft_axis": false
+   }
+  },
+  "carriage": {
+   "source": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\horde_carriage_delta.json",
+   "ruling": "placed by hand, Caleb 2026-08-24 night - THE ORC CARRIAGE: hunched back + arm, his words: 'arm and back hunched over pose. have the sword swing stay the same but take those poses i made'",
+   "bones_taken": [
+    "mixamorig:Spine2"
+   ],
+   "bones_refused": {
+    "mixamorig:Spine": "LOCKED by mounted_riding_pose.json -- Caleb's own seated curvature",
+    "mixamorig:Hips": "MEASURED REFUSAL: identity rotation + a 0.0995 translation whose rest 3x3 is the identity, so it is a pure LATERAL 99.5 mm slide.  Invisible at rest (snap_to_seat absorbs it) but the BEAT clip keys Hips location itself, so the constant stops being absorbed: beat seat error max 104.52 mm with it, 0.00033 mm without.  A constant offset never RETURNS to the marker, which is what seat_contract.json requires.",
+    "mixamorig:LeftArm": "the REIN arm; locked riding pose + the rein-hand law own it",
+    "mixamorig:LeftForeArm": "the REIN arm; locked riding pose + the rein-hand law own it",
+    "mixamorig:LeftHand": "rein hand",
+    "mixamorig:LeftHandIndex1": "rein hand"
+   },
+   "conjugation": "D_gob[b] = K @ D_orc[b] @ K^-1, K = M_gob[b]^-1 @ M_orc[b] (bone.matrix_local 3x3)",
+   "measured": {
+    "mixamorig:Spine2": {
+     "K_deg": 3.0,
+     "angle_orc_deg": 36.2372,
+     "angle_here_deg": 36.2372,
+     "loc_orc": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loc_here": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loc_len_here_m": 0.0
+    }
+   }
+  },
+  "mount_seat_json": "D:\\Projects\\Asset COllector\\mounts\\wolf_seat.json",
+  "verify": {
+   "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\horde\\goblin_cavalry_wolf.blend",
+   "bytes": 371010,
+   "rider": "PSXRig_goblin",
+   "mount": "dire_wolf",
+   "mount_rig": "dire_wolf_rig",
+   "rider_world_scale": 0.7,
+   "parent_bone": "Back",
+   "seat_marker": "SEAT",
+   "seat_err_mm": 8e-05,
+   "rein_elbow_deg": 125.2853,
+   "tris": 1533,
+   "meshes": [
+    "dire_wolf",
+    "gb_spearman_body",
+    "gb_spearman_bracer_l",
+    "gb_spearman_bracer_r",
+    "gb_spearman_face",
+    "gb_spearman_greave_l",
+    "gb_spearman_greave_r",
+    "gb_spearman_pauldron_l",
+    "gb_spearman_pauldron_r",
+    "gb_spearman_pot_helm",
+    "gb_spearman_rag_belt",
+    "gb_spearman_scrap_hauberk",
+    "gb_spearman_spear",
+    "gb_spearman_tasset"
+   ],
+   "actions": [
+    "CAV_BEAT_goblin_cavalry_wolf_rider",
+    "Charge",
+    "Death",
+    "Idle",
+    "Run",
+    "Walk",
+    "WalkSlow"
+   ],
+   "images": {
+    "gb_units_sheet": [
+     [
+      256,
+      128
+     ],
+     26241
+    ],
+    "mount_atlas": [
+     [
+      256,
+      512
+     ],
+     71756
+    ]
+   },
+   "knee": {
+    "Left": {
+     "knee": 0.1799,
+     "half": 0.1339,
+     "clear_mm": 46.0115,
+     "n": 5,
+     "y": 0.1707,
+     "z": 0.8232,
+     "window": 0.112
+    },
+    "Right": {
+     "knee": 0.2001,
+     "half": 0.1339,
+     "clear_mm": 66.1656,
+     "n": 5,
+     "y": 0.1709,
+     "z": 0.8232,
+     "window": 0.112
+    }
+   },
+   "riding_pose_in_file": {
+    "mixamorig:Spine": 0.0,
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0
+   },
+   "rider_action_in_file": null,
+   "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_wolf_rider_asopened.png",
+   "render_pose_note": "cav_horde_wolf_rider_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+   "beat": "CAV_BEAT_goblin_cavalry_wolf_rider",
+   "anatomy_bad_frames": [],
+   "images_over_1MB": {},
+   "grip": {
+    "body": "gb_spearman_body",
+    "weapons": {
+     "gb_spearman_bracer_l": {
+      "bone": "mixamorig:LeftForeArm",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       -3.189779818058014e-08,
+       -0.2603590488433838,
+       1.8510036170482635e-07
+      ],
+      "rotation_quaternion": [
+       0.3288993835449219,
+       0.6134270429611206,
+       0.7073108553886414,
+       -0.12346591055393219
+      ],
+      "scale": [
+       1.4285717010498047,
+       1.4285714626312256,
+       1.4285717010498047
+      ],
+      "world_len_m": 0.17739
+     },
+     "gb_spearman_bracer_r": {
+      "bone": "mixamorig:RightForeArm",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       6.51925802230835e-08,
+       -0.2603618800640106,
+       -1.3533281162381172e-07
+      ],
+      "rotation_quaternion": [
+       0.32808467745780945,
+       0.6153886318206787,
+       -0.7057064771652222,
+       0.12504278123378754
+      ],
+      "scale": [
+       1.4285714626312256,
+       1.428571343421936,
+       1.4285712242126465
+      ],
+      "world_len_m": 0.17739
+     },
+     "gb_spearman_greave_l": {
+      "bone": "mixamorig:LeftLeg",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       2.5586950869183056e-07,
+       -0.45662224292755127,
+       2.7939677238464355e-09
+      ],
+      "rotation_quaternion": [
+       0.02983538992702961,
+       -0.030389273539185524,
+       -0.7047392725944519,
+       0.708187460899353
+      ],
+      "scale": [
+       1.428546667098999,
+       1.4285595417022705,
+       1.4285714626312256
+      ],
+      "world_len_m": 0.32959
+     },
+     "gb_spearman_greave_r": {
+      "bone": "mixamorig:RightLeg",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       -8.464894563076086e-08,
+       -0.45662879943847656,
+       1.5133991837501526e-09
+      ],
+      "rotation_quaternion": [
+       0.02984248474240303,
+       -0.030382201075553894,
+       0.7049057483673096,
+       -0.7080216407775879
+      ],
+      "scale": [
+       1.428546667098999,
+       1.42855966091156,
+       1.4285714626312256
+      ],
+      "world_len_m": 0.32998
+     },
+     "gb_spearman_pauldron_l": {
+      "bone": "mixamorig:LeftArm",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       -2.60770320892334e-08,
+       -0.298403799533844,
+       -8.009374141693115e-08
+      ],
+      "rotation_quaternion": [
+       0.3290156424045563,
+       0.6082850694656372,
+       0.712291419506073,
+       -0.11991219967603683
+      ],
+      "scale": [
+       1.4285717010498047,
+       1.4285715818405151,
+       1.4285717010498047
+      ],
+      "world_len_m": 0.28708
+     },
+     "gb_spearman_pauldron_r": {
+      "bone": "mixamorig:RightArm",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       1.1175870895385742e-08,
+       -0.2983877956867218,
+       -3.725290298461914e-09
+      ],
+      "rotation_quaternion": [
+       0.32828402519226074,
+       0.6096185445785522,
+       -0.7112789750099182,
+       0.12114876508712769
+      ],
+      "scale": [
+       1.4285715818405151,
+       1.4285714626312256,
+       1.4285714626312256
+      ],
+      "world_len_m": 0.2747
+     },
+     "gb_spearman_pot_helm": {
+      "bone": "mixamorig:Head",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       0.0,
+       -0.18280985951423645,
+       -1.1175870895385742e-08
+      ],
+      "rotation_quaternion": [
+       0.6883546113967896,
+       -0.7253744006156921,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       1.428571343421936,
+       1.4285712242126465,
+       1.4285714626312256
+      ],
+      "world_len_m": 0.31269
+     },
+     "gb_spearman_rag_belt": {
+      "bone": "mixamorig:Spine",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       -2.384185791015625e-07,
+       -0.10666153579950333,
+       5.587935447692871e-09
+      ],
+      "rotation_quaternion": [
+       0.668628990650177,
+       -0.7435961365699768,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       1.4285714626312256,
+       1.4285714626312256,
+       1.4285714626312256
+      ],
+      "world_len_m": 0.2399
+     },
+     "gb_spearman_scrap_hauberk": {
+      "bone": "mixamorig:Spine1",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       -2.384185791015625e-07,
+       -0.1218986064195633,
+       -7.450580596923828e-09
+      ],
+      "rotation_quaternion": [
+       0.621986448764801,
+       -0.7830280065536499,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       1.4285714626312256,
+       1.4285714626312256,
+       1.4285717010498047
+      ],
+      "world_len_m": 0.37653
+     },
+     "gb_spearman_spear": {
+      "bone": "mixamorig:RightHand",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       0.510706901550293,
+       0.09723204374313354,
+       -0.09765833616256714
+      ],
+      "rotation_quaternion": [
+       0.6037935614585876,
+       0.1761924773454666,
+       -0.04495338350534439,
+       0.7761241793632507
+      ],
+      "scale": [
+       1.2202609777450562,
+       1.2202439308166504,
+       1.2202659845352173
+      ],
+      "world_len_m": 2.05001,
+      "haft_axis": false,
+      "f": 0.354024,
+      "resid_mm": 19.167,
+      "palm_to_surface_mm": 6.916,
+      "nearest_hand_vert_mm": 2.055,
+      "palm_centroid": [
+       -0.26616,
+       0.22269,
+       1.18279
+      ]
+     },
+     "gb_spearman_tasset": {
+      "bone": "mixamorig:Hips",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       0.0,
+       -0.09767603874206543,
+       -2.7841196015288006e-10
+      ],
+      "rotation_quaternion": [
+       0.7071067690849304,
+       -0.7071067690849304,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       1.428571343421936,
+       1.428571343421936,
+       1.428571343421936
+      ],
+      "world_len_m": 0.27171
+     }
+    }
+   },
+   "gates": [
+    [
+     "seat error 0.00008 mm < 1.0",
+     true
+    ],
+    [
+     "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+     true
+    ],
+    [
+     "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+     true
+    ],
+    [
+     "anatomy bad frames []",
+     true
+    ],
+    [
+     "Left knee clearance 46.0 mm >= -26.4 (his floor x scale)",
+     true
+    ],
+    [
+     "Right knee clearance 66.2 mm >= -26.4 (his floor x scale)",
+     true
+    ],
+    [
+     "no packed image over 1 MB: none",
+     true
+    ],
+    [
+     "gb_spearman_bracer_l bone-parented to mixamorig:LeftForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_bracer_l in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_bracer_r in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_greave_l bone-parented to mixamorig:LeftLeg, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_greave_l in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_greave_r bone-parented to mixamorig:RightLeg, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_greave_r in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_pauldron_l bone-parented to mixamorig:LeftArm, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_pauldron_l in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_pauldron_r bone-parented to mixamorig:RightArm, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_pauldron_r in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_pot_helm bone-parented to mixamorig:Head, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_pot_helm in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_rag_belt bone-parented to mixamorig:Spine, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_rag_belt in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_scrap_hauberk bone-parented to mixamorig:Spine1, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_scrap_hauberk in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_spear bone-parented to mixamorig:RightHand, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_spear in QUATERNION mode",
+     true
+    ],
+    [
+     "gb_spearman_tasset bone-parented to mixamorig:Hips, parent inverse identity",
+     true
+    ],
+    [
+     "gb_spearman_tasset in QUATERNION mode",
+     true
+    ]
+   ],
+   "verdict": "PASS",
+   "renders": {
+    "front": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_wolf_rider_front.png",
+    "side": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_wolf_rider_side.png",
+    "rts": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_wolf_rider_rts.png",
+    "back": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_wolf_rider_back.png"
+   },
+   "read44": {
+    "size": [
+     44,
+     44
+    ],
+    "area": 147,
+    "width": 17,
+    "height": 24,
+    "mean_cov": 0.07598
+   }
+  },
+  "verdict": "PASS",
+  "gates": [
+   [
+    "seat error 0.00008 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance 46.0 mm >= -26.4 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 66.2 mm >= -26.4 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "gb_spearman_bracer_l bone-parented to mixamorig:LeftForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_bracer_l in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_bracer_r in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_greave_l bone-parented to mixamorig:LeftLeg, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_greave_l in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_greave_r bone-parented to mixamorig:RightLeg, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_greave_r in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_pauldron_l bone-parented to mixamorig:LeftArm, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_pauldron_l in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_pauldron_r bone-parented to mixamorig:RightArm, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_pauldron_r in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_pot_helm bone-parented to mixamorig:Head, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_pot_helm in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_rag_belt bone-parented to mixamorig:Spine, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_rag_belt in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_scrap_hauberk bone-parented to mixamorig:Spine1, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_scrap_hauberk in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_spear bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_spear in QUATERNION mode",
+    true
+   ],
+   [
+    "gb_spearman_tasset bone-parented to mixamorig:Hips, parent inverse identity",
+    true
+   ],
+   [
+    "gb_spearman_tasset in QUATERNION mode",
+    true
+   ]
+  ]
+ },
+ "boar": {
+  "race": "boar",
+  "title": "Orc boar rider -- bruiser on the war boar",
+  "scale": 1.05,
+  "mount_blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_boar.blend",
+  "flags": [
+   "the boar is a REPROPORTIONED clone of the shipping horse; its SEAT value was re-derived by measurement and published in boar_seat.json.",
+   "CRUDE HORDE TACK IS NOT BUILT -- see the wolf rider's flag; the same reasoning applies and the orc rides bareback."
+  ],
+  "clips_present": [
+   "Charge",
+   "Death",
+   "Idle",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "clips_missing": [],
+  "seat_world": [
+   0.04046,
+   0.11991,
+   0.95135
+  ],
+  "mount_rig_object_scale": 0.176967,
+  "rider_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/horde/horde_units.blend",
+  "rider_objects": [
+   "or_bruiser_body",
+   "or_bruiser_tusks",
+   "or_bruiser_choppa",
+   "or_bruiser_lashed_plates",
+   "or_bruiser_pauldron_l",
+   "or_bruiser_bracer_r",
+   "or_bruiser_hide_belt",
+   "or_bruiser_crude_cap"
+  ],
+  "rider_world_scale": 1.05,
+  "thigh_aim": [
+   0.4,
+   -0.42,
+   -0.81
+  ],
+  "thigh_resolved": false,
+  "knee_before_splay": {
+   "Left": 65.4,
+   "Right": 150.0
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.2418,
+    "half": 0.1764,
+    "clear_mm": 65.4373,
+    "n": 10,
+    "y": 0.1429,
+    "z": 0.62,
+    "window": 0.21
+   },
+   "Right": {
+    "knee": 0.3264,
+    "half": 0.1764,
+    "clear_mm": 150.0065,
+    "n": 10,
+    "y": 0.1431,
+    "z": 0.62,
+    "window": 0.21
+   }
+  },
+  "inside_probe": [
+   0.0,
+   0.1199,
+   0.6027
+  ],
+  "inside_mount": {
+   "LeftUpLeg": 0.0,
+   "LeftLeg": 0.0,
+   "LeftFoot": 0.0,
+   "LeftToeBase": 0.0,
+   "RightUpLeg": 0.0,
+   "RightLeg": 0.0,
+   "RightFoot": 0.0,
+   "RightToeBase": 0.0
+  },
+  "seat_err_mm": 0.00033,
+  "butt_in_seat_frame_m": [
+   -0.082076,
+   -0.181569,
+   -0.17995
+  ],
+  "butt_target_m": [
+   -0.082076,
+   -0.181569,
+   -0.17995
+  ],
+  "hips_world": [
+   -0.04161,
+   0.34955,
+   1.06367
+  ],
+  "hips_world_expected": [
+   -0.05354,
+   0.34031,
+   1.07247
+  ],
+  "hips_world_err_mm": 17.464,
+  "rein_elbow_deg": 125.2853,
+  "rein_hand_world": [
+   -0.08165,
+   0.11543,
+   0.89747
+  ],
+  "rein_hand_in_seat_frame_m": [
+   -0.12211,
+   -0.01301,
+   0.05248
+  ],
+  "rein_hand_vs_his_mm": 381.14,
+  "rein_grip_marker": [
+   0.12848,
+   -0.07983,
+   1.14844
+  ],
+  "rein_hand_to_grip_mm": 381.1,
+  "carry": {
+   "weapon_arm": {
+    "raised": true,
+    "hand_z_before": 1.2139,
+    "hand_z_after": 1.5078,
+    "shoulder_z": 1.3848
+   },
+   "toe_z": 0.0936,
+   "or_bruiser_choppa": {
+    "kind": "hand",
+    "len_m": 0.8348,
+    "bone": "mixamorig:RightHand",
+    "action": "hand-placed grip -- NOT rotated; the raised arm is the whole derivation",
+    "shaft_z": 0.021,
+    "deg_above_horizontal": 1.2,
+    "would_have_rotated_deg": 54.0
+   }
+  },
+  "shin": {},
+  "ride": {
+   "Idle": {
+    "seat_err_max_mm": 0.00033,
+    "gap_min": 0.1202,
+    "gap_max": 0.1202,
+    "flex_mm": 0.0
+   },
+   "Walk": {
+    "seat_err_max_mm": 0.00036,
+    "gap_min": 0.1209,
+    "gap_max": 0.1339,
+    "flex_mm": 13.0
+   },
+   "WalkSlow": {
+    "seat_err_max_mm": 0.00043,
+    "gap_min": 0.1177,
+    "gap_max": 0.1338,
+    "flex_mm": 16.2
+   },
+   "Run": {
+    "seat_err_max_mm": 0.00045,
+    "gap_min": 0.1216,
+    "gap_max": 0.1342,
+    "flex_mm": 12.6
+   },
+   "Charge": {
+    "seat_err_max_mm": 0.00053,
+    "gap_min": 0.1204,
+    "gap_max": 0.1326,
+    "flex_mm": 12.2
+   },
+   "Death": {
+    "seat_err_max_mm": 0.00044,
+    "gap_min": -0.1331,
+    "gap_max": 0.1187,
+    "flex_mm": 251.8
+   }
+  },
+  "beat": "CAV_BEAT_knight_horseman_axe_rider",
+  "beat_action": "CAV_BEAT_horde_cavalry_boar_rider",
+  "beat_frames": [
+   1,
+   48
+  ],
+  "anatomy_bad_frames": [],
+  "beat_seat_err_max_mm": 0.00033,
+  "beat_rein_elbow": [
+   125.2854,
+   125.2854
+  ],
+  "tris_total": 1484,
+  "objects": [
+   "PSXRig_orc",
+   "REIN_GRIP",
+   "SEAT",
+   "boar",
+   "boar_rig",
+   "or_bruiser_body",
+   "or_bruiser_bracer_r",
+   "or_bruiser_choppa",
+   "or_bruiser_crude_cap",
+   "or_bruiser_hide_belt",
+   "or_bruiser_lashed_plates",
+   "or_bruiser_pauldron_l",
+   "or_bruiser_tusks"
+  ],
+  "out": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\horde\\horde_cavalry_boar.blend",
+  "saved_bytes": 388021,
+  "palm": {
+   "or_bruiser_choppa": {
+    "palm_centroid": [
+     0.787497,
+     0.071328,
+     1.139292
+    ],
+    "f": 0.171873,
+    "resid_mm": 16.163,
+    "palm_to_surface_mm": 7.985,
+    "bonemid_to_surface_mm": 42.597,
+    "bone_mid_to_centroid_mm": 50.479,
+    "frame_vs_bone_deg": [
+     58.787,
+     74.006,
+     67.896
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 18,
+    "deepest_in_body_mm": 19.39,
+    "haft_axis": false
+   }
+  },
+  "carriage": {
+   "source": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\horde_carriage_delta.json",
+   "ruling": "placed by hand, Caleb 2026-08-24 night - THE ORC CARRIAGE: hunched back + arm, his words: 'arm and back hunched over pose. have the sword swing stay the same but take those poses i made'",
+   "bones_taken": [
+    "mixamorig:Spine2"
+   ],
+   "bones_refused": {
+    "mixamorig:Spine": "LOCKED by mounted_riding_pose.json -- Caleb's own seated curvature",
+    "mixamorig:Hips": "MEASURED REFUSAL: identity rotation + a 0.0995 translation whose rest 3x3 is the identity, so it is a pure LATERAL 99.5 mm slide.  Invisible at rest (snap_to_seat absorbs it) but the BEAT clip keys Hips location itself, so the constant stops being absorbed: beat seat error max 104.52 mm with it, 0.00033 mm without.  A constant offset never RETURNS to the marker, which is what seat_contract.json requires.",
+    "mixamorig:LeftArm": "the REIN arm; locked riding pose + the rein-hand law own it",
+    "mixamorig:LeftForeArm": "the REIN arm; locked riding pose + the rein-hand law own it",
+    "mixamorig:LeftHand": "rein hand",
+    "mixamorig:LeftHandIndex1": "rein hand"
+   },
+   "conjugation": "D_gob[b] = K @ D_orc[b] @ K^-1, K = M_gob[b]^-1 @ M_orc[b] (bone.matrix_local 3x3)",
+   "measured": {
+    "mixamorig:Spine2": {
+     "K_deg": 0.0,
+     "angle_orc_deg": 36.2372,
+     "angle_here_deg": 36.2372,
+     "loc_orc": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loc_here": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loc_len_here_m": 0.0
+    }
+   }
+  },
+  "mount_seat_json": "D:\\Projects\\Asset COllector\\mounts\\boar_seat.json",
+  "verify": {
+   "blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\horde\\horde_cavalry_boar.blend",
+   "bytes": 388052,
+   "rider": "PSXRig_orc",
+   "mount": "boar",
+   "mount_rig": "boar_rig",
+   "rider_world_scale": 1.05,
+   "parent_bone": "Back",
+   "seat_marker": "SEAT",
+   "seat_err_mm": 0.00033,
+   "rein_elbow_deg": 125.2853,
+   "tris": 1484,
+   "meshes": [
+    "boar",
+    "or_bruiser_body",
+    "or_bruiser_bracer_r",
+    "or_bruiser_choppa",
+    "or_bruiser_crude_cap",
+    "or_bruiser_hide_belt",
+    "or_bruiser_lashed_plates",
+    "or_bruiser_pauldron_l",
+    "or_bruiser_tusks"
+   ],
+   "actions": [
+    "CAV_BEAT_horde_cavalry_boar_rider",
+    "Charge",
+    "Death",
+    "Idle",
+    "Run",
+    "Walk",
+    "WalkSlow"
+   ],
+   "images": {
+    "hd_units_sheet": [
+     [
+      1228,
+      903
+     ],
+     27121
+    ],
+    "mount_atlas": [
+     [
+      256,
+      512
+     ],
+     71756
+    ],
+    "weapon_atlas": [
+     [
+      256,
+      256
+     ],
+     26158
+    ]
+   },
+   "knee": {
+    "Left": {
+     "knee": 0.2418,
+     "half": 0.1764,
+     "clear_mm": 65.4381,
+     "n": 10,
+     "y": 0.1429,
+     "z": 0.62,
+     "window": 0.21
+    },
+    "Right": {
+     "knee": 0.3264,
+     "half": 0.1764,
+     "clear_mm": 150.0075,
+     "n": 10,
+     "y": 0.1431,
+     "z": 0.62,
+     "window": 0.21
+    }
+   },
+   "riding_pose_in_file": {
+    "mixamorig:Spine": 0.0,
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0
+   },
+   "rider_action_in_file": null,
+   "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_boar_rider_asopened.png",
+   "render_pose_note": "cav_horde_boar_rider_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+   "beat": "CAV_BEAT_horde_cavalry_boar_rider",
+   "anatomy_bad_frames": [],
+   "images_over_1MB": {},
+   "grip": {
+    "body": "or_bruiser_body",
+    "weapons": {
+     "or_bruiser_bracer_r": {
+      "bone": "mixamorig:RightForeArm",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       1.0710209608078003e-08,
+       -0.26036179065704346,
+       -1.237494871020317e-07
+      ],
+      "rotation_quaternion": [
+       0.30637326836586,
+       0.6264892220497131,
+       -0.703401505947113,
+       0.13737933337688446
+      ],
+      "scale": [
+       0.9523809552192688,
+       0.9523811340332031,
+       0.952380895614624
+      ],
+      "world_len_m": 0.29581
+     },
+     "or_bruiser_choppa": {
+      "bone": "mixamorig:RightHand",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       0.02231392078101635,
+       0.04086215794086456,
+       -0.04268527403473854
+      ],
+      "rotation_quaternion": [
+       0.7863122224807739,
+       -0.1490180939435959,
+       0.07379641383886337,
+       -0.5950300693511963
+      ],
+      "scale": [
+       1.0000017881393433,
+       1.000002145767212,
+       1.0000003576278687
+      ],
+      "world_len_m": 0.83475,
+      "haft_axis": false,
+      "f": 0.171873,
+      "resid_mm": 16.163,
+      "palm_to_surface_mm": 7.984,
+      "nearest_hand_vert_mm": 8.253,
+      "palm_centroid": [
+       -0.53403,
+       0.31798,
+       1.6079
+      ]
+     },
+     "or_bruiser_crude_cap": {
+      "bone": "mixamorig:Head",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       1.1920928955078125e-07,
+       -0.18280953168869019,
+       1.4901161193847656e-08
+      ],
+      "rotation_quaternion": [
+       0.6560590267181396,
+       -0.7547095417976379,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       0.9523809552192688,
+       0.9523809552192688,
+       0.9523809552192688
+      ],
+      "world_len_m": 0.26799
+     },
+     "or_bruiser_hide_belt": {
+      "bone": "mixamorig:Spine",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       0.0,
+       -0.10666144639253616,
+       -1.862645149230957e-09
+      ],
+      "rotation_quaternion": [
+       0.6750926375389099,
+       -0.7377329468727112,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       0.9523809552192688,
+       0.952380895614624,
+       0.952380895614624
+      ],
+      "world_len_m": 0.38633
+     },
+     "or_bruiser_lashed_plates": {
+      "bone": "mixamorig:Spine1",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       0.0,
+       -0.12189847230911255,
+       -1.6763806343078613e-08
+      ],
+      "rotation_quaternion": [
+       0.6355575323104858,
+       -0.7720535397529602,
+       0.0,
+       0.0
+      ],
+      "scale": [
+       0.9523809552192688,
+       0.9523810148239136,
+       0.9523810148239136
+      ],
+      "world_len_m": 0.5717
+     },
+     "or_bruiser_pauldron_l": {
+      "bone": "mixamorig:LeftArm",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       7.450580596923828e-09,
+       -0.29840409755706787,
+       1.909211277961731e-07
+      ],
+      "rotation_quaternion": [
+       0.30738937854766846,
+       0.6194018721580505,
+       0.7101361155509949,
+       -0.13251358270645142
+      ],
+      "scale": [
+       0.952380895614624,
+       0.9523812532424927,
+       0.9523810148239136
+      ],
+      "world_len_m": 0.43035
+     },
+     "or_bruiser_tusks": {
+      "bone": "mixamorig:Head",
+      "matrix_parent_inverse_identity": true,
+      "rotation_mode": "QUATERNION",
+      "location": [
+       1.1920928955078125e-07,
+       -1.798585295677185,
+       -0.01279811467975378
+      ],
+      "rotation_quaternion": [
+       0.7071067094802856,
+       -0.70710688829422,
+       -5.804070765669245e-11,
+       -5.8040596634389985e-11
+      ],
+      "scale": [
+       1.0,
+       1.1299998760223389,
+       0.9999997615814209
+      ],
+      "world_len_m": 0.10996
+     }
+    }
+   },
+   "gates": [
+    [
+     "seat error 0.00033 mm < 1.0",
+     true
+    ],
+    [
+     "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+     true
+    ],
+    [
+     "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+     true
+    ],
+    [
+     "anatomy bad frames []",
+     true
+    ],
+    [
+     "Left knee clearance 65.4 mm >= -39.6 (his floor x scale)",
+     true
+    ],
+    [
+     "Right knee clearance 150.0 mm >= -39.6 (his floor x scale)",
+     true
+    ],
+    [
+     "no packed image over 1 MB: none",
+     true
+    ],
+    [
+     "or_bruiser_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_bracer_r in QUATERNION mode",
+     true
+    ],
+    [
+     "or_bruiser_choppa bone-parented to mixamorig:RightHand, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_choppa in QUATERNION mode",
+     true
+    ],
+    [
+     "or_bruiser_crude_cap bone-parented to mixamorig:Head, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_crude_cap in QUATERNION mode",
+     true
+    ],
+    [
+     "or_bruiser_hide_belt bone-parented to mixamorig:Spine, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_hide_belt in QUATERNION mode",
+     true
+    ],
+    [
+     "or_bruiser_lashed_plates bone-parented to mixamorig:Spine1, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_lashed_plates in QUATERNION mode",
+     true
+    ],
+    [
+     "or_bruiser_pauldron_l bone-parented to mixamorig:LeftArm, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_pauldron_l in QUATERNION mode",
+     true
+    ],
+    [
+     "or_bruiser_tusks bone-parented to mixamorig:Head, parent inverse identity",
+     true
+    ],
+    [
+     "or_bruiser_tusks in QUATERNION mode",
+     true
+    ]
+   ],
+   "verdict": "PASS",
+   "renders": {
+    "front": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_boar_rider_front.png",
+    "side": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_boar_rider_side.png",
+    "rts": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_boar_rider_rts.png",
+    "back": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_horde_boar_rider_back.png"
+   },
+   "read44": {
+    "size": [
+     44,
+     44
+    ],
+    "area": 226,
+    "width": 21,
+    "height": 26,
+    "mean_cov": 0.11868
+   }
+  },
+  "verdict": "PASS",
+  "gates": [
+   [
+    "seat error 0.00033 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance 65.4 mm >= -39.6 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 150.0 mm >= -39.6 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "or_bruiser_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_bracer_r in QUATERNION mode",
+    true
+   ],
+   [
+    "or_bruiser_choppa bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_choppa in QUATERNION mode",
+    true
+   ],
+   [
+    "or_bruiser_crude_cap bone-parented to mixamorig:Head, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_crude_cap in QUATERNION mode",
+    true
+   ],
+   [
+    "or_bruiser_hide_belt bone-parented to mixamorig:Spine, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_hide_belt in QUATERNION mode",
+    true
+   ],
+   [
+    "or_bruiser_lashed_plates bone-parented to mixamorig:Spine1, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_lashed_plates in QUATERNION mode",
+    true
+   ],
+   [
+    "or_bruiser_pauldron_l bone-parented to mixamorig:LeftArm, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_pauldron_l in QUATERNION mode",
+    true
+   ],
+   [
+    "or_bruiser_tusks bone-parented to mixamorig:Head, parent inverse identity",
+    true
+   ],
+   [
+    "or_bruiser_tusks in QUATERNION mode",
+    true
+   ]
+  ]
+ },
+ "_summary": {
+  "job": "THE HORDE MOUNTED WAVE -- goblin DIRE WOLF rider and orc BOAR rider",
+  "caleb": "riding units for them as well",
+  "date": "2026-08-25",
+  "riders_law": "any rider unit gets the same placements that the horse knights we already made do ... all work is derived from that original work we did with the human empires ... that scales with the units sizes etc.",
+  "tools": {
+   "mounts": "D:\\Projects\\Asset COllector\\mounts\\tools\\build_horde_mount.py",
+   "mounts_verify": "D:\\Projects\\Asset COllector\\mounts\\tools\\verify_horde_mount.py",
+   "riders": "D:\\Projects\\BP_RTS_Dark_Shadows\\tools\\blender\\units\\build_horde_cavalry.py",
+   "riders_verify_render": "D:\\Projects\\BP_RTS_Dark_Shadows\\tools\\blender\\units\\render_horde_cavalry_check.py",
+   "child_normaliser": "D:\\Projects\\BP_RTS_Dark_Shadows\\tools\\blender\\units\\normalise_horde_cavalry_children.py"
+  },
+  "mounts": {
+   "wolf": {
+    "blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_wolf.blend",
+    "glb": "D:\\Projects\\Asset COllector\\mounts\\exports\\dire_wolf.glb",
+    "seat_json": "D:\\Projects\\Asset COllector\\mounts\\wolf_seat.json",
+    "atlas_row": 5,
+    "verdict": "PASS"
+   },
+   "boar": {
+    "blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_boar.blend",
+    "glb": "D:\\Projects\\Asset COllector\\mounts\\exports\\boar.glb",
+    "seat_json": "D:\\Projects\\Asset COllector\\mounts\\boar_seat.json",
+    "atlas_row": 6,
+    "verdict": "PASS"
+   },
+   "build_report": "D:\\Projects\\Asset COllector\\mounts\\horde_mounts_build.json",
+   "verify_report": "D:\\Projects\\Asset COllector\\mounts\\horde_mounts_verify.json",
+   "donor": "bp_mounts_rig4.blend -- the SHIPPING horse.  Appended from, never written.  bp_mounts.blend not touched at all."
+  },
+  "carriage_cost_measured": {
+   "question": "does Caleb's orc hunch (horde_carriage_delta.json) survive the seated posture?",
+   "answer": "YES, on mixamorig:Spine2 only.  It breaks no gate -- seat error, beat seat error, rein elbow, anatomy and knee clearance are all identical with and without it -- and it costs a rein-hand displacement, measured below by building each unit twice (`-- --nocarriage` exists for exactly this).",
+   "rein_hand_vs_his_scaled_station_mm": {
+    "wolf": {
+     "without_carriage": 69.11,
+     "with_carriage": 231.59,
+     "cost_mm": 162.48
+    },
+    "boar": {
+     "without_carriage": 153.23,
+     "with_carriage": 381.14,
+     "cost_mm": 227.91
+    }
+   },
+   "shipped": "WITH the carriage",
+   "for_his_eye": "the hunch swings the whole upper body, and the rein arm hangs off it.  His rein elbow ANGLE is exact either way (125.2853 vs his 125.2854) -- it is the arm's STATION that moves.  The wolf rider is 231.6 mm and the boar rider 381.1 mm from where a human knight's rein hand sits in the same seat frame.  Nothing he placed was touched; if he wants the rein hand back on station the fix is to drop Spine2 from CARRIAGE_BONES, one line."
+  },
+  "open_for_his_eye": [
+   {
+    "item": "THE WOLF STILL READS PART-HORSE IN THREE-QUARTER VIEW",
+    "detail": "its 44-px silhouette now reads canid -- blunt short muzzle, big prick ears, deep chest, long body -- but the LEGS are still the donor's straight unguligrade columns with no hock angulation, and the tail is still the donor's FLAT PLANE of horse hair rather than a round brush.  Both need geometry, not a scalar field: the leg wants a rest-pose re-aim of BackLowLeg (which the hoof-dip gate then has to be re-tuned for) and the tail wants a new tube.  Deliberately not done; renders are mounts/renders/horde_mounts_check.png.",
+    "render": "D:\\Projects\\Asset COllector\\mounts\\renders\\horde_mounts_check.png"
+   },
+   {
+    "item": "GOBLIN ON WOLF IS GREY ON GREY",
+    "detail": "mount_atlas row 5 (dire_wolf) and the goblin's own grey scrap armour merge at 44 px -- the green skin is the only separator.  MOUNTS_README already warns rows 5/6/7 'have never been rendered on a mesh, treat their tone as untested'.  Row 6 (boar, brown) against the green orc reads cleanly, so it is the wolf row specifically.  Recolouring row 5 means re-running build_atlas.py, which regenerates rows 0-4 as well and would touch the SHIPPING horse -- not done unilaterally."
+   },
+   {
+    "item": "THE ORC'S FEET NEARLY REACH THE GROUND",
+    "detail": "a 1.05-scale orc bruiser on a 1.15 m boar puts his ToeBase at z = 0.094 m.  That is his correct seat by the contract (seat error 0.0003 mm) and it reads as a big man on a small animal, which may be exactly right for a boar rider -- but it is 94 mm of clearance and it is his call.  The goblin on the wolf has 479 mm."
+   },
+   {
+    "item": "NO CRUDE HORDE TACK",
+    "detail": "the brief allowed 'tack per the tack pattern if the register affords it'.  bp_mounts_tack.blend's fourteen tack_* objects are authored to the HORSE's own measured topline and to a knight's measured foot height (stirrup tread z 0.400-0.432 from ToeBase 0.434) -- none of which transfers to a reproportioned 1.20 m animal ridden bareback by a goblin.  Both riders ship BAREBACK.  REIN_GRIP is built and correctly stationed on both mounts, so a rope-and-hide pass has its anchor waiting."
+   },
+   {
+    "item": "or_bruiser_choppa HAS 18 VERTS INSIDE THE ORC'S BODY AT REST",
+    "detail": "19.39 mm deepest, measured on the SOURCE figure in horde_units.blend, not on anything this job built.  A grip is master data (his 8/24 hand placement) and was not re-solved.  Reported because race_cavalry_report.json once carried a 769 mm palm error through a whole wave with nothing in the file saying so."
+   }
+  ],
+  "collateral_found_and_fixed": {
+   "file": "D:\\Projects\\BP_RTS_Dark_Shadows\\tools\\blender\\units\\render_race_cavalry_check.py",
+   "bug": "it called `main()` at MODULE SCOPE with no `if __name__ == \"__main__\"` guard, so `import render_race_cavalry_check` -- which render_horde_cavalry_check.py does, to reuse the one clean-room instrument -- re-rendered all four RACE cavalry blends and rewrote production/race_cavalry_verify.json.",
+   "impact": "regeneration only, by the same read-only tool: race_cavalry_verify.json still parses and all four race units still verdict PASS.  race_cavalry_report.json was NOT written (mtime 02:32, this job's runs were 02:5x).  It could as easily have raced with the window that owns that wave.",
+   "fix": "the guard was added; the command line is unchanged."
+  }
+ }
+}

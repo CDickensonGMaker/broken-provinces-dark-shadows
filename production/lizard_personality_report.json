@@ -1,0 +1,2552 @@
+{
+ "spec": {
+  "H3": 0.18,
+  "LAG_DEG": 50.0,
+  "PITCH_RATIO": 0.35,
+  "SHAPE": [
+   0.32,
+   0.55,
+   0.8,
+   1.0
+  ],
+  "T_IDLE": 75.0,
+  "T_MAX": 200.0,
+  "FREE_PERIOD": 30.0
+ },
+ "human_library": {
+  "sha256": "0da330038228485893c72c26f517e5f544386cc479a745e7a4bd898f85235f23",
+  "n_actions": 51
+ },
+ "channel_diff": {
+  "HE_shoulder_idle": {
+   "derived": "LZ_shoulder_idle",
+   "source_curves": 164,
+   "derived_curves": 192,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_shoulder_march": {
+   "derived": "LZ_shoulder_march",
+   "source_curves": 287,
+   "derived_curves": 315,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_pole_idle": {
+   "derived": "LZ_pole_idle",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_pole_walk": {
+   "derived": "LZ_pole_walk",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_pole_run": {
+   "derived": "LZ_pole_run",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_polearm_thrust": {
+   "derived": "LZ_polearm_thrust",
+   "source_curves": 340,
+   "derived_curves": 368,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_death_front": {
+   "derived": "LZ_death_front",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_death_back": {
+   "derived": "LZ_death_back",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_death_left": {
+   "derived": "LZ_death_left",
+   "source_curves": 340,
+   "derived_curves": 368,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_death_right": {
+   "derived": "LZ_death_right",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_hit_react": {
+   "derived": "LZ_hit_react",
+   "source_curves": 340,
+   "derived_curves": 368,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_turn_left": {
+   "derived": "LZ_turn_left",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  },
+  "HE_turn_right": {
+   "derived": "LZ_turn_right",
+   "source_curves": 410,
+   "derived_curves": 438,
+   "tail_curves": 28,
+   "missing": [],
+   "extra": [],
+   "non_tail_channels_bit_identical": true,
+   "differing": [],
+   "tail_bones_keyed": [
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04"
+   ]
+  }
+ },
+ "units": {
+  "rig": {
+   "PSXRig_lizard": {
+    "n_bones": 45,
+    "non_quaternion": [],
+    "tail_chain": [
+     "tail_01",
+     "tail_02",
+     "tail_03",
+     "tail_04"
+    ],
+    "tail_lengths_m": [
+     0.18608,
+     0.22051,
+     0.27785,
+     0.28987
+    ]
+   },
+   "PSXRig_mistfen": {
+    "n_bones": 45,
+    "non_quaternion": [],
+    "tail_chain": [
+     "tail_01",
+     "tail_02",
+     "tail_03",
+     "tail_04"
+    ],
+    "tail_lengths_m": [
+     0.18608,
+     0.22051,
+     0.27785,
+     0.28987
+    ]
+   },
+   "PSXRig_sunscale": {
+    "n_bones": 45,
+    "non_quaternion": [],
+    "tail_chain": [
+     "tail_01",
+     "tail_02",
+     "tail_03",
+     "tail_04"
+    ],
+    "tail_lengths_m": [
+     0.18608,
+     0.22051,
+     0.27785,
+     0.28987
+    ]
+   }
+  },
+  "clips": {
+   "HE_shoulder_idle": {
+    "derived": "LZ_shoulder_idle",
+    "frames": [
+     1,
+     40
+    ],
+    "source_loops": true,
+    "source_loop_mm": 0.0,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.039565,
+    "loop_tail_tip_mm": 0.0,
+    "tip_excursion_hips_mm": 74.64,
+    "tip_lift_hips_mm": 4.78,
+    "tip_excursion_world_mm": 74.64,
+    "max_tail_bone_deg": 4.155
+   },
+   "HE_shoulder_march": {
+    "derived": "LZ_shoulder_march",
+    "frames": [
+     1,
+     32
+    ],
+    "source_loops": true,
+    "source_loop_mm": 0.001,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.055953,
+    "loop_tail_tip_mm": 0.000267,
+    "tip_excursion_hips_mm": 161.18,
+    "tip_lift_hips_mm": 9.66,
+    "tip_excursion_world_mm": 100.68,
+    "max_tail_bone_deg": 10.482
+   },
+   "HE_pole_idle": {
+    "derived": "LZ_pole_idle",
+    "frames": [
+     1,
+     64
+    ],
+    "source_loops": true,
+    "source_loop_mm": 0.127,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.039565,
+    "loop_tail_tip_mm": 0.000866,
+    "tip_excursion_hips_mm": 82.24,
+    "tip_lift_hips_mm": 6.92,
+    "tip_excursion_world_mm": 55.09,
+    "max_tail_bone_deg": 6.765
+   },
+   "HE_pole_walk": {
+    "derived": "LZ_pole_walk",
+    "frames": [
+     1,
+     31
+    ],
+    "source_loops": true,
+    "source_loop_mm": 1.409,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.055953,
+    "loop_tail_tip_mm": 0.00441,
+    "tip_excursion_hips_mm": 145.77,
+    "tip_lift_hips_mm": 8.96,
+    "tip_excursion_world_mm": 140.38,
+    "max_tail_bone_deg": 8.44
+   },
+   "HE_pole_run": {
+    "derived": "LZ_pole_run",
+    "frames": [
+     1,
+     16
+    ],
+    "source_loops": true,
+    "source_loop_mm": 0.039,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.0,
+    "loop_tail_tip_mm": 0.000246,
+    "tip_excursion_hips_mm": 191.8,
+    "tip_lift_hips_mm": 12.7,
+    "tip_excursion_world_mm": 258.92,
+    "max_tail_bone_deg": 11.442
+   },
+   "HE_polearm_thrust": {
+    "derived": "LZ_polearm_thrust",
+    "frames": [
+     1,
+     79
+    ],
+    "source_loops": true,
+    "source_loop_mm": 0.001,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.039565,
+    "loop_tail_tip_mm": 0.000223,
+    "tip_excursion_hips_mm": 160.42,
+    "tip_lift_hips_mm": 9.48,
+    "tip_excursion_world_mm": 509.1,
+    "max_tail_bone_deg": 9.005
+   },
+   "HE_death_front": {
+    "derived": "LZ_death_front",
+    "frames": [
+     1,
+     104
+    ],
+    "source_loops": false,
+    "source_loop_mm": 1666.105,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.068528,
+    "loop_tail_tip_mm": 543.772377,
+    "tip_excursion_hips_mm": 157.15,
+    "tip_lift_hips_mm": 12.24,
+    "tip_excursion_world_mm": 1003.93,
+    "max_tail_bone_deg": 12.151
+   },
+   "HE_death_back": {
+    "derived": "LZ_death_back",
+    "frames": [
+     1,
+     90
+    ],
+    "source_loops": false,
+    "source_loop_mm": 1555.181,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.185575,
+    "loop_tail_tip_mm": 623.651758,
+    "tip_excursion_hips_mm": 166.38,
+    "tip_lift_hips_mm": 13.23,
+    "tip_excursion_world_mm": 435.2,
+    "max_tail_bone_deg": 13.611
+   },
+   "HE_death_left": {
+    "derived": "LZ_death_left",
+    "frames": [
+     1,
+     69
+    ],
+    "source_loops": false,
+    "source_loop_mm": 1333.881,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.055953,
+    "loop_tail_tip_mm": 889.773475,
+    "tip_excursion_hips_mm": 197.49,
+    "tip_lift_hips_mm": 14.79,
+    "tip_excursion_world_mm": 440.06,
+    "max_tail_bone_deg": 16.236
+   },
+   "HE_death_right": {
+    "derived": "LZ_death_right",
+    "frames": [
+     1,
+     100
+    ],
+    "source_loops": false,
+    "source_loop_mm": 1328.68,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.131221,
+    "loop_tail_tip_mm": 805.904956,
+    "tip_excursion_hips_mm": 165.04,
+    "tip_lift_hips_mm": 13.55,
+    "tip_excursion_world_mm": 767.2,
+    "max_tail_bone_deg": 11.653
+   },
+   "HE_hit_react": {
+    "derived": "LZ_hit_react",
+    "frames": [
+     1,
+     36
+    ],
+    "source_loops": true,
+    "source_loop_mm": 0.114,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 0.0,
+    "loop_tail_tip_mm": 0.158522,
+    "tip_excursion_hips_mm": 196.2,
+    "tip_lift_hips_mm": 12.6,
+    "tip_excursion_world_mm": 697.66,
+    "max_tail_bone_deg": 11.324
+   },
+   "HE_turn_left": {
+    "derived": "LZ_turn_left",
+    "frames": [
+     1,
+     31
+    ],
+    "source_loops": false,
+    "source_loop_mm": 846.022,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 1.829859,
+    "loop_tail_tip_mm": 853.790495,
+    "tip_excursion_hips_mm": 141.9,
+    "tip_lift_hips_mm": 13.01,
+    "tip_excursion_world_mm": 831.89,
+    "max_tail_bone_deg": 13.837
+   },
+   "HE_turn_right": {
+    "derived": "LZ_turn_right",
+    "frames": [
+     1,
+     31
+    ],
+    "source_loops": false,
+    "source_loop_mm": 865.507,
+    "non_tail_bone_drift_mm": 0.0,
+    "loop_tail_quat_deg": 4.999187,
+    "loop_tail_tip_mm": 902.040062,
+    "tip_excursion_hips_mm": 154.09,
+    "tip_lift_hips_mm": 12.4,
+    "tip_excursion_world_mm": 264.35,
+    "max_tail_bone_deg": 11.773
+   }
+  },
+  "contact": {
+   "spearman": {
+    "rest_pairs": {
+     "lz_spearman_b_fiber_belt": 4,
+     "lz_spearman_body": 8,
+     "lz_spearman_c_fiber_belt": 4,
+     "lz_spearman_fiber_belt": 4,
+     "lz_spearman_b_bone_plates": 0,
+     "lz_spearman_b_scale_vest": 0,
+     "lz_spearman_c_scale_vest": 0,
+     "lz_spearman_scale_vest": 0,
+     "lz_spearman_c_tooth_tasset": 0,
+     "lz_spearman_pavise": 0,
+     "lz_spearman_c_bone_pauldron_l": 0,
+     "lz_spearman_bone_bracer_l": 0,
+     "lz_spearman_c_bone_bracer_l": 0
+    },
+    "HE_shoulder_idle": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 8,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 8,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_shoulder_march": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 8,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 9,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_spearman_body": 1
+     }
+    },
+    "HE_pole_idle": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_pole_walk": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 8,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 9,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_spearman_body": 1
+     }
+    },
+    "HE_pole_run": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_polearm_thrust": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 6,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 6,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_front": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_back": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 12,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 14,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 12,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 14,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_left": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 33,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 36,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_spearman_body": 3
+     }
+    },
+    "HE_death_right": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 8,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_spearman_body": 1
+     }
+    },
+    "HE_hit_react": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 5,
+      "lz_spearman_body": 38,
+      "lz_spearman_c_fiber_belt": 5,
+      "lz_spearman_fiber_belt": 5,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 15,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 15,
+      "lz_spearman_c_bone_bracer_l": 15
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 6,
+      "lz_spearman_body": 40,
+      "lz_spearman_c_fiber_belt": 6,
+      "lz_spearman_fiber_belt": 6,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 22,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 17,
+      "lz_spearman_c_bone_bracer_l": 17
+     },
+     "worsened": {
+      "lz_spearman_b_fiber_belt": 1,
+      "lz_spearman_body": 2,
+      "lz_spearman_c_fiber_belt": 1,
+      "lz_spearman_fiber_belt": 1,
+      "lz_spearman_pavise": 7,
+      "lz_spearman_bone_bracer_l": 2,
+      "lz_spearman_c_bone_bracer_l": 2
+     }
+    },
+    "HE_turn_left": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_turn_right": {
+     "source_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_spearman_b_fiber_belt": 4,
+      "lz_spearman_body": 7,
+      "lz_spearman_c_fiber_belt": 4,
+      "lz_spearman_fiber_belt": 4,
+      "lz_spearman_b_bone_plates": 0,
+      "lz_spearman_b_scale_vest": 0,
+      "lz_spearman_c_scale_vest": 0,
+      "lz_spearman_scale_vest": 0,
+      "lz_spearman_c_tooth_tasset": 0,
+      "lz_spearman_pavise": 0,
+      "lz_spearman_c_bone_pauldron_l": 0,
+      "lz_spearman_bone_bracer_l": 0,
+      "lz_spearman_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    }
+   },
+   "mistfen": {
+    "rest_pairs": {
+     "lz_mistfen_b_fiber_belt": 4,
+     "lz_mistfen_body": 8,
+     "lz_mistfen_fiber_belt": 4,
+     "lz_mistfen_b_fiber_wrap": 0,
+     "lz_mistfen_c_fiber_wrap": 0,
+     "lz_mistfen_fiber_wrap": 0,
+     "lz_mistfen_c_bone_pauldron_r": 0
+    },
+    "HE_shoulder_idle": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 8,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 8,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_shoulder_march": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 8,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 9,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {
+      "lz_mistfen_body": 1
+     }
+    },
+    "HE_pole_idle": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_pole_walk": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 8,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 9,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {
+      "lz_mistfen_body": 1
+     }
+    },
+    "HE_pole_run": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_polearm_thrust": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 6,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 6,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_front": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_back": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 12,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 12,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_left": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 33,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 36,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {
+      "lz_mistfen_body": 3
+     }
+    },
+    "HE_death_right": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 8,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {
+      "lz_mistfen_body": 1
+     }
+    },
+    "HE_hit_react": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 5,
+      "lz_mistfen_body": 38,
+      "lz_mistfen_fiber_belt": 5,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 6,
+      "lz_mistfen_body": 40,
+      "lz_mistfen_fiber_belt": 6,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {
+      "lz_mistfen_b_fiber_belt": 1,
+      "lz_mistfen_body": 2,
+      "lz_mistfen_fiber_belt": 1
+     }
+    },
+    "HE_turn_left": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    },
+    "HE_turn_right": {
+     "source_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "derived_worst": {
+      "lz_mistfen_b_fiber_belt": 4,
+      "lz_mistfen_body": 7,
+      "lz_mistfen_fiber_belt": 4,
+      "lz_mistfen_b_fiber_wrap": 0,
+      "lz_mistfen_c_fiber_wrap": 0,
+      "lz_mistfen_fiber_wrap": 0,
+      "lz_mistfen_c_bone_pauldron_r": 0
+     },
+     "worsened": {}
+    }
+   },
+   "sunscale": {
+    "rest_pairs": {
+     "lz_sunscale_b_fiber_belt": 4,
+     "lz_sunscale_body": 8,
+     "lz_sunscale_c_fiber_belt": 4,
+     "lz_sunscale_fiber_belt": 4,
+     "lz_sunscale_c_shell_backboard": 0,
+     "lz_sunscale_b_bog_scale": 0,
+     "lz_sunscale_bog_scale": 0,
+     "lz_sunscale_c_bog_scale": 0,
+     "lz_sunscale_b_skull_poleyn_l": 0,
+     "lz_sunscale_b_skull_poleyn_r": 0,
+     "lz_sunscale_c_skull_poleyn_r": 0,
+     "lz_sunscale_b_hip_wrap": 0,
+     "lz_sunscale_c_hip_wrap": 0,
+     "lz_sunscale_hip_wrap": 0,
+     "lz_sunscale_pavise": 0,
+     "lz_sunscale_bone_pauldron_l": 0,
+     "lz_sunscale_c_bone_pauldron_l": 0,
+     "lz_sunscale_b_bone_pauldron_r": 0,
+     "lz_sunscale_bone_pauldron_r": 0,
+     "lz_sunscale_bone_bracer_l": 0,
+     "lz_sunscale_c_bone_bracer_l": 0
+    },
+    "HE_shoulder_idle": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 8,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 8,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_shoulder_march": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 8,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 9,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_sunscale_body": 1
+     }
+    },
+    "HE_pole_idle": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_pole_walk": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 8,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 9,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_sunscale_body": 1
+     }
+    },
+    "HE_pole_run": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_polearm_thrust": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 6,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 6,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_front": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_back": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 12,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 14,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 12,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 14,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_death_left": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 33,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 36,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_sunscale_body": 3
+     }
+    },
+    "HE_death_right": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 8,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {
+      "lz_sunscale_body": 1
+     }
+    },
+    "HE_hit_react": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 5,
+      "lz_sunscale_body": 38,
+      "lz_sunscale_c_fiber_belt": 5,
+      "lz_sunscale_fiber_belt": 5,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 15,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 15,
+      "lz_sunscale_c_bone_bracer_l": 15
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 6,
+      "lz_sunscale_body": 40,
+      "lz_sunscale_c_fiber_belt": 6,
+      "lz_sunscale_fiber_belt": 6,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 22,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 17,
+      "lz_sunscale_c_bone_bracer_l": 17
+     },
+     "worsened": {
+      "lz_sunscale_b_fiber_belt": 1,
+      "lz_sunscale_body": 2,
+      "lz_sunscale_c_fiber_belt": 1,
+      "lz_sunscale_fiber_belt": 1,
+      "lz_sunscale_pavise": 7,
+      "lz_sunscale_bone_bracer_l": 2,
+      "lz_sunscale_c_bone_bracer_l": 2
+     }
+    },
+    "HE_turn_left": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    },
+    "HE_turn_right": {
+     "source_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "derived_worst": {
+      "lz_sunscale_b_fiber_belt": 4,
+      "lz_sunscale_body": 7,
+      "lz_sunscale_c_fiber_belt": 4,
+      "lz_sunscale_fiber_belt": 4,
+      "lz_sunscale_c_shell_backboard": 0,
+      "lz_sunscale_b_bog_scale": 0,
+      "lz_sunscale_bog_scale": 0,
+      "lz_sunscale_c_bog_scale": 0,
+      "lz_sunscale_b_skull_poleyn_l": 0,
+      "lz_sunscale_b_skull_poleyn_r": 0,
+      "lz_sunscale_c_skull_poleyn_r": 0,
+      "lz_sunscale_b_hip_wrap": 0,
+      "lz_sunscale_c_hip_wrap": 0,
+      "lz_sunscale_hip_wrap": 0,
+      "lz_sunscale_pavise": 0,
+      "lz_sunscale_bone_pauldron_l": 0,
+      "lz_sunscale_c_bone_pauldron_l": 0,
+      "lz_sunscale_b_bone_pauldron_r": 0,
+      "lz_sunscale_bone_pauldron_r": 0,
+      "lz_sunscale_bone_bracer_l": 0,
+      "lz_sunscale_c_bone_bracer_l": 0
+     },
+     "worsened": {}
+    }
+   }
+  },
+  "contact_set": {
+   "spearman": [
+    [
+     "lz_spearman_b_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_spearman_body",
+     0.0
+    ],
+    [
+     "lz_spearman_c_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_spearman_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_spearman_b_bone_plates",
+     0.071
+    ],
+    [
+     "lz_spearman_b_scale_vest",
+     0.0711
+    ],
+    [
+     "lz_spearman_c_scale_vest",
+     0.0711
+    ],
+    [
+     "lz_spearman_scale_vest",
+     0.0711
+    ],
+    [
+     "lz_spearman_c_tooth_tasset",
+     0.1034
+    ],
+    [
+     "lz_spearman_pavise",
+     0.1827
+    ],
+    [
+     "lz_spearman_c_bone_pauldron_l",
+     0.2112
+    ],
+    [
+     "lz_spearman_bone_bracer_l",
+     0.2978
+    ],
+    [
+     "lz_spearman_c_bone_bracer_l",
+     0.2978
+    ]
+   ],
+   "mistfen": [
+    [
+     "lz_mistfen_b_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_mistfen_body",
+     0.0
+    ],
+    [
+     "lz_mistfen_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_mistfen_b_fiber_wrap",
+     0.0963
+    ],
+    [
+     "lz_mistfen_c_fiber_wrap",
+     0.0963
+    ],
+    [
+     "lz_mistfen_fiber_wrap",
+     0.0963
+    ],
+    [
+     "lz_mistfen_c_bone_pauldron_r",
+     0.2114
+    ]
+   ],
+   "sunscale": [
+    [
+     "lz_sunscale_b_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_sunscale_body",
+     0.0
+    ],
+    [
+     "lz_sunscale_c_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_sunscale_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_sunscale_c_shell_backboard",
+     0.04
+    ],
+    [
+     "lz_sunscale_b_bog_scale",
+     0.0573
+    ],
+    [
+     "lz_sunscale_bog_scale",
+     0.0573
+    ],
+    [
+     "lz_sunscale_c_bog_scale",
+     0.0573
+    ],
+    [
+     "lz_sunscale_b_skull_poleyn_l",
+     0.0695
+    ],
+    [
+     "lz_sunscale_b_skull_poleyn_r",
+     0.085
+    ],
+    [
+     "lz_sunscale_c_skull_poleyn_r",
+     0.085
+    ],
+    [
+     "lz_sunscale_b_hip_wrap",
+     0.0969
+    ],
+    [
+     "lz_sunscale_c_hip_wrap",
+     0.0969
+    ],
+    [
+     "lz_sunscale_hip_wrap",
+     0.0969
+    ],
+    [
+     "lz_sunscale_pavise",
+     0.1827
+    ],
+    [
+     "lz_sunscale_bone_pauldron_l",
+     0.2112
+    ],
+    [
+     "lz_sunscale_c_bone_pauldron_l",
+     0.2112
+    ],
+    [
+     "lz_sunscale_b_bone_pauldron_r",
+     0.2114
+    ],
+    [
+     "lz_sunscale_bone_pauldron_r",
+     0.2114
+    ],
+    [
+     "lz_sunscale_bone_bracer_l",
+     0.2978
+    ],
+    [
+     "lz_sunscale_c_bone_bracer_l",
+     0.2978
+    ]
+   ]
+  }
+ },
+ "units_file": {
+  "armatures": {
+   "PSXRig_lizard": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   },
+   "PSXRig_mistfen": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   },
+   "PSXRig_spearman": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   },
+   "PSXRig_sunscale": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   }
+  },
+  "actions": [
+   "CLIP_tail_sway",
+   "LZ_death_back",
+   "LZ_death_front",
+   "LZ_death_left",
+   "LZ_death_right",
+   "LZ_hit_react",
+   "LZ_pole_idle",
+   "LZ_pole_run",
+   "LZ_pole_walk",
+   "LZ_polearm_thrust",
+   "LZ_shoulder_idle",
+   "LZ_shoulder_march",
+   "LZ_turn_left",
+   "LZ_turn_right"
+  ],
+  "objects": 76,
+  "fake_user_off": []
+ },
+ "cavalry": {
+  "seat": {
+   "src": {
+    "butt_in_seat_frame_first": [
+     -0.078167,
+     -0.172923,
+     -0.171381
+    ],
+    "butt_in_seat_frame_span_mm": 0.0,
+    "hips_world_span_mm": 0.0,
+    "seat_err_vs_locked_master_mm": 0.00036
+   },
+   "drv": {
+    "butt_in_seat_frame_first": [
+     -0.078167,
+     -0.172923,
+     -0.171381
+    ],
+    "butt_in_seat_frame_span_mm": 0.0,
+    "hips_world_span_mm": 0.0,
+    "seat_err_vs_locked_master_mm": 0.00036
+   },
+   "locked_master_metres": [
+    -0.078167275,
+    -0.172923058,
+    -0.17138122
+   ]
+  },
+  "contact": {
+   "reach_set": [
+    [
+     "fen_drake",
+     0.0
+    ],
+    [
+     "lz_spearman_body",
+     0.0
+    ],
+    [
+     "lz_spearman_bone_bracer_l",
+     0.2978
+    ],
+    [
+     "lz_spearman_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_spearman_pavise",
+     0.0
+    ],
+    [
+     "lz_spearman_scale_vest",
+     0.0711
+    ],
+    [
+     "lz_spearman_spear",
+     0.1454
+    ]
+   ],
+   "src": {
+    "fen_drake": 7,
+    "lz_spearman_body": 6,
+    "lz_spearman_bone_bracer_l": 0,
+    "lz_spearman_fiber_belt": 0,
+    "lz_spearman_pavise": 17,
+    "lz_spearman_scale_vest": 0,
+    "lz_spearman_spear": 0
+   },
+   "drv": {
+    "fen_drake": 7,
+    "lz_spearman_body": 6,
+    "lz_spearman_bone_bracer_l": 0,
+    "lz_spearman_fiber_belt": 0,
+    "lz_spearman_pavise": 17,
+    "lz_spearman_scale_vest": 0,
+    "lz_spearman_spear": 0
+   }
+  },
+  "opens_at_rest": {
+   "drake_rig": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   },
+   "PSXRig_lizard": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   }
+  },
+  "actions": [
+   "CAV_BEAT_lizardman_spearman_rider",
+   "Charge",
+   "Death",
+   "Idle",
+   "LZ_CAV_BEAT_lizardman_spearman_rider",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "fake_user": true
+ },
+ "cavalry_spearonly": {
+  "seat": {
+   "src": {
+    "butt_in_seat_frame_first": [
+     -0.078167,
+     -0.172923,
+     -0.171381
+    ],
+    "butt_in_seat_frame_span_mm": 0.0,
+    "hips_world_span_mm": 0.0,
+    "seat_err_vs_locked_master_mm": 0.00036
+   },
+   "drv": {
+    "butt_in_seat_frame_first": [
+     -0.078167,
+     -0.172923,
+     -0.171381
+    ],
+    "butt_in_seat_frame_span_mm": 0.0,
+    "hips_world_span_mm": 0.0,
+    "seat_err_vs_locked_master_mm": 0.00036
+   },
+   "locked_master_metres": [
+    -0.078167275,
+    -0.172923058,
+    -0.17138122
+   ]
+  },
+  "contact": {
+   "reach_set": [
+    [
+     "fen_drake",
+     0.0
+    ],
+    [
+     "lz_spearman_body",
+     0.0
+    ],
+    [
+     "lz_spearman_bone_bracer_l",
+     0.2978
+    ],
+    [
+     "lz_spearman_fiber_belt",
+     0.0
+    ],
+    [
+     "lz_spearman_scale_vest",
+     0.0711
+    ],
+    [
+     "lz_spearman_spear",
+     0.1454
+    ]
+   ],
+   "src": {
+    "fen_drake": 7,
+    "lz_spearman_body": 6,
+    "lz_spearman_bone_bracer_l": 0,
+    "lz_spearman_fiber_belt": 0,
+    "lz_spearman_scale_vest": 0,
+    "lz_spearman_spear": 0
+   },
+   "drv": {
+    "fen_drake": 7,
+    "lz_spearman_body": 6,
+    "lz_spearman_bone_bracer_l": 0,
+    "lz_spearman_fiber_belt": 0,
+    "lz_spearman_scale_vest": 0,
+    "lz_spearman_spear": 0
+   }
+  },
+  "opens_at_rest": {
+   "drake_rig": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   },
+   "PSXRig_lizard": {
+    "worst_basis_offset": 0.0,
+    "non_quaternion": []
+   }
+  },
+  "actions": [
+   "CAV_BEAT_lizardman_spearman_rider",
+   "Charge",
+   "Death",
+   "Idle",
+   "LZ_CAV_BEAT_lizardman_spearman_rider",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "fake_user": true
+ },
+ "human_library_sha_after_all_checks": "0da330038228485893c72c26f517e5f544386cc479a745e7a4bd898f85235f23",
+ "human_library_untouched": true,
+ "read_44px": {
+  "method": "BLENDER_WORKBENCH, measure_tier_read.py's camera formula, ortho solved once on the body across both clips; alpha box-downsampled to a 44 px image height, threshold 0.5; spear excluded from the mask and the solve, kept in the strip",
+  "views": {
+   "idle_front": {
+    "clip": "LZ_shoulder_idle",
+    "azim": 40.0,
+    "elev": 20.0,
+    "frames": [
+     1,
+     40
+    ],
+    "extreme_frames": [
+     17,
+     37
+    ],
+    "figure_height_px": 35,
+    "mm_per_px": 51.43,
+    "tail_tip_px": 0.825,
+    "silhouette_change_pct": 0.356,
+    "silhouette_px_changed": 1,
+    "silhouette_union_px": 281,
+    "wave_coverage": {
+     "max_alpha_delta": 0.4745,
+     "px_over_10pct": 5,
+     "px_over_25pct": 1,
+     "sum_alpha_delta_px": 1.251
+    },
+    "tail_only_binary_pct": 0.356,
+    "tail_only_binary_px": 1,
+    "tail_only_coverage": {
+     "max_alpha_delta": 0.4745,
+     "px_over_10pct": 5,
+     "px_over_25pct": 1,
+     "sum_alpha_delta_px": 1.251
+    }
+   },
+   "idle_rear": {
+    "clip": "LZ_shoulder_idle",
+    "azim": 220.0,
+    "elev": 20.0,
+    "frames": [
+     1,
+     40
+    ],
+    "extreme_frames": [
+     17,
+     37
+    ],
+    "figure_height_px": 35,
+    "mm_per_px": 51.43,
+    "tail_tip_px": 0.823,
+    "silhouette_change_pct": 2.667,
+    "silhouette_px_changed": 8,
+    "silhouette_union_px": 300,
+    "wave_coverage": {
+     "max_alpha_delta": 0.8808,
+     "px_over_10pct": 24,
+     "px_over_25pct": 17,
+     "sum_alpha_delta_px": 9.592
+    },
+    "tail_only_binary_pct": 2.667,
+    "tail_only_binary_px": 8,
+    "tail_only_coverage": {
+     "max_alpha_delta": 0.8808,
+     "px_over_10pct": 24,
+     "px_over_25pct": 17,
+     "sum_alpha_delta_px": 9.592
+    }
+   },
+   "attack_front": {
+    "clip": "LZ_polearm_thrust",
+    "azim": 40.0,
+    "elev": 20.0,
+    "frames": [
+     1,
+     79
+    ],
+    "extreme_frames": [
+     38,
+     25
+    ],
+    "figure_height_px": 30,
+    "mm_per_px": 60.0,
+    "tail_tip_px": 1.603,
+    "silhouette_change_pct": 36.977,
+    "silhouette_px_changed": 115,
+    "silhouette_union_px": 311,
+    "wave_coverage": {
+     "max_alpha_delta": 1.0,
+     "px_over_10pct": 206,
+     "px_over_25pct": 152,
+     "sum_alpha_delta_px": 111.145
+    },
+    "tail_only_binary_pct": 3.175,
+    "tail_only_binary_px": 8,
+    "tail_only_coverage": {
+     "max_alpha_delta": 0.5217,
+     "px_over_10pct": 22,
+     "px_over_25pct": 12,
+     "sum_alpha_delta_px": 7.483
+    }
+   },
+   "attack_rear": {
+    "clip": "LZ_polearm_thrust",
+    "azim": 220.0,
+    "elev": 20.0,
+    "frames": [
+     1,
+     79
+    ],
+    "extreme_frames": [
+     38,
+     25
+    ],
+    "figure_height_px": 33,
+    "mm_per_px": 54.55,
+    "tail_tip_px": 2.584,
+    "silhouette_change_pct": 44.369,
+    "silhouette_px_changed": 130,
+    "silhouette_union_px": 293,
+    "wave_coverage": {
+     "max_alpha_delta": 1.0,
+     "px_over_10pct": 248,
+     "px_over_25pct": 189,
+     "sum_alpha_delta_px": 134.189
+    },
+    "tail_only_binary_pct": 4.911,
+    "tail_only_binary_px": 11,
+    "tail_only_coverage": {
+     "max_alpha_delta": 0.6587,
+     "px_over_10pct": 32,
+     "px_over_25pct": 24,
+     "sum_alpha_delta_px": 12.143
+    }
+   }
+  },
+  "strip": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\lizard_tail_check.png"
+ },
+ "verdict": {
+  "job": "Caleb 2026-08-24: lizardmen 'tails wiggle when they do things' -- additive tail_01..04 layer on every action",
+  "clips_built": {
+   "lizardmen_units.blend": [
+    "LZ_death_back",
+    "LZ_death_front",
+    "LZ_death_left",
+    "LZ_death_right",
+    "LZ_hit_react",
+    "LZ_pole_idle",
+    "LZ_pole_run",
+    "LZ_pole_walk",
+    "LZ_polearm_thrust",
+    "LZ_shoulder_idle",
+    "LZ_shoulder_march",
+    "LZ_turn_left",
+    "LZ_turn_right"
+   ],
+   "lizard_cavalry_drake.blend": [
+    "LZ_CAV_BEAT_lizardman_spearman_rider"
+   ],
+   "lizard_cavalry_drake_spearonly.blend": [
+    "LZ_CAV_BEAT_lizardman_spearman_rider"
+   ]
+  },
+  "naming": "coordinator ruling 2026-08-25: derived clip REPLACES the HE_ race token (LZ_<rest>); sources with no race token take the prefix (LZ_CAV_BEAT_*). No LZ_HE_* stragglers remain.",
+  "gates": {
+   "human_library_sha_identical": true,
+   "human_actions_fingerprinted": 51,
+   "non_tail_channels_bit_identical": true,
+   "non_tail_bone_drift_worst_mm": 0.0,
+   "loop_clips": 7,
+   "loop_tail_quat_worst_deg": 0.055953,
+   "loop_tail_tip_worst_mm": 0.158522,
+   "acos_noise_floor_deg": 0.0396,
+   "seat_err_vs_locked_master_mm": 0.00036,
+   "seat_err_source_vs_derived_delta_mm": 0.0,
+   "rider_hips_travel_under_wiggle_mm": 0.0,
+   "euler_bones": 0,
+   "worst_matrix_basis_offset": 0.0,
+   "fake_user_missing": [],
+   "tip_excursion_mm_range": [
+    74.64,
+    197.49
+   ],
+   "max_single_tail_bone_deg": 16.236,
+   "solve_residual_worst_mm": 4.29
+  },
+  "belt_defect": {
+   "recorded_2026_08_24": "lz_spearman_fiber_belt rear-bottom edge through lz_spearman_tail root, 4 triangle pairs",
+   "rest_pairs_reproduced": 4,
+   "clips_where_derived_equals_source": 12,
+   "clips_worsened": [
+    "LZ_hit_react"
+   ],
+   "hit_react_worsening_pairs": {
+    "fiber_belt": "5 -> 6 (+1)",
+    "pavise": "15 -> 22 (+7)",
+    "bone_bracer_l": "15 -> 17 (+2)"
+   },
+   "note": "all three are ALREADY non-zero in the source clip; HE_hit_react swings the 1.05 m pavise through the tail before this layer exists. Belt NOT fixed (awaiting Caleb's nod on the 20 mm edge raise)."
+  },
+  "reads_at_44px": {
+   "answer": "YES from rear / three-quarter-rear, MARGINAL from the canonical front angle (body occludes the tail)",
+   "idle_rear_tail_only_silhouette_pct": 2.667,
+   "benchmark_t1_to_t2_armour_step_pct": 3.6,
+   "idle_rear_tail_only_px_over_10pct_coverage": 24,
+   "idle_front_tail_only_px_over_10pct_coverage": 5,
+   "instrument_warning": "the BINARY 44 px mask reported 0.0 % in all four views -- at that size the tail covers 20-40 % of a pixel and a 0.5 threshold discards it in both images. Coverage (un-thresholded alpha) is the honest instrument; both are reported."
+  },
+  "open_items": [
+   "HE_hit_react source clip drives the pavise 15 pairs into the tail; amplitude cap ladder run and REJECTED (best rung 0.44 bought 3 pairs for half the tail). Fix is the pavise placement, which is Caleb's master grip data.",
+   "CLIP_tail_sway is superseded but all nine lizard configs still name it as anim.tail -- playing it on top of an LZ_* clip doubles the wiggle. Configs NOT edited.",
+   "Deaths do not go limp: the tail returns to REST orientation rather than flopping down. Wants an authored settle offset and a ground measurement.",
+   "lz_spearman_tail reads as a scythe blade at 44 px on the attack -- mesh silhouette, not the layer. For his eye.",
+   "Not staged in human_review_scene.blend (showcase pass owns that file)."
+  ]
+ }
+}

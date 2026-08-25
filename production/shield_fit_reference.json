@@ -1,0 +1,50 @@
+{
+ "law": "HIS OWN shield, measured in HIS shipping pose with the same instrument the race shields are judged by.  A shield crosses the torso -- that is how a shield is carried -- so the gate is the HAND and FOREARM regions, and the body number is reported beside it.",
+ "generated_by": "build_horde_shields.py -- reference",
+ "units": {
+  "human_town_shieldmen": {
+   "hand_pairs": 49,
+   "hand_faces_crossed": 25,
+   "hand_faces_total": 42,
+   "hand_frac": 0.5952380952380952,
+   "hand_clearance_mm": 1.9505457021296024,
+   "arm_pairs": 51,
+   "arm_faces_crossed": 27,
+   "arm_faces_total": 64,
+   "arm_frac": 0.421875,
+   "arm_clearance_mm": 1.9505457021296024,
+   "body_pairs": 63,
+   "body_faces_crossed": 33,
+   "body_faces_total": 434,
+   "body_frac": 0.07603686635944701,
+   "body_clearance_mm": 1.9505457021296024,
+   "unit": "human_town_shieldmen",
+   "clip": "HE_shoulder_idle",
+   "frame": 4,
+   "shield": "he_town_shieldmen_shield",
+   "diameter": 0.6927129030227661
+  },
+  "human_sword_shield": {
+   "hand_pairs": 20,
+   "hand_faces_crossed": 18,
+   "hand_faces_total": 42,
+   "hand_frac": 0.42857142857142855,
+   "hand_clearance_mm": 52.15870589017868,
+   "arm_pairs": 20,
+   "arm_faces_crossed": 18,
+   "arm_faces_total": 64,
+   "arm_frac": 0.28125,
+   "arm_clearance_mm": 52.15870589017868,
+   "body_pairs": 30,
+   "body_faces_crossed": 22,
+   "body_faces_total": 434,
+   "body_frac": 0.05069124423963134,
+   "body_clearance_mm": 45.91335728764534,
+   "unit": "human_sword_shield",
+   "clip": "HE_shoulder_idle",
+   "frame": 4,
+   "shield": "he_sword_shield_shield",
+   "diameter": 0.6927098035812378
+  }
+ }
+}

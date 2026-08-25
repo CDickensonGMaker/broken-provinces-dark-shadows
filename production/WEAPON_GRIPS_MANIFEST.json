@@ -1,0 +1,431 @@
+{
+ "ruling": "Caleb 2026-08-24: \"you need to put the weapons exactly as they are for the fist level people into the their teird verions... otherwise whats the point of all that work i did... and all the other variants copy these same positions too.\"",
+ "law": "His hand-placed grips are MASTER DATA.  Every variant -- tier variant, new unit, race variant, any figure carrying a weapon class a signed unit already holds -- inherits the signed unit's matrix_basis VERBATIM.  No build may solve a grip a variant can inherit.  Enforced by tools/blender/units/grip_law.py; a build that cannot find a master here must FAIL LOUDLY, never fall back to unit_lib.place_gear.",
+ "instrument": "BVHTree.find_nearest surface distance from the hand bone's MIDPOINT.  Never nearest-vertex, never point-to-axis.  In-hand tolerance 25.0 mm, snap target 12.0 mm.  A carried (shouldered) hold is NOT gated on fist distance -- his 8/19 ruling.",
+ "generated": "2026-08-24 00:49:40",
+ "generated_by": "tools/blender/units/apply_master_grips.py -- --apply",
+ "blend": "assets/models/units/human_empire/human_empire_units.blend",
+ "weapons": {
+  "he_archer_longbow": {
+   "master_unit": "human_archer",
+   "bone": "mixamorig:LeftHand",
+   "loc": [
+    0.12566,
+    0.00311,
+    -0.22161
+   ],
+   "quat": [
+    0.1131,
+    -0.977201,
+    -0.1084,
+    0.1433
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 177.25,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_archer (grip_shoulder)",
+   "held_by": [
+    "human_archer",
+    "human_archer_t3"
+   ]
+  },
+  "he_crossbowman_crossbow": {
+   "master_unit": "human_crossbowman",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.09767,
+    0.03019,
+    0.13319
+   ],
+   "quat": [
+    0.646824,
+    0.374411,
+    -0.6644,
+    -0.002589
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 46.57,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_crossbowman (grip_shoulder)",
+   "held_by": [
+    "human_crossbowman",
+    "human_crossbowman_t1"
+   ]
+  },
+  "he_hired_captain_sword": {
+   "master_unit": "human_hired_captain",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.045009,
+    -0.004639,
+    0.008987
+   ],
+   "quat": [
+    0.807845,
+    -0.209869,
+    -0.01863,
+    -0.550449
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 12.0,
+   "snap_mm": 0.0,
+   "provenance": "his hand via human_provincial_swords -- BYTE-COPY of he_provincial_swords_sword (same armory GLB, same 41-bone rig)",
+   "held_by": [
+    "human_hired_captain"
+   ]
+  },
+  "he_hooked_polearms_halberd": {
+   "master_unit": "human_hooked_polearms",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.10231,
+    0.06641,
+    0.22151
+   ],
+   "quat": [
+    0.723146,
+    -0.66534,
+    0.095801,
+    0.15876
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 103.23,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_hooked_polearms (grip_shoulder)",
+   "held_by": [
+    "human_hooked_polearms",
+    "human_hooked_polearms_t3"
+   ]
+  },
+  "he_knight_lance": {
+   "master_unit": "human_knight",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.0073,
+    0.02736,
+    -0.12034
+   ],
+   "quat": [
+    0.486392,
+    -0.416821,
+    -0.457051,
+    0.61708
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 58.31,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_knight (grip_shoulder)",
+   "held_by": [
+    "human_knight"
+   ]
+  },
+  "he_longblades_greatsword": {
+   "master_unit": "human_longblades",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.06159,
+    0.0906,
+    -0.02487
+   ],
+   "quat": [
+    0.877126,
+    -0.05607,
+    -0.405201,
+    -0.251631
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 22.15,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_longblades (grip)",
+   "held_by": [
+    "human_longblades",
+    "human_longblades_t4"
+   ]
+  },
+  "he_lord_warden_sword": {
+   "master_unit": "human_lord_warden",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.045009,
+    -0.004639,
+    0.008987
+   ],
+   "quat": [
+    0.807845,
+    -0.209869,
+    -0.01863,
+    -0.550449
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 12.0,
+   "snap_mm": 0.0,
+   "provenance": "his hand via human_provincial_swords -- BYTE-COPY of he_provincial_swords_sword (same armory GLB, same 41-bone rig)",
+   "held_by": [
+    "human_lord_warden"
+   ]
+  },
+  "he_musketeer_musket": {
+   "master_unit": "human_musketeer",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    -0.05773,
+    0.13261,
+    0.16151
+   ],
+   "quat": [
+    0.706258,
+    -0.07769,
+    0.60734,
+    0.35539
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 37.57,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_musketeer (grip_shoulder)",
+   "held_by": [
+    "human_musketeer",
+    "human_musketeer_t2"
+   ]
+  },
+  "he_provincial_spears_spear": {
+   "master_unit": "human_provincial_spears",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.00207,
+    -0.00787,
+    -0.03028
+   ],
+   "quat": [
+    0.200539,
+    0.15144,
+    -0.707739,
+    0.660269
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 16.76,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_provincial_spears (grip_shoulder)",
+   "held_by": [
+    "human_provincial_spears",
+    "human_provincial_spears_t1",
+    "human_provincial_spears_t3"
+   ]
+  },
+  "he_provincial_swords_sword": {
+   "master_unit": "human_provincial_swords",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.045009,
+    -0.004639,
+    0.008987
+   ],
+   "quat": [
+    0.807845,
+    -0.209869,
+    -0.01863,
+    -0.550449
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 12.0,
+   "snap_mm": 21.64,
+   "provenance": "his hand -- human_provincial_swords (grip)  + 21.6 mm translation-only fist snap",
+   "held_by": [
+    "human_provincial_swords",
+    "human_provincial_swords_t2"
+   ]
+  },
+  "he_spearman_armoured_spear": {
+   "master_unit": "human_spearman_armoured",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.16363,
+    0.17387,
+    0.74199
+   ],
+   "quat": [
+    0.07494,
+    -0.437489,
+    -0.890718,
+    0.09802
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 108.84,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_spearman_armoured (grip_shoulder)",
+   "held_by": [
+    "human_spearman_armoured"
+   ]
+  },
+  "he_sword_shield_shield": {
+   "master_unit": "human_sword_shield",
+   "bone": "mixamorig:LeftForeArm",
+   "loc": [
+    -0.08995,
+    -0.0444,
+    0.0296
+   ],
+   "quat": [
+    0.587864,
+    -0.04034,
+    -0.58312,
+    0.55925
+   ],
+   "hold": "grip",
+   "in_hand": false,
+   "fist_mm": 88.87,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_sword_shield (grip)",
+   "held_by": [
+    "human_sword_shield",
+    "human_sword_shield_t3"
+   ]
+  },
+  "he_sword_shield_sword": {
+   "master_unit": "human_sword_shield",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.067156,
+    -0.010261,
+    0.004572
+   ],
+   "quat": [
+    0.323428,
+    -0.652568,
+    -0.678888,
+    -0.093059
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 12.0,
+   "snap_mm": 43.74,
+   "provenance": "his hand -- human_sword_shield (grip)  + 43.7 mm translation-only fist snap",
+   "held_by": [
+    "human_sword_shield",
+    "human_sword_shield_t3"
+   ]
+  },
+  "he_swordsman_sword": {
+   "master_unit": "human_swordsman",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.00033,
+    -0.04608,
+    -0.01952
+   ],
+   "quat": [
+    0.786158,
+    -0.25377,
+    0.02749,
+    -0.56285
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 9.02,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_swordsman (grip)",
+   "held_by": [
+    "human_swordsman"
+   ]
+  },
+  "he_town_shieldmen_shield": {
+   "master_unit": "human_town_shieldmen",
+   "bone": "mixamorig:LeftForeArm",
+   "loc": [
+    0.03515,
+    -0.09614,
+    0.00219
+   ],
+   "quat": [
+    0.520689,
+    -0.04256,
+    -0.654229,
+    0.54686
+   ],
+   "hold": "grip",
+   "in_hand": false,
+   "fist_mm": 16.66,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_town_shieldmen (grip)",
+   "held_by": [
+    "human_town_shieldmen",
+    "human_town_shieldmen_t3",
+    "human_town_shieldmen_t4"
+   ]
+  },
+  "he_town_shieldmen_sword": {
+   "master_unit": "human_town_shieldmen",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.050763,
+    0.007967,
+    0.038547
+   ],
+   "quat": [
+    0.189298,
+    -0.481897,
+    -0.817396,
+    -0.252597
+   ],
+   "hold": "grip",
+   "in_hand": true,
+   "fist_mm": 12.0,
+   "snap_mm": 27.74,
+   "provenance": "his hand -- human_town_shieldmen (grip)  + 27.7 mm translation-only fist snap",
+   "held_by": [
+    "human_town_shieldmen",
+    "human_town_shieldmen_t3",
+    "human_town_shieldmen_t4"
+   ]
+  },
+  "he_village_levy_spear": {
+   "master_unit": "human_village_levy",
+   "bone": "mixamorig:RightHand",
+   "loc": [
+    0.00207,
+    -0.00787,
+    -0.03028
+   ],
+   "quat": [
+    0.220482,
+    0.15373,
+    -0.755272,
+    0.597762
+   ],
+   "hold": "grip_shoulder",
+   "in_hand": false,
+   "fist_mm": 13.42,
+   "snap_mm": 0.0,
+   "provenance": "his hand -- human_village_levy (grip_shoulder)",
+   "held_by": [
+    "human_village_levy",
+    "human_village_levy_t2"
+   ]
+  }
+ },
+ "palm_frame_law": {
+  "ruling": "\"i feel like the weapons arent in the same spots as i had orignally placed in the humans hands.\"  -- Caleb 2026-08-24",
+  "law": "FOR A CROSS-RACE TRANSFER THE DATUM IS THE PALM FRAME, not the hand bone.  A signed matrix_basis is expressed in the bone-parent frame, so copying it verbatim (rung 1) or copying its quaternion (rung 2) only reproduces his placement when the bone sits in the hand MESH the same way on both figures.  On the orc it does not: bone midpoint to hand-mesh centroid is 50.48 mm against the human's 23.93, and the palm normal is 12.5 deg off, so his angles landed 6.7 deg out and his choppa floated 29.4 mm from the visible palm.",
+  "before_you_take_the_bone-frame_shortcut": "prove it with palm_frame.palm_matches_bone().  It held for the goblin, the lizard, the skeleton, the barrow warden and the tegnar -- whose bone-to-mesh distances are EXACTLY the human's 23.93 mm times the rig scale -- and failed only for the orc.",
+  "second_failure_mode": "an axis-convention change.  His he_spearman_spear is a 29-vert box on local Z; both armory shafts are 148 verts on local Y.  A verbatim quaternion carried that 90 deg straight through and pointed the goblin's spear at the ground, on a rig whose bone frame was perfectly legal.  Compare LONG AXIS and FLAT, never raw local axes.",
+  "instrument": "distance from the PALM CENTROID by BVHTree.find_nearest.  The bone-midpoint number is kept beside it and the two disagree by 35 mm on the orc; the goblin's attack hold passed the bone-midpoint check at 24.57 mm while its shaft was 90 deg wrong.",
+  "masters": "production/PALM_GRIPS_MASTER.json (carry) and PALM_GRIPS_ATTACK_MASTER.json (his attack hold)",
+  "tools": [
+   "tools/blender/units/palm_frame.py",
+   "tools/blender/units/rematch_race_grips.py",
+   "tools/blender/units/rematch_attack_hold.py",
+   "tools/blender/units/gate_palm_grips.py"
+  ],
+  "recorded": "2026-08-24"
+ }
+}

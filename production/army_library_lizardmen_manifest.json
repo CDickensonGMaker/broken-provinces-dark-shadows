@@ -1,0 +1,906 @@
+{
+ "aabb_overlaps": [],
+ "action_names": [
+  "CAV_BEAT_lizardman_spearman_rider",
+  "CLIP_tail_sway",
+  "LZ_CAV_BEAT_lizardman_spearman_rider",
+  "LZ_death_back",
+  "LZ_death_front",
+  "LZ_death_left",
+  "LZ_death_right",
+  "LZ_hit_react",
+  "LZ_pole_idle",
+  "LZ_pole_run",
+  "LZ_pole_walk",
+  "LZ_polearm_thrust",
+  "LZ_shoulder_idle",
+  "LZ_shoulder_march",
+  "LZ_turn_left",
+  "LZ_turn_right",
+  "drake_Charge",
+  "drake_Death",
+  "drake_Idle",
+  "drake_Run",
+  "drake_Walk",
+  "drake_WalkSlow"
+ ],
+ "actions": 22,
+ "actions_without_fake_user": [],
+ "armatures": 2,
+ "bytes": 2162774,
+ "dedupe": {
+  "actions_kept_distinct": [],
+  "actions_merged": [
+   [
+    "CAV_BEAT_lizardman_spearman_rider.001",
+    "CAV_BEAT_lizardman_spearman_rider"
+   ],
+   [
+    "LZ_CAV_BEAT_lizardman_spearman_rider.001",
+    "LZ_CAV_BEAT_lizardman_spearman_rider"
+   ]
+  ],
+  "armature_data_kept_distinct": [],
+  "armature_data_merged": [
+   [
+    "PSXRig_lizard.001",
+    "PSXRig_lizard"
+   ],
+   [
+    "PSXRig_lizard.002",
+    "PSXRig_lizard"
+   ],
+   [
+    "drake_rig_data.001",
+    "drake_rig_data"
+   ]
+  ],
+  "images_kept_distinct": [],
+  "images_merged": [
+   [
+    "lz_units_sheet.001",
+    "lz_units_sheet"
+   ],
+   [
+    "lz_units_sheet.002",
+    "lz_units_sheet"
+   ],
+   [
+    "mount_atlas.001",
+    "mount_atlas"
+   ]
+  ],
+  "materials_kept_distinct": [],
+  "materials_merged": [
+   [
+    "arm_bone_tooth.001",
+    "arm_bone_tooth"
+   ],
+   [
+    "arm_bone_tooth.002",
+    "arm_bone_tooth"
+   ],
+   [
+    "arm_fiber.001",
+    "arm_fiber"
+   ],
+   [
+    "arm_fiber.002",
+    "arm_fiber"
+   ],
+   [
+    "arm_scale.001",
+    "arm_scale"
+   ],
+   [
+    "arm_scale.002",
+    "arm_scale"
+   ],
+   [
+    "lz_units_mat.001",
+    "lz_units_mat"
+   ],
+   [
+    "lz_units_mat.002",
+    "lz_units_mat"
+   ],
+   [
+    "mount_mat.001",
+    "mount_mat"
+   ],
+   [
+    "wpn_bone.001",
+    "wpn_bone"
+   ],
+   [
+    "wpn_bone.002",
+    "wpn_bone"
+   ],
+   [
+    "wpn_reed_bitumen.001",
+    "wpn_reed_bitumen"
+   ],
+   [
+    "wpn_wood_dark.001",
+    "wpn_wood_dark"
+   ],
+   [
+    "wpn_wood_dark.002",
+    "wpn_wood_dark"
+   ]
+  ],
+  "meshes_kept_distinct": [],
+  "meshes_merged": [
+   [
+    "fen_drake_mesh.001",
+    "fen_drake_mesh"
+   ],
+   [
+    "lz_spearman_body.001",
+    "lz_spearman_body"
+   ],
+   [
+    "lz_spearman_body.002",
+    "lz_spearman_body"
+   ],
+   [
+    "lz_spearman_bone_bracer_l_mesh.001",
+    "lz_spearman_bone_bracer_l_mesh"
+   ],
+   [
+    "lz_spearman_bone_bracer_l_mesh.002",
+    "lz_spearman_bone_bracer_l_mesh"
+   ],
+   [
+    "lz_spearman_bone_bracer_r_mesh.001",
+    "lz_spearman_bone_bracer_r_mesh"
+   ],
+   [
+    "lz_spearman_bone_bracer_r_mesh.002",
+    "lz_spearman_bone_bracer_r_mesh"
+   ],
+   [
+    "lz_spearman_bone_circlet_mesh.001",
+    "lz_spearman_bone_circlet_mesh"
+   ],
+   [
+    "lz_spearman_bone_circlet_mesh.002",
+    "lz_spearman_bone_circlet_mesh"
+   ],
+   [
+    "lz_spearman_fiber_belt_mesh.001",
+    "lz_spearman_fiber_belt_mesh"
+   ],
+   [
+    "lz_spearman_fiber_belt_mesh.002",
+    "lz_spearman_fiber_belt_mesh"
+   ],
+   [
+    "lz_spearman_pavise_mesh.001",
+    "lz_spearman_pavise_mesh"
+   ],
+   [
+    "lz_spearman_scale_vest_mesh.001",
+    "lz_spearman_scale_vest_mesh"
+   ],
+   [
+    "lz_spearman_scale_vest_mesh.002",
+    "lz_spearman_scale_vest_mesh"
+   ],
+   [
+    "lz_spearman_snout.001",
+    "lz_spearman_snout"
+   ],
+   [
+    "lz_spearman_snout.002",
+    "lz_spearman_snout"
+   ],
+   [
+    "lz_spearman_spear.001",
+    "lz_spearman_spear"
+   ],
+   [
+    "lz_spearman_spear.002",
+    "lz_spearman_spear"
+   ],
+   [
+    "lz_spearman_tail.001",
+    "lz_spearman_tail"
+   ],
+   [
+    "lz_spearman_tail.002",
+    "lz_spearman_tail"
+   ]
+  ],
+  "mount_clips_folded_identical": [
+   [
+    "Charge.001",
+    "drake_Charge",
+    "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend"
+   ],
+   [
+    "Death.001",
+    "drake_Death",
+    "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend"
+   ],
+   [
+    "Idle.001",
+    "drake_Idle",
+    "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend"
+   ],
+   [
+    "Run.001",
+    "drake_Run",
+    "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend"
+   ],
+   [
+    "Walk.001",
+    "drake_Walk",
+    "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend"
+   ],
+   [
+    "WalkSlow.001",
+    "drake_WalkSlow",
+    "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend"
+   ]
+  ],
+  "mount_clips_renamed": [
+   [
+    "Charge",
+    "drake_Charge",
+    "assets/models/units/lizardmen/lizard_cavalry_drake.blend"
+   ],
+   [
+    "Death",
+    "drake_Death",
+    "assets/models/units/lizardmen/lizard_cavalry_drake.blend"
+   ],
+   [
+    "Idle",
+    "drake_Idle",
+    "assets/models/units/lizardmen/lizard_cavalry_drake.blend"
+   ],
+   [
+    "Run",
+    "drake_Run",
+    "assets/models/units/lizardmen/lizard_cavalry_drake.blend"
+   ],
+   [
+    "Walk",
+    "drake_Walk",
+    "assets/models/units/lizardmen/lizard_cavalry_drake.blend"
+   ],
+   [
+    "WalkSlow",
+    "drake_WalkSlow",
+    "assets/models/units/lizardmen/lizard_cavalry_drake.blend"
+   ]
+  ],
+  "mount_clips_same_name_different_content": []
+ },
+ "duplicate_named_datablocks": [],
+ "figures": {
+  "lizard_cavalry_drake": {
+   "aabb": [
+    [
+     -0.0,
+     4.57963,
+     -0.0004
+    ],
+    [
+     1.29395,
+     10.16856,
+     1.87457
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizard_cavalry_drake.blend",
+   "collection": "lizard_cavalry_drake",
+   "config": null,
+   "group": "lizard",
+   "key": "lizard_cavalry_drake",
+   "kind": "cavalry",
+   "min_z": -0.0004,
+   "object_names": [
+    "lizard_cavalry_drake__fen_drake",
+    "lizard_cavalry_drake__lz_spearman_body",
+    "lizard_cavalry_drake__lz_spearman_bone_bracer_l",
+    "lizard_cavalry_drake__lz_spearman_bone_bracer_r",
+    "lizard_cavalry_drake__lz_spearman_bone_circlet",
+    "lizard_cavalry_drake__lz_spearman_fiber_belt",
+    "lizard_cavalry_drake__lz_spearman_pavise",
+    "lizard_cavalry_drake__lz_spearman_scale_vest",
+    "lizard_cavalry_drake__lz_spearman_snout",
+    "lizard_cavalry_drake__lz_spearman_spear",
+    "lizard_cavalry_drake__lz_spearman_tail",
+    "lizard_cavalry_drake__mount_rig",
+    "lizard_cavalry_drake__rider_rig"
+   ],
+   "objects": 13,
+   "source_objects": [
+    "fen_drake",
+    "lz_spearman_body",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_pavise",
+    "lz_spearman_scale_vest",
+    "lz_spearman_snout",
+    "lz_spearman_spear",
+    "lz_spearman_tail"
+   ],
+   "tier": null,
+   "tris": 1475,
+   "unit_id": "lizard_cavalry_drake",
+   "variant": ""
+  },
+  "lizard_cavalry_drake_spearonly": {
+   "aabb": [
+    [
+     1.69395,
+     4.57963,
+     -0.0004
+    ],
+    [
+     2.98791,
+     10.16856,
+     1.79803
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend",
+   "collection": "lizard_cavalry_drake_spearonly",
+   "config": null,
+   "group": "lizard",
+   "key": "lizard_cavalry_drake_spearonly",
+   "kind": "cavalry",
+   "min_z": -0.0004,
+   "object_names": [
+    "lizard_cavalry_drake_spearonly__fen_drake",
+    "lizard_cavalry_drake_spearonly__lz_spearman_body",
+    "lizard_cavalry_drake_spearonly__lz_spearman_bone_bracer_l",
+    "lizard_cavalry_drake_spearonly__lz_spearman_bone_bracer_r",
+    "lizard_cavalry_drake_spearonly__lz_spearman_bone_circlet",
+    "lizard_cavalry_drake_spearonly__lz_spearman_fiber_belt",
+    "lizard_cavalry_drake_spearonly__lz_spearman_scale_vest",
+    "lizard_cavalry_drake_spearonly__lz_spearman_snout",
+    "lizard_cavalry_drake_spearonly__lz_spearman_spear",
+    "lizard_cavalry_drake_spearonly__lz_spearman_tail",
+    "lizard_cavalry_drake_spearonly__mount_rig",
+    "lizard_cavalry_drake_spearonly__rider_rig"
+   ],
+   "objects": 12,
+   "source_objects": [
+    "fen_drake",
+    "lz_spearman_body",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_scale_vest",
+    "lz_spearman_snout",
+    "lz_spearman_spear",
+    "lz_spearman_tail"
+   ],
+   "tier": null,
+   "tris": 1375,
+   "unit_id": "lizard_cavalry_drake",
+   "variant": ""
+  },
+  "lizard_mistfen_hunter": {
+   "aabb": [
+    [
+     -0.0,
+     0.0,
+     -0.00011
+    ],
+    [
+     2.22622,
+     1.02311,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizard_mistfen_hunter",
+   "config": "60_lizard_mistfen_hunter.json",
+   "group": "lizard",
+   "key": "lizard_mistfen_hunter",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizard_mistfen_hunter__lz_mistfen_body",
+    "lizard_mistfen_hunter__lz_mistfen_fiber_belt",
+    "lizard_mistfen_hunter__lz_mistfen_fiber_wrap",
+    "lizard_mistfen_hunter__lz_mistfen_snout",
+    "lizard_mistfen_hunter__lz_mistfen_spear",
+    "lizard_mistfen_hunter__lz_mistfen_tail",
+    "lizard_mistfen_hunter__rig"
+   ],
+   "objects": 7,
+   "source_objects": [
+    "lz_mistfen_body",
+    "lz_mistfen_snout",
+    "lz_mistfen_tail",
+    "lz_mistfen_spear",
+    "lz_mistfen_fiber_belt",
+    "lz_mistfen_fiber_wrap"
+   ],
+   "tier": 1,
+   "tris": 603,
+   "unit_id": "lizard_mistfen_hunter",
+   "variant": ""
+  },
+  "lizard_mistfen_hunter_b": {
+   "aabb": [
+    [
+     2.62622,
+     0.0,
+     -0.00011
+    ],
+    [
+     4.85244,
+     1.02311,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizard_mistfen_hunter_b",
+   "config": "61_lizard_mistfen_hunter_b.json",
+   "group": "lizard",
+   "key": "lizard_mistfen_hunter_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizard_mistfen_hunter_b__lz_mistfen_b_bone_bracer_r",
+    "lizard_mistfen_hunter_b__lz_mistfen_b_fiber_belt",
+    "lizard_mistfen_hunter_b__lz_mistfen_b_fiber_wrap",
+    "lizard_mistfen_hunter_b__lz_mistfen_body",
+    "lizard_mistfen_hunter_b__lz_mistfen_snout",
+    "lizard_mistfen_hunter_b__lz_mistfen_spear",
+    "lizard_mistfen_hunter_b__lz_mistfen_tail",
+    "lizard_mistfen_hunter_b__rig"
+   ],
+   "objects": 8,
+   "source_objects": [
+    "lz_mistfen_body",
+    "lz_mistfen_snout",
+    "lz_mistfen_tail",
+    "lz_mistfen_spear",
+    "lz_mistfen_b_fiber_belt",
+    "lz_mistfen_b_fiber_wrap",
+    "lz_mistfen_b_bone_bracer_r"
+   ],
+   "tier": 1,
+   "tris": 615,
+   "unit_id": "lizard_mistfen_hunter",
+   "variant": "lizard_mistfen_hunter_b"
+  },
+  "lizard_mistfen_hunter_c": {
+   "aabb": [
+    [
+     5.25244,
+     0.0,
+     -0.00011
+    ],
+    [
+     7.47866,
+     1.02311,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizard_mistfen_hunter_c",
+   "config": "62_lizard_mistfen_hunter_c.json",
+   "group": "lizard",
+   "key": "lizard_mistfen_hunter_c",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizard_mistfen_hunter_c__lz_mistfen_body",
+    "lizard_mistfen_hunter_c__lz_mistfen_c_bone_pauldron_r",
+    "lizard_mistfen_hunter_c__lz_mistfen_c_fiber_wrap",
+    "lizard_mistfen_hunter_c__lz_mistfen_snout",
+    "lizard_mistfen_hunter_c__lz_mistfen_spear",
+    "lizard_mistfen_hunter_c__lz_mistfen_tail",
+    "lizard_mistfen_hunter_c__rig"
+   ],
+   "objects": 7,
+   "source_objects": [
+    "lz_mistfen_body",
+    "lz_mistfen_snout",
+    "lz_mistfen_tail",
+    "lz_mistfen_spear",
+    "lz_mistfen_c_fiber_wrap",
+    "lz_mistfen_c_bone_pauldron_r"
+   ],
+   "tier": 1,
+   "tris": 627,
+   "unit_id": "lizard_mistfen_hunter",
+   "variant": "lizard_mistfen_hunter_c"
+  },
+  "lizard_sunscale_vanguard": {
+   "aabb": [
+    [
+     -0.0,
+     1.42311,
+     -0.00011
+    ],
+    [
+     2.40291,
+     2.60137,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizard_sunscale_vanguard",
+   "config": "65_lizard_sunscale_vanguard.json",
+   "group": "lizard",
+   "key": "lizard_sunscale_vanguard",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizard_sunscale_vanguard__lz_sunscale_body",
+    "lizard_sunscale_vanguard__lz_sunscale_bone_bracer_l",
+    "lizard_sunscale_vanguard__lz_sunscale_bone_bracer_r",
+    "lizard_sunscale_vanguard__lz_sunscale_bone_pauldron_l",
+    "lizard_sunscale_vanguard__lz_sunscale_bone_pauldron_r",
+    "lizard_sunscale_vanguard__lz_sunscale_fiber_belt",
+    "lizard_sunscale_vanguard__lz_sunscale_hip_wrap",
+    "lizard_sunscale_vanguard__lz_sunscale_pavise",
+    "lizard_sunscale_vanguard__lz_sunscale_snout",
+    "lizard_sunscale_vanguard__lz_sunscale_spear",
+    "lizard_sunscale_vanguard__lz_sunscale_tail",
+    "lizard_sunscale_vanguard__rig"
+   ],
+   "objects": 12,
+   "source_objects": [
+    "lz_sunscale_body",
+    "lz_sunscale_snout",
+    "lz_sunscale_tail",
+    "lz_sunscale_spear",
+    "lz_sunscale_pavise",
+    "lz_sunscale_fiber_belt",
+    "lz_sunscale_hip_wrap",
+    "lz_sunscale_bone_bracer_l",
+    "lz_sunscale_bone_bracer_r",
+    "lz_sunscale_bone_pauldron_l",
+    "lz_sunscale_bone_pauldron_r"
+   ],
+   "tier": 3,
+   "tris": 807,
+   "unit_id": "lizard_sunscale_vanguard",
+   "variant": ""
+  },
+  "lizard_sunscale_vanguard_b": {
+   "aabb": [
+    [
+     2.80291,
+     1.42311,
+     -0.00011
+    ],
+    [
+     5.20582,
+     2.60137,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizard_sunscale_vanguard_b",
+   "config": "66_lizard_sunscale_vanguard_b.json",
+   "group": "lizard",
+   "key": "lizard_sunscale_vanguard_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizard_sunscale_vanguard_b__lz_sunscale_b_bone_bracer_r",
+    "lizard_sunscale_vanguard_b__lz_sunscale_b_bone_pauldron_r",
+    "lizard_sunscale_vanguard_b__lz_sunscale_b_fiber_belt",
+    "lizard_sunscale_vanguard_b__lz_sunscale_b_hip_wrap",
+    "lizard_sunscale_vanguard_b__lz_sunscale_body",
+    "lizard_sunscale_vanguard_b__lz_sunscale_pavise",
+    "lizard_sunscale_vanguard_b__lz_sunscale_snout",
+    "lizard_sunscale_vanguard_b__lz_sunscale_spear",
+    "lizard_sunscale_vanguard_b__lz_sunscale_tail",
+    "lizard_sunscale_vanguard_b__rig"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "lz_sunscale_body",
+    "lz_sunscale_snout",
+    "lz_sunscale_tail",
+    "lz_sunscale_spear",
+    "lz_sunscale_pavise",
+    "lz_sunscale_b_fiber_belt",
+    "lz_sunscale_b_hip_wrap",
+    "lz_sunscale_b_bone_bracer_r",
+    "lz_sunscale_b_bone_pauldron_r"
+   ],
+   "tier": 3,
+   "tris": 755,
+   "unit_id": "lizard_sunscale_vanguard",
+   "variant": "lizard_sunscale_vanguard_b"
+  },
+  "lizard_sunscale_vanguard_c": {
+   "aabb": [
+    [
+     5.60582,
+     1.42311,
+     -0.00011
+    ],
+    [
+     8.00872,
+     2.60137,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizard_sunscale_vanguard_c",
+   "config": "67_lizard_sunscale_vanguard_c.json",
+   "group": "lizard",
+   "key": "lizard_sunscale_vanguard_c",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizard_sunscale_vanguard_c__lz_sunscale_body",
+    "lizard_sunscale_vanguard_c__lz_sunscale_c_bone_bracer_l",
+    "lizard_sunscale_vanguard_c__lz_sunscale_c_bone_bracer_r",
+    "lizard_sunscale_vanguard_c__lz_sunscale_c_bone_pauldron_l",
+    "lizard_sunscale_vanguard_c__lz_sunscale_c_fiber_belt",
+    "lizard_sunscale_vanguard_c__lz_sunscale_c_hip_wrap",
+    "lizard_sunscale_vanguard_c__lz_sunscale_pavise",
+    "lizard_sunscale_vanguard_c__lz_sunscale_snout",
+    "lizard_sunscale_vanguard_c__lz_sunscale_spear",
+    "lizard_sunscale_vanguard_c__lz_sunscale_tail",
+    "lizard_sunscale_vanguard_c__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "lz_sunscale_body",
+    "lz_sunscale_snout",
+    "lz_sunscale_tail",
+    "lz_sunscale_spear",
+    "lz_sunscale_pavise",
+    "lz_sunscale_c_fiber_belt",
+    "lz_sunscale_c_hip_wrap",
+    "lz_sunscale_c_bone_bracer_l",
+    "lz_sunscale_c_bone_bracer_r",
+    "lz_sunscale_c_bone_pauldron_l"
+   ],
+   "tier": 3,
+   "tris": 767,
+   "unit_id": "lizard_sunscale_vanguard",
+   "variant": "lizard_sunscale_vanguard_c"
+  },
+  "lizardman_spearman": {
+   "aabb": [
+    [
+     -0.0,
+     3.00137,
+     -0.00011
+    ],
+    [
+     2.40291,
+     4.17963,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizardman_spearman",
+   "config": "5_lizardman_spearman.json",
+   "group": "lizard",
+   "key": "lizardman_spearman",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizardman_spearman__lz_spearman_body",
+    "lizardman_spearman__lz_spearman_bone_bracer_l",
+    "lizardman_spearman__lz_spearman_bone_bracer_r",
+    "lizardman_spearman__lz_spearman_bone_circlet",
+    "lizardman_spearman__lz_spearman_fiber_belt",
+    "lizardman_spearman__lz_spearman_pavise",
+    "lizardman_spearman__lz_spearman_scale_vest",
+    "lizardman_spearman__lz_spearman_snout",
+    "lizardman_spearman__lz_spearman_spear",
+    "lizardman_spearman__lz_spearman_tail",
+    "lizardman_spearman__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "lz_spearman_body",
+    "lz_spearman_snout",
+    "lz_spearman_tail",
+    "lz_spearman_spear",
+    "lz_spearman_pavise",
+    "lz_spearman_scale_vest",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet"
+   ],
+   "tier": 2,
+   "tris": 797,
+   "unit_id": "lizardman_spearman",
+   "variant": ""
+  },
+  "lizardman_spearman_b": {
+   "aabb": [
+    [
+     2.80291,
+     3.00137,
+     -0.00011
+    ],
+    [
+     5.20582,
+     4.17963,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizardman_spearman_b",
+   "config": "63_lizardman_spearman_b.json",
+   "group": "lizard",
+   "key": "lizardman_spearman_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizardman_spearman_b__lz_spearman_b_bone_bracer_r",
+    "lizardman_spearman_b__lz_spearman_b_bone_plates",
+    "lizardman_spearman_b__lz_spearman_b_fiber_belt",
+    "lizardman_spearman_b__lz_spearman_b_scale_vest",
+    "lizardman_spearman_b__lz_spearman_body",
+    "lizardman_spearman_b__lz_spearman_pavise",
+    "lizardman_spearman_b__lz_spearman_snout",
+    "lizardman_spearman_b__lz_spearman_spear",
+    "lizardman_spearman_b__lz_spearman_tail",
+    "lizardman_spearman_b__rig"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "lz_spearman_body",
+    "lz_spearman_snout",
+    "lz_spearman_tail",
+    "lz_spearman_spear",
+    "lz_spearman_pavise",
+    "lz_spearman_b_scale_vest",
+    "lz_spearman_b_fiber_belt",
+    "lz_spearman_b_bone_bracer_r",
+    "lz_spearman_b_bone_plates"
+   ],
+   "tier": 2,
+   "tris": 768,
+   "unit_id": "lizardman_spearman",
+   "variant": "lizardman_spearman_b"
+  },
+  "lizardman_spearman_c": {
+   "aabb": [
+    [
+     5.60582,
+     3.00137,
+     -0.00011
+    ],
+    [
+     8.00872,
+     4.17963,
+     2.78303
+    ]
+   ],
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "collection": "lizardman_spearman_c",
+   "config": "64_lizardman_spearman_c.json",
+   "group": "lizard",
+   "key": "lizardman_spearman_c",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "lizardman_spearman_c__lz_spearman_body",
+    "lizardman_spearman_c__lz_spearman_c_bone_bracer_l",
+    "lizardman_spearman_c__lz_spearman_c_bone_bracer_r",
+    "lizardman_spearman_c__lz_spearman_c_bone_pauldron_l",
+    "lizardman_spearman_c__lz_spearman_c_fiber_belt",
+    "lizardman_spearman_c__lz_spearman_c_scale_vest",
+    "lizardman_spearman_c__lz_spearman_pavise",
+    "lizardman_spearman_c__lz_spearman_snout",
+    "lizardman_spearman_c__lz_spearman_spear",
+    "lizardman_spearman_c__lz_spearman_tail",
+    "lizardman_spearman_c__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "lz_spearman_body",
+    "lz_spearman_snout",
+    "lz_spearman_tail",
+    "lz_spearman_spear",
+    "lz_spearman_pavise",
+    "lz_spearman_c_scale_vest",
+    "lz_spearman_c_fiber_belt",
+    "lz_spearman_c_bone_bracer_l",
+    "lz_spearman_c_bone_bracer_r",
+    "lz_spearman_c_bone_pauldron_l"
+   ],
+   "tier": 2,
+   "tris": 797,
+   "unit_id": "lizardman_spearman",
+   "variant": "lizardman_spearman_c"
+  }
+ },
+ "figures_built": 11,
+ "figures_expected": 11,
+ "images": [
+  [
+   "lz_units_sheet",
+   1228,
+   1024
+  ],
+  [
+   "mount_atlas",
+   256,
+   512
+  ]
+ ],
+ "load_diff": [
+  {
+   "actions": 14,
+   "blend": "assets/models/units/lizardmen/lizardmen_units.blend",
+   "objects": 76
+  },
+  {
+   "actions": 8,
+   "blend": "assets/models/units/lizardmen/lizard_cavalry_drake.blend",
+   "objects": 14
+  },
+  {
+   "actions": 8,
+   "blend": "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend",
+   "objects": 13
+  }
+ ],
+ "materials": [
+  "arm_bone_tooth",
+  "arm_fiber",
+  "arm_ochre_rust",
+  "arm_scale",
+  "arm_shell",
+  "lz_units_mat",
+  "mount_mat",
+  "wpn_bone",
+  "wpn_reed_bitumen",
+  "wpn_wood_dark"
+ ],
+ "mb": 2.063,
+ "meshes": 51,
+ "objects": 112,
+ "path": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\libraries\\lizardmen_army_library.blend",
+ "riding_pose": [
+  {
+   "blend": "assets/models/units/lizardmen/lizard_cavalry_drake.blend",
+   "elbow_deg": 125.2853,
+   "elbow_signature_deg": 125.2854,
+   "figure": "lizard_cavalry_drake",
+   "mode": "checked, not written",
+   "per_bone": {
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0,
+    "mixamorig:Spine": 0.0
+   },
+   "result": "PASS -- his seated pose is in the file",
+   "rider": "lizard_cavalry_drake",
+   "worst_quat_delta": 0.0
+  },
+  {
+   "blend": "assets/models/units/lizardmen/lizard_cavalry_drake_spearonly.blend",
+   "elbow_deg": 125.2853,
+   "elbow_signature_deg": 125.2854,
+   "figure": "lizard_cavalry_drake_spearonly",
+   "mode": "checked, not written",
+   "per_bone": {
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0,
+    "mixamorig:Spine": 0.0
+   },
+   "result": "PASS -- his seated pose is in the file",
+   "rider": "lizard_cavalry_drake_spearonly",
+   "worst_quat_delta": 0.0
+  }
+ ],
+ "seconds": 2.4,
+ "source_named_datablocks_kept": []
+}

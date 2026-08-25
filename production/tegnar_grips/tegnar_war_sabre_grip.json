@@ -1,0 +1,136 @@
+{
+ "ruling": "\"the tegner sword placements need to match the human empire placements too... all these races have the same animations and weapon placements as the original... that scales with the units sizes etc.\"  -- Caleb, 2026-08-24",
+ "law": "EVERY RACE SHARES THE HUMAN ANIMATION LIBRARY AND HIS WEAPON PLACEMENTS, SCALE-NORMALISED BY THAT RACE'S SIZE FACTOR.  No race gets a private grip convention.  This supersedes the 8/24 race decree's 'Tegnar exception', under which the previous version of this file was written and marked LOCKED.",
+ "provenance": "placed by Caleb's own hand on the live figure, 2026-08-24 - THE Tegnar sabre master, supersedes all derived placements",
+ "LOCKED": true,
+ "race": "tegnar",
+ "slot": "grip_primary",
+ "unit": "tg_umen_rider",
+ "weapon": "tg_umen_rider_sabre",
+ "weapon_class": "war_sabre",
+ "donor_grip": "M_swordsman_sword (he_swordsman_sword on PSXRig_swordsman)",
+ "donor_mesh": "armory human/greatsword.glb (84 tris), re-cut, never scaled-and-shipped",
+ "parent": "mixamorig:RightHand",
+ "armature_scale": 1.6256,
+ "rig_scale_vs_human": 1.6256,
+ "hand_scale_vs_human": 1.6256,
+ "weapon_length_m": 2.48994,
+ "grip_fraction_from_butt": 0.17187,
+ "long_axis_local": "y",
+ "haft_axis": true,
+ "haft_axis_why": "a forward-curved sabre's BOUNDING-BOX centreline is not its haft: this blade sweeps to local x +0.299 while the grip sits at x ~ 0, so the bbox line runs 115 mm beside the fist and the stand-off solver bottomed out at 1.2e-13 mm while delivering 95.7 mm.  Opt-in, because making it the default moves or_bruiser_choppa by 12.1 mm and gb_spearman_spear by 11.2 mm and both are already on his placement.",
+ "long_axis_deg_vs_his": 0.0,
+ "roll_deg_vs_his": 0.0,
+ "palm_to_surface_mm": 12.361,
+ "palm_to_surface_mm_target": 12.362,
+ "palm_to_surface_mm_his": 7.604,
+ "bonemid_to_surface_mm": 10.132,
+ "grip_radius_rel_to_donor": 0.96,
+ "instrument": "palm centroid = mean of the verts the RightHand bone owns at weight >= 0.5; axes = PCA of that cloud, signs from the bone.  Distance by BVHTree.find_nearest from the PALM CENTROID on the evaluated mesh.  The hand-BONE midpoint is recorded beside it only because every earlier report on this race used that datum -- it is the datum his 8/24 palm ruling rejected.",
+ "matrix_basis": [
+  [
+   0.22446253895759583,
+   0.5358189344406128,
+   0.20232094824314117,
+   0.09829854220151901
+  ],
+  [
+   -0.5529846549034119,
+   0.14616090059280396,
+   0.2264155149459839,
+   0.0523599311709404
+  ],
+  [
+   0.14914268255233765,
+   -0.2644885778427124,
+   0.534996509552002,
+   -0.03029680624604225
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "rebuild": "blender -b --factory-startup --python tools/blender/units/tegnar/arm_tegnar.py -- --apply.  The placement is applied by that script itself, not by a second tool, so there is no run-order to get wrong.",
+ "superseded": [
+  {
+   "provenance": "placed by measurement, tegnar wave 1, 2026-08-24.  The decree's Tegnar exception: oversized weapons cannot inherit a human grip unscaled, so this race's grips are placed fresh ONCE and become that race's master data.  Solved as: house rotation (+90 deg X, the spearman's stand-through-the-hand convention) with a -14 deg roll, the fist at a FRACTION of the weapon's own length, then the floating-weapon law applied by sliding along the weapon's own long axis.  Angles are not solved and never were.",
+   "LOCKED": true,
+   "race": "tegnar",
+   "slot": "grip_primary",
+   "unit": "tg_umen_rider",
+   "weapon": "tg_umen_rider_sabre",
+   "weapon_class": "war_sabre",
+   "donor": "armory human/greatsword.glb (84 tris), re-cut, never scaled-and-shipped",
+   "parent": "mixamorig:RightHand",
+   "armature_scale": 1.3547,
+   "weapon_length_m": 2.07508,
+   "grip_fraction_from_butt": 0.155,
+   "long_axis_local": "y",
+   "surface_to_fist_mm": 17.622,
+   "surface_to_fist_mm_scale_normalised": 13.008,
+   "benchmark_mm": 18.641,
+   "tolerance_mm": 33.867,
+   "instrument": "BVHTree.find_nearest from the RightHand bone MIDPOINT on the EVALUATED mesh in world space.  Never nearest-vertex (2.15 mm of PSX artefact on a 148-vertex prop) and never point-to-axis.",
+   "matrix_basis": [
+    [
+     0.31387707591056824,
+     -0.25873997807502747,
+     0.6159799098968506,
+     -0.04995463043451309
+    ],
+    [
+     -0.6124183535575867,
+     -0.38346007466316223,
+     0.15099143981933594,
+     -0.10634880512952805
+    ],
+    [
+     0.267060250043869,
+     -0.5752462148666382,
+     -0.3777126967906952,
+     -0.11106245219707489
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "rung_2_note": "The next Tegnar weapon of a DIFFERENT length inherits this by rung 2: keep `grip_fraction_from_butt` and the long-axis direction, re-solve the basis on that weapon's own mesh.  Never copy the raw matrix across a change of length -- that is the trap that carried a halberd across both shoulders like a yoke."
+  },
+  {
+   "matrix_basis": [
+    [
+     0.22446253895759583,
+     0.5358189344406128,
+     0.20232094824314117,
+     0.08949287235736847
+    ],
+    [
+     -0.5529846549034119,
+     0.14616090059280396,
+     0.2264155149459839,
+     -0.011921466328203678
+    ],
+    [
+     0.14914268255233765,
+     -0.2644885778427124,
+     0.534996509552002,
+     -0.04959388077259064
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note": "scale-normalized transfer of his human placement, replaced by his direct hand 8/24"
+  }
+ ],
+ "superseded_note": "The block above is the 2026-08-24 'Tegnar master grip' verbatim, kept deliberately.  It was a correct measurement of a convention his ruling then removed: a house +90 deg X rotation with a -14 deg roll, the fist at 0.155 of the weapon's own length, gated on the hand BONE midpoint at 17.622 mm (13.008 scale-normalised). Nothing about it was mis-measured; it was answering the wrong question."
+}

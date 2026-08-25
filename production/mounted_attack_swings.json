@@ -1,0 +1,161 @@
+[
+ {
+  "tag": "knight_lance",
+  "rig": "PSXRig_knight",
+  "source": "HE_mocap_spear_thrust",
+  "window": [
+   22,
+   57
+  ],
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.0002,
+  "seat_moved_mm": 0.0,
+  "licence_elev_deg": -10.0,
+  "licence_yaw_deg": -20.0,
+  "action": "CAV_SWING_knight_lance_rider",
+  "frames": 36
+ },
+ {
+  "tag": "knight_lance_charge",
+  "rig": "PSXRig_knight.001",
+  "source": "as-built couch",
+  "window": null,
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.0002,
+  "seat_moved_mm": 0.0,
+  "action": "CAV_SWING_knight_lance_charge_rider",
+  "frames": 1
+ },
+ {
+  "tag": "knight_spear",
+  "rig": "PSXRig_knight.002",
+  "source": "HE_mocap_spear_thrust",
+  "window": [
+   22,
+   57
+  ],
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.0005,
+  "seat_moved_mm": 0.0,
+  "licence_elev_deg": -10.0,
+  "licence_yaw_deg": -20.0,
+  "action": "CAV_SWING_knight_spear_rider",
+  "frames": 36
+ },
+ {
+  "tag": "knight_spear_charge",
+  "rig": "PSXRig_knight.003",
+  "source": "as-built couch",
+  "window": null,
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.0015,
+  "seat_moved_mm": 0.0,
+  "action": "CAV_SWING_knight_spear_charge_rider",
+  "frames": 1
+ },
+ {
+  "tag": "knight_arming_sword",
+  "rig": "PSXRig_knight.004",
+  "source": "HE_mocap_sword_cut_a",
+  "window": [
+   1,
+   33
+  ],
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.001,
+  "seat_moved_mm": 0.0,
+  "action": "CAV_SWING_knight_arming_sword_rider",
+  "frames": 33
+ },
+ {
+  "tag": "knight_horseman_axe",
+  "rig": "PSXRig_knight.005",
+  "source": "HE_mocap_sword_cut_b",
+  "window": [
+   1,
+   36
+  ],
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.001,
+  "seat_moved_mm": 0.0,
+  "action": "CAV_SWING_knight_horseman_axe_rider",
+  "frames": 36
+ },
+ {
+  "tag": "provincial_swords",
+  "rig": "PSXRig_provincial_swords",
+  "source": "HE_mocap_sword_cut_b",
+  "window": [
+   1,
+   36
+  ],
+  "seat_before": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_after": [
+   -0.07817,
+   -0.17292,
+   -0.17138
+  ],
+  "seat_err_mm": 0.0019,
+  "seat_moved_mm": 0.0,
+  "action": "CAV_SWING_provincial_swords_rider",
+  "frames": 36
+ }
+]

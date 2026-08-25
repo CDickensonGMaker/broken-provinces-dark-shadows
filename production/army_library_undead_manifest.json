@@ -1,0 +1,1047 @@
+{
+ "aabb_overlaps": [],
+ "action_names": [
+  "CAV_BEAT_undead_skeleton_rider",
+  "UD_CAV_BEAT_undead_skeleton_rider",
+  "UD_attack_sword",
+  "UD_death_back",
+  "UD_death_front",
+  "UD_death_left",
+  "UD_death_right",
+  "UD_hit_react",
+  "UD_idle",
+  "UD_sword_attack",
+  "UD_sword_attack_b",
+  "UD_sword_attack_c",
+  "UD_sword_attack_d",
+  "UD_sword_attack_e",
+  "UD_sword_block",
+  "UD_sword_death",
+  "UD_sword_idle",
+  "UD_sword_prime",
+  "UD_sword_run",
+  "UD_sword_walk",
+  "UD_turn_left",
+  "UD_turn_right",
+  "UD_unarmed_idle",
+  "UD_unarmed_run",
+  "UD_unarmed_walk",
+  "undead_Death",
+  "undead_Idle",
+  "undead_Run",
+  "undead_Walk",
+  "undead_WalkSlow"
+ ],
+ "actions": 30,
+ "actions_without_fake_user": [],
+ "armatures": 7,
+ "bytes": 6159869,
+ "dedupe": {
+  "actions_kept_distinct": [],
+  "actions_merged": [],
+  "armature_data_kept_distinct": [],
+  "armature_data_merged": [
+   [
+    "PSXRig_skeleton_data.001",
+    "PSXRig_skeleton_data"
+   ]
+  ],
+  "images_kept_distinct": [
+   {
+    "evidence": [
+     {
+      "against": "ud_units_sheet",
+      "blank_a": 23581,
+      "blank_b": 28070,
+      "fraction": 0.068497,
+      "image": "ud_units_sheet__undead_cavalry_skeleton",
+      "painted_in_both": 61047,
+      "painted_in_both_differing": 0,
+      "painted_only_in_a": 4489,
+      "painted_only_in_b": 0,
+      "pixels": 65536,
+      "pixels_differing": 4489,
+      "same_size": true,
+      "verdict": "blanking only -- every texel painted in both is bit-identical",
+      "worst_channel_delta_255": 245.0,
+      "worst_painted_delta_255": 0.0
+     }
+    ],
+    "sources": [
+     "assets/models/units/undead_army/undead_army_units.blend",
+     "assets/models/units/undead_army/undead_cavalry_skeleton.blend"
+    ],
+    "stem": "ud_units_sheet",
+    "survivors": [
+     "ud_units_sheet",
+     "ud_units_sheet__undead_cavalry_skeleton"
+    ]
+   }
+  ],
+  "images_merged": [
+   [
+    "weapon_atlas.001",
+    "weapon_atlas"
+   ]
+  ],
+  "materials_kept_distinct": [
+   {
+    "evidence": [
+     {
+      "against": "ud_bone_mat",
+      "base_colour_delta": 0.0,
+      "image_a": "ud_units_sheet",
+      "image_b": "ud_units_sheet__undead_cavalry_skeleton",
+      "material": "ud_bone_mat__undead_cavalry_skeleton",
+      "verdict": "different sheet (ud_units_sheet vs ud_units_sheet__undead_cavalry_skeleton)"
+     }
+    ],
+    "sources": [
+     "assets/models/units/undead_army/undead_army_units.blend",
+     "assets/models/units/undead_army/undead_cavalry_skeleton.blend"
+    ],
+    "stem": "ud_bone_mat",
+    "survivors": [
+     "ud_bone_mat",
+     "ud_bone_mat__undead_cavalry_skeleton"
+    ]
+   }
+  ],
+  "materials_merged": [
+   [
+    "wpn_atlas.001",
+    "wpn_atlas"
+   ]
+  ],
+  "meshes_kept_distinct": [
+   {
+    "evidence": [
+     {
+      "against": "ud_skeleton_body_mesh",
+      "components_differing": [
+       "materials"
+      ],
+      "mesh": "ud_skeleton_body_mesh__undead_cavalry_skeleton",
+      "polys": [
+       262,
+       262
+      ],
+      "verts": [
+       263,
+       263
+      ]
+     }
+    ],
+    "sources": [
+     "assets/models/units/undead_army/undead_army_units.blend",
+     "assets/models/units/undead_army/undead_cavalry_skeleton.blend"
+    ],
+    "stem": "ud_skeleton_body_mesh",
+    "survivors": [
+     "ud_skeleton_body_mesh",
+     "ud_skeleton_body_mesh__undead_cavalry_skeleton"
+    ]
+   }
+  ],
+  "meshes_merged": [
+   [
+    "ud_skeleton_sword_mesh.001",
+    "ud_skeleton_sword_mesh"
+   ]
+  ],
+  "mount_clips_folded_identical": [],
+  "mount_clips_renamed": [],
+  "mount_clips_same_name_different_content": []
+ },
+ "duplicate_named_datablocks": [],
+ "figures": {
+  "undead_barrowward": {
+   "aabb": [
+    [
+     -0.0,
+     0.001,
+     -0.00011
+    ],
+    [
+     1.7158,
+     1.11667,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_barrowward",
+   "config": "36_undead_barrowward.json",
+   "group": "undead",
+   "key": "undead_barrowward",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_barrowward__rig",
+    "undead_barrowward__ud_barrowward_body",
+    "undead_barrowward__ud_barrowward_bone_tasset",
+    "undead_barrowward__ud_barrowward_femur_pauldron_l",
+    "undead_barrowward__ud_barrowward_femur_pauldron_r",
+    "undead_barrowward__ud_barrowward_grave_belt",
+    "undead_barrowward__ud_barrowward_grave_gorget",
+    "undead_barrowward__ud_barrowward_rib_plate",
+    "undead_barrowward__ud_barrowward_shield",
+    "undead_barrowward__ud_barrowward_skull_poleyn_l",
+    "undead_barrowward__ud_barrowward_skull_poleyn_r",
+    "undead_barrowward__ud_barrowward_spine_plate",
+    "undead_barrowward__ud_barrowward_sword"
+   ],
+   "objects": 13,
+   "source_objects": [
+    "ud_barrowward_body",
+    "ud_barrowward_sword",
+    "ud_barrowward_shield",
+    "ud_barrowward_rib_plate",
+    "ud_barrowward_spine_plate",
+    "ud_barrowward_femur_pauldron_l",
+    "ud_barrowward_femur_pauldron_r",
+    "ud_barrowward_skull_poleyn_l",
+    "ud_barrowward_skull_poleyn_r",
+    "ud_barrowward_bone_tasset",
+    "ud_barrowward_grave_belt",
+    "ud_barrowward_grave_gorget"
+   ],
+   "tier": 3,
+   "tris": 832,
+   "unit_id": "undead_barrowward",
+   "variant": ""
+  },
+  "undead_barrowward_b": {
+   "aabb": [
+    [
+     2.1158,
+     0.001,
+     -0.00011
+    ],
+    [
+     3.8316,
+     1.11667,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_barrowward_b",
+   "config": "43_undead_barrowward_b.json",
+   "group": "undead",
+   "key": "undead_barrowward_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_barrowward_b__rig",
+    "undead_barrowward_b__ud_barrowward_body",
+    "undead_barrowward_b__ud_barrowward_shield",
+    "undead_barrowward_b__ud_barrowward_sword",
+    "undead_barrowward_b__ud_bward_b_arrow_1",
+    "undead_barrowward_b__ud_bward_b_arrow_2",
+    "undead_barrowward_b__ud_bward_b_bone_tasset",
+    "undead_barrowward_b__ud_bward_b_femur_pauldron_l",
+    "undead_barrowward_b__ud_bward_b_femur_pauldron_r",
+    "undead_barrowward_b__ud_bward_b_grave_belt",
+    "undead_barrowward_b__ud_bward_b_grave_gorget",
+    "undead_barrowward_b__ud_bward_b_rerebrace_r",
+    "undead_barrowward_b__ud_bward_b_rib_plate",
+    "undead_barrowward_b__ud_bward_b_skull_poleyn_l",
+    "undead_barrowward_b__ud_bward_b_spine_plate"
+   ],
+   "objects": 15,
+   "source_objects": [
+    "ud_barrowward_body",
+    "ud_bward_b_arrow_1",
+    "ud_bward_b_arrow_2",
+    "ud_barrowward_sword",
+    "ud_barrowward_shield",
+    "ud_bward_b_rib_plate",
+    "ud_bward_b_spine_plate",
+    "ud_bward_b_femur_pauldron_l",
+    "ud_bward_b_femur_pauldron_r",
+    "ud_bward_b_skull_poleyn_l",
+    "ud_bward_b_bone_tasset",
+    "ud_bward_b_grave_belt",
+    "ud_bward_b_grave_gorget",
+    "ud_bward_b_rerebrace_r"
+   ],
+   "tier": 3,
+   "tris": 860,
+   "unit_id": "undead_barrowward",
+   "variant": "undead_barrowward_b"
+  },
+  "undead_barrowward_c": {
+   "aabb": [
+    [
+     4.2316,
+     -0.0,
+     -0.00011
+    ],
+    [
+     5.9474,
+     1.11767,
+     1.88051
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_barrowward_c",
+   "config": "44_undead_barrowward_c.json",
+   "group": "undead",
+   "key": "undead_barrowward_c",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_barrowward_c__rig",
+    "undead_barrowward_c__ud_barrowward_body",
+    "undead_barrowward_c__ud_barrowward_crest_helm",
+    "undead_barrowward_c__ud_barrowward_shield",
+    "undead_barrowward_c__ud_barrowward_sword",
+    "undead_barrowward_c__ud_bward_c_arrow_1",
+    "undead_barrowward_c__ud_bward_c_arrow_2",
+    "undead_barrowward_c__ud_bward_c_arrow_3",
+    "undead_barrowward_c__ud_bward_c_bone_tasset",
+    "undead_barrowward_c__ud_bward_c_femur_pauldron_l",
+    "undead_barrowward_c__ud_bward_c_grave_belt",
+    "undead_barrowward_c__ud_bward_c_grave_gorget",
+    "undead_barrowward_c__ud_bward_c_rerebrace_l",
+    "undead_barrowward_c__ud_bward_c_rib_overlay",
+    "undead_barrowward_c__ud_bward_c_rib_plate",
+    "undead_barrowward_c__ud_bward_c_skull_poleyn_l",
+    "undead_barrowward_c__ud_bward_c_skull_poleyn_r",
+    "undead_barrowward_c__ud_bward_c_spine_plate",
+    "undead_barrowward_c__ud_bward_c_tattered_cloak"
+   ],
+   "objects": 19,
+   "source_objects": [
+    "ud_barrowward_body",
+    "ud_barrowward_crest_helm",
+    "ud_bward_c_arrow_1",
+    "ud_bward_c_arrow_2",
+    "ud_bward_c_arrow_3",
+    "ud_barrowward_sword",
+    "ud_barrowward_shield",
+    "ud_bward_c_rib_plate",
+    "ud_bward_c_spine_plate",
+    "ud_bward_c_femur_pauldron_l",
+    "ud_bward_c_skull_poleyn_l",
+    "ud_bward_c_skull_poleyn_r",
+    "ud_bward_c_bone_tasset",
+    "ud_bward_c_grave_belt",
+    "ud_bward_c_grave_gorget",
+    "ud_bward_c_rib_overlay",
+    "ud_bward_c_rerebrace_l",
+    "ud_bward_c_tattered_cloak"
+   ],
+   "tier": 3,
+   "tris": 977,
+   "unit_id": "undead_barrowward",
+   "variant": "undead_barrowward_c"
+  },
+  "undead_cavalry_skeleton": {
+   "aabb": [
+    [
+     -0.0,
+     6.52206,
+     -0.00649
+    ],
+    [
+     0.94543,
+     9.13954,
+     2.43911
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_cavalry_skeleton.blend",
+   "collection": "undead_cavalry_skeleton",
+   "config": null,
+   "group": "undead",
+   "key": "undead_cavalry_skeleton",
+   "kind": "cavalry",
+   "min_z": -0.00649,
+   "object_names": [
+    "undead_cavalry_skeleton__mount_rig",
+    "undead_cavalry_skeleton__rider_rig",
+    "undead_cavalry_skeleton__tack_blanket_undead",
+    "undead_cavalry_skeleton__tack_bridle_undead",
+    "undead_cavalry_skeleton__tack_girth_undead",
+    "undead_cavalry_skeleton__tack_reins_undead",
+    "undead_cavalry_skeleton__tack_saddle_undead",
+    "undead_cavalry_skeleton__tack_stirrup_l_undead",
+    "undead_cavalry_skeleton__tack_stirrup_r_undead",
+    "undead_cavalry_skeleton__ud_skeleton_body",
+    "undead_cavalry_skeleton__ud_skeleton_sword",
+    "undead_cavalry_skeleton__undead_horse"
+   ],
+   "objects": 12,
+   "source_objects": [
+    "tack_blanket_undead",
+    "tack_bridle_undead",
+    "tack_girth_undead",
+    "tack_reins_undead",
+    "tack_saddle_undead",
+    "tack_stirrup_l_undead",
+    "tack_stirrup_r_undead",
+    "undead_horse",
+    "ud_skeleton_body",
+    "ud_skeleton_sword"
+   ],
+   "tier": null,
+   "tris": 1446,
+   "unit_id": "undead_cavalry_skeleton",
+   "variant": ""
+  },
+  "undead_gibbet_risen": {
+   "aabb": [
+    [
+     0.0,
+     1.51767,
+     -0.00011
+    ],
+    [
+     1.61113,
+     1.82362,
+     1.79992
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_gibbet_risen",
+   "config": "68_undead_gibbet_risen.json",
+   "group": "undead",
+   "key": "undead_gibbet_risen",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_gibbet_risen__rig",
+    "undead_gibbet_risen__ud_gibbet_body",
+    "undead_gibbet_risen__ud_gibbet_grave_belt",
+    "undead_gibbet_risen__ud_gibbet_grave_wrap"
+   ],
+   "objects": 4,
+   "source_objects": [
+    "ud_gibbet_body",
+    "ud_gibbet_grave_wrap",
+    "ud_gibbet_grave_belt"
+   ],
+   "tier": 1,
+   "tris": 467,
+   "unit_id": "undead_gibbet_risen",
+   "variant": ""
+  },
+  "undead_gibbet_risen_b": {
+   "aabb": [
+    [
+     0.0,
+     2.22362,
+     -0.00011
+    ],
+    [
+     1.65642,
+     3.15413,
+     1.79992
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_gibbet_risen_b",
+   "config": "69_undead_gibbet_risen_b.json",
+   "group": "undead",
+   "key": "undead_gibbet_risen_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_gibbet_risen_b__rig",
+    "undead_gibbet_risen_b__ud_gibbet_b_body",
+    "undead_gibbet_risen_b__ud_gibbet_b_grave_belt",
+    "undead_gibbet_risen_b__ud_gibbet_b_grave_wrap",
+    "undead_gibbet_risen_b__ud_gibbet_b_strap_harness",
+    "undead_gibbet_risen_b__ud_gibbet_b_sword"
+   ],
+   "objects": 6,
+   "source_objects": [
+    "ud_gibbet_b_body",
+    "ud_gibbet_b_sword",
+    "ud_gibbet_b_grave_wrap",
+    "ud_gibbet_b_grave_belt",
+    "ud_gibbet_b_strap_harness"
+   ],
+   "tier": 1,
+   "tris": 572,
+   "unit_id": "undead_gibbet_risen_b",
+   "variant": ""
+  },
+  "undead_revenant_CUT": {
+   "aabb": [
+    [
+     0.0,
+     3.55413,
+     -0.00011
+    ],
+    [
+     1.61113,
+     3.84012,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_revenant_CUT",
+   "config": "3_undead_revenant.json",
+   "group": "undead",
+   "key": "undead_revenant_CUT",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_revenant_CUT__rig",
+    "undead_revenant_CUT__ud_revenant_body"
+   ],
+   "objects": 2,
+   "source_objects": [
+    "ud_revenant_body"
+   ],
+   "tier": null,
+   "tris": 434,
+   "unit_id": "undead_revenant_CUT",
+   "variant": ""
+  },
+  "undead_skeleton": {
+   "aabb": [
+    [
+     12.33851,
+     4.3517,
+     -0.00011
+    ],
+    [
+     13.99493,
+     5.28221,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton",
+   "config": "2_undead_skeleton.json",
+   "group": "undead",
+   "key": "undead_skeleton",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton__rig",
+    "undead_skeleton__ud_skeleton_body",
+    "undead_skeleton__ud_skeleton_sword"
+   ],
+   "objects": 3,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword"
+   ],
+   "tier": null,
+   "tris": 518,
+   "unit_id": "undead_skeleton",
+   "variant": ""
+  },
+  "undead_skeleton_t1": {
+   "aabb": [
+    [
+     0.0,
+     4.3517,
+     -0.00011
+    ],
+    [
+     1.65642,
+     5.28221,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton_t1",
+   "config": "34_undead_skeleton_t1.json",
+   "group": "undead",
+   "key": "undead_skeleton_t1",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton_t1__rig",
+    "undead_skeleton_t1__ud_skel_t1_grave_belt",
+    "undead_skeleton_t1__ud_skel_t1_grave_wrap",
+    "undead_skeleton_t1__ud_skeleton_body",
+    "undead_skeleton_t1__ud_skeleton_sword"
+   ],
+   "objects": 5,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword",
+    "ud_skel_t1_grave_wrap",
+    "ud_skel_t1_grave_belt"
+   ],
+   "tier": 1,
+   "tris": 551,
+   "unit_id": "undead_skeleton",
+   "variant": "undead_skeleton_t1"
+  },
+  "undead_skeleton_t1_b": {
+   "aabb": [
+    [
+     2.05642,
+     4.3517,
+     -0.00011
+    ],
+    [
+     3.71284,
+     5.28221,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton_t1_b",
+   "config": "39_undead_skeleton_t1_b.json",
+   "group": "undead",
+   "key": "undead_skeleton_t1_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton_t1_b__rig",
+    "undead_skeleton_t1_b__ud_skel_t1b_bracer_r",
+    "undead_skeleton_t1_b__ud_skel_t1b_grave_wrap",
+    "undead_skeleton_t1_b__ud_skel_t1b_pauldron_l",
+    "undead_skeleton_t1_b__ud_skeleton_body",
+    "undead_skeleton_t1_b__ud_skeleton_sword"
+   ],
+   "objects": 6,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword",
+    "ud_skel_t1b_grave_wrap",
+    "ud_skel_t1b_bracer_r",
+    "ud_skel_t1b_pauldron_l"
+   ],
+   "tier": 1,
+   "tris": 587,
+   "unit_id": "undead_skeleton",
+   "variant": "undead_skeleton_t1_b"
+  },
+  "undead_skeleton_t1_c": {
+   "aabb": [
+    [
+     4.11284,
+     4.3517,
+     -0.00011
+    ],
+    [
+     5.76926,
+     5.28221,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton_t1_c",
+   "config": "40_undead_skeleton_t1_c.json",
+   "group": "undead",
+   "key": "undead_skeleton_t1_c",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton_t1_c__rig",
+    "undead_skeleton_t1_c__ud_skel_t1c_arrow_1",
+    "undead_skeleton_t1_c__ud_skel_t1c_grave_belt",
+    "undead_skeleton_t1_c__ud_skel_t1c_grave_wrap",
+    "undead_skeleton_t1_c__ud_skel_t1c_strap_harness",
+    "undead_skeleton_t1_c__ud_skeleton_body",
+    "undead_skeleton_t1_c__ud_skeleton_sword"
+   ],
+   "objects": 7,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword",
+    "ud_skel_t1c_arrow_1",
+    "ud_skel_t1c_grave_wrap",
+    "ud_skel_t1c_grave_belt",
+    "ud_skel_t1c_strap_harness"
+   ],
+   "tier": 1,
+   "tris": 590,
+   "unit_id": "undead_skeleton",
+   "variant": "undead_skeleton_t1_c"
+  },
+  "undead_skeleton_t2": {
+   "aabb": [
+    [
+     6.16926,
+     4.3517,
+     -0.00011
+    ],
+    [
+     7.82568,
+     5.28221,
+     1.84071
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton_t2",
+   "config": "35_undead_skeleton_t2.json",
+   "group": "undead",
+   "key": "undead_skeleton_t2",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton_t2__rig",
+    "undead_skeleton_t2__ud_skel_t2_grave_belt",
+    "undead_skeleton_t2__ud_skel_t2_grave_cuirass",
+    "undead_skeleton_t2__ud_skel_t2_grave_gorget",
+    "undead_skeleton_t2__ud_skel_t2_grave_tasset",
+    "undead_skeleton_t2__ud_skel_t2_open_helm",
+    "undead_skeleton_t2__ud_skel_t2_rerebrace_l",
+    "undead_skeleton_t2__ud_skel_t2_rerebrace_r",
+    "undead_skeleton_t2__ud_skeleton_body",
+    "undead_skeleton_t2__ud_skeleton_sword"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword",
+    "ud_skel_t2_grave_cuirass",
+    "ud_skel_t2_grave_gorget",
+    "ud_skel_t2_open_helm",
+    "ud_skel_t2_grave_tasset",
+    "ud_skel_t2_rerebrace_l",
+    "ud_skel_t2_rerebrace_r",
+    "ud_skel_t2_grave_belt"
+   ],
+   "tier": 2,
+   "tris": 682,
+   "unit_id": "undead_skeleton",
+   "variant": "undead_skeleton_t2"
+  },
+  "undead_skeleton_t2_b": {
+   "aabb": [
+    [
+     8.22568,
+     4.3517,
+     -0.00011
+    ],
+    [
+     9.8821,
+     5.28221,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton_t2_b",
+   "config": "41_undead_skeleton_t2_b.json",
+   "group": "undead",
+   "key": "undead_skeleton_t2_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton_t2_b__rig",
+    "undead_skeleton_t2_b__ud_skel_t2b_arrow_1",
+    "undead_skeleton_t2_b__ud_skel_t2b_grave_belt",
+    "undead_skeleton_t2_b__ud_skel_t2b_grave_cuirass",
+    "undead_skeleton_t2_b__ud_skel_t2b_grave_gorget",
+    "undead_skeleton_t2_b__ud_skel_t2b_grave_tasset",
+    "undead_skeleton_t2_b__ud_skel_t2b_pauldron_l",
+    "undead_skeleton_t2_b__ud_skel_t2b_rerebrace_l",
+    "undead_skeleton_t2_b__ud_skeleton_body",
+    "undead_skeleton_t2_b__ud_skeleton_sword"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword",
+    "ud_skel_t2b_arrow_1",
+    "ud_skel_t2b_grave_cuirass",
+    "ud_skel_t2b_grave_gorget",
+    "ud_skel_t2b_grave_tasset",
+    "ud_skel_t2b_grave_belt",
+    "ud_skel_t2b_rerebrace_l",
+    "ud_skel_t2b_pauldron_l"
+   ],
+   "tier": 2,
+   "tris": 689,
+   "unit_id": "undead_skeleton",
+   "variant": "undead_skeleton_t2_b"
+  },
+  "undead_skeleton_t2_c": {
+   "aabb": [
+    [
+     10.28209,
+     4.24012,
+     -0.00011
+    ],
+    [
+     11.93851,
+     5.39378,
+     1.84071
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_skeleton_t2_c",
+   "config": "42_undead_skeleton_t2_c.json",
+   "group": "undead",
+   "key": "undead_skeleton_t2_c",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_skeleton_t2_c__rig",
+    "undead_skeleton_t2_c__ud_skel_t2_open_helm",
+    "undead_skeleton_t2_c__ud_skel_t2c_arrow_1",
+    "undead_skeleton_t2_c__ud_skel_t2c_arrow_2",
+    "undead_skeleton_t2_c__ud_skel_t2c_grave_belt",
+    "undead_skeleton_t2_c__ud_skel_t2c_grave_cuirass",
+    "undead_skeleton_t2_c__ud_skel_t2c_rerebrace_r",
+    "undead_skeleton_t2_c__ud_skel_t2c_strap_harness",
+    "undead_skeleton_t2_c__ud_skeleton_body",
+    "undead_skeleton_t2_c__ud_skeleton_sword"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "ud_skeleton_body",
+    "ud_skeleton_sword",
+    "ud_skel_t2_open_helm",
+    "ud_skel_t2c_arrow_1",
+    "ud_skel_t2c_arrow_2",
+    "ud_skel_t2c_grave_cuirass",
+    "ud_skel_t2c_grave_belt",
+    "ud_skel_t2c_rerebrace_r",
+    "ud_skel_t2c_strap_harness"
+   ],
+   "tier": 2,
+   "tris": 690,
+   "unit_id": "undead_skeleton",
+   "variant": "undead_skeleton_t2_c"
+  },
+  "undead_vespera_risen": {
+   "aabb": [
+    [
+     0.0,
+     5.81213,
+     -0.00011
+    ],
+    [
+     1.61113,
+     6.10372,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_vespera_risen",
+   "config": "37_undead_vespera_risen.json",
+   "group": "undead",
+   "key": "undead_vespera_risen",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_vespera_risen__rig",
+    "undead_vespera_risen__ud_vespera_body",
+    "undead_vespera_risen__ud_vespera_t1_grave_belt",
+    "undead_vespera_risen__ud_vespera_t1_grave_wrap"
+   ],
+   "objects": 4,
+   "source_objects": [
+    "ud_vespera_body",
+    "ud_vespera_t1_grave_wrap",
+    "ud_vespera_t1_grave_belt"
+   ],
+   "tier": 1,
+   "tris": 467,
+   "unit_id": "undead_vespera_risen",
+   "variant": ""
+  },
+  "undead_vespera_risen_b": {
+   "aabb": [
+    [
+     2.01113,
+     5.80391,
+     -0.00011
+    ],
+    [
+     3.62227,
+     6.11194,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_vespera_risen_b",
+   "config": "45_undead_vespera_risen_b.json",
+   "group": "undead",
+   "key": "undead_vespera_risen_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_vespera_risen_b__rig",
+    "undead_vespera_risen_b__ud_vespera_body",
+    "undead_vespera_risen_b__ud_vespera_t1b_grave_wrap"
+   ],
+   "objects": 3,
+   "source_objects": [
+    "ud_vespera_body",
+    "ud_vespera_t1b_grave_wrap"
+   ],
+   "tier": 1,
+   "tris": 451,
+   "unit_id": "undead_vespera_risen",
+   "variant": "undead_vespera_risen_b"
+  },
+  "undead_vespera_shrouded": {
+   "aabb": [
+    [
+     4.02227,
+     5.80255,
+     -0.00011
+    ],
+    [
+     5.6334,
+     6.1133,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_vespera_shrouded",
+   "config": "38_undead_vespera_shrouded.json",
+   "group": "undead",
+   "key": "undead_vespera_shrouded",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_vespera_shrouded__rig",
+    "undead_vespera_shrouded__ud_vespera_body",
+    "undead_vespera_shrouded__ud_vespera_t2_grave_belt",
+    "undead_vespera_shrouded__ud_vespera_t2_grave_wrap",
+    "undead_vespera_shrouded__ud_vespera_t2_tattered_cloak"
+   ],
+   "objects": 5,
+   "source_objects": [
+    "ud_vespera_body",
+    "ud_vespera_t2_grave_wrap",
+    "ud_vespera_t2_tattered_cloak",
+    "ud_vespera_t2_grave_belt"
+   ],
+   "tier": 2,
+   "tris": 482,
+   "unit_id": "undead_vespera_risen",
+   "variant": "undead_vespera_shrouded"
+  },
+  "undead_vespera_shrouded_b": {
+   "aabb": [
+    [
+     6.0334,
+     5.79378,
+     -0.00011
+    ],
+    [
+     7.64454,
+     6.12206,
+     1.79871
+    ]
+   ],
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "collection": "undead_vespera_shrouded_b",
+   "config": "46_undead_vespera_shrouded_b.json",
+   "group": "undead",
+   "key": "undead_vespera_shrouded_b",
+   "kind": "foot",
+   "min_z": -0.00011,
+   "object_names": [
+    "undead_vespera_shrouded_b__rig",
+    "undead_vespera_shrouded_b__ud_vespera_body",
+    "undead_vespera_shrouded_b__ud_vespera_t2b_grave_wrap",
+    "undead_vespera_shrouded_b__ud_vespera_t2b_strap_harness",
+    "undead_vespera_shrouded_b__ud_vespera_t2b_tattered_cloak"
+   ],
+   "objects": 5,
+   "source_objects": [
+    "ud_vespera_body",
+    "ud_vespera_t2b_grave_wrap",
+    "ud_vespera_t2b_tattered_cloak",
+    "ud_vespera_t2b_strap_harness"
+   ],
+   "tier": 2,
+   "tris": 487,
+   "unit_id": "undead_vespera_risen",
+   "variant": "undead_vespera_shrouded_b"
+  }
+ },
+ "figures_built": 18,
+ "figures_expected": 18,
+ "images": [
+  [
+   "mount_atlas",
+   256,
+   512
+  ],
+  [
+   "tack_atlas",
+   256,
+   128
+  ],
+  [
+   "ud_units_sheet",
+   256,
+   256
+  ],
+  [
+   "ud_units_sheet__undead_cavalry_skeleton",
+   256,
+   256
+  ],
+  [
+   "ud_units_sheet_legacy",
+   1228,
+   819
+  ],
+  [
+   "weapon_atlas",
+   256,
+   256
+  ]
+ ],
+ "load_diff": [
+  {
+   "actions": 23,
+   "blend": "assets/models/units/undead_army/undead_army_units.blend",
+   "objects": 104
+  },
+  {
+   "actions": 7,
+   "blend": "assets/models/units/undead_army/undead_cavalry_skeleton.blend",
+   "objects": 14
+  }
+ ],
+ "materials": [
+  "arm_bone",
+  "arm_bone_grey",
+  "arm_fletch",
+  "arm_linen_dim",
+  "arm_linen_pale",
+  "arm_rag",
+  "arm_rust_dark",
+  "arm_rust_deep",
+  "arm_rust_pale",
+  "arm_rust_shell",
+  "arm_rust_worn",
+  "arm_verdigris",
+  "mount_mat",
+  "tack_mat",
+  "ud_bone_mat",
+  "ud_bone_mat__undead_cavalry_skeleton",
+  "ud_units_mat",
+  "wpn_atlas"
+ ],
+ "mb": 5.875,
+ "meshes": 88,
+ "objects": 139,
+ "path": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\libraries\\undead_army_library.blend",
+ "riding_pose": [
+  {
+   "blend": "assets/models/units/undead_army/undead_cavalry_skeleton.blend",
+   "elbow_deg": 125.2853,
+   "elbow_signature_deg": 125.2854,
+   "figure": "undead_cavalry_skeleton",
+   "mode": "checked, not written",
+   "per_bone": {
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0,
+    "mixamorig:Spine": 0.0
+   },
+   "result": "PASS -- his seated pose is in the file",
+   "rider": "undead_cavalry_skeleton",
+   "worst_quat_delta": 0.0
+  }
+ ],
+ "seconds": 5.7,
+ "source_named_datablocks_kept": []
+}

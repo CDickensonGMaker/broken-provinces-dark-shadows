@@ -1,0 +1,831 @@
+{
+ "law": "SEAT CONTRACT, Caleb 2026-08-22: a mounted rider's BUTT node sits on the mount's SEAT node.  A build snaps BUTT to SEAT instead of adding a magic seat height.  A rider may move within a clip but must RETURN to the marker by the end frame.",
+ "seat": {
+  "object": "SEAT",
+  "file": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_rig4.blend",
+  "parent": "horse_rig",
+  "parent_type": "BONE",
+  "parent_bone": "Back",
+  "offset_in_bone_frame": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ],
+  "note": "The bone-parent frame is the BONE'S TAIL, not its head. Saddle geometry sits here."
+ },
+ "butt": {
+  "object": "BUTT",
+  "parent": "the rider's PSXRig",
+  "parent_type": "BONE",
+  "parent_bone": "mixamorig:Hips",
+  "note": "at the hip bone's head, i.e. the pelvis contact point"
+ },
+ "signed_off_hip_in_seat_frame": {
+  "human_cavalry_knight_lance": [
+   0.03018,
+   2.34521,
+   -0.70464
+  ],
+  "human_cavalry_knight_lance_charge": [
+   0.04383,
+   1.84817,
+   -0.89614
+  ],
+  "human_cavalry_knight_spear": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ],
+  "human_cavalry_knight_spear_charge": [
+   0.04383,
+   1.84817,
+   -0.89614
+  ],
+  "human_cavalry_knight_horseman_axe": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ],
+  "human_cavalry_knight_arming_sword": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ],
+  "human_cavalry_provincial_swords": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ],
+  "human_cavalry_archer": [
+   0.26555,
+   2.32355,
+   -0.75502
+  ]
+ },
+ "spread_mm": [
+  235.4,
+  497.0,
+  191.5
+ ],
+ "units": {
+  "human_cavalry_knight_lance": {
+   "seat_offset": [
+    -0.23537,
+    0.02166,
+    0.05038
+   ],
+   "seat_offset_mm": 241.7,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      61.532,
+      61.532
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      104.9,
+      104.9
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      61.532,
+      61.532
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      100.1,
+      150.8
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      61.532,
+      61.532
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      104.4,
+      157.1
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      61.532,
+      61.532
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      106.6,
+      159.5
+     ],
+     "surface_excursion_mm": 52.9,
+     "returns_mm": 0.0
+    },
+    "Charge": {
+     "frames": 15,
+     "rigid_mm": [
+      61.532,
+      61.532
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      102.8,
+      155.6
+     ],
+     "surface_excursion_mm": 52.8,
+     "returns_mm": 1.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      61.532,
+      61.532
+     ],
+     "rigid_drift_mm": 0.0002,
+     "surface_mm": [
+      -328.0,
+      102.9
+     ],
+     "surface_excursion_mm": 430.9,
+     "returns_mm": 429.0
+    }
+   }
+  },
+  "human_cavalry_knight_lance_charge": {
+   "seat_offset": [
+    -0.22172,
+    -0.47538,
+    -0.14112
+   ],
+   "seat_offset_mm": 543.2,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      115.1,
+      115.1
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      110.3,
+      161.0
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      117.6,
+      170.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.1,
+     "returns_mm": 0.0
+    },
+    "Charge": {
+     "frames": 15,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      115.0,
+      168.1
+     ],
+     "surface_excursion_mm": 53.1,
+     "returns_mm": 1.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      -310.1,
+      115.2
+     ],
+     "surface_excursion_mm": 425.2,
+     "returns_mm": 410.4
+    }
+   }
+  },
+  "human_cavalry_knight_spear": {
+   "seat_offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seat_offset_mm": 0.0,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.7,
+      116.7
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      112.0,
+      162.7
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.5,
+      169.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0003,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.0,
+     "returns_mm": 0.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0002,
+     "surface_mm": [
+      -386.8,
+      116.8
+     ],
+     "surface_excursion_mm": 503.5,
+     "returns_mm": 501.6
+    }
+   }
+  },
+  "human_cavalry_knight_spear_charge": {
+   "seat_offset": [
+    -0.22172,
+    -0.47538,
+    -0.14112
+   ],
+   "seat_offset_mm": 543.2,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      115.1,
+      115.1
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      110.3,
+      161.0
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0,
+     "surface_mm": [
+      117.6,
+      170.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.1,
+     "returns_mm": 0.0
+    },
+    "Charge": {
+     "frames": 15,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      115.0,
+      168.1
+     ],
+     "surface_excursion_mm": 53.1,
+     "returns_mm": 1.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      138.301,
+      138.301
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      -310.1,
+      115.2
+     ],
+     "surface_excursion_mm": 425.2,
+     "returns_mm": 410.4
+    }
+   }
+  },
+  "human_cavalry_knight_horseman_axe": {
+   "seat_offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seat_offset_mm": 0.0,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.7,
+      116.7
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      112.0,
+      162.7
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.5,
+      169.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0003,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.0,
+     "returns_mm": 0.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0002,
+     "surface_mm": [
+      -386.8,
+      116.8
+     ],
+     "surface_excursion_mm": 503.5,
+     "returns_mm": 501.6
+    }
+   }
+  },
+  "human_cavalry_knight_arming_sword": {
+   "seat_offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seat_offset_mm": 0.0,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.7,
+      116.7
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      112.0,
+      162.7
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.5,
+      169.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0003,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.0,
+     "returns_mm": 0.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0002,
+     "surface_mm": [
+      -386.8,
+      116.8
+     ],
+     "surface_excursion_mm": 503.5,
+     "returns_mm": 501.6
+    }
+   }
+  },
+  "human_cavalry_provincial_swords": {
+   "seat_offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seat_offset_mm": 0.0,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.7,
+      116.7
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      112.0,
+      162.7
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.5,
+      169.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0003,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.0,
+     "returns_mm": 0.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0002,
+     "surface_mm": [
+      -386.8,
+      116.8
+     ],
+     "surface_excursion_mm": 503.5,
+     "returns_mm": 501.6
+    }
+   }
+  },
+  "human_cavalry_archer": {
+   "seat_offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seat_offset_mm": 0.0,
+   "clips": {
+    "Idle": {
+     "frames": 151,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.7,
+      116.7
+     ],
+     "surface_excursion_mm": 0.0,
+     "returns_mm": 0.0
+    },
+    "Walk": {
+     "frames": 65,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      112.0,
+      162.7
+     ],
+     "surface_excursion_mm": 50.7,
+     "returns_mm": 0.0
+    },
+    "WalkSlow": {
+     "frames": 49,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0001,
+     "surface_mm": [
+      116.5,
+      169.3
+     ],
+     "surface_excursion_mm": 52.7,
+     "returns_mm": 0.0
+    },
+    "Run": {
+     "frames": 21,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0003,
+     "surface_mm": [
+      118.5,
+      171.6
+     ],
+     "surface_excursion_mm": 53.0,
+     "returns_mm": 0.0
+    },
+    "Death": {
+     "frames": 27,
+     "rigid_mm": [
+      0.0,
+      0.0
+     ],
+     "rigid_drift_mm": 0.0002,
+     "surface_mm": [
+      -386.8,
+      116.8
+     ],
+     "surface_excursion_mm": 503.5,
+     "returns_mm": 501.6
+    }
+   }
+  }
+ },
+ "gait_independence": {
+  "probes": "Idle f0, Idle f75, Run f10, Charge f14",
+  "worst_disagreement_mm": {
+   "human_cavalry_knight_lance": 0.000133,
+   "human_cavalry_knight_lance_charge": 0.000187,
+   "human_cavalry_knight_spear": 0.000286,
+   "human_cavalry_knight_spear_charge": 0.000187,
+   "human_cavalry_knight_horseman_axe": 0.000286,
+   "human_cavalry_knight_arming_sword": 0.000286,
+   "human_cavalry_provincial_swords": 0.000286,
+   "human_cavalry_archer": 0.000286
+  },
+  "finding": "The offset is a STORED CONSTANT, not a gait artefact.  A bone-parented object's world matrix is bone_frame(frame) @ matrix_basis, so the offset in that frame cannot depend on the gait -- measured, it agrees to under 1e-3 mm across four probes on four different clips on all eight builds.  Re-deriving the parent inverses against a common gait would therefore change nothing, and forcing all eight onto one offset would MOVE riders he has signed off."
+ },
+ "units_of_the_offset": {
+  "horse_rig_object_scale": 0.2546,
+  "inflation": 3.9276,
+  "finding": "horse_rig ships with object scale 0.2546 -- the deliberate change of units from the mounts rebuild -- and the bone-parent frame carries it, so its inverse multiplies every offset by 3.93.  The 235/497/191 mm spread was never in metres.",
+  "hip_offset_metres": {
+   "human_cavalry_knight_lance": [
+    0.00796,
+    0.60068,
+    -0.19192
+   ],
+   "human_cavalry_knight_lance_charge": [
+    0.01116,
+    0.47056,
+    -0.22816
+   ],
+   "human_cavalry_knight_spear": [
+    0.06761,
+    0.59159,
+    -0.19223
+   ],
+   "human_cavalry_knight_spear_charge": [
+    0.01116,
+    0.47056,
+    -0.22816
+   ],
+   "human_cavalry_knight_horseman_axe": [
+    0.06761,
+    0.59159,
+    -0.19223
+   ],
+   "human_cavalry_knight_arming_sword": [
+    0.06761,
+    0.59159,
+    -0.19223
+   ],
+   "human_cavalry_provincial_swords": [
+    0.06761,
+    0.59159,
+    -0.19223
+   ],
+   "human_cavalry_archer": [
+    0.06761,
+    0.59159,
+    -0.19223
+   ]
+  },
+  "spread_mm": [
+   59.6,
+   130.1,
+   36.2
+  ]
+ },
+ "saddle_gap_at_idle_f0_mm": {
+  "human_cavalry_knight_lance": 115.89,
+  "human_cavalry_knight_lance_charge": 115.1,
+  "human_cavalry_knight_spear": 115.89,
+  "human_cavalry_knight_spear_charge": 115.1,
+  "human_cavalry_knight_horseman_axe": 115.89,
+  "human_cavalry_knight_arming_sword": 115.89,
+  "human_cavalry_provincial_swords": 115.89,
+  "human_cavalry_archer": 115.89
+ },
+ "signed_off_hip_in_seat_frame_note": "raw bone-parent-frame units, 3.93x metres; see units_of_the_offset for the metre values"
+}

@@ -1,0 +1,1215 @@
+{
+ "build": {
+  "clips": {
+   "UD_sword_walk": {
+    "kind": "shamble",
+    "human_src": "HE_sword_walk",
+    "zombie_src": "zombie_walk",
+    "src_frames": 27,
+    "out_frames": 40,
+    "retime": 1.5,
+    "human_left_fwd_phase": 0.23076923076923078,
+    "zombie_left_fwd_phase": 0.08264462809917356,
+    "phase_shift": 0.14812460267005723,
+    "zombie_net_drift_m": 0.0,
+    "forward_axis_armature_space": [
+     0.0747,
+     -0.0012,
+     0.9972
+    ],
+    "spine_adapter_deg_max": 40.248,
+    "spine_adapter_deg_mean": 25.364,
+    "chest_world_err_deg_max": 0.0,
+    "looping": true
+   },
+   "UD_unarmed_walk": {
+    "kind": "shamble",
+    "human_src": "HE_unarmed_walk",
+    "zombie_src": "zombie_walk",
+    "src_frames": 32,
+    "out_frames": 48,
+    "retime": 1.5,
+    "human_left_fwd_phase": 0.22580645161290322,
+    "zombie_left_fwd_phase": 0.08264462809917356,
+    "phase_shift": 0.14316182351372966,
+    "zombie_net_drift_m": 0.0,
+    "forward_axis_armature_space": [
+     0.0747,
+     -0.0012,
+     0.9972
+    ],
+    "spine_adapter_deg_max": 37.002,
+    "spine_adapter_deg_mean": 24.998,
+    "chest_world_err_deg_max": 0.0,
+    "looping": true
+   },
+   "UD_sword_run": {
+    "kind": "shamble",
+    "human_src": "HE_sword_run",
+    "zombie_src": "zombie_run",
+    "src_frames": 18,
+    "out_frames": 22,
+    "retime": 1.25,
+    "human_left_fwd_phase": 0.23529411764705882,
+    "zombie_left_fwd_phase": 0.25,
+    "phase_shift": 0.9852941176470589,
+    "zombie_net_drift_m": 2.6e-05,
+    "forward_axis_armature_space": [
+     0.0747,
+     -0.0012,
+     0.9972
+    ],
+    "spine_adapter_deg_max": 27.451,
+    "spine_adapter_deg_mean": 20.274,
+    "chest_world_err_deg_max": 0.0,
+    "looping": true
+   },
+   "UD_unarmed_run": {
+    "kind": "shamble",
+    "human_src": "HE_unarmed_run",
+    "zombie_src": "zombie_run",
+    "src_frames": 22,
+    "out_frames": 28,
+    "retime": 1.25,
+    "human_left_fwd_phase": 0.23809523809523808,
+    "zombie_left_fwd_phase": 0.25,
+    "phase_shift": 0.9880952380952381,
+    "zombie_net_drift_m": 2.6e-05,
+    "forward_axis_armature_space": [
+     0.0747,
+     -0.0012,
+     0.9972
+    ],
+    "spine_adapter_deg_max": 17.325,
+    "spine_adapter_deg_mean": 12.24,
+    "chest_world_err_deg_max": 0.0,
+    "looping": true
+   },
+   "UD_sword_attack": {
+    "kind": "clumsy",
+    "human_src": "HE_sword_attack",
+    "zombie_src": null,
+    "src_frames": 41,
+    "out_frames": 57,
+    "retime": 1.4,
+    "strike_phase_src": 0.5,
+    "strike_phase_out": 0.6,
+    "overshoot": {
+     "window_start_phase": 0.6,
+     "arm_deg": 4.0,
+     "forearm_deg": 8.0,
+     "amplitude_scale": 1.0,
+     "shape_peak_fraction": 0.9979,
+     "elbow_over_hand_m": 0.1348,
+     "elbow_over_hand_human_m": 0.1348,
+     "extension_m": 0.5587,
+     "extension_human_m": 0.5581,
+     "hand_behind_chest_frames": 32,
+     "search": [
+      {
+       "scale": 1.0,
+       "elbow_over_hand_m": 0.1348,
+       "extension_m": 0.5587,
+       "hand_behind": 32
+      }
+     ],
+     "axis_arm": [
+      -0.2081,
+      -0.9341,
+      -0.2902
+     ],
+     "axis_forearm": [
+      -0.1687,
+      -0.9774,
+      -0.1272
+     ]
+    },
+    "looping": false
+   },
+   "UD_sword_attack_b": {
+    "kind": "clumsy",
+    "human_src": "HE_sword_attack_b",
+    "zombie_src": null,
+    "src_frames": 86,
+    "out_frames": 120,
+    "retime": 1.4,
+    "strike_phase_src": 0.2,
+    "strike_phase_out": 0.30000000000000004,
+    "overshoot": {
+     "window_start_phase": 0.3,
+     "arm_deg": 4.0,
+     "forearm_deg": 8.0,
+     "amplitude_scale": 1.0,
+     "shape_peak_fraction": 0.9996,
+     "elbow_over_hand_m": 0.2449,
+     "elbow_over_hand_human_m": 0.239,
+     "extension_m": 0.5585,
+     "extension_human_m": 0.5585,
+     "hand_behind_chest_frames": 76,
+     "search": [
+      {
+       "scale": 1.0,
+       "elbow_over_hand_m": 0.2449,
+       "extension_m": 0.5585,
+       "hand_behind": 76
+      }
+     ],
+     "axis_arm": [
+      0.2361,
+      0.9649,
+      0.1151
+     ],
+     "axis_forearm": [
+      -0.5651,
+      -0.6833,
+      -0.4624
+     ]
+    },
+    "looping": false
+   },
+   "UD_sword_attack_c": {
+    "kind": "clumsy",
+    "human_src": "HE_sword_attack_c",
+    "zombie_src": null,
+    "src_frames": 59,
+    "out_frames": 83,
+    "retime": 1.4,
+    "strike_phase_src": 0.5344827586206896,
+    "strike_phase_out": 0.6344827586206896,
+    "overshoot": {
+     "window_start_phase": 0.6345,
+     "arm_deg": 1.6,
+     "forearm_deg": 3.2,
+     "amplitude_scale": 0.4,
+     "shape_peak_fraction": 0.3978,
+     "elbow_over_hand_m": 0.2292,
+     "elbow_over_hand_human_m": 0.2208,
+     "extension_m": 0.5558,
+     "extension_human_m": 0.5552,
+     "hand_behind_chest_frames": 32,
+     "search": [
+      {
+       "scale": 1.0,
+       "elbow_over_hand_m": 0.2388,
+       "extension_m": 0.5572,
+       "hand_behind": 32
+      },
+      {
+       "scale": 0.85,
+       "elbow_over_hand_m": 0.2367,
+       "extension_m": 0.5569,
+       "hand_behind": 32
+      },
+      {
+       "scale": 0.7,
+       "elbow_over_hand_m": 0.2344,
+       "extension_m": 0.5566,
+       "hand_behind": 32
+      },
+      {
+       "scale": 0.55,
+       "elbow_over_hand_m": 0.2319,
+       "extension_m": 0.5562,
+       "hand_behind": 32
+      },
+      {
+       "scale": 0.4,
+       "elbow_over_hand_m": 0.2292,
+       "extension_m": 0.5558,
+       "hand_behind": 32
+      }
+     ],
+     "axis_arm": [
+      0.9611,
+      -0.0674,
+      0.268
+     ],
+     "axis_forearm": [
+      0.9608,
+      0.2557,
+      0.1076
+     ]
+    },
+    "looping": false
+   },
+   "UD_sword_attack_d": {
+    "kind": "clumsy",
+    "human_src": "HE_sword_attack_d",
+    "zombie_src": null,
+    "src_frames": 34,
+    "out_frames": 48,
+    "retime": 1.4,
+    "strike_phase_src": 0.42424242424242425,
+    "strike_phase_out": 0.5242424242424243,
+    "overshoot": {
+     "window_start_phase": 0.5242,
+     "arm_deg": 4.0,
+     "forearm_deg": 8.0,
+     "amplitude_scale": 1.0,
+     "shape_peak_fraction": 0.9987,
+     "elbow_over_hand_m": 0.2445,
+     "elbow_over_hand_human_m": 0.2445,
+     "extension_m": 0.5506,
+     "extension_human_m": 0.5506,
+     "hand_behind_chest_frames": 34,
+     "search": [
+      {
+       "scale": 1.0,
+       "elbow_over_hand_m": 0.2445,
+       "extension_m": 0.5506,
+       "hand_behind": 34
+      }
+     ],
+     "axis_arm": [
+      -0.3441,
+      0.9052,
+      0.2495
+     ],
+     "axis_forearm": [
+      -0.0779,
+      -0.8871,
+      -0.4551
+     ]
+    },
+    "looping": false
+   },
+   "UD_sword_attack_e": {
+    "kind": "clumsy",
+    "human_src": "HE_sword_attack_e",
+    "zombie_src": null,
+    "src_frames": 32,
+    "out_frames": 45,
+    "retime": 1.4,
+    "strike_phase_src": 0.4838709677419355,
+    "strike_phase_out": 0.5838709677419355,
+    "overshoot": {
+     "window_start_phase": 0.5839,
+     "arm_deg": 4.0,
+     "forearm_deg": 8.0,
+     "amplitude_scale": 1.0,
+     "shape_peak_fraction": 0.9868,
+     "elbow_over_hand_m": 0.2398,
+     "elbow_over_hand_human_m": 0.2298,
+     "extension_m": 0.5571,
+     "extension_human_m": 0.5571,
+     "hand_behind_chest_frames": 28,
+     "search": [
+      {
+       "scale": 1.0,
+       "elbow_over_hand_m": 0.2398,
+       "extension_m": 0.5571,
+       "hand_behind": 28
+      }
+     ],
+     "axis_arm": [
+      -0.68,
+      0.6881,
+      0.2533
+     ],
+     "axis_forearm": [
+      -0.5185,
+      0.855,
+      -0.0118
+     ]
+    },
+    "looping": false
+   },
+   "UD_attack_sword": {
+    "kind": "clumsy",
+    "human_src": "HE_attack_sword",
+    "zombie_src": null,
+    "src_frames": 20,
+    "out_frames": 28,
+    "retime": 1.4,
+    "strike_phase_src": 0.3684210526315789,
+    "strike_phase_out": 0.46842105263157896,
+    "overshoot": {
+     "window_start_phase": 0.4684,
+     "arm_deg": 4.0,
+     "forearm_deg": 8.0,
+     "amplitude_scale": 1.0,
+     "shape_peak_fraction": 0.9861,
+     "elbow_over_hand_m": 0.237,
+     "elbow_over_hand_human_m": 0.237,
+     "extension_m": 0.5524,
+     "extension_human_m": 0.5509,
+     "hand_behind_chest_frames": 0,
+     "search": [
+      {
+       "scale": 1.0,
+       "elbow_over_hand_m": 0.237,
+       "extension_m": 0.5524,
+       "hand_behind": 0
+      }
+     ],
+     "axis_arm": [
+      0.1221,
+      -0.043,
+      -0.9916
+     ],
+     "axis_forearm": [
+      0.0102,
+      -0.0244,
+      -0.9997
+     ]
+    },
+    "looping": false
+   },
+   "UD_sword_idle": {
+    "kind": "slow",
+    "human_src": "HE_sword_idle",
+    "zombie_src": null,
+    "src_frames": 181,
+    "out_frames": 226,
+    "retime": 1.25,
+    "looping": true
+   },
+   "UD_unarmed_idle": {
+    "kind": "slow",
+    "human_src": "HE_unarmed_idle",
+    "zombie_src": null,
+    "src_frames": 120,
+    "out_frames": 150,
+    "retime": 1.25,
+    "looping": true
+   },
+   "UD_idle": {
+    "kind": "slow",
+    "human_src": "HE_idle",
+    "zombie_src": null,
+    "src_frames": 49,
+    "out_frames": 61,
+    "retime": 1.25,
+    "looping": true
+   },
+   "UD_sword_prime": {
+    "kind": "slow",
+    "human_src": "HE_sword_prime",
+    "zombie_src": null,
+    "src_frames": 30,
+    "out_frames": 40,
+    "retime": 1.35,
+    "looping": false
+   },
+   "UD_sword_block": {
+    "kind": "slow",
+    "human_src": "HE_sword_block",
+    "zombie_src": null,
+    "src_frames": 15,
+    "out_frames": 20,
+    "retime": 1.35,
+    "looping": false
+   },
+   "UD_turn_left": {
+    "kind": "slow",
+    "human_src": "HE_turn_left",
+    "zombie_src": null,
+    "src_frames": 31,
+    "out_frames": 42,
+    "retime": 1.35,
+    "looping": false
+   },
+   "UD_turn_right": {
+    "kind": "slow",
+    "human_src": "HE_turn_right",
+    "zombie_src": null,
+    "src_frames": 31,
+    "out_frames": 42,
+    "retime": 1.35,
+    "looping": false
+   },
+   "UD_death_front": {
+    "kind": "verbatim",
+    "human_src": "HE_death_front",
+    "zombie_src": null,
+    "src_frames": 104,
+    "out_frames": 104,
+    "retime": 1.0,
+    "looping": false
+   },
+   "UD_death_back": {
+    "kind": "verbatim",
+    "human_src": "HE_death_back",
+    "zombie_src": null,
+    "src_frames": 90,
+    "out_frames": 90,
+    "retime": 1.0,
+    "looping": false
+   },
+   "UD_death_left": {
+    "kind": "verbatim",
+    "human_src": "HE_death_left",
+    "zombie_src": null,
+    "src_frames": 69,
+    "out_frames": 69,
+    "retime": 1.0,
+    "looping": false
+   },
+   "UD_death_right": {
+    "kind": "verbatim",
+    "human_src": "HE_death_right",
+    "zombie_src": null,
+    "src_frames": 100,
+    "out_frames": 100,
+    "retime": 1.0,
+    "looping": false
+   },
+   "UD_sword_death": {
+    "kind": "verbatim",
+    "human_src": "HE_sword_death",
+    "zombie_src": null,
+    "src_frames": 56,
+    "out_frames": 56,
+    "retime": 1.0,
+    "looping": false
+   },
+   "UD_hit_react": {
+    "kind": "verbatim",
+    "human_src": "HE_hit_react",
+    "zombie_src": null,
+    "src_frames": 36,
+    "out_frames": 36,
+    "retime": 1.0,
+    "looping": false
+   }
+  },
+  "config": {
+   "walk_retime": 1.5,
+   "run_retime": 1.25,
+   "idle_retime": 1.25,
+   "attack_retime": 1.4,
+   "hold_retime": 1.35,
+   "windup_shift": 0.1,
+   "wind_exp": 1.55,
+   "rec_exp": 1.55,
+   "arm_overshoot_deg": 4.0,
+   "forearm_overshoot_deg": 8.0
+  },
+  "immutable_sources": {
+   "human_empire_units.blend": "0da3300382284858 unchanged",
+   "anim_library.blend": "e84cb7b0f07f3866 unchanged"
+  }
+ },
+ "verify": {
+  "clips": {
+   "UD_attack_sword": {
+    "kind": "clumsy",
+    "frames": 28,
+    "upper_vs_human_max_delta": 2.980232238769531e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 2.9802322387695312e-08,
+    "worst_edge_stretch": 2.5318920777265803,
+    "sink_m": -0.00884822964144405,
+    "arm_extension_max": 0.9887481849349741,
+    "elbow_above_hand_max_m": 0.23704187478870153,
+    "hand_behind_chest_frames": 0,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.5616564048857056,
+     "sink_m": -0.008848229655995965,
+     "arm_extension_max": 0.9860322300600182,
+     "elbow_above_hand_max_m": 0.23704187480325345,
+     "hand_behind_chest_frames": 0,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.16830780721444
+   },
+   "UD_death_back": {
+    "kind": "verbatim",
+    "frames": 90,
+    "upper_vs_human_max_delta": 4.172325134277344e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 3.7765130400657654e-07,
+    "worst_edge_stretch": 2.0857923661439655,
+    "sink_m": -0.13868155737873167,
+    "arm_extension_max": 0.9628484596211205,
+    "elbow_above_hand_max_m": 0.1844257233897224,
+    "hand_behind_chest_frames": 50,
+    "anatomy_bad_frames": 41,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.085794762083939,
+     "sink_m": -0.13868155723321252,
+     "arm_extension_max": 0.9628485339834987,
+     "elbow_above_hand_max_m": 0.18442575315930299,
+     "hand_behind_chest_frames": 50,
+     "anatomy_bad_frames": 41
+    },
+    "sword_to_fist_max_mm": 11.168278734767949
+   },
+   "UD_death_front": {
+    "kind": "verbatim",
+    "frames": 104,
+    "upper_vs_human_max_delta": 4.172325134277344e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 4.470348358154297e-07,
+    "worst_edge_stretch": 2.7208024451071355,
+    "sink_m": -0.1343905708490638,
+    "arm_extension_max": 0.9371951842627824,
+    "elbow_above_hand_max_m": 0.23580050762393512,
+    "hand_behind_chest_frames": 56,
+    "anatomy_bad_frames": 10,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.7208048113800603,
+     "sink_m": -0.13439033256145194,
+     "arm_extension_max": 0.9371951078649219,
+     "elbow_above_hand_max_m": 0.23580050753298565,
+     "hand_behind_chest_frames": 56,
+     "anatomy_bad_frames": 10
+    },
+    "sword_to_fist_max_mm": 11.168264117080684
+   },
+   "UD_death_left": {
+    "kind": "verbatim",
+    "frames": 69,
+    "upper_vs_human_max_delta": 3.5762786865234375e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 3.427267074584961e-07,
+    "worst_edge_stretch": 2.29090570729269,
+    "sink_m": -0.19479978164599743,
+    "arm_extension_max": 0.9877947051401158,
+    "elbow_above_hand_max_m": 0.2596960775010757,
+    "hand_behind_chest_frames": 69,
+    "anatomy_bad_frames": 7,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.29090570729269,
+     "sink_m": -0.1947997816168936,
+     "arm_extension_max": 0.9877946583272746,
+     "elbow_above_hand_max_m": 0.25969601791439345,
+     "hand_behind_chest_frames": 69,
+     "anatomy_bad_frames": 7
+    },
+    "sword_to_fist_max_mm": 11.168355227917585
+   },
+   "UD_death_right": {
+    "kind": "verbatim",
+    "frames": 100,
+    "upper_vs_human_max_delta": 4.470348358154297e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 2.980232238769531e-07,
+    "worst_edge_stretch": 2.3541554021967412,
+    "sink_m": -0.07269667673972435,
+    "arm_extension_max": 0.9570659508389163,
+    "elbow_above_hand_max_m": 0.18113007755891886,
+    "hand_behind_chest_frames": 0,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.354154452051721,
+     "sink_m": -0.0726966172514949,
+     "arm_extension_max": 0.9570658947301607,
+     "elbow_above_hand_max_m": 0.18113010737579316,
+     "hand_behind_chest_frames": 0,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168504634644487
+   },
+   "UD_hit_react": {
+    "kind": "verbatim",
+    "frames": 36,
+    "upper_vs_human_max_delta": 3.5762786865234375e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 2.980232238769531e-07,
+    "worst_edge_stretch": 2.251311688328255,
+    "sink_m": -0.003416941035538912,
+    "arm_extension_max": 0.980066079111054,
+    "elbow_above_hand_max_m": 0.2587153543513523,
+    "hand_behind_chest_frames": 21,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.2513105812884104,
+     "sink_m": -0.00341705497703515,
+     "arm_extension_max": 0.9800659817030538,
+     "elbow_above_hand_max_m": 0.2587154139196173,
+     "hand_behind_chest_frames": 21,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168267374505687
+   },
+   "UD_idle": {
+    "kind": "slow",
+    "frames": 61,
+    "upper_vs_human_max_delta": 2.980232238769531e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 5.587935447692871e-09,
+    "worst_edge_stretch": 2.1539068652138282,
+    "sink_m": -0.0021302112145349383,
+    "arm_extension_max": 0.9860324025181559,
+    "elbow_above_hand_max_m": 0.21304730809060857,
+    "hand_behind_chest_frames": 0,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.1539068832935553,
+     "sink_m": -0.0021302112145349383,
+     "arm_extension_max": 0.9860323026739746,
+     "elbow_above_hand_max_m": 0.21304730809060857,
+     "hand_behind_chest_frames": 0,
+     "anatomy_bad_frames": 0
+    },
+    "loop_deg": 0.0,
+    "loop_mm": 0.0
+   },
+   "UD_sword_attack": {
+    "kind": "clumsy",
+    "frames": 57,
+    "upper_vs_human_max_delta": 3.129243850708008e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 4.76837158203125e-07,
+    "worst_edge_stretch": 2.0823185305981244,
+    "sink_m": -0.013157131979824044,
+    "arm_extension_max": 0.9999880800669859,
+    "elbow_above_hand_max_m": 0.13483295664627803,
+    "hand_behind_chest_frames": 32,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.069462524585598,
+     "sink_m": -0.013157177672837861,
+     "arm_extension_max": 0.9988269206724896,
+     "elbow_above_hand_max_m": 0.13483289704163326,
+     "hand_behind_chest_frames": 32,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168306412634527
+   },
+   "UD_sword_attack_b": {
+    "kind": "clumsy",
+    "frames": 120,
+    "upper_vs_human_max_delta": 5.364418029785156e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 5.662441253662109e-07,
+    "worst_edge_stretch": 2.56484701993764,
+    "sink_m": -0.009228067327057943,
+    "arm_extension_max": 0.9996220835585867,
+    "elbow_above_hand_max_m": 0.2449333044642117,
+    "hand_behind_chest_frames": 76,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.5648464328619256,
+     "sink_m": -0.009228078211890534,
+     "arm_extension_max": 0.9995840021632632,
+     "elbow_above_hand_max_m": 0.23901476708124392,
+     "hand_behind_chest_frames": 76,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168333276081215
+   },
+   "UD_sword_attack_c": {
+    "kind": "clumsy",
+    "frames": 83,
+    "upper_vs_human_max_delta": 4.76837158203125e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 7.599592208862305e-07,
+    "worst_edge_stretch": 2.6269026838583507,
+    "sink_m": -0.007624547724844888,
+    "arm_extension_max": 0.9946877455072568,
+    "elbow_above_hand_max_m": 0.22916085427277721,
+    "hand_behind_chest_frames": 32,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.6269016412142263,
+     "sink_m": -0.007624626960023306,
+     "arm_extension_max": 0.993726636679216,
+     "elbow_above_hand_max_m": 0.22083839599508792,
+     "hand_behind_chest_frames": 32,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168255647771232
+   },
+   "UD_sword_attack_d": {
+    "kind": "clumsy",
+    "frames": 48,
+    "upper_vs_human_max_delta": 5.029141902923584e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 5.513429641723633e-07,
+    "worst_edge_stretch": 2.734790345703427,
+    "sink_m": 0.018952165126393083,
+    "arm_extension_max": 0.9853678101045051,
+    "elbow_above_hand_max_m": 0.24447021066589514,
+    "hand_behind_chest_frames": 34,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.734789965983384,
+     "sink_m": 0.018952028993226122,
+     "arm_extension_max": 0.9853676072538279,
+     "elbow_above_hand_max_m": 0.24445108639338287,
+     "hand_behind_chest_frames": 34,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168306662030217
+   },
+   "UD_sword_attack_e": {
+    "kind": "clumsy",
+    "frames": 45,
+    "upper_vs_human_max_delta": 4.172325134277344e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 5.662441253662109e-07,
+    "worst_edge_stretch": 2.0872786267802814,
+    "sink_m": -0.007785588764818385,
+    "arm_extension_max": 0.9970800861588449,
+    "elbow_above_hand_max_m": 0.23981917676428566,
+    "hand_behind_chest_frames": 28,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.0872785956855275,
+     "sink_m": -0.007785547408275306,
+     "arm_extension_max": 0.997079942540072,
+     "elbow_above_hand_max_m": 0.2298416264966363,
+     "hand_behind_chest_frames": 28,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168370430798682
+   },
+   "UD_sword_block": {
+    "kind": "slow",
+    "frames": 20,
+    "upper_vs_human_max_delta": 4.0978193283081055e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 2.682209014892578e-07,
+    "worst_edge_stretch": 2.0455428903208377,
+    "sink_m": 0.024702350521693006,
+    "arm_extension_max": 0.9925084848324832,
+    "elbow_above_hand_max_m": 0.25606270555363153,
+    "hand_behind_chest_frames": 20,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.0455428903208377,
+     "sink_m": 0.024702354246983305,
+     "arm_extension_max": 0.9925083480667859,
+     "elbow_above_hand_max_m": 0.25606270553544164,
+     "hand_behind_chest_frames": 20,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168309273050076
+   },
+   "UD_sword_death": {
+    "kind": "verbatim",
+    "frames": 56,
+    "upper_vs_human_max_delta": 2.980232238769531e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 4.172325134277344e-07,
+    "worst_edge_stretch": 2.361044600940866,
+    "sink_m": -0.05544446844578488,
+    "arm_extension_max": 0.9998375473971223,
+    "elbow_above_hand_max_m": 0.17137382915825583,
+    "hand_behind_chest_frames": 22,
+    "anatomy_bad_frames": 14,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.3610433768085732,
+     "sink_m": -0.05544446851763496,
+     "arm_extension_max": 0.9998373952230186,
+     "elbow_above_hand_max_m": 0.17137376956816297,
+     "hand_behind_chest_frames": 22,
+     "anatomy_bad_frames": 14
+    },
+    "sword_to_fist_max_mm": 11.168227511701895
+   },
+   "UD_sword_idle": {
+    "kind": "slow",
+    "frames": 226,
+    "upper_vs_human_max_delta": 3.7997961044311523e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 3.2782554626464844e-07,
+    "worst_edge_stretch": 2.3702504587763418,
+    "sink_m": 0.001440540247131139,
+    "arm_extension_max": 0.9948223159215694,
+    "elbow_above_hand_max_m": 0.25903680166265985,
+    "hand_behind_chest_frames": 68,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.3702504587763418,
+     "sink_m": 0.0014406380360014737,
+     "arm_extension_max": 0.9948221719768509,
+     "elbow_above_hand_max_m": 0.259036742076205,
+     "hand_behind_chest_frames": 68,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168277393626477,
+    "loop_deg": 0.08846931922527276,
+    "loop_mm": 0.04388283437170401
+   },
+   "UD_sword_prime": {
+    "kind": "slow",
+    "frames": 40,
+    "upper_vs_human_max_delta": 1.7881393432617188e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 1.7881393432617188e-07,
+    "worst_edge_stretch": 2.0408115322242595,
+    "sink_m": 0.1371557327802293,
+    "arm_extension_max": 0.9744100302177614,
+    "elbow_above_hand_max_m": 0.23391985813395877,
+    "hand_behind_chest_frames": 40,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.0408118243562994,
+     "sink_m": 0.13715573280933313,
+     "arm_extension_max": 0.9744101863628688,
+     "elbow_above_hand_max_m": 0.23391991772041365,
+     "hand_behind_chest_frames": 40,
+     "anatomy_bad_frames": 0
+    },
+    "sword_to_fist_max_mm": 11.168202001875882
+   },
+   "UD_sword_run": {
+    "kind": "shamble",
+    "frames": 22,
+    "upper_vs_human_max_delta": 4.172325134277344e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_zombie_max_delta": 4.76837158203125e-07,
+    "worst_edge_stretch": 2.0343994069351194,
+    "sink_m": 0.006542223840369843,
+    "arm_extension_max": 0.8539821553193864,
+    "elbow_above_hand_max_m": 0.1647172096709255,
+    "hand_behind_chest_frames": 0,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 2.0872797648479566,
+     "sink_m": -0.007692776154726744,
+     "arm_extension_max": 0.8539818653652185,
+     "elbow_above_hand_max_m": 0.16471720978734083,
+     "hand_behind_chest_frames": 0,
+     "anatomy_bad_frames": 0
+    },
+    "stance_slide_mm_per_frame": {
+     "L": 128.77145769664003,
+     "R": 129.58987191977923
+    },
+    "stance_slide_mm_per_cycle": {
+     "L": 2704.2006116294406,
+     "R": 2721.3873103153637
+    },
+    "stance_frames": {
+     "L": 7,
+     "R": 8
+    },
+    "stride_m": 1.1783447589259595,
+    "sword_to_fist_max_mm": 11.16832637445159,
+    "loop_deg": 0.0,
+    "loop_mm": 5.9720946631883826e-05
+   },
+   "UD_sword_walk": {
+    "kind": "shamble",
+    "frames": 40,
+    "upper_vs_human_max_delta": 4.76837158203125e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_zombie_max_delta": 4.470348358154297e-07,
+    "worst_edge_stretch": 1.8092133420974768,
+    "sink_m": -0.0026361752825323492,
+    "arm_extension_max": 0.7332021012872237,
+    "elbow_above_hand_max_m": 0.1599528016813565,
+    "hand_behind_chest_frames": 15,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 1.8344074725736914,
+     "sink_m": -0.00011263159467489459,
+     "arm_extension_max": 0.7332021012872237,
+     "elbow_above_hand_max_m": 0.15995268245751504,
+     "hand_behind_chest_frames": 15,
+     "anatomy_bad_frames": 0
+    },
+    "stance_slide_mm_per_frame": {
+     "L": 223.98214458603877,
+     "R": 59.18820110467913
+    },
+    "stance_slide_mm_per_cycle": {
+     "L": 8735.303638855512,
+     "R": 2308.339843082486
+    },
+    "stance_frames": {
+     "L": 21,
+     "R": 16
+    },
+    "stride_m": 1.1023496497655287,
+    "sword_to_fist_max_mm": 11.16825332685358,
+    "loop_deg": 0.0,
+    "loop_mm": 0.00014901161193847656
+   },
+   "UD_turn_left": {
+    "kind": "slow",
+    "frames": 42,
+    "upper_vs_human_max_delta": 4.76837158203125e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 2.980232238769531e-07,
+    "worst_edge_stretch": 1.614722465490822,
+    "sink_m": -2.8621027013286948e-05,
+    "arm_extension_max": 0.6482359663312784,
+    "elbow_above_hand_max_m": 0.029351747885812074,
+    "hand_behind_chest_frames": 0,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 1.614722465490822,
+     "sink_m": -2.8579423087649047e-05,
+     "arm_extension_max": 0.6482359772615379,
+     "elbow_above_hand_max_m": 0.029351747973123565,
+     "hand_behind_chest_frames": 0,
+     "anatomy_bad_frames": 0
+    }
+   },
+   "UD_turn_right": {
+    "kind": "slow",
+    "frames": 42,
+    "upper_vs_human_max_delta": 4.172325134277344e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 3.8743019104003906e-07,
+    "worst_edge_stretch": 1.633262372412178,
+    "sink_m": 6.0872058384120464e-05,
+    "arm_extension_max": 0.6517522230233416,
+    "elbow_above_hand_max_m": 0.03228738763209549,
+    "hand_behind_chest_frames": 33,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 1.633262372412178,
+     "sink_m": 6.084125197958201e-05,
+     "arm_extension_max": 0.6517520399279065,
+     "elbow_above_hand_max_m": 0.03228750684138504,
+     "hand_behind_chest_frames": 33,
+     "anatomy_bad_frames": 0
+    }
+   },
+   "UD_unarmed_idle": {
+    "kind": "slow",
+    "frames": 150,
+    "upper_vs_human_max_delta": 3.5762786865234375e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_human_max_delta": 2.980232238769531e-07,
+    "worst_edge_stretch": 1.8189789850634999,
+    "sink_m": -0.004060470819240436,
+    "arm_extension_max": 0.947650815484459,
+    "elbow_above_hand_max_m": 0.2488074233297084,
+    "hand_behind_chest_frames": 123,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 1.818977700538622,
+     "sink_m": -0.004060316161485389,
+     "arm_extension_max": 0.9476506077083409,
+     "elbow_above_hand_max_m": 0.2488074232933286,
+     "hand_behind_chest_frames": 123,
+     "anatomy_bad_frames": 0
+    },
+    "loop_deg": 0.7962254605128283,
+    "loop_mm": 0.3732429767918919
+   },
+   "UD_unarmed_run": {
+    "kind": "shamble",
+    "frames": 28,
+    "upper_vs_human_max_delta": 5.513429641723633e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_zombie_max_delta": 4.172325134277344e-07,
+    "worst_edge_stretch": 1.6334879765051182,
+    "sink_m": 0.007499160405131988,
+    "arm_extension_max": 0.7981433750670317,
+    "elbow_above_hand_max_m": 0.24462775002029957,
+    "hand_behind_chest_frames": 13,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 1.5686165321263785,
+     "sink_m": -0.014427433503442444,
+     "arm_extension_max": 0.7981432890970307,
+     "elbow_above_hand_max_m": 0.24462774993298808,
+     "hand_behind_chest_frames": 13,
+     "anatomy_bad_frames": 0
+    },
+    "stance_slide_mm_per_frame": {
+     "L": 100.86409454811982,
+     "R": 100.83866941655623
+    },
+    "stance_slide_mm_per_cycle": {
+     "L": 2723.330552799235,
+     "R": 2722.644074247018
+    },
+    "stance_frames": {
+     "L": 9,
+     "R": 10
+    },
+    "stride_m": 1.1772586857550777,
+    "loop_deg": 0.0,
+    "loop_mm": 0.0001197320124506071
+   },
+   "UD_unarmed_walk": {
+    "kind": "shamble",
+    "frames": 48,
+    "upper_vs_human_max_delta": 3.2782554626464844e-07,
+    "chest_world_rot_err_deg": 0.0,
+    "lower_vs_zombie_max_delta": 4.172325134277344e-07,
+    "worst_edge_stretch": 1.7402359044967004,
+    "sink_m": -0.0026750296528916806,
+    "arm_extension_max": 0.9911398926297399,
+    "elbow_above_hand_max_m": 0.25985322477149,
+    "hand_behind_chest_frames": 21,
+    "anatomy_bad_frames": 0,
+    "human_source_baseline": {
+     "worst_edge_stretch": 1.6630010484829927,
+     "sink_m": -0.010936274280538782,
+     "arm_extension_max": 0.9911398444699013,
+     "elbow_above_hand_max_m": 0.25985328434887833,
+     "hand_behind_chest_frames": 21,
+     "anatomy_bad_frames": 0
+    },
+    "stance_slide_mm_per_frame": {
+     "L": 182.3345243621743,
+     "R": 49.32848839521483
+    },
+    "stance_slide_mm_per_cycle": {
+     "L": 8569.722645022193,
+     "R": 2318.4389545750973
+    },
+    "stance_frames": {
+     "L": 25,
+     "R": 19
+    },
+    "stride_m": 1.1227832244476303,
+    "loop_deg": 0.0,
+    "loop_mm": 0.0001210576058124894
+   }
+  },
+  "source_stance_slide_mm": {
+   "zombie_run": {
+    "per_frame": {
+     "L": 113.48696674292135,
+     "R": 113.75684870651433
+    },
+    "frames": 25,
+    "per_cycle": {
+     "L": 2723.6872018301124,
+     "R": 2730.164368956344
+    },
+    "stride_m": 1.1837142570293508
+   },
+   "zombie_walk": {
+    "per_frame": {
+     "L": 79.2528993410222,
+     "R": 20.161298087706335
+    },
+    "frames": 122,
+    "per_cycle": {
+     "L": 9589.600820263686,
+     "R": 2439.5170686124666
+    },
+    "stride_m": 1.1256934101693332
+   }
+  },
+  "reach_m": 0.558727532132929,
+  "pass": true,
+  "human_blend_sha256_unchanged": true
+ },
+ "cavalry": {
+  "kind": "clumsy_mounted",
+  "src": "CAV_BEAT_undead_skeleton_rider",
+  "src_frames": 48,
+  "out_frames": 67,
+  "retime": 1.4,
+  "strike_phase_src": 0.5531914893617021,
+  "strike_phase_out": 0.6531914893617021,
+  "overshoot": {
+   "window_start_phase": 0.6532,
+   "arm_deg": 2.2,
+   "forearm_deg": 4.4,
+   "amplitude_scale": 0.55,
+   "shape_peak_fraction": 0.5428,
+   "elbow_over_hand_m": 0.1464,
+   "elbow_over_hand_human_m": 0.1464,
+   "extension_m": 0.4708,
+   "extension_human_m": 0.4708,
+   "hand_behind_chest_frames": 32,
+   "search": [
+    {
+     "scale": 1.0,
+     "elbow_over_hand_m": 0.1464,
+     "extension_m": 0.4708,
+     "hand_behind": 33
+    },
+    {
+     "scale": 0.85,
+     "elbow_over_hand_m": 0.1464,
+     "extension_m": 0.4708,
+     "hand_behind": 33
+    },
+    {
+     "scale": 0.7,
+     "elbow_over_hand_m": 0.1464,
+     "extension_m": 0.4708,
+     "hand_behind": 33
+    },
+    {
+     "scale": 0.55,
+     "elbow_over_hand_m": 0.1464,
+     "extension_m": 0.4708,
+     "hand_behind": 32
+    }
+   ],
+   "axis_arm": [
+    0.6558,
+    0.6434,
+    0.395
+   ],
+   "axis_forearm": [
+    0.6706,
+    0.0105,
+    0.7417
+   ]
+  },
+  "scale": 0.9999998807907104,
+  "seat_err_src_max_mm": 0.00019443017766922546,
+  "seat_err_out_max_mm": 0.00019443017766922546,
+  "seat_err_vs_source_worst_mm": 0.0,
+  "verify": {
+   "bones_fully_keyed": "41/41",
+   "seat_err_src_max_mm": 0.00019443017766922546,
+   "seat_err_out_max_mm": 0.00019443017766922546,
+   "seat_err_worst_diff_mm": 0.0,
+   "elbow_over_hand_src_m": 0.14642060873667018,
+   "elbow_over_hand_out_m": 0.14642048949827685,
+   "extension_src_m": 0.4707957568372329,
+   "extension_out_m": 0.4707955867130236,
+   "pass": true
+  }
+ },
+ "shamble_character": {
+  "note": "The waddle is the RECON zombie clip's own, transferred whole. Measured on the properly-evaluated rig, same instrument for all three.",
+  "hips_lateral_sway_m": {
+   "HE_sword_walk": 0.055,
+   "zombie_walk": 0.397,
+   "UD_sword_walk": 0.397
+  },
+  "foot_track_width_m": {
+   "HE_sword_walk": [
+    0.291,
+    0.454
+   ],
+   "zombie_walk": [
+    0.36,
+    0.665
+   ],
+   "UD_sword_walk": [
+    0.366,
+    0.661
+   ]
+  },
+  "leg_angular_travel_deg_per_cycle": {
+   "HE_sword_walk": 288,
+   "zombie_walk": 448,
+   "UD_sword_walk": 410
+  },
+  "dead_zone_fraction_of_cycle": {
+   "HE_sword_walk": 0.0,
+   "zombie_walk": 0.0,
+   "UD_sword_walk": 0.0
+  },
+  "for_his_eye": "the shamble's pelvis sways 0.397 m side to side and the feet track 0.366-0.661 m apart against the human's 0.055 / 0.291-0.454. If that reads drunk rather than dead, the lever is a scalar on the zombie hips lateral channel plus leg abduction -- one constant, not a re-author."
+ },
+ "scope": {
+  "foot_clips_built": 23,
+  "mounted_clips_built": 1,
+  "not_built_and_why": {
+   "UD_pole_*/UD_bow_*": "no undead pole or bow model exists in the blend -- the foot roster is sword (skeleton, barrowward) plus unarmed (vespera). Nothing to animate.",
+   "UD_turn_* shamble legs": "a turn's foot placement is delicate and zombie_turn's yaw is not the human turn's yaw; matching them is a separate job. Turns got the tempo change only.",
+   "deaths": "verbatim. A collapse has no windup to labour over and no follow-through to drag, and slowing a death holds a body upright in the corpse field's way."
+  },
+  "deferred": {
+   "human_review_scene.blend staging": "the horde agent owns that file this wave. Staging the undead personality set into the review scene is deferred to the showcase pass.",
+   "VAT bake": "bake_bone_vat.py does not exist yet (GLB_EXPORT_HANDOFF section 3). These clips are its first undead input; the walk stride numbers here are what its manifest needs."
+  }
+ },
+ "open_questions": [
+  "NAMING DIVERGENCE, cross-agent: this layer ships UD_sword_walk (race token swapped for race token, mirroring HE_sword_walk). The lizard layer being built in parallel uses LZ_ + the FULL source name (LZ_HE_sword_walk, lizard_tail_layer.py:180). One of the two should give way before the VAT manifest is written.",
+  "SHAMBLE TEMPO ANCHOR: the two sources disagree on cadence by 4.5x (human 27 frames/stride, zombie 122). The build anchors on the HUMAN cadence x1.50 = 40 frames, which keeps his arm swing legible. Anchoring on the zombie instead would give a 122-frame stride and near-frozen arms. The engine re-times from velocity anyway, so this is a preview rate, not a shipped speed -- but it is the rate the render sheet shows.",
+  "UD_sword_prime floats 0.137 m off the ground -- INHERITED from HE_sword_prime, measured identical. Not mine to fix: the human library is immutable."
+ ]
+}

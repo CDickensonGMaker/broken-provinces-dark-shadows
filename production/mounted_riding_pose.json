@@ -1,0 +1,169 @@
+{
+ "LOCKED": true,
+ "law": "MOUNTED RIDING POSE, Caleb 2026-08-23.  The seated body curvature and the LEFT (rein) arm of a mounted rider are HIS HAND PLACEMENT.  They are DATA: copy them bone-local, never re-solve, never 'improve'.  This is the mid-attack free-arm pose for every mounted unit EXCEPT the archer, who keeps both hands for the bow.",
+ "provenance": {
+  "placed_by": "Caleb, by hand, 2026-08-23",
+  "source_rig": "PSXRig_knight.005 (human_cavalry_knight_arming_sword)",
+  "source_scene": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\human_review_scene.blend",
+  "source_mount": "horse_rig.004 (action Run.003), bone-parented to 'Back'",
+  "placement_frame": 0,
+  "raw_backup": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\knight005_hand_placement_backup.json",
+  "baseline_diff": "Diffed against the pre-edit on-disk file (saved 2026-08-23 15:08:40) to separate HIS values from build output."
+ },
+ "propagated_bones": {
+  "mixamorig:Spine": {
+   "location": [
+    8.1e-08,
+    -1.17e-07,
+    -3.7e-08
+   ],
+   "rotation_mode": "QUATERNION",
+   "rotation_quaternion": [
+    0.963487089,
+    0.201676175,
+    0.119721852,
+    0.129174665
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mixamorig:LeftArm": {
+   "location": [
+    -1.135e-06,
+    -7.3e-07,
+    5.39e-07
+   ],
+   "rotation_mode": "QUATERNION",
+   "rotation_quaternion": [
+    0.508435249,
+    0.000421107,
+    0.595123768,
+    0.622351408
+   ],
+   "scale": [
+    0.99999994,
+    1.000000119,
+    1.000000119
+   ]
+  },
+  "mixamorig:LeftForeArm": {
+   "location": [
+    -5.46e-07,
+    -1.196e-06,
+    -9.88e-07
+   ],
+   "rotation_mode": "QUATERNION",
+   "rotation_quaternion": [
+    -0.316726774,
+    0.255472302,
+    0.828275919,
+    -0.38519755
+   ],
+   "scale": [
+    0.999999642,
+    1.000000119,
+    0.99999994
+   ]
+  }
+ },
+ "NOT_propagated": {
+  "right_arm_chain": "mixamorig:RightArm / RightForeArm are PER-WEAPON (lance couch, spear, axe, sword grips all differ).  Each unit keeps its own.  Caleb did NOT touch them here - byte-identical to the pre-edit file.",
+  "legs": "mixamorig:{Left,Right}{UpLeg,Leg,Foot} were NOT edited by Caleb - byte-identical to the pre-edit file, i.e. they are build_cavalry2.py's THIGH/SHIN/FOOT aim output.  MEASURED: all 8 mounted riders' legs are already numerically identical in object space (0.00 deg bone direction, 0.0 mm at knee/ankle/toe).  The differing raw quaternions are only alternate representations (uniform -1 scale = point inversion).  Nothing to propagate.",
+  "archer": "PSXRig_archer.001 is EXEMPT by law - both hands stay on the bow."
+ },
+ "seat": {
+  "definition": "Position of the rider's BUTT node (mixamorig:Hips bone HEAD) expressed in the mount's SEAT marker frame, de-rotated to METRES.  SEAT is bone-parented to horse_rig 'Back' with identity rotation and basis translation (0.265552282, 2.323552847, -0.755021572) in the bone-parent (bone TAIL) frame.",
+  "butt_in_seat_frame_metres": [
+   -0.078167275,
+   -0.172923058,
+   -0.17138122
+  ],
+  "butt_in_seat_frame_raw_bone_units": [
+   -0.307012171,
+   -0.679175556,
+   -0.673121154
+  ],
+  "magnitude_mm": 255.703,
+  "hips_minus_seat_world_metres": [
+   -0.089523315,
+   0.209911391,
+   0.115355134
+  ],
+  "reading_in_plain_words": "He sits 115 mm ABOVE the SEAT node and 210 mm BEHIND it (the rider and horse both face -Y), 90 mm to -X.  The build had put the pelvis essentially ON the SEAT node (within ~15 mm); he slid the man back into the saddle and raised him.",
+  "his_object_move_from_build_mm": [
+   -75.51,
+   212.73,
+   111.58
+  ],
+  "his_object_move_magnitude_mm": 251.8,
+  "units_trap": "horse_rig ships with deliberate object scale 0.2546; the bone-parent frame carries it, so a raw bone-frame reading is 3.9276x metres.  The metre figure above is de-rotated through the normalised SEAT rotation and is the one to use.",
+  "how_to_apply": "Keep the rider's own basis 3x3 R (Caleb changed NO rotation - his object rotation is byte-identical to the pre-edit file).  Solve the basis translation: T = butt_in_seat_metres/0.25460684299468994 + SEAT_T - (R @ hips_head_object_space).  hips_head_object_space = (0.0, 1.04485, 0.012102) and is identical on all 8 rigs.  This is frame- and gait-independent."
+ },
+ "left_arm_signature": {
+  "elbow_angle_deg": 125.2854,
+  "upper_arm_m": 0.298404,
+  "forearm_m": 0.260359,
+  "reach_m": 0.558763,
+  "shoulder_to_hand_m": 0.496578,
+  "extension_fraction": 0.888709,
+  "note": "125.29 deg sits inside the natural 90-150 band; extension 0.889 is under the 0.97 lock-out gate."
+ },
+ "applied_to": [
+  "PSXRig_knight.001",
+  "PSXRig_knight.002",
+  "PSXRig_knight.003",
+  "PSXRig_knight.004",
+  "PSXRig_knight.005",
+  "PSXRig_knight.006",
+  "PSXRig_provincial_swords.001"
+ ],
+ "excluded": [
+  "PSXRig_archer.001 (law: both hands on the bow)",
+  "all foot units"
+ ],
+ "TODO_WIRE_INTO_THE_BUILD": {
+  "WARNING": "THIS IS A SCENE-ONLY FIX UNTIL WIRED.  The next run of build_cavalry2.py WIPES IT.",
+  "file": "D:\\Projects\\BP_RTS_Dark_Shadows\\tools\\blender\\units\\build_cavalry2.py",
+  "seat_constant": "build_cavalry2.py:216-221 - the seat is currently derived from a saddle-vertex measurement plus a hardcoded +0.116 m fudge ('Caleb raised the rider 31 mm by hand on 8/20').  That whole block must be REPLACED by a read of seat.butt_in_seat_frame_metres from this file, applied via seat.how_to_apply against the SEAT marker in bp_mounts_rig4.blend.  The 0.116 constant is now superseded.",
+  "seat_gate": "build_cavalry2.py:561 - 'assert max(seat_gap) < 0.22' REJECTS Caleb's own placement.  He now rides ~0.24 m above the horse's back surface (was ~0.116 m).  Raise the ceiling or gate on the SEAT marker instead of the mesh.",
+  "rein_arm_routine": "DOES NOT EXIST.  build_cavalry2.py poses only the legs (:198-201) and the WEAPON arm (:374-397).  The free/rein arm is never touched, so it keeps the foot unit's idle - which is why every rider's left hand sat 170-312 mm from where Caleb wants it.  Add a rein-arm step that writes propagated_bones bone-local, next to the leg loop at :198, and SKIP it for the archer.",
+  "spine": "build_cavalry2.py never touches mixamorig:Spine (identity on all 7 pre-edit riders).  His 27.71 deg curve is new and must be applied bone-local, NOT aimed - build_cavalry2's aim() is a world-space swing that ADDS.",
+  "pattern": "Same shape as the grip blocks fit_grips.py refuses to re-solve."
+ },
+ "verification_2026_08_23": {
+  "reparent_drift_mm": 0.000137,
+  "seat_error_vs_his_mm": {
+   "max": 0.0055,
+   "all_riders_all_frames": "< 0.006 mm, checked at frames 0,3,6,9,12,15,18"
+  },
+  "pose_quat_delta_vs_his": 0.0,
+  "elbow_angle_all_riders_deg": 125.29,
+  "anatomy_gate": "pass, zero bad frames",
+  "archer_untouched": "basis and pose byte-identical",
+  "prop_to_hand_gap": {
+   "measured_point_to_AXIS_mm": {
+    "he_knight_lance.001": 65.5,
+    "he_knight_spear": 68.2,
+    "he_knight_lance.002": 154.3,
+    "he_knight_horseman_axe": 71.1,
+    "he_knight_arming_sword": 28.1,
+    "he_knight_spear.001": 122.9,
+    "he_provincial_swords_sword.001": 160.4
+   },
+   "grip_position_pct_of_shaft": {
+    "he_knight_lance.001": 31,
+    "he_knight_spear": 34,
+    "he_knight_lance.002": 28,
+    "he_knight_horseman_axe": 0,
+    "he_knight_arming_sword": 11,
+    "he_knight_spear.001": 51,
+    "he_provincial_swords_sword.001": 3
+   },
+   "INSTRUMENT_WARNING": "A first pass measured NEAREST-VERTEX to the wrist and read 906 mm / 966 mm on the two spears, which looks like a floating weapon.  IT IS AN ARTEFACT: a PSX-budget pole is a cylinder with vertex rings only at its ends, so the nearest vertex can be a metre away while the shaft runs straight through the fist.  Measure point-to-AXIS.  This trap is already recorded in ~/.claude/architect_knowledge/blender_lessons.md.",
+   "verdict": "No weapon defect.  All grip matrix_basis values are byte-identical to the pre-edit file and are Caleb's own placements; a bone-parented prop's hand gap is pose-invariant, so this pass could not and did not change them."
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "ruling": "Caleb 2026-08-23: the lance beat set (windup + peak_stab, captured on PSXRig_knight.001) IS the beat set for EVERY long-arm/pole mounted unit - both lancers (rest + charge), both spear knights (rest + charge). Same as the standing carry rule: any long tip weapon shares the process. Only the weapon-arm bones transfer (RightArm + RightForeArm - measured, the only bones that differ between his two beats); each unit keeps its own weapon grip matrix_basis and the locked riding pose (mounted_riding_pose.json) for everything else.",
+ "ruling_two_fight_variants": "Caleb 2026-08-23: 'we need a standing still and fighting animation without any horse movements and we still need the horse moving while they are swinging.' Every mounted fighter ships BOTH: standing-fight (rider CAV_BEAT clip + horse Idle) and moving-fight (rider CAV_BEAT clip + gait Run/Charge). The rider clips are gait-independent (per-frame seat lock verified across Idle/Walk/Run/Charge to 0.004mm) so no new rider animation is needed - the pairing IS the variant. His verdict on the clips themselves: 'everyone looks good' (full-motion rebuild NOT wanted).",
+ "beat_sets": {
+  "pole": {
+   "source_unit": "knight_lance_charge (PSXRig_knight.001)",
+   "beats": ["knight_lance_charge_beat_windup.json", "knight_lance_charge_beat_peak_stab.json"],
+   "covers": ["knight_lance", "knight_lance_charge", "knight_spear", "knight_spear_charge"],
+   "note": "windup ALSO rules a derived riding/travel clip - his words: 'you can make a riding animation from the wind back pose too'"
+  },
+  "sword": {
+   "status": "RULED 2026-08-23 - his words: 'it follows the same swing pattern as the axe' / 'just make it the saem'",
+   "beats": "USES THE AXE BEAT SET (knight_horseman_axe_beat_*.json) verbatim for the weapon arm",
+   "covers": ["knight_arming_sword", "provincial_swords"],
+   "grips": "each unit keeps its own - arming_sword_grip_mounted_attack.json is his hand (LOCKED); provincial's existing grip stands",
+   "note": "knight_arming_sword_beat_windup.json kept on disk as a record but superseded by the ruling - the axe wind back is the family wind back"
+  },
+  "axe": {
+   "status": "COMPLETE 2026-08-23",
+   "source_unit": "knight_horseman_axe (PSXRig_knight.004)",
+   "beats": ["knight_horseman_axe_beat_windup.json", "knight_horseman_axe_beat_midswing.json", "knight_horseman_axe_beat_peak_swing.json"],
+   "grip": "horseman_axe_grip_mounted_attack.json (re-placed by his hand, LOCKED, supersedes the pre-8/23 hold for the ATTACK slot)",
+   "note": "mid + peak started from mocap sword_cut_b frames 28/35, corrected by his hand; windup is pure his. Replaces the sword_cut_b stand-in flag from the splice."
+  },
+  "archer_shooting": {
+   "status": "COMPLETE 2026-08-23",
+   "beats": ["archer_beat_mid_draw.json"],
+   "ruling": "his words: 'yeah we can derive it from this pose' - ONE hand-placed beat (mid draw-back, aimed up, string loaded); nock/loose derived mechanically (string returns to slack, hand opens)",
+   "string": "bow now HAS a string (spear-shaft transplant, joined into he_archer_longbow_mesh.001) with a 'Drawn' shape key; apex refit to his draw hand (archer_beat_mid_draw.json drawn_apex_bow_local); KEY THE SLIDER IN LOCKSTEP WITH THE DRAW HAND in clips",
+   "bow": "bone-parented to mixamorig:LeftHand 2026-08-23 (was floating 188mm off, unparented to any hand)",
+   "seat": "on the mounted_riding_pose seat by his ruling",
+   "open": "NO ARROW and no quiver exist for the archer; foot archer's own bow is still stringless"
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "rungs": [
+  {
+   "race": "orc",
+   "step": "t1->t2",
+   "silhouette_pct": 4.7,
+   "mean_dL": 14.59
+  },
+  {
+   "race": "orc",
+   "step": "t2->t3",
+   "silhouette_pct": 1.9,
+   "mean_dL": 6.41
+  },
+  {
+   "race": "orc",
+   "step": "t3->t4",
+   "silhouette_pct": 6.8,
+   "mean_dL": 6.82
+  },
+  {
+   "race": "orc",
+   "step": "t4->t5",
+   "silhouette_pct": 12.5,
+   "mean_dL": 8.52
+  },
+  {
+   "race": "goblin",
+   "step": "t1->t2",
+   "silhouette_pct": 8.2,
+   "mean_dL": 8.73
+  },
+  {
+   "race": "goblin",
+   "step": "t2->t3",
+   "silhouette_pct": 8.5,
+   "mean_dL": 6.69
+  },
+  {
+   "race": "goblin",
+   "step": "t3->t4",
+   "silhouette_pct": 9.4,
+   "mean_dL": 5.7
+  },
+  {
+   "race": "goblin",
+   "step": "t4->t5",
+   "silhouette_pct": 9.3,
+   "mean_dL": 9.89
+  }
+ ],
+ "variants": [
+  {
+   "race": "orc",
+   "rung": 1,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 2.4,
+   "mean_dL": 11.38
+  },
+  {
+   "race": "orc",
+   "rung": 2,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 3.1,
+   "mean_dL": 7.46
+  },
+  {
+   "race": "orc",
+   "rung": 2,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 1.5,
+   "mean_dL": 3.02
+  },
+  {
+   "race": "orc",
+   "rung": 3,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 1.9,
+   "mean_dL": 4.59
+  },
+  {
+   "race": "orc",
+   "rung": 3,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 1.9,
+   "mean_dL": 3.71
+  },
+  {
+   "race": "orc",
+   "rung": 4,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 6.9,
+   "mean_dL": 5.32
+  },
+  {
+   "race": "orc",
+   "rung": 4,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 6.6,
+   "mean_dL": 6.91
+  },
+  {
+   "race": "orc",
+   "rung": 5,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 11.0,
+   "mean_dL": 8.04
+  },
+  {
+   "race": "orc",
+   "rung": 5,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 4.4,
+   "mean_dL": 4.2
+  },
+  {
+   "race": "goblin",
+   "rung": 1,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 1.0,
+   "mean_dL": 3.24
+  },
+  {
+   "race": "goblin",
+   "rung": 2,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 2.7,
+   "mean_dL": 3.31
+  },
+  {
+   "race": "goblin",
+   "rung": 2,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 8.7,
+   "mean_dL": 6.37
+  },
+  {
+   "race": "goblin",
+   "rung": 3,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 8.3,
+   "mean_dL": 6.41
+  },
+  {
+   "race": "goblin",
+   "rung": 3,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 5.0,
+   "mean_dL": 3.87
+  },
+  {
+   "race": "goblin",
+   "rung": 4,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 0.8,
+   "mean_dL": 4.02
+  },
+  {
+   "race": "goblin",
+   "rung": 4,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 6.2,
+   "mean_dL": 8.82
+  },
+  {
+   "race": "goblin",
+   "rung": 5,
+   "variant": "b",
+   "vs": "a",
+   "silhouette_pct": 0.0,
+   "mean_dL": 2.67
+  },
+  {
+   "race": "goblin",
+   "rung": 5,
+   "variant": "c",
+   "vs": "a",
+   "silhouette_pct": 7.9,
+   "mean_dL": 9.42
+  }
+ ]
+}

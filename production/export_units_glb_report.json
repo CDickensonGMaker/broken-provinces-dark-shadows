@@ -1,0 +1,167 @@
+[
+ {
+  "name": "undead_skeleton",
+  "status": "REIMPORT-FAIL",
+  "rows": [
+   [
+    "exactly 1 armature",
+    true,
+    "1"
+   ],
+   [
+    "bone count == 41 (or race-added clean bones, >=41)",
+    true,
+    "41"
+   ],
+   [
+    "has >=1 animation clip",
+    false,
+    "[]"
+   ],
+   [
+    "no embedded image over 1MB",
+    true,
+    "none"
+   ]
+  ],
+  "facts": {
+   "tris": 514,
+   "bones": 41,
+   "clips": [],
+   "glb_bytes": 143020,
+   "meshes": 2,
+   "tex_over": []
+  },
+  "glb": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\undead_army\\exports\\undead_skeleton.glb",
+  "glb_bytes": 143020
+ },
+ {
+  "name": "orc_bruiser",
+  "status": "PASS",
+  "rows": [
+   [
+    "exactly 1 armature",
+    true,
+    "1"
+   ],
+   [
+    "bone count == 41 (or race-added clean bones, >=41)",
+    true,
+    "41"
+   ],
+   [
+    "has >=1 animation clip",
+    true,
+    "['CLIP_attack', 'CLIP_idle', 'CLIP_walk']"
+   ],
+   [
+    "no embedded image over 1MB",
+    true,
+    "none"
+   ]
+  ],
+  "facts": {
+   "tris": 520,
+   "bones": 41,
+   "clips": [
+    "CLIP_attack",
+    "CLIP_idle",
+    "CLIP_walk"
+   ],
+   "glb_bytes": 286280,
+   "meshes": 3,
+   "tex_over": []
+  },
+  "glb": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\horde\\exports\\orc_bruiser.glb",
+  "glb_bytes": 286280
+ },
+ {
+  "name": "lizardman_spearman",
+  "status": "PASS",
+  "rows": [
+   [
+    "exactly 1 armature",
+    true,
+    "1"
+   ],
+   [
+    "bone count == 41 (or race-added clean bones, >=41)",
+    true,
+    "45"
+   ],
+   [
+    "has >=1 animation clip",
+    true,
+    "['CLIP_tail_sway']"
+   ],
+   [
+    "no embedded image over 1MB",
+    true,
+    "none"
+   ],
+   [
+    "lz_spearman_spear bone-parented in GLB",
+    true,
+    "BONE"
+   ]
+  ],
+  "facts": {
+   "tris": 657,
+   "bones": 45,
+   "clips": [
+    "CLIP_tail_sway"
+   ],
+   "glb_bytes": 150536,
+   "meshes": 5,
+   "tex_over": []
+  },
+  "glb": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\lizardmen\\exports\\lizardman_spearman.glb",
+  "glb_bytes": 150536
+ },
+ {
+  "name": "goblin_spearman",
+  "status": "PASS",
+  "rows": [
+   [
+    "exactly 1 armature",
+    true,
+    "1"
+   ],
+   [
+    "bone count == 41 (or race-added clean bones, >=41)",
+    true,
+    "41"
+   ],
+   [
+    "has >=1 animation clip",
+    true,
+    "['CLIP_attack', 'CLIP_idle', 'CLIP_scurry', 'CLIP_walk']"
+   ],
+   [
+    "no embedded image over 1MB",
+    true,
+    "none"
+   ],
+   [
+    "gb_spearman_spear bone-parented in GLB",
+    true,
+    "BONE"
+   ]
+  ],
+  "facts": {
+   "tris": 624,
+   "bones": 41,
+   "clips": [
+    "CLIP_attack",
+    "CLIP_idle",
+    "CLIP_scurry",
+    "CLIP_walk"
+   ],
+   "glb_bytes": 433652,
+   "meshes": 4,
+   "tex_over": []
+  },
+  "glb": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\horde\\exports\\goblin_spearman.glb",
+  "glb_bytes": 433652
+ }
+]

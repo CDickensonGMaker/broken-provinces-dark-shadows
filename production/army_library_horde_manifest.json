@@ -1,0 +1,2019 @@
+{
+ "aabb_overlaps": [],
+ "action_names": [
+  "CAV_BEAT_goblin_cavalry_wolf_rider",
+  "CAV_BEAT_horde_cavalry_boar_rider",
+  "CLIP_attack",
+  "CLIP_attack__horde_units",
+  "CLIP_idle",
+  "CLIP_idle__horde_units",
+  "CLIP_scurry",
+  "CLIP_walk",
+  "CLIP_walk__horde_units",
+  "GB_spear_attack",
+  "GB_spear_attack_hop",
+  "GB_spear_idle",
+  "GB_spear_scurry",
+  "GB_spear_walk",
+  "OR_sword_attack",
+  "OR_sword_attack_warcry",
+  "OR_sword_idle",
+  "OR_sword_walk",
+  "boar_Charge",
+  "boar_Death",
+  "boar_Idle",
+  "boar_Run",
+  "boar_Walk",
+  "boar_WalkSlow",
+  "dire_wolf_Charge",
+  "dire_wolf_Death",
+  "dire_wolf_Idle",
+  "dire_wolf_Run",
+  "dire_wolf_Walk",
+  "dire_wolf_WalkSlow"
+ ],
+ "actions": 30,
+ "actions_without_fake_user": [],
+ "armatures": 4,
+ "bytes": 5478933,
+ "dedupe": {
+  "actions_kept_distinct": [
+   {
+    "sources": [
+     "assets/models/units/horde/goblin_units.blend",
+     "assets/models/units/horde/horde_units.blend"
+    ],
+    "stem": "CLIP_attack",
+    "survivors": [
+     "CLIP_attack",
+     "CLIP_attack__horde_units"
+    ]
+   },
+   {
+    "sources": [
+     "assets/models/units/horde/goblin_units.blend",
+     "assets/models/units/horde/horde_units.blend"
+    ],
+    "stem": "CLIP_idle",
+    "survivors": [
+     "CLIP_idle",
+     "CLIP_idle__horde_units"
+    ]
+   },
+   {
+    "sources": [
+     "assets/models/units/horde/goblin_units.blend",
+     "assets/models/units/horde/horde_units.blend"
+    ],
+    "stem": "CLIP_walk",
+    "survivors": [
+     "CLIP_walk",
+     "CLIP_walk__horde_units"
+    ]
+   }
+  ],
+  "actions_merged": [],
+  "armature_data_kept_distinct": [],
+  "armature_data_merged": [
+   [
+    "PSXRig_goblin_data.001",
+    "PSXRig_goblin_data"
+   ],
+   [
+    "PSXRig_orc_data.001",
+    "PSXRig_orc_data"
+   ]
+  ],
+  "images_kept_distinct": [],
+  "images_merged": [
+   [
+    "gb_units_sheet.001",
+    "gb_units_sheet"
+   ],
+   [
+    "hd_units_sheet.001",
+    "hd_units_sheet"
+   ],
+   [
+    "mount_atlas.001",
+    "mount_atlas"
+   ],
+   [
+    "weapon_atlas.001",
+    "weapon_atlas"
+   ]
+  ],
+  "materials_kept_distinct": [
+   {
+    "evidence": [
+     {
+      "against": "arm_hide",
+      "base_colour_delta": 0.124757,
+      "image_a": null,
+      "image_b": null,
+      "material": "arm_hide__horde_units",
+      "verdict": "base colour differs by 0.1248 > 1/255 -- a deliberate tone"
+     }
+    ],
+    "sources": [
+     "assets/models/units/horde/goblin_units.blend",
+     "assets/models/units/horde/horde_units.blend"
+    ],
+    "stem": "arm_hide",
+    "survivors": [
+     "arm_hide",
+     "arm_hide__horde_units"
+    ]
+   },
+   {
+    "evidence": [
+     {
+      "against": "arm_hide_b",
+      "base_colour_delta": 0.152318,
+      "image_a": null,
+      "image_b": null,
+      "material": "arm_hide_b__horde_units",
+      "verdict": "base colour differs by 0.1523 > 1/255 -- a deliberate tone"
+     }
+    ],
+    "sources": [
+     "assets/models/units/horde/goblin_units.blend",
+     "assets/models/units/horde/horde_units.blend"
+    ],
+    "stem": "arm_hide_b",
+    "survivors": [
+     "arm_hide_b",
+     "arm_hide_b__horde_units"
+    ]
+   },
+   {
+    "evidence": [
+     {
+      "against": "arm_hide_d",
+      "base_colour_delta": 0.100334,
+      "image_a": null,
+      "image_b": null,
+      "material": "arm_hide_d__horde_units",
+      "verdict": "base colour differs by 0.1003 > 1/255 -- a deliberate tone"
+     }
+    ],
+    "sources": [
+     "assets/models/units/horde/goblin_units.blend",
+     "assets/models/units/horde/horde_units.blend"
+    ],
+    "stem": "arm_hide_d",
+    "survivors": [
+     "arm_hide_d",
+     "arm_hide_d__horde_units"
+    ]
+   }
+  ],
+  "materials_merged": [
+   [
+    "arm_bright_iron.001",
+    "arm_bright_iron"
+   ],
+   [
+    "arm_bright_iron.002",
+    "arm_bright_iron"
+   ],
+   [
+    "arm_bright_iron.003",
+    "arm_bright_iron"
+   ],
+   [
+    "arm_crude_iron.001",
+    "arm_crude_iron"
+   ],
+   [
+    "arm_crude_iron.002",
+    "arm_crude_iron"
+   ],
+   [
+    "arm_crude_iron.003",
+    "arm_crude_iron"
+   ],
+   [
+    "arm_crude_iron_b.001",
+    "arm_crude_iron_b"
+   ],
+   [
+    "arm_crude_iron_d.001",
+    "arm_crude_iron_d"
+   ],
+   [
+    "arm_hide.001",
+    "arm_hide"
+   ],
+   [
+    "arm_hide.003",
+    "arm_hide.002"
+   ],
+   [
+    "arm_linen_white.001",
+    "arm_linen_white"
+   ],
+   [
+    "arm_pitted_iron.001",
+    "arm_pitted_iron"
+   ],
+   [
+    "arm_pitted_iron.002",
+    "arm_pitted_iron"
+   ],
+   [
+    "arm_pitted_iron_b.001",
+    "arm_pitted_iron_b"
+   ],
+   [
+    "arm_pitted_iron_d.001",
+    "arm_pitted_iron_d"
+   ],
+   [
+    "arm_rag.001",
+    "arm_rag"
+   ],
+   [
+    "gb_units_mat.001",
+    "gb_units_mat"
+   ],
+   [
+    "hd_units_mat.001",
+    "hd_units_mat"
+   ],
+   [
+    "mount_mat.001",
+    "mount_mat"
+   ],
+   [
+    "wpn_atlas.001",
+    "wpn_atlas"
+   ]
+  ],
+  "meshes_kept_distinct": [],
+  "meshes_merged": [
+   [
+    "gb_spearman_body_mesh.001",
+    "gb_spearman_body_mesh"
+   ],
+   [
+    "gb_spearman_bracer_l_mesh.001",
+    "gb_spearman_bracer_l_mesh"
+   ],
+   [
+    "gb_spearman_bracer_r_mesh.001",
+    "gb_spearman_bracer_r_mesh"
+   ],
+   [
+    "gb_spearman_face_mesh.001",
+    "gb_spearman_face_mesh"
+   ],
+   [
+    "gb_spearman_greave_l_mesh.001",
+    "gb_spearman_greave_l_mesh"
+   ],
+   [
+    "gb_spearman_greave_r_mesh.001",
+    "gb_spearman_greave_r_mesh"
+   ],
+   [
+    "gb_spearman_pauldron_l_mesh.001",
+    "gb_spearman_pauldron_l_mesh"
+   ],
+   [
+    "gb_spearman_pauldron_r_mesh.001",
+    "gb_spearman_pauldron_r_mesh"
+   ],
+   [
+    "gb_spearman_pot_helm_mesh.002",
+    "gb_spearman_pot_helm_mesh.001"
+   ],
+   [
+    "gb_spearman_rag_belt_mesh.001",
+    "gb_spearman_rag_belt_mesh"
+   ],
+   [
+    "gb_spearman_scrap_hauberk_mesh.001",
+    "gb_spearman_scrap_hauberk_mesh"
+   ],
+   [
+    "gb_spearman_spear_mesh.001",
+    "gb_spearman_spear_mesh"
+   ],
+   [
+    "gb_spearman_tasset_mesh.001",
+    "gb_spearman_tasset_mesh"
+   ],
+   [
+    "or_bruiser_body_mesh.001",
+    "or_bruiser_body_mesh"
+   ],
+   [
+    "or_bruiser_bracer_r_mesh.001",
+    "or_bruiser_bracer_r_mesh"
+   ],
+   [
+    "or_bruiser_choppa_mesh.001",
+    "or_bruiser_choppa_mesh"
+   ],
+   [
+    "or_bruiser_crude_cap_mesh.001",
+    "or_bruiser_crude_cap_mesh"
+   ],
+   [
+    "or_bruiser_hide_belt_mesh.001",
+    "or_bruiser_hide_belt_mesh"
+   ],
+   [
+    "or_bruiser_lashed_plates_mesh.001",
+    "or_bruiser_lashed_plates_mesh"
+   ],
+   [
+    "or_bruiser_pauldron_l_mesh.001",
+    "or_bruiser_pauldron_l_mesh"
+   ],
+   [
+    "or_bruiser_tusks_mesh.001",
+    "or_bruiser_tusks_mesh"
+   ]
+  ],
+  "mount_clips_folded_identical": [],
+  "mount_clips_renamed": [
+   [
+    "Charge",
+    "dire_wolf_Charge",
+    "assets/models/units/horde/goblin_cavalry_wolf.blend"
+   ],
+   [
+    "Charge.001",
+    "boar_Charge",
+    "assets/models/units/horde/horde_cavalry_boar.blend"
+   ],
+   [
+    "Death",
+    "dire_wolf_Death",
+    "assets/models/units/horde/goblin_cavalry_wolf.blend"
+   ],
+   [
+    "Death.001",
+    "boar_Death",
+    "assets/models/units/horde/horde_cavalry_boar.blend"
+   ],
+   [
+    "Idle",
+    "dire_wolf_Idle",
+    "assets/models/units/horde/goblin_cavalry_wolf.blend"
+   ],
+   [
+    "Idle.001",
+    "boar_Idle",
+    "assets/models/units/horde/horde_cavalry_boar.blend"
+   ],
+   [
+    "Run",
+    "dire_wolf_Run",
+    "assets/models/units/horde/goblin_cavalry_wolf.blend"
+   ],
+   [
+    "Run.001",
+    "boar_Run",
+    "assets/models/units/horde/horde_cavalry_boar.blend"
+   ],
+   [
+    "Walk",
+    "dire_wolf_Walk",
+    "assets/models/units/horde/goblin_cavalry_wolf.blend"
+   ],
+   [
+    "Walk.001",
+    "boar_Walk",
+    "assets/models/units/horde/horde_cavalry_boar.blend"
+   ],
+   [
+    "WalkSlow",
+    "dire_wolf_WalkSlow",
+    "assets/models/units/horde/goblin_cavalry_wolf.blend"
+   ],
+   [
+    "WalkSlow.001",
+    "boar_WalkSlow",
+    "assets/models/units/horde/horde_cavalry_boar.blend"
+   ]
+  ],
+  "mount_clips_same_name_different_content": []
+ },
+ "duplicate_named_datablocks": [],
+ "figures": {
+  "goblin_cavalry_wolf": {
+   "aabb": [
+    [
+     0.0,
+     1.41533,
+     -0.00014
+    ],
+    [
+     1.36176,
+     3.63557,
+     2.12305
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_cavalry_wolf.blend",
+   "collection": "goblin_cavalry_wolf",
+   "config": null,
+   "group": "goblin",
+   "key": "goblin_cavalry_wolf",
+   "kind": "cavalry",
+   "min_z": -0.00014,
+   "object_names": [
+    "goblin_cavalry_wolf__dire_wolf",
+    "goblin_cavalry_wolf__gb_spearman_body",
+    "goblin_cavalry_wolf__gb_spearman_bracer_l",
+    "goblin_cavalry_wolf__gb_spearman_bracer_r",
+    "goblin_cavalry_wolf__gb_spearman_face",
+    "goblin_cavalry_wolf__gb_spearman_greave_l",
+    "goblin_cavalry_wolf__gb_spearman_greave_r",
+    "goblin_cavalry_wolf__gb_spearman_pauldron_l",
+    "goblin_cavalry_wolf__gb_spearman_pauldron_r",
+    "goblin_cavalry_wolf__gb_spearman_pot_helm",
+    "goblin_cavalry_wolf__gb_spearman_rag_belt",
+    "goblin_cavalry_wolf__gb_spearman_scrap_hauberk",
+    "goblin_cavalry_wolf__gb_spearman_spear",
+    "goblin_cavalry_wolf__gb_spearman_tasset",
+    "goblin_cavalry_wolf__mount_rig",
+    "goblin_cavalry_wolf__rider_rig"
+   ],
+   "objects": 16,
+   "source_objects": [
+    "dire_wolf",
+    "gb_spearman_body",
+    "gb_spearman_bracer_l",
+    "gb_spearman_bracer_r",
+    "gb_spearman_face",
+    "gb_spearman_greave_l",
+    "gb_spearman_greave_r",
+    "gb_spearman_pauldron_l",
+    "gb_spearman_pauldron_r",
+    "gb_spearman_pot_helm",
+    "gb_spearman_rag_belt",
+    "gb_spearman_scrap_hauberk",
+    "gb_spearman_spear",
+    "gb_spearman_tasset"
+   ],
+   "tier": null,
+   "tris": 1533,
+   "unit_id": "goblin_cavalry_wolf",
+   "variant": ""
+  },
+  "goblin_spearman": {
+   "aabb": [
+    [
+     17.73985,
+     -0.0,
+     -0.00132
+    ],
+    [
+     19.55734,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman",
+   "config": "34_goblin_spearman.json",
+   "group": "goblin",
+   "key": "goblin_spearman",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman__gb_spearman_body",
+    "goblin_spearman__gb_spearman_bracer_l",
+    "goblin_spearman__gb_spearman_bracer_r",
+    "goblin_spearman__gb_spearman_face",
+    "goblin_spearman__gb_spearman_greave_l",
+    "goblin_spearman__gb_spearman_greave_r",
+    "goblin_spearman__gb_spearman_pauldron_l",
+    "goblin_spearman__gb_spearman_pauldron_r",
+    "goblin_spearman__gb_spearman_pot_helm",
+    "goblin_spearman__gb_spearman_rag_belt",
+    "goblin_spearman__gb_spearman_scrap_hauberk",
+    "goblin_spearman__gb_spearman_spear",
+    "goblin_spearman__gb_spearman_tasset",
+    "goblin_spearman__rig"
+   ],
+   "objects": 14,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_scrap_hauberk",
+    "gb_spearman_rag_belt",
+    "gb_spearman_pot_helm",
+    "gb_spearman_pauldron_l",
+    "gb_spearman_pauldron_r",
+    "gb_spearman_bracer_l",
+    "gb_spearman_bracer_r",
+    "gb_spearman_tasset",
+    "gb_spearman_greave_l",
+    "gb_spearman_greave_r"
+   ],
+   "tier": 4,
+   "tris": 855,
+   "unit_id": "goblin_spearman",
+   "variant": ""
+  },
+  "goblin_spearman_t1a": {
+   "aabb": [
+    [
+     -0.0,
+     -0.0,
+     -0.00132
+    ],
+    [
+     1.81748,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t1a",
+   "config": "53_goblin_spearman_t1a.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t1a",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t1a__gb_spearman_body",
+    "goblin_spearman_t1a__gb_spearman_face",
+    "goblin_spearman_t1a__gb_spearman_spear",
+    "goblin_spearman_t1a__gb_spearman_t1a_rag_belt",
+    "goblin_spearman_t1a__gb_spearman_t1a_rag_wrap",
+    "goblin_spearman_t1a__rig"
+   ],
+   "objects": 6,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t1a_rag_belt",
+    "gb_spearman_t1a_rag_wrap"
+   ],
+   "tier": 1,
+   "tris": 578,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t1a"
+  },
+  "goblin_spearman_t1b": {
+   "aabb": [
+    [
+     2.21748,
+     -0.0,
+     -0.00132
+    ],
+    [
+     4.03496,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t1b",
+   "config": "54_goblin_spearman_t1b.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t1b",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t1b__gb_spearman_body",
+    "goblin_spearman_t1b__gb_spearman_face",
+    "goblin_spearman_t1b__gb_spearman_spear",
+    "goblin_spearman_t1b__gb_spearman_t1b_rag_belt",
+    "goblin_spearman_t1b__gb_spearman_t1b_rag_wrap",
+    "goblin_spearman_t1b__gb_spearman_t1b_scrap_vest",
+    "goblin_spearman_t1b__rig"
+   ],
+   "objects": 7,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t1b_rag_belt",
+    "gb_spearman_t1b_rag_wrap",
+    "gb_spearman_t1b_scrap_vest"
+   ],
+   "tier": 1,
+   "tris": 593,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t1b"
+  },
+  "goblin_spearman_t2a": {
+   "aabb": [
+    [
+     4.43496,
+     -0.0,
+     -0.00132
+    ],
+    [
+     6.25245,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t2a",
+   "config": "55_goblin_spearman_t2a.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t2a",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t2a__gb_spearman_body",
+    "goblin_spearman_t2a__gb_spearman_face",
+    "goblin_spearman_t2a__gb_spearman_spear",
+    "goblin_spearman_t2a__gb_spearman_t2a_bracer_l",
+    "goblin_spearman_t2a__gb_spearman_t2a_bracer_r",
+    "goblin_spearman_t2a__gb_spearman_t2a_pot_helm",
+    "goblin_spearman_t2a__gb_spearman_t2a_rag_belt",
+    "goblin_spearman_t2a__gb_spearman_t2a_scrap_vest",
+    "goblin_spearman_t2a__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t2a_scrap_vest",
+    "gb_spearman_t2a_rag_belt",
+    "gb_spearman_t2a_bracer_l",
+    "gb_spearman_t2a_bracer_r",
+    "gb_spearman_t2a_pot_helm"
+   ],
+   "tier": 2,
+   "tris": 672,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t2a"
+  },
+  "goblin_spearman_t2b": {
+   "aabb": [
+    [
+     6.65245,
+     -0.0,
+     -0.00132
+    ],
+    [
+     8.46993,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t2b",
+   "config": "56_goblin_spearman_t2b.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t2b",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t2b__gb_spearman_body",
+    "goblin_spearman_t2b__gb_spearman_face",
+    "goblin_spearman_t2b__gb_spearman_spear",
+    "goblin_spearman_t2b__gb_spearman_t2b_bracer_l",
+    "goblin_spearman_t2b__gb_spearman_t2b_bracer_r",
+    "goblin_spearman_t2b__gb_spearman_t2b_pot_helm",
+    "goblin_spearman_t2b__gb_spearman_t2b_rag_belt",
+    "goblin_spearman_t2b__gb_spearman_t2b_scrap_plates",
+    "goblin_spearman_t2b__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t2b_scrap_plates",
+    "gb_spearman_t2b_rag_belt",
+    "gb_spearman_t2b_bracer_l",
+    "gb_spearman_t2b_bracer_r",
+    "gb_spearman_t2b_pot_helm"
+   ],
+   "tier": 2,
+   "tris": 695,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t2b"
+  },
+  "goblin_spearman_t2c": {
+   "aabb": [
+    [
+     8.86993,
+     -0.0,
+     -0.00132
+    ],
+    [
+     10.68741,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t2c",
+   "config": "57_goblin_spearman_t2c.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t2c",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t2c__gb_spearman_body",
+    "goblin_spearman_t2c__gb_spearman_face",
+    "goblin_spearman_t2c__gb_spearman_spear",
+    "goblin_spearman_t2c__gb_spearman_t2c_greave_l",
+    "goblin_spearman_t2c__gb_spearman_t2c_greave_r",
+    "goblin_spearman_t2c__gb_spearman_t2c_pot_helm",
+    "goblin_spearman_t2c__gb_spearman_t2c_rag_belt",
+    "goblin_spearman_t2c__gb_spearman_t2c_scrap_vest",
+    "goblin_spearman_t2c__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t2c_scrap_vest",
+    "gb_spearman_t2c_rag_belt",
+    "gb_spearman_t2c_greave_l",
+    "gb_spearman_t2c_greave_r",
+    "gb_spearman_t2c_pot_helm"
+   ],
+   "tier": 2,
+   "tris": 676,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t2c"
+  },
+  "goblin_spearman_t3a": {
+   "aabb": [
+    [
+     11.08741,
+     -0.0,
+     -0.00132
+    ],
+    [
+     12.90489,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t3a",
+   "config": "58_goblin_spearman_t3a.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t3a",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t3a__gb_spearman_body",
+    "goblin_spearman_t3a__gb_spearman_face",
+    "goblin_spearman_t3a__gb_spearman_spear",
+    "goblin_spearman_t3a__gb_spearman_t3a_bracer_l",
+    "goblin_spearman_t3a__gb_spearman_t3a_bracer_r",
+    "goblin_spearman_t3a__gb_spearman_t3a_greave_l",
+    "goblin_spearman_t3a__gb_spearman_t3a_greave_r",
+    "goblin_spearman_t3a__gb_spearman_t3a_pot_helm",
+    "goblin_spearman_t3a__gb_spearman_t3a_rag_belt",
+    "goblin_spearman_t3a__gb_spearman_t3a_scrap_plates",
+    "goblin_spearman_t3a__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t3a_scrap_plates",
+    "gb_spearman_t3a_rag_belt",
+    "gb_spearman_t3a_bracer_l",
+    "gb_spearman_t3a_bracer_r",
+    "gb_spearman_t3a_greave_l",
+    "gb_spearman_t3a_greave_r",
+    "gb_spearman_t3a_pot_helm"
+   ],
+   "tier": 3,
+   "tris": 723,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t3a"
+  },
+  "goblin_spearman_t3b": {
+   "aabb": [
+    [
+     13.30489,
+     -0.0,
+     -0.00132
+    ],
+    [
+     15.12237,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t3b",
+   "config": "59_goblin_spearman_t3b.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t3b",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t3b__gb_spearman_body",
+    "goblin_spearman_t3b__gb_spearman_face",
+    "goblin_spearman_t3b__gb_spearman_spear",
+    "goblin_spearman_t3b__gb_spearman_t3b_bracer_l",
+    "goblin_spearman_t3b__gb_spearman_t3b_bracer_r",
+    "goblin_spearman_t3b__gb_spearman_t3b_pot_helm",
+    "goblin_spearman_t3b__gb_spearman_t3b_rag_belt",
+    "goblin_spearman_t3b__gb_spearman_t3b_scrap_plates",
+    "goblin_spearman_t3b__gb_spearman_t3b_tasset",
+    "goblin_spearman_t3b__rig"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t3b_scrap_plates",
+    "gb_spearman_t3b_rag_belt",
+    "gb_spearman_t3b_bracer_l",
+    "gb_spearman_t3b_bracer_r",
+    "gb_spearman_t3b_tasset",
+    "gb_spearman_t3b_pot_helm"
+   ],
+   "tier": 3,
+   "tris": 713,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t3b"
+  },
+  "goblin_spearman_t3c": {
+   "aabb": [
+    [
+     15.52237,
+     -0.0,
+     -0.00132
+    ],
+    [
+     17.33986,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t3c",
+   "config": "60_goblin_spearman_t3c.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t3c",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t3c__gb_spearman_body",
+    "goblin_spearman_t3c__gb_spearman_face",
+    "goblin_spearman_t3c__gb_spearman_spear",
+    "goblin_spearman_t3c__gb_spearman_t3c_greave_l",
+    "goblin_spearman_t3c__gb_spearman_t3c_greave_r",
+    "goblin_spearman_t3c__gb_spearman_t3c_pot_helm",
+    "goblin_spearman_t3c__gb_spearman_t3c_rag_belt",
+    "goblin_spearman_t3c__gb_spearman_t3c_scrap_plates",
+    "goblin_spearman_t3c__gb_spearman_t3c_tasset",
+    "goblin_spearman_t3c__rig"
+   ],
+   "objects": 10,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t3c_scrap_plates",
+    "gb_spearman_t3c_rag_belt",
+    "gb_spearman_t3c_greave_l",
+    "gb_spearman_t3c_greave_r",
+    "gb_spearman_t3c_tasset",
+    "gb_spearman_t3c_pot_helm"
+   ],
+   "tier": 3,
+   "tris": 717,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t3c"
+  },
+  "goblin_spearman_t4b": {
+   "aabb": [
+    [
+     19.95733,
+     -0.0,
+     -0.00132
+    ],
+    [
+     21.77482,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t4b",
+   "config": "61_goblin_spearman_t4b.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t4b",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t4b__gb_spearman_body",
+    "goblin_spearman_t4b__gb_spearman_face",
+    "goblin_spearman_t4b__gb_spearman_spear",
+    "goblin_spearman_t4b__gb_spearman_t4b_bracer_l",
+    "goblin_spearman_t4b__gb_spearman_t4b_bracer_r",
+    "goblin_spearman_t4b__gb_spearman_t4b_greave_l",
+    "goblin_spearman_t4b__gb_spearman_t4b_greave_r",
+    "goblin_spearman_t4b__gb_spearman_t4b_pauldron_l",
+    "goblin_spearman_t4b__gb_spearman_t4b_pauldron_r",
+    "goblin_spearman_t4b__gb_spearman_t4b_pot_helm",
+    "goblin_spearman_t4b__gb_spearman_t4b_rag_belt",
+    "goblin_spearman_t4b__gb_spearman_t4b_scrap_plates",
+    "goblin_spearman_t4b__gb_spearman_t4b_tasset",
+    "goblin_spearman_t4b__rig"
+   ],
+   "objects": 14,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t4b_scrap_plates",
+    "gb_spearman_t4b_rag_belt",
+    "gb_spearman_t4b_pauldron_l",
+    "gb_spearman_t4b_pauldron_r",
+    "gb_spearman_t4b_bracer_l",
+    "gb_spearman_t4b_bracer_r",
+    "gb_spearman_t4b_tasset",
+    "gb_spearman_t4b_greave_l",
+    "gb_spearman_t4b_greave_r",
+    "gb_spearman_t4b_pot_helm"
+   ],
+   "tier": 4,
+   "tris": 835,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t4b"
+  },
+  "goblin_spearman_t4c": {
+   "aabb": [
+    [
+     22.17482,
+     -0.0,
+     -0.00132
+    ],
+    [
+     23.9923,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t4c",
+   "config": "62_goblin_spearman_t4c.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t4c",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t4c__gb_spearman_body",
+    "goblin_spearman_t4c__gb_spearman_face",
+    "goblin_spearman_t4c__gb_spearman_spear",
+    "goblin_spearman_t4c__gb_spearman_t4c_bracer_l",
+    "goblin_spearman_t4c__gb_spearman_t4c_bracer_r",
+    "goblin_spearman_t4c__gb_spearman_t4c_pauldron_l",
+    "goblin_spearman_t4c__gb_spearman_t4c_pauldron_r",
+    "goblin_spearman_t4c__gb_spearman_t4c_pot_helm",
+    "goblin_spearman_t4c__gb_spearman_t4c_rag_belt",
+    "goblin_spearman_t4c__gb_spearman_t4c_scrap_hauberk",
+    "goblin_spearman_t4c__gb_spearman_t4c_tasset",
+    "goblin_spearman_t4c__rig"
+   ],
+   "objects": 12,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t4c_scrap_hauberk",
+    "gb_spearman_t4c_rag_belt",
+    "gb_spearman_t4c_pauldron_l",
+    "gb_spearman_t4c_pauldron_r",
+    "gb_spearman_t4c_bracer_l",
+    "gb_spearman_t4c_bracer_r",
+    "gb_spearman_t4c_tasset",
+    "gb_spearman_t4c_pot_helm"
+   ],
+   "tier": 4,
+   "tris": 833,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t4c"
+  },
+  "goblin_spearman_t5a": {
+   "aabb": [
+    [
+     24.3923,
+     -0.0,
+     -0.00132
+    ],
+    [
+     26.20978,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t5a",
+   "config": "63_goblin_spearman_t5a.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t5a",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t5a__gb_spearman_body",
+    "goblin_spearman_t5a__gb_spearman_face",
+    "goblin_spearman_t5a__gb_spearman_spear",
+    "goblin_spearman_t5a__gb_spearman_t5a_bracer_l",
+    "goblin_spearman_t5a__gb_spearman_t5a_bracer_r",
+    "goblin_spearman_t5a__gb_spearman_t5a_chief_plate",
+    "goblin_spearman_t5a__gb_spearman_t5a_greave_l",
+    "goblin_spearman_t5a__gb_spearman_t5a_greave_r",
+    "goblin_spearman_t5a__gb_spearman_t5a_pauldron_l",
+    "goblin_spearman_t5a__gb_spearman_t5a_pauldron_r",
+    "goblin_spearman_t5a__gb_spearman_t5a_pot_helm",
+    "goblin_spearman_t5a__gb_spearman_t5a_rag_belt",
+    "goblin_spearman_t5a__gb_spearman_t5a_scrap_cape",
+    "goblin_spearman_t5a__gb_spearman_t5a_tasset",
+    "goblin_spearman_t5a__rig"
+   ],
+   "objects": 15,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t5a_chief_plate",
+    "gb_spearman_t5a_rag_belt",
+    "gb_spearman_t5a_pauldron_l",
+    "gb_spearman_t5a_pauldron_r",
+    "gb_spearman_t5a_bracer_l",
+    "gb_spearman_t5a_bracer_r",
+    "gb_spearman_t5a_tasset",
+    "gb_spearman_t5a_greave_l",
+    "gb_spearman_t5a_greave_r",
+    "gb_spearman_t5a_scrap_cape",
+    "gb_spearman_t5a_pot_helm"
+   ],
+   "tier": 5,
+   "tris": 886,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t5a"
+  },
+  "goblin_spearman_t5b": {
+   "aabb": [
+    [
+     26.60978,
+     -0.0,
+     -0.00132
+    ],
+    [
+     28.42726,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t5b",
+   "config": "64_goblin_spearman_t5b.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t5b",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t5b__gb_spearman_body",
+    "goblin_spearman_t5b__gb_spearman_face",
+    "goblin_spearman_t5b__gb_spearman_spear",
+    "goblin_spearman_t5b__gb_spearman_t5b_bracer_l",
+    "goblin_spearman_t5b__gb_spearman_t5b_bracer_r",
+    "goblin_spearman_t5b__gb_spearman_t5b_chief_plate",
+    "goblin_spearman_t5b__gb_spearman_t5b_greave_l",
+    "goblin_spearman_t5b__gb_spearman_t5b_greave_r",
+    "goblin_spearman_t5b__gb_spearman_t5b_pauldron_l",
+    "goblin_spearman_t5b__gb_spearman_t5b_pauldron_r",
+    "goblin_spearman_t5b__gb_spearman_t5b_pot_helm",
+    "goblin_spearman_t5b__gb_spearman_t5b_rag_belt",
+    "goblin_spearman_t5b__gb_spearman_t5b_scrap_cape",
+    "goblin_spearman_t5b__gb_spearman_t5b_tasset",
+    "goblin_spearman_t5b__rig"
+   ],
+   "objects": 15,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t5b_chief_plate",
+    "gb_spearman_t5b_rag_belt",
+    "gb_spearman_t5b_pauldron_l",
+    "gb_spearman_t5b_pauldron_r",
+    "gb_spearman_t5b_bracer_l",
+    "gb_spearman_t5b_bracer_r",
+    "gb_spearman_t5b_tasset",
+    "gb_spearman_t5b_greave_l",
+    "gb_spearman_t5b_greave_r",
+    "gb_spearman_t5b_scrap_cape",
+    "gb_spearman_t5b_pot_helm"
+   ],
+   "tier": 5,
+   "tris": 886,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t5b"
+  },
+  "goblin_spearman_t5c": {
+   "aabb": [
+    [
+     28.82726,
+     -0.0,
+     -0.00132
+    ],
+    [
+     30.64475,
+     1.01533,
+     1.96616
+    ]
+   ],
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "collection": "goblin_spearman_t5c",
+   "config": "65_goblin_spearman_t5c.json",
+   "group": "goblin",
+   "key": "goblin_spearman_t5c",
+   "kind": "foot",
+   "min_z": -0.00132,
+   "object_names": [
+    "goblin_spearman_t5c__gb_spearman_body",
+    "goblin_spearman_t5c__gb_spearman_face",
+    "goblin_spearman_t5c__gb_spearman_spear",
+    "goblin_spearman_t5c__gb_spearman_t5c_bracer_l",
+    "goblin_spearman_t5c__gb_spearman_t5c_bracer_r",
+    "goblin_spearman_t5c__gb_spearman_t5c_chief_plate",
+    "goblin_spearman_t5c__gb_spearman_t5c_greave_l",
+    "goblin_spearman_t5c__gb_spearman_t5c_greave_r",
+    "goblin_spearman_t5c__gb_spearman_t5c_pauldron_l",
+    "goblin_spearman_t5c__gb_spearman_t5c_pauldron_r",
+    "goblin_spearman_t5c__gb_spearman_t5c_pot_helm",
+    "goblin_spearman_t5c__gb_spearman_t5c_rag_belt",
+    "goblin_spearman_t5c__gb_spearman_t5c_tasset",
+    "goblin_spearman_t5c__rig"
+   ],
+   "objects": 14,
+   "source_objects": [
+    "gb_spearman_body",
+    "gb_spearman_face",
+    "gb_spearman_spear",
+    "gb_spearman_t5c_chief_plate",
+    "gb_spearman_t5c_rag_belt",
+    "gb_spearman_t5c_pauldron_l",
+    "gb_spearman_t5c_pauldron_r",
+    "gb_spearman_t5c_bracer_l",
+    "gb_spearman_t5c_bracer_r",
+    "gb_spearman_t5c_tasset",
+    "gb_spearman_t5c_greave_l",
+    "gb_spearman_t5c_greave_r",
+    "gb_spearman_t5c_pot_helm"
+   ],
+   "tier": 5,
+   "tris": 863,
+   "unit_id": "goblin_spearman",
+   "variant": "goblin_spearman_t5c"
+  },
+  "horde_cavalry_boar": {
+   "aabb": [
+    [
+     -0.0,
+     5.17495,
+     -0.00018
+    ],
+    [
+     0.80137,
+     7.33144,
+     1.95318
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_cavalry_boar.blend",
+   "collection": "horde_cavalry_boar",
+   "config": null,
+   "group": "orc",
+   "key": "horde_cavalry_boar",
+   "kind": "cavalry",
+   "min_z": -0.00018,
+   "object_names": [
+    "horde_cavalry_boar__boar",
+    "horde_cavalry_boar__mount_rig",
+    "horde_cavalry_boar__or_bruiser_body",
+    "horde_cavalry_boar__or_bruiser_bracer_r",
+    "horde_cavalry_boar__or_bruiser_choppa",
+    "horde_cavalry_boar__or_bruiser_crude_cap",
+    "horde_cavalry_boar__or_bruiser_hide_belt",
+    "horde_cavalry_boar__or_bruiser_lashed_plates",
+    "horde_cavalry_boar__or_bruiser_pauldron_l",
+    "horde_cavalry_boar__or_bruiser_tusks",
+    "horde_cavalry_boar__rider_rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "boar",
+    "or_bruiser_body",
+    "or_bruiser_bracer_r",
+    "or_bruiser_choppa",
+    "or_bruiser_crude_cap",
+    "or_bruiser_hide_belt",
+    "or_bruiser_lashed_plates",
+    "or_bruiser_pauldron_l",
+    "or_bruiser_tusks"
+   ],
+   "tier": null,
+   "tris": 1484,
+   "unit_id": "horde_cavalry_boar",
+   "variant": ""
+  },
+  "orc_bruiser": {
+   "aabb": [
+    [
+     10.93711,
+     4.03557,
+     -0.00012
+    ],
+    [
+     12.72453,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser",
+   "config": "4_orc_bruiser.json",
+   "group": "orc",
+   "key": "orc_bruiser",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser__or_bruiser_body",
+    "orc_bruiser__or_bruiser_bracer_r",
+    "orc_bruiser__or_bruiser_choppa",
+    "orc_bruiser__or_bruiser_crude_cap",
+    "orc_bruiser__or_bruiser_hide_belt",
+    "orc_bruiser__or_bruiser_lashed_plates",
+    "orc_bruiser__or_bruiser_pauldron_l",
+    "orc_bruiser__or_bruiser_tusks",
+    "orc_bruiser__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_lashed_plates",
+    "or_bruiser_pauldron_l",
+    "or_bruiser_bracer_r",
+    "or_bruiser_hide_belt",
+    "or_bruiser_crude_cap"
+   ],
+   "tier": 3,
+   "tris": 806,
+   "unit_id": "orc_bruiser",
+   "variant": ""
+  },
+  "orc_bruiser_t1a": {
+   "aabb": [
+    [
+     0.0,
+     4.03557,
+     -0.00012
+    ],
+    [
+     1.78742,
+     4.77495,
+     1.87092
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t1a",
+   "config": "40_orc_bruiser_t1a.json",
+   "group": "orc",
+   "key": "orc_bruiser_t1a",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t1a__or_bruiser_body",
+    "orc_bruiser_t1a__or_bruiser_choppa",
+    "orc_bruiser_t1a__or_bruiser_t1a_hide_belt",
+    "orc_bruiser_t1a__or_bruiser_t1a_loincloth",
+    "orc_bruiser_t1a__or_bruiser_tusks",
+    "orc_bruiser_t1a__rig"
+   ],
+   "objects": 6,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t1a_hide_belt",
+    "or_bruiser_t1a_loincloth"
+   ],
+   "tier": 1,
+   "tris": 558,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t1a"
+  },
+  "orc_bruiser_t1b": {
+   "aabb": [
+    [
+     2.18742,
+     4.03557,
+     -0.00012
+    ],
+    [
+     3.97484,
+     4.77495,
+     1.87092
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t1b",
+   "config": "41_orc_bruiser_t1b.json",
+   "group": "orc",
+   "key": "orc_bruiser_t1b",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t1b__or_bruiser_body",
+    "orc_bruiser_t1b__or_bruiser_choppa",
+    "orc_bruiser_t1b__or_bruiser_t1b_bracer_r",
+    "orc_bruiser_t1b__or_bruiser_t1b_hide_belt",
+    "orc_bruiser_t1b__or_bruiser_t1b_hide_jerkin",
+    "orc_bruiser_t1b__or_bruiser_tusks",
+    "orc_bruiser_t1b__rig"
+   ],
+   "objects": 7,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t1b_hide_belt",
+    "or_bruiser_t1b_hide_jerkin",
+    "or_bruiser_t1b_bracer_r"
+   ],
+   "tier": 1,
+   "tris": 567,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t1b"
+  },
+  "orc_bruiser_t2a": {
+   "aabb": [
+    [
+     4.37484,
+     4.03557,
+     -0.00012
+    ],
+    [
+     6.16226,
+     4.77495,
+     1.91592
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t2a",
+   "config": "42_orc_bruiser_t2a.json",
+   "group": "orc",
+   "key": "orc_bruiser_t2a",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t2a__or_bruiser_body",
+    "orc_bruiser_t2a__or_bruiser_choppa",
+    "orc_bruiser_t2a__or_bruiser_t2a_crude_helm",
+    "orc_bruiser_t2a__or_bruiser_t2a_hide_belt",
+    "orc_bruiser_t2a__or_bruiser_t2a_hide_jerkin",
+    "orc_bruiser_t2a__or_bruiser_t2a_pauldron_l",
+    "orc_bruiser_t2a__or_bruiser_tusks",
+    "orc_bruiser_t2a__rig"
+   ],
+   "objects": 8,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t2a_hide_jerkin",
+    "or_bruiser_t2a_hide_belt",
+    "or_bruiser_t2a_pauldron_l",
+    "or_bruiser_t2a_crude_helm"
+   ],
+   "tier": 2,
+   "tris": 699,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t2a"
+  },
+  "orc_bruiser_t2b": {
+   "aabb": [
+    [
+     6.56226,
+     4.03557,
+     -0.00012
+    ],
+    [
+     8.34969,
+     4.77495,
+     1.91592
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t2b",
+   "config": "43_orc_bruiser_t2b.json",
+   "group": "orc",
+   "key": "orc_bruiser_t2b",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t2b__or_bruiser_body",
+    "orc_bruiser_t2b__or_bruiser_choppa",
+    "orc_bruiser_t2b__or_bruiser_t2b_bracer_r",
+    "orc_bruiser_t2b__or_bruiser_t2b_crude_helm",
+    "orc_bruiser_t2b__or_bruiser_t2b_hide_belt",
+    "orc_bruiser_t2b__or_bruiser_t2b_lashed_plates",
+    "orc_bruiser_t2b__or_bruiser_t2b_pauldron_r",
+    "orc_bruiser_t2b__or_bruiser_tusks",
+    "orc_bruiser_t2b__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t2b_lashed_plates",
+    "or_bruiser_t2b_hide_belt",
+    "or_bruiser_t2b_pauldron_r",
+    "or_bruiser_t2b_bracer_r",
+    "or_bruiser_t2b_crude_helm"
+   ],
+   "tier": 2,
+   "tris": 732,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t2b"
+  },
+  "orc_bruiser_t2c": {
+   "aabb": [
+    [
+     8.74969,
+     4.03557,
+     -0.00012
+    ],
+    [
+     10.53711,
+     4.77495,
+     1.91592
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t2c",
+   "config": "44_orc_bruiser_t2c.json",
+   "group": "orc",
+   "key": "orc_bruiser_t2c",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t2c__or_bruiser_body",
+    "orc_bruiser_t2c__or_bruiser_choppa",
+    "orc_bruiser_t2c__or_bruiser_t2c_bracer_r",
+    "orc_bruiser_t2c__or_bruiser_t2c_crude_helm",
+    "orc_bruiser_t2c__or_bruiser_t2c_hide_belt",
+    "orc_bruiser_t2c__or_bruiser_t2c_hide_jerkin",
+    "orc_bruiser_t2c__or_bruiser_t2c_pauldron_l",
+    "orc_bruiser_t2c__or_bruiser_tusks",
+    "orc_bruiser_t2c__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t2c_hide_jerkin",
+    "or_bruiser_t2c_hide_belt",
+    "or_bruiser_t2c_pauldron_l",
+    "or_bruiser_t2c_bracer_r",
+    "or_bruiser_t2c_crude_helm"
+   ],
+   "tier": 2,
+   "tris": 711,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t2c"
+  },
+  "orc_bruiser_t3b": {
+   "aabb": [
+    [
+     13.12453,
+     4.03557,
+     -0.00012
+    ],
+    [
+     14.91195,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t3b",
+   "config": "45_orc_bruiser_t3b.json",
+   "group": "orc",
+   "key": "orc_bruiser_t3b",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t3b__or_bruiser_body",
+    "orc_bruiser_t3b__or_bruiser_choppa",
+    "orc_bruiser_t3b__or_bruiser_t3b_crude_cap",
+    "orc_bruiser_t3b__or_bruiser_t3b_hide_belt",
+    "orc_bruiser_t3b__or_bruiser_t3b_lashed_plates",
+    "orc_bruiser_t3b__or_bruiser_t3b_pauldron_l",
+    "orc_bruiser_t3b__or_bruiser_t3b_pauldron_r",
+    "orc_bruiser_t3b__or_bruiser_tusks",
+    "orc_bruiser_t3b__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t3b_lashed_plates",
+    "or_bruiser_t3b_pauldron_r",
+    "or_bruiser_t3b_pauldron_l",
+    "or_bruiser_t3b_hide_belt",
+    "or_bruiser_t3b_crude_cap"
+   ],
+   "tier": 3,
+   "tris": 834,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t3b"
+  },
+  "orc_bruiser_t3c": {
+   "aabb": [
+    [
+     15.31195,
+     4.03557,
+     -0.00012
+    ],
+    [
+     17.09937,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t3c",
+   "config": "46_orc_bruiser_t3c.json",
+   "group": "orc",
+   "key": "orc_bruiser_t3c",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t3c__or_bruiser_body",
+    "orc_bruiser_t3c__or_bruiser_choppa",
+    "orc_bruiser_t3c__or_bruiser_t3c_bracer_r",
+    "orc_bruiser_t3c__or_bruiser_t3c_crude_cap",
+    "orc_bruiser_t3c__or_bruiser_t3c_hide_belt",
+    "orc_bruiser_t3c__or_bruiser_t3c_pauldron_l",
+    "orc_bruiser_t3c__or_bruiser_t3c_plate_hauberk",
+    "orc_bruiser_t3c__or_bruiser_tusks",
+    "orc_bruiser_t3c__rig"
+   ],
+   "objects": 9,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t3c_plate_hauberk",
+    "or_bruiser_t3c_pauldron_l",
+    "or_bruiser_t3c_bracer_r",
+    "or_bruiser_t3c_hide_belt",
+    "or_bruiser_t3c_crude_cap"
+   ],
+   "tier": 3,
+   "tris": 840,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t3c"
+  },
+  "orc_bruiser_t4a": {
+   "aabb": [
+    [
+     17.49937,
+     4.03557,
+     -0.00012
+    ],
+    [
+     19.28679,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t4a",
+   "config": "47_orc_bruiser_t4a.json",
+   "group": "orc",
+   "key": "orc_bruiser_t4a",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t4a__or_bruiser_body",
+    "orc_bruiser_t4a__or_bruiser_choppa",
+    "orc_bruiser_t4a__or_bruiser_t4a_bracer_r",
+    "orc_bruiser_t4a__or_bruiser_t4a_crude_cap",
+    "orc_bruiser_t4a__or_bruiser_t4a_greave_l",
+    "orc_bruiser_t4a__or_bruiser_t4a_hide_belt",
+    "orc_bruiser_t4a__or_bruiser_t4a_pauldron_l",
+    "orc_bruiser_t4a__or_bruiser_t4a_pauldron_r",
+    "orc_bruiser_t4a__or_bruiser_t4a_plate_hauberk",
+    "orc_bruiser_t4a__or_bruiser_tusks",
+    "orc_bruiser_t4a__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t4a_plate_hauberk",
+    "or_bruiser_t4a_pauldron_l",
+    "or_bruiser_t4a_pauldron_r",
+    "or_bruiser_t4a_bracer_r",
+    "or_bruiser_t4a_hide_belt",
+    "or_bruiser_t4a_greave_l",
+    "or_bruiser_t4a_crude_cap"
+   ],
+   "tier": 4,
+   "tris": 908,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t4a"
+  },
+  "orc_bruiser_t4b": {
+   "aabb": [
+    [
+     19.68679,
+     4.03557,
+     -0.00012
+    ],
+    [
+     21.47421,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t4b",
+   "config": "48_orc_bruiser_t4b.json",
+   "group": "orc",
+   "key": "orc_bruiser_t4b",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t4b__or_bruiser_body",
+    "orc_bruiser_t4b__or_bruiser_choppa",
+    "orc_bruiser_t4b__or_bruiser_t4b_bracer_r",
+    "orc_bruiser_t4b__or_bruiser_t4b_crude_cap",
+    "orc_bruiser_t4b__or_bruiser_t4b_hide_belt",
+    "orc_bruiser_t4b__or_bruiser_t4b_pauldron_l",
+    "orc_bruiser_t4b__or_bruiser_t4b_pauldron_r",
+    "orc_bruiser_t4b__or_bruiser_t4b_plate_hauberk",
+    "orc_bruiser_t4b__or_bruiser_t4b_tasset",
+    "orc_bruiser_t4b__or_bruiser_tusks",
+    "orc_bruiser_t4b__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t4b_plate_hauberk",
+    "or_bruiser_t4b_pauldron_l",
+    "or_bruiser_t4b_pauldron_r",
+    "or_bruiser_t4b_hide_belt",
+    "or_bruiser_t4b_tasset",
+    "or_bruiser_t4b_bracer_r",
+    "or_bruiser_t4b_crude_cap"
+   ],
+   "tier": 4,
+   "tris": 918,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t4b"
+  },
+  "orc_bruiser_t4c": {
+   "aabb": [
+    [
+     21.87421,
+     4.03557,
+     -0.00012
+    ],
+    [
+     23.66164,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t4c",
+   "config": "49_orc_bruiser_t4c.json",
+   "group": "orc",
+   "key": "orc_bruiser_t4c",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t4c__or_bruiser_body",
+    "orc_bruiser_t4c__or_bruiser_choppa",
+    "orc_bruiser_t4c__or_bruiser_t4c_bracer_r",
+    "orc_bruiser_t4c__or_bruiser_t4c_crude_cap",
+    "orc_bruiser_t4c__or_bruiser_t4c_greave_r",
+    "orc_bruiser_t4c__or_bruiser_t4c_hide_belt",
+    "orc_bruiser_t4c__or_bruiser_t4c_pauldron_l",
+    "orc_bruiser_t4c__or_bruiser_t4c_pauldron_r",
+    "orc_bruiser_t4c__or_bruiser_t4c_plate_hauberk",
+    "orc_bruiser_t4c__or_bruiser_tusks",
+    "orc_bruiser_t4c__rig"
+   ],
+   "objects": 11,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t4c_plate_hauberk",
+    "or_bruiser_t4c_pauldron_l",
+    "or_bruiser_t4c_pauldron_r",
+    "or_bruiser_t4c_hide_belt",
+    "or_bruiser_t4c_greave_r",
+    "or_bruiser_t4c_bracer_r",
+    "or_bruiser_t4c_crude_cap"
+   ],
+   "tier": 4,
+   "tris": 914,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t4c"
+  },
+  "orc_bruiser_t5a": {
+   "aabb": [
+    [
+     24.06163,
+     4.03557,
+     -0.00012
+    ],
+    [
+     25.84906,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t5a",
+   "config": "50_orc_bruiser_t5a.json",
+   "group": "orc",
+   "key": "orc_bruiser_t5a",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t5a__or_bruiser_body",
+    "orc_bruiser_t5a__or_bruiser_choppa",
+    "orc_bruiser_t5a__or_bruiser_t5a_bracer_r",
+    "orc_bruiser_t5a__or_bruiser_t5a_crude_cap",
+    "orc_bruiser_t5a__or_bruiser_t5a_greave_l",
+    "orc_bruiser_t5a__or_bruiser_t5a_hide_belt",
+    "orc_bruiser_t5a__or_bruiser_t5a_hide_cape",
+    "orc_bruiser_t5a__or_bruiser_t5a_pauldron_l",
+    "orc_bruiser_t5a__or_bruiser_t5a_pauldron_r",
+    "orc_bruiser_t5a__or_bruiser_t5a_tasset",
+    "orc_bruiser_t5a__or_bruiser_t5a_warboss_plate",
+    "orc_bruiser_t5a__or_bruiser_tusks",
+    "orc_bruiser_t5a__rig"
+   ],
+   "objects": 13,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t5a_warboss_plate",
+    "or_bruiser_t5a_pauldron_l",
+    "or_bruiser_t5a_pauldron_r",
+    "or_bruiser_t5a_hide_belt",
+    "or_bruiser_t5a_tasset",
+    "or_bruiser_t5a_greave_l",
+    "or_bruiser_t5a_hide_cape",
+    "or_bruiser_t5a_bracer_r",
+    "or_bruiser_t5a_crude_cap"
+   ],
+   "tier": 5,
+   "tris": 978,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t5a"
+  },
+  "orc_bruiser_t5b": {
+   "aabb": [
+    [
+     26.24906,
+     4.03557,
+     -0.00012
+    ],
+    [
+     28.03648,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t5b",
+   "config": "51_orc_bruiser_t5b.json",
+   "group": "orc",
+   "key": "orc_bruiser_t5b",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t5b__or_bruiser_body",
+    "orc_bruiser_t5b__or_bruiser_choppa",
+    "orc_bruiser_t5b__or_bruiser_t5b_crude_cap",
+    "orc_bruiser_t5b__or_bruiser_t5b_greave_l",
+    "orc_bruiser_t5b__or_bruiser_t5b_greave_r",
+    "orc_bruiser_t5b__or_bruiser_t5b_hide_belt",
+    "orc_bruiser_t5b__or_bruiser_t5b_pauldron_l",
+    "orc_bruiser_t5b__or_bruiser_t5b_pauldron_r",
+    "orc_bruiser_t5b__or_bruiser_t5b_tasset",
+    "orc_bruiser_t5b__or_bruiser_t5b_warboss_plate",
+    "orc_bruiser_t5b__or_bruiser_tusks",
+    "orc_bruiser_t5b__rig"
+   ],
+   "objects": 12,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t5b_warboss_plate",
+    "or_bruiser_t5b_pauldron_l",
+    "or_bruiser_t5b_pauldron_r",
+    "or_bruiser_t5b_hide_belt",
+    "or_bruiser_t5b_tasset",
+    "or_bruiser_t5b_greave_l",
+    "or_bruiser_t5b_greave_r",
+    "or_bruiser_t5b_crude_cap"
+   ],
+   "tier": 5,
+   "tris": 944,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t5b"
+  },
+  "orc_bruiser_t5c": {
+   "aabb": [
+    [
+     28.43648,
+     4.03557,
+     -0.00012
+    ],
+    [
+     30.2239,
+     4.77495,
+     1.92148
+    ]
+   ],
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "collection": "orc_bruiser_t5c",
+   "config": "52_orc_bruiser_t5c.json",
+   "group": "orc",
+   "key": "orc_bruiser_t5c",
+   "kind": "foot",
+   "min_z": -0.00012,
+   "object_names": [
+    "orc_bruiser_t5c__or_bruiser_body",
+    "orc_bruiser_t5c__or_bruiser_choppa",
+    "orc_bruiser_t5c__or_bruiser_t5c_bracer_r",
+    "orc_bruiser_t5c__or_bruiser_t5c_crude_cap",
+    "orc_bruiser_t5c__or_bruiser_t5c_greave_l",
+    "orc_bruiser_t5c__or_bruiser_t5c_hide_belt",
+    "orc_bruiser_t5c__or_bruiser_t5c_hide_cape",
+    "orc_bruiser_t5c__or_bruiser_t5c_pauldron_l",
+    "orc_bruiser_t5c__or_bruiser_t5c_pauldron_r",
+    "orc_bruiser_t5c__or_bruiser_t5c_warboss_plate",
+    "orc_bruiser_t5c__or_bruiser_tusks",
+    "orc_bruiser_t5c__rig"
+   ],
+   "objects": 12,
+   "source_objects": [
+    "or_bruiser_body",
+    "or_bruiser_tusks",
+    "or_bruiser_choppa",
+    "or_bruiser_t5c_warboss_plate",
+    "or_bruiser_t5c_pauldron_l",
+    "or_bruiser_t5c_pauldron_r",
+    "or_bruiser_t5c_hide_belt",
+    "or_bruiser_t5c_hide_cape",
+    "or_bruiser_t5c_greave_l",
+    "or_bruiser_t5c_bracer_r",
+    "or_bruiser_t5c_crude_cap"
+   ],
+   "tier": 5,
+   "tris": 938,
+   "unit_id": "orc_bruiser",
+   "variant": "orc_bruiser_t5c"
+  }
+ },
+ "figures_built": 30,
+ "figures_expected": 30,
+ "images": [
+  [
+   "gb_units_sheet",
+   256,
+   128
+  ],
+  [
+   "hd_units_sheet",
+   1228,
+   903
+  ],
+  [
+   "mount_atlas",
+   256,
+   512
+  ],
+  [
+   "weapon_atlas",
+   256,
+   256
+  ]
+ ],
+ "load_diff": [
+  {
+   "actions": 9,
+   "blend": "assets/models/units/horde/goblin_units.blend",
+   "objects": 125
+  },
+  {
+   "actions": 7,
+   "blend": "assets/models/units/horde/goblin_cavalry_wolf.blend",
+   "objects": 18
+  },
+  {
+   "actions": 7,
+   "blend": "assets/models/units/horde/horde_units.blend",
+   "objects": 100
+  },
+  {
+   "actions": 7,
+   "blend": "assets/models/units/horde/horde_cavalry_boar.blend",
+   "objects": 13
+  }
+ ],
+ "materials": [
+  "arm_bright_iron",
+  "arm_crude_iron",
+  "arm_crude_iron_b",
+  "arm_crude_iron_d",
+  "arm_hide",
+  "arm_hide__horde_units",
+  "arm_hide_b",
+  "arm_hide_b__horde_units",
+  "arm_hide_d",
+  "arm_hide_d__horde_units",
+  "arm_linen_white",
+  "arm_pitted_iron",
+  "arm_pitted_iron_b",
+  "arm_pitted_iron_d",
+  "arm_rag",
+  "arm_rag_b",
+  "arm_rag_d",
+  "gb_units_mat",
+  "hd_units_mat",
+  "mount_mat",
+  "wpn_atlas"
+ ],
+ "mb": 5.225,
+ "meshes": 166,
+ "objects": 318,
+ "path": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\libraries\\horde_army_library.blend",
+ "riding_pose": [
+  {
+   "blend": "assets/models/units/horde/goblin_cavalry_wolf.blend",
+   "elbow_deg": 125.2853,
+   "elbow_signature_deg": 125.2854,
+   "figure": "goblin_cavalry_wolf",
+   "mode": "checked, not written",
+   "per_bone": {
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0,
+    "mixamorig:Spine": 0.0
+   },
+   "result": "PASS -- his seated pose is in the file",
+   "rider": "goblin_cavalry_wolf",
+   "worst_quat_delta": 0.0
+  },
+  {
+   "blend": "assets/models/units/horde/horde_cavalry_boar.blend",
+   "elbow_deg": 125.2853,
+   "elbow_signature_deg": 125.2854,
+   "figure": "horde_cavalry_boar",
+   "mode": "checked, not written",
+   "per_bone": {
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0,
+    "mixamorig:Spine": 0.0
+   },
+   "result": "PASS -- his seated pose is in the file",
+   "rider": "horde_cavalry_boar",
+   "worst_quat_delta": 0.0
+  }
+ ],
+ "seconds": 6.9,
+ "source_named_datablocks_kept": []
+}

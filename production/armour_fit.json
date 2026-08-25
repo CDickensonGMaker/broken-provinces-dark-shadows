@@ -1,0 +1,306 @@
+{
+ "clips": [
+  "HE_shoulder_idle",
+  "HE_shoulder_march",
+  "HE_unarmed_walk",
+  "HE_sword_attack"
+ ],
+ "per_unit": {
+  "swordsman": {
+   "he_swordsman_mail_shirt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_swordsman_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_swordsman_pauldron_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_swordsman_pauldron_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_swordsman_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_swordsman_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "sword_shield": {
+   "he_sword_shield_cuirass": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_sword_shield_gorget": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_sword_shield_pauldron_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_sword_shield_pauldron_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_sword_shield_tasset": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_sword_shield_greave_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_sword_shield_greave_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "archer": {
+   "he_archer_jerkin": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_archer_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_archer_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_archer_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "crossbowman": {
+   "he_crossbowman_jerkin": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_crossbowman_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_crossbowman_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_crossbowman_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "musketeer": {
+   "he_musketeer_cuirass": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_musketeer_gorget": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "siege_crew": {
+   "he_siege_crew_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "spearman_armoured": {
+   "he_spearman_armoured_jerkin": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_spearman_armoured_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_spearman_armoured_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_spearman_armoured_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "knight": {
+   "he_knight_cuirass": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_gorget": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_pauldron_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_pauldron_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_tasset": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_cuisse_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_cuisse_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_greave_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_greave_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_knight_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "village_levy": {
+   "he_village_levy_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "provincial_spears": {
+   "he_provincial_spears_jerkin": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_spears_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_spears_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_spears_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "provincial_swords": {
+   "he_provincial_swords_mail_shirt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_swords_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_swords_pauldron_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_swords_pauldron_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_swords_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_provincial_swords_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "town_shieldmen": {
+   "he_town_shieldmen_jerkin": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_town_shieldmen_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_town_shieldmen_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_town_shieldmen_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "hooked_polearms": {
+   "he_hooked_polearms_jerkin": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_hooked_polearms_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_hooked_polearms_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_hooked_polearms_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  },
+  "longblades": {
+   "he_longblades_mail_shirt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_longblades_belt": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_longblades_pauldron_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_longblades_pauldron_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_longblades_bracer_l": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   },
+   "he_longblades_bracer_r": {
+    "through_mm": 0.0,
+    "clear_mm": null
+   }
+  }
+ },
+ "by_kind": {
+  "mail_shirt": 0.0,
+  "belt": 0.0,
+  "pauldron": 0.0,
+  "bracer": 0.0,
+  "cuirass": 0.0,
+  "gorget": 0.0,
+  "tasset": 0.0,
+  "greave": 0.0,
+  "jerkin": 0.0,
+  "cuisse": 0.0
+ }
+}

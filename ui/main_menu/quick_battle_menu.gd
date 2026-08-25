@@ -12,53 +12,29 @@ const VETERAN_UPGRADE_COST: int = 150  # Per level (3 levels max)
 const ARMS_UPGRADE_COST: int = 100     # +2 attack
 const ARMOR_UPGRADE_COST: int = 100    # +2 defense/armor
 
-# Unit base costs (calculated from stats if not defined)
-const UNIT_COSTS: Dictionary = {
-	# Human
-	"halberdiers": 400,
-	"mcsword": 500,
-	"empsword": 600,
-	"grtsword": 900,
-	"xbow": 550,
-	"knights": 1200,
-	"impcanon": 1500,
-	"grtcanon": 1400,
-	# Horde
-	"gloamgob": 200,
-	"orc_reavers": 450,
-	"ironback": 850,
-	"gobarch": 300,
-	"wolfride": 550,
-	"tusker": 800,
-	# Undead
-	"skelwar": 300,
-	"barrowward": 650,
-	"gravearch": 400,
-	"graveknight": 900,
-	# Lizardman
-	"fenrunner": 250,
-	"misthunter": 350,
-	"dreadfen_spears": 450,
-	"scaleguard": 700,
-	"sunscale": 1000,
-	"raptor_rider": 800,
-	"fen_behemoth": 1300,
-}
+# Unit base costs. 2026-08-24 roster decree (§A5): the hand-pinned table was
+# stale against the restatted five-faction rosters, so every unit is now costed
+# from its stats by _get_unit_cost() — one formula, no drift. Pin here only for
+# a deliberate, dated balance override.
+const UNIT_COSTS: Dictionary = {}
 
-# Faction display names
+# Faction display names (2026-08-24 decree §I identities)
 const FACTION_NAMES: Dictionary = {
 	"human": "Human Realms",
-	"undead": "Undead Legion",
-	"horde": "Orc & Goblin Horde",
-	"lizardman": "Lizardmen",
+	"undead": "The Barrow Court",
+	"horde": "Skarrag's Under-Hold",
+	"lizardman": "The Fen Kingdoms",
+	"tegnar": "Tegnar, the Far-Ridden",
 }
 
-# Faction colors
+# Faction colors (2026-08-24 decree §I: five distinct hues at minimap size;
+# undead purple is banned -> bone, horde green-as-flag is the GW tell -> rust-ochre)
 const FACTION_COLORS: Dictionary = {
 	"human": Color(0.3, 0.5, 0.8),
-	"undead": Color(0.5, 0.3, 0.5),
-	"horde": Color(0.4, 0.6, 0.3),
+	"undead": Color(0.72, 0.69, 0.6),
+	"horde": Color(0.55, 0.34, 0.14),
 	"lizardman": Color(0.15, 0.55, 0.45),
+	"tegnar": Color(0.45, 0.11, 0.09),
 }
 
 # UI Colors

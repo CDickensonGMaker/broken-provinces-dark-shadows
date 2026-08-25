@@ -1,276 +1,277 @@
-# GAME DESIGNER — independent analysis
-## War Room 2026-08-18: "what turns this prototype into a reusable engine"
+# GAME-DESIGNER — INDEPENDENT ANALYSIS: THE FOUR NON-HUMAN ROSTERS (2026-08-24)
 
-My lens: what "reusable across eras" demands of the DESIGN, and what design depth
-a AAA strategy engine has that this lacks. Everything below is read from the repo.
+*(Overwrites the 8/19 human-roster analysis, which was executed into ROSTER_PLAN_2026-08-19.md
+and the shipped .tres — nothing unrecorded was lost.)*
 
----
+Ground truth read: briefing, armor decree 8/24, ROSTER_PLAN 8/19, race_armor_research.md,
+tegnar_frazetta_brief.md, all 65 regiment `.tres`, `unit_catalog.gd` ALIASES, tegnar_tier_manifest,
+the three ladder scripts, all config filenames, world_story_bible.md. Names below are register
+sketches only — the writer owns names; every proposal is adopted-by-default and ids stay
+name-agnostic.
 
-## THE ONE-LINE FINDING
+## 0. THE STRUCTURAL PRINCIPLE — do not clone the human blocs
 
-**The engine owns the nouns. It should only own the verbs.**
+The humans got crown/provincial/paid because the empty throne demanded it. Copying that three-bloc
+shape onto the other four would be the same mistake as copying Warhammer: structure without cause.
+Each race instead gets ONE structural gimmick, taken from the bible, that does the work the blocs
+do for the humans:
 
-A reusable strategy engine knows about *entities that can be ordered, that can shoot,
-that can break, that can be spotted*. This engine knows about **CAVALRY**, **BOW**,
-**TERROR**, **SCHILTRON** and **charge_bonus** — as compiled enums and hard constants
-at the centre of every subsystem. Content was correctly pushed to `.tres` in three
-places (formations, abilities, the matchup matrix). The **ID spaces those resources
-are keyed by are still GDScript enums**, so a new era cannot add a noun without an
-engine edit. That is the difference between "themeable" and "reusable".
-
----
-
-## PART 1 — WHAT IS ALREADY ERA-NEUTRAL (do not touch)
-
-| Asset | Evidence | Why it carries |
+| faction | structural gimmick (the faction-select sentence) | source |
 |---|---|---|
-| Archetype matchup matrix | `battle_system/data/unit_archetype_matrix.gd:1-9` + `matchup_matrix.tres` | Rebalance an era by editing a resource. Correct shape. |
-| Formation registry | `battle_system/data/formation_type.gd:20-55` — directory scan → `FormationProfile` | A WW2 "line abreast" is a `.tres`. |
-| Ability registry | `battle_system/data/ability_type.gd:39-70` | Same pattern. |
-| **Per-soldier morale** | `morale/morale_component.gd` (one per man), aggregated by `morale/unit_morale.gd:32` | This is the CM-lane's hardest requirement and it *already exists*. Genuinely rare in an indie prototype. |
-| Suppression seam | `weapon_class_data.gd:17-19,107` (`FirePattern.CONTINUOUS`, `suppresses`), `morale_event.gd:115`, consumed at `combat_manager.gd:1254-1261` | Someone deliberately cut the WW1/WW2 seam. It is wired end to end. |
-| Gunpowder round types | `weapon_class_data.gd:31-39` — grapeshot / shrapnel / solid shot / explosive / incendiary | Already past the medieval line. |
-| Terrain / weather modifier tables | `terrain/terrain_combat_modifiers.gd:45-101` | Era-agnostic by construction. |
-| Campaign shapes | `campaign_system/data/battalion_data.gd` (supply, replenishment, movement points), `contract_data.gd` | Merc contracts are a *genre* choice, not an *era* one. Reusable. |
-| ThemePack | `battle_system/data/theme_pack.gd` | Right idea — see the caveat below. |
+| Undead | **the leash** — a court of rank sustained by leadership; Vespera's wing refuses rank | bible: brainless masses, smart royalty, Vespera's rebellion |
+| Horde | **the inversion** — two races, one armoury: goblins equipped right, orcs equipped wrong | bible: five levels of a dwarf hold taken by the crate |
+| Lizardmen | **the registers** — harvest / grow / forge; iron is a rank | research §3.2, decreed |
+| Tegnar | **one people, all mounted** — a small elite that is always cavalry-capable | bible + Forstchen; t3 ceiling shipped |
 
-Two caveats on ThemePack: it covers **art paths only** (banners, emblems, audio dirs),
-never rules; and **no theme resource has ever been authored** — `default_theme.tres`
-does not exist on disk, so `get_active()` always falls through to the in-code
-medieval defaults (`theme_pack.gd:79-85`). The abstraction has never once been
-exercised. Untested abstractions are not abstractions.
+A player should be able to say in one sentence why each army plays differently, and the sentence
+should be the gimmick. These also give the `bloc`-equivalent field values: undead
+`court/vespera` · horde `orc/goblin` · lizard `mist/fen/sun` (register) · tegnar `horde` (single).
 
 ---
 
-## PART 2 — WHAT BREAKS WHEN THE ERA CHANGES
+## 1. UNDEAD ARMIES — Viktor's Legions (+ the Vespera wing)
 
-Ranked by how much it blocks reuse.
+### 1.1 Mechanical identity
 
-### B1. `UnitType.Type` — a 6-value enum is the spine of the whole sim
-`battle_system/data/unit_type.gd:8-15` — INFANTRY, CAVALRY, RANGED, ARTILLERY,
-GENERAL, MONSTER. Everything keys off it:
+The undead are the attrition-chess army: **they never rout, but they crumble.** The current
+`.tres` fake this with `base_morale = 100.0` on every entry — a hack that means undead simply
+never test. Replace it: undead ship `immune_to_psychology = true` and a **crumble rule** — any
+event that would break a living regiment (threshold breach, lost combat, general's-death shock)
+converts to immediate, irrecoverable casualties instead of flight. The dead do not run; they come
+apart. **The leash is the counterplay:** while the general (and the Necromancer's Aides, below)
+stand, crumble is slow; kill the leadership and every Viktor regiment's crumble rate multiplies.
+Fighting AS them: a slow, deliberate wall that trades bodies for time and never gives ground —
+protect the leash and grind. Fighting AGAINST them: you cannot break them, so you either out-kill
+them (expensive) or hunt the general — decapitation is this faction's designed weakness. They are
+also the fear army: constant pressure on YOUR morale while theirs doesn't exist. Slowest speeds on
+the board (walk 1.5 is already right), no skirmish line, thin ranged — all deliberate.
+The plain-unbreakable alternative (no crumble cost) is rejected: an unbreakable slow army with no
+failure mode dominates every grind and produces the board's most boring stalemates.
 
-- matchup matrix rows/columns (`unit_archetype_matrix.gd:11-15`)
-- spotting category (`los_system.gd:216-234` — `ARTILLERY → "large"`, `GENERAL → "cavalry" # Generals on horseback`)
-- target-size accuracy (`ranged_resolver.gd:89-92` — "Cavalry slightly bigger target")
-- formation legality (`formation_type.gd:98-102`), formation reform speed (`:117-130`)
-- ability availability (`ability_type.gd:88-97`), banner art (`theme_pack.gd:32-37`)
-- hero-weakness map (`regiment_data.gd:153-159`)
-- morale modifiers per type (`morale_constants.gd:77-81`)
+**Vespera's exemption is the mechanical statement of her ideology:** her dead are self-willed, so
+they are NOT on the leash — the general dies and they do not care — but they cap at t2, never
+cause fear (they are passive), and never field elites. A cheap, unglamorous tarpit that cannot be
+terrorized off the field. That is "no rank" encoded in stats, not just in the absent t3 geometry.
 
-**What breaks:** a WW2 game needs ARMOR, MECH_INF, AT, RECON, AIR, ENGINEER. A CM
-game needs SQUAD, TEAM, VEHICLE, CREW-SERVED. Neither is expressible. You would file
-a Sherman under `CAVALRY` — and then it inherits "+10% morale (mobile, can flee)",
-"reforms 40% faster", "slightly bigger target", and the cavalry column of the melee
-matrix. The lie propagates into eight systems silently.
+### 1.2 Roster (9 entries, +1 optional)
 
-### B2. `RegimentData` is a god-resource with fantasy welded into it
-`battle_system/data/regiment_data.gd` — 238 lines, one flat resource carrying the
-Warhammer stat block (`weapon_skill`, `ballistic_skill`, `strength`, `armor`),
-charge physics (`charge_bonus`, `mass`, `charge_speed_distance`), psychology
-(`causes_fear`, `causes_terror`, `is_frenzied`, `hates_faction`, `immune_to_psychology`),
-`granted_spells`, `breath_cooldown`, and hero-trait weaknesses — plus *sprite atlas
-and artillery model fields* (`:114-138`), which also violates the visual-agnostic pillar.
+| # | id | display (placeholder — writer's) | role | tier span | model | notes |
+|---|---|---|---|---|---|---|
+| 1 | `skelwar` KEEP | The Risen Line | line infantry | t1→t2 equip ladder | skeleton t1 Risen / t2 Barrow-Sworn + a/b/c | causes fear. The equipment ladder IS the rank ladder — Risen buys its way to Barrow-Sworn |
+| 2 | `barrowward` KEEP | Barrow Wardens | elite line / anvil | born t3 | barrowward + b/c | grave-goods legion; fear; stubborn |
+| 3 | `gravearch` KEEP | (barrow bows) | ranged | t1–t2 | skeleton body — **bow grip must be verified against the 34-piece undead armory; grips-are-master-data covers it if the bow mesh is the human's** | stat bug: armor 6 > skelwar's 3 — archers must not out-armor the line |
+| 4 | `graveknight` KEEP | Grave Knights | shock cavalry | t3 | skeleton horse + rotted tack (BUILT) | causes TERROR; the one fast thing they own |
+| 5 | `undead_general` KEEP | (the Grave Lord) | hero | t5-class | skeleton elite kit | dread_aura already wired; terror; **the leash node** |
+| 6 | NEW `necraides` | Necromancer's Aides | artillery-substitute / support | — | none yet — decreed (D2) | ranged support + secondary leash node; keeps the musket human-exclusive |
+| 7 | NEW `vespera_risen` | Vespera's Risen | chaff line / tarpit | v1 | vespera_risen + b (BUILT) | no fear, no leash, cheap; capped t2 |
+| 8 | NEW `vespera_shrouded` | Vespera's Shrouded | heavy tarpit | v2 (cap) | vespera_shrouded + b (BUILT) | her ceiling; no t3 ever, per decree |
+| 9 | opt NEW `revenant` | Grave Revenants | shock infantry | t3 | **model EXISTS** (`3_undead_revenant.json`) | fossil law says field what is built; either a small (20-model) elite shock unit or a Barrow Warden champion skin — I lean unit, DA may disagree |
 
-A WW2 rifle platoon resource would carry ~20 dead fields. A CM squad needs fields
-that do not exist at all: per-weapon ammo, mixed weapon composition (8 rifles + 1 LMG
-in one unit), C2 link, cover state, buttoned/unbuttoned.
+**Defect to fix in the same pass:** `skelwar` / `barrowward` / `graveknight` / `undead_general`
+all ship `faction_color Color(0.3, 0.1, 0.4)` — the banned purple (research §1.4). Replace with
+the verdigris register: **Color(0.36, 0.50, 0.44)** (RGB 92/128/112 — the race's only chroma).
+Also: NO undead unit currently sets `causes_fear = true`; the fear economy in §5 fixes that.
 
-### B3. Melee is the primary loop; it is the loop the other two genres barely use
-`melee_resolver.gd` is 579 lines of WHFB tabletop dice (`:16-34` to-hit / to-wound /
-armour-save tables, `:42-51` front-rank limiting). `combat_manager.gd` is 2,315 lines,
-melee-dominant. `charge_system.gd` is inseparable from `OrderType.CHARGE`.
-
-**What breaks:** in WW1/WW2/modern, melee is a rounding error and "charge" is not a
-verb — the equivalent verbs are *assault*, *bound*, *suppress-and-manoeuvre*. The
-engine's deepest, best-tuned system is dead weight in two of the three target genres,
-and the systems those genres live on (spotting, suppression, cover) are the thin ones.
-That inversion is the core reuse problem, not any single missing feature.
-
-### B4. Morale assumes a visible enemy at contact range
-`morale_constants.gd`: `EVENT_CAVALRY_CHARGE -8`, `EVENT_INFANTRY_CHARGE -4`,
-`EVENT_FLANK_ATTACK -5`, `FRIEND_KILLED_RADIUS 8.0`, `PANIC_CASCADE_RADIUS 20.0`,
-`GENERAL_AURA_RADIUS 25.0`. Every dominant term is proximity-and-contact.
-
-In WW1/WW2 the dominant morale input is **indirect fire from an enemy you cannot
-see**. That input exists as exactly one constant — `EVENT_SUPPRESSION: -2.0`
-(`morale_constants.gd:38`) — and **no `.tres` in the project sets `suppresses = true`**
-(verified: zero hits for `suppresses` across all `.tres`). The seam is cut and never
-fed. The 25m general aura is also an era assumption: a battalion CO's presence radius
-in 1944 is a radio net, not 25 metres.
-
-### B5. `WeaponClass` was the one ID space that never got the data treatment
-`regiment_data.gd:26-38` — BOW, CROSSBOW, HANDGUN, THROWN, CANNON, MORTAR,
-WAR_MACHINE, BREATH_FIRE, BREATH_POISON, MAGIC_MISSILE. Behaviour lives in a
-**hardcoded static Dictionary built in code** (`weapon_class_data.gd:118-124`,
-`DEFINITIONS` populated by `_init_*` functions), unlike formations and abilities
-which scan a directory of `.tres`. Adding an MG42 or a PIAT is an engine edit in two
-places. The inconsistency is the tell: the data-driven pass stopped one file short.
-
-### B6. `Regiment.State` has no vocabulary for the wargame lane
-`nodes/regiment.gd:206` — `IDLE, MARCHING, ENGAGING, ROUTING, RALLYING, DEAD`. No
-SUPPRESSED, PINNED, PRONE, DUG_IN, MOUNTED, BUTTONED. Worse, the enum doubles as the
-**animation map** (`:210-216`), so the sim's state vocabulary and the art contract are
-the same object — adding a sim state obligates art in every theme pack.
-
-### B7. The whole battlefield-information layer is dead code
-This is the briefing's defect pattern at *system* scale, and it is the largest single
-hole for the Combat Mission lane:
-
-- `LOSSystem` is registered as an autoload (`project.godot`), but **`can_see()` has no
-  caller anywhere in the project** — the only matches for `LOSSystem` in the entire
-  repo are its own file header comment.
-- `add_cover_zone()` is **never called** (`los_system.gd:143`), so `is_in_cover()`
-  always returns false, so `COVER_MULTIPLIER` (`:26`) can never fire.
-- **There is no geometry raycast for line of sight anywhere in combat.** The only LOS
-  gates that actually run are a weather distance check (`ranged_resolver.gd:159`) and a
-  probabilistic forest-concealment roll (`:172`). `CoverObject.blocks_line_of_sight`
-  is read in exactly one place (`combat_manager.gd:2279`).
-- Consequence: **both sides see everything, always.** No relative spotting, no fog of
-  war in battle, no ambush, no reverse-slope defence, no `is_scouted` payoff even
-  though `BattleSetupData:24` promises one.
-
-### B8. There is no tuning surface — the documented one is a fiction
-`battle_system/data/battle_constants.gd` opens with *"This file documents ALL game
-balance values for easy tuning."* **It has zero consumers** (no `BattleConstants.`
-reference exists in the codebase). The real values live duplicated in the systems:
-`MELEE_DAMAGE_SCALE` is `0.4` in BattleConstants and **`0.13`** in
-`combat_manager.gd:154`; `CHARGE_DECAY_DURATION` is redeclared in `charge_system.gd:16`;
-the to-hit tables are redeclared in `melee_resolver.gd:18-22` — **and copied a third
-and fourth time into `tools/combat_stress_test.gd:29` and
-`debug/combat_debug_packet.gd:176`.** Your stress test and your debug overlay are
-simulating a *different game* than the one that ships.
-
-For an engine whose entire premise is "retune per era", the retuning surface does not
-exist, and three of the four copies of it are already out of sync.
-
-### B9. Scenarios are code, not content
-`BattleSetupData` (`campaign_system/data/battle_setup_data.gd`) is a struct assembled
-by `create_from_pre_battle()`, and battle maps are `.gd`+`.tscn` pairs
-(`scenes/battle_scene_siege.gd`, `battle_scene_village.gd`, …). There is no authored
-scenario/OOB format. A studio building three games on this would need designers
-authoring battles without touching GDScript. Three test files exist for the whole
-battle layer (`tests/`).
+**What the undead lack, deliberately:** skirmishers, light cavalry, speed, any artillery beyond
+the Aides. Compensation: unbreakability and fear. Give them reach or speed too and they are
+strictly best.
 
 ---
 
-## PART 3 — THE THREE-GENRE DEMAND MATRIX
+## 2. ORC & GOBLIN HORDES — one armoury, two bodies
 
-| Requirement | TW-style medieval | WW1/WW2/modern | Real-time Combat Mission | Exists today |
-|---|---|---|---|---|
-| Regiment-abstract melee dice | core | trivial | trivial | **yes, deep** |
-| Charge / shock impact | core | absent | absent | **yes, deep** |
-| Morale + rout + chain panic | core | core | core | **yes, per-soldier** |
-| Formations & facing | core | reduced | squad-level only | **yes** |
-| Suppression as a *state* | no | **core** | **core** | seam only, unfed |
-| Relative spotting / ambush | mild | **core** | **core** | **dead code (B7)** |
-| Geometry LOS + LOS tool | mild | **core** | **core** | **none** |
-| Per-soldier cover state | no | mild | **core** | none (zone-only, unwired) |
-| C2 / order delay | flavour | mild | **core** | none |
-| Ammo & resupply economy | mild | core | **core** | `current_ammo` only, no resupply |
-| Mixed-weapon unit composition | no | core | **core** | one weapon per regiment |
-| Vehicles (facing armour, crew) | no | **core** | **core** | none |
-| Indirect fire / off-map support | mild | **core** | **core** | artillery on-map only |
+### 2.1 Mechanical identity
 
-Read the "exists today" column against the "core" cells: **everything the medieval
-game needs is deep; everything the other two genres uniquely need is either dead code
-or absent.** The engine is not 80% of three games. It is 95% of one and ~25% of two.
+The horde is the numbers-vs-quality army where **the split runs against expectation and must be
+felt in the stats, not just the silhouettes**: the goblins hold the fortress's own munition stock
+and it fits — at equal tier a goblin regiment carries HIGHER `armor` and `defense` than the orc
+regiment. The orcs are bigger and hit harder — higher `strength`, `attack`, `charge_bonus`,
+`mass` — in gear that doesn't fit: their armor lags a full step behind their tier until t3+. So
+the faction plays inverted from every fantasy horde ever shipped: **goblins are the anvil, orcs
+are the hammer.** The goblin line holds — disciplined, armored, the professionals who took five
+levels of a dwarf hold; the cowardly-vermin read is fenced (research §2.4) and their morale is
+mid-high and steady. The orc mobs swing — devastating on the charge, brittle when flanked, morale
+that surges winning and cracks losing (low `morale_save`, high charge numbers). Fighting AS them:
+the deepest roster and the cheapest wage bill on the board; you win by weight, but your quality
+units are lopsided specialists. Fighting AGAINST them: kill the orc momentum before it lands, and
+the goblin line — solid but str-2/3 small — can be outfought by any human line that reaches it.
 
----
+### 2.2 Roster (13 entries)
 
-## PART 4 — RECOMMENDATIONS, RANKED BY REUSE IMPACT
+| # | id | display | role | race | tier span | model | notes |
+|---|---|---|---|---|---|---|---|
+| 1 | `orc_reavers` KEEP | (orc line) | line infantry | orc | t1→t2 (Pit-Risen→Crate-Kit) | orc t1–t2 a/b/c (BUILT) | armor LAGS tier; big charge bonus |
+| 2 | `bruisers` KEEP | (orc heavies) | heavy line | orc | t3 (Forge-Hold) | orc t3 (signed) + b/c | the slab appears |
+| 3 | `ironback` KEEP | (orc elite) | elite / general's guard | orc | t4→t5 (Slab-Lord) | orc t4–t5 (BUILT) | stubborn; still armor ≤ goblin elite at tier parity — the inversion holds even at the top |
+| 4 | `tuskbow` KEEP | (orc bows) | ranged, volume | orc | t1–t2 | orc body; bow-grip flag as gravearch | strong draw: high str, LOW ballistic_skill |
+| 5 | `tusker` KEEP | (boar riders) | shock cavalry | orc | t2–t3 | **awaiting boar clone** — keep statted (§6) | ur-donor clone list, ROSTER_PLAN §5 |
+| 6 | `horde_general` KEEP | (Warboss) | hero | orc | t5 | orc t5 kit | |
+| 7 | `gloamgob` KEEP | (goblin line) | line infantry / anvil | goblin | t1→t3 | goblin t1–t3 a/b/c (BUILT) | **the inversion's showcase: better armor+defense than the orc at every shared tier** |
+| 8 | `gobarch` KEEP | (goblin bows) | ranged, accurate | goblin | t1–t2 | goblin body | higher BS than tuskbow, lower str — two ranged units, two jobs |
+| 9 | NEW `gobguard` | (Chief's Guard) | elite foot | goblin | t4→t5 (Hold-Guard→Chief's Guard) | goblin t4–t5 **BUILT** | the inversion made undeniable: the horde's best-armored regiment stands 0.70 scale |
+| 10 | `wolfride` KEEP | (wolf riders) | harass cavalry | goblin | t2 | **awaiting wolf clone** — keep statted | fast, cheap, anti-skirmish |
+| 11 | `stonehurler` KEEP | Stone Hurler | artillery — the faction's ONLY one | **goblin** | — | goblin crew bodies (BUILT) | D2 decree; **fix `race`: currently "orc"** |
+| 12 | `gobsham` KEEP | (soulstone caster) | caster — the faction's only one | goblin | — | goblin body | magic hook is canon: Skarrag + the soulstones. Writer to move the display off "shaman" |
+| 13 | `troll` KEEP | (cave troll) | monster | horde | — | **no model — keep statted** (§6) | the hold's lower caves justify exactly one |
 
-Each names its sacrifice. There are no free lunches.
+**Parked in `_unused/` under the fossil law (ids preserved, aliases intact, nothing deleted):**
+`fanatic` (byte-identical stat duplicate of cavehop AND the loudest GW tell in the faction),
+`cavehop` (squig menagerie — explicitly fenced, research §2.4), `giant` and `wyvern` (§6),
+`ashgar` (legacy pre-schema named-hero `.tres` — no armor/mass/walk_speed fields, would trip the
+equipment_tier -1 FAIL gate; a named orc hero can return later through the current schema).
 
-**R1 — Re-key the four ID spaces from `enum` to `StringName`.**
-`UnitType`, `WeaponClass` (and finish the `.tres` treatment on it), keeping the
-already-good registry pattern from `formation_type.gd`/`ability_type.gd`. An era pack
-then ships its own archetype and weapon ids. *This is the single change that decides
-whether the engine is reusable at all* — B1/B2/B5 all collapse into it.
-**Sacrificed:** compile-time safety and inspector dropdowns; typos become runtime
-behaviour. That debt must be paid immediately with a load-time validator that
-**push_error()s loudly** on an unknown id — which is precisely the "fail when not
-connected" organ the briefing says is missing. Also: all 67 regiment `.tres` need
-migration, and `matchup_matrix.tres` becomes dictionary-of-StringName.
-
-**R2 — Split `RegimentData` into a core block plus optional trait modules.**
-Core = identity, movement, morale, composition. Modules = `MeleeProfile`,
-`RangedProfile`, `ChargeProfile`, `PsychologyProfile`, `MagicProfile`, later
-`VehicleProfile`, `C2Profile`. A resource with no `ChargeProfile` simply cannot charge —
-absence becomes meaningful instead of "a field left at default".
-**Sacrificed:** deeper, clickier inspector; a migration pass over 67 files; and null
-checks proliferate at every consumer unless you ship no-op default profiles.
-
-**R3 — Resurrect the information layer and make it the sim's single source of "who
-knows what".** `LOSSystem` becomes real (heightmap raymarch + `blocks_line_of_sight`
-geometry), every targeting/AI query routes through it, and the CM LOS tool
-(FIX_THE_GAME 6.1) falls out of the same raymarch nearly free. This is also the only
-item that serves all three genres at once.
-**Sacrificed:** performance at 40v40 (needs a visibility grid + cached per-regiment
-results, not per-query rays) — and, more importantly, **it makes the medieval game
-worse if left on**. TW players do not want relative spotting; they want to read the
-whole field. So it must be a per-era rules-pack switch with the medieval pack shipping
-it near-off. Building a switch you then disable feels like waste; it is the price of
-the second market.
-
-**R4 — Replace `BattleConstants` with a `BattleRules` resource, one per era pack, and
-delete all duplicated copies of its values** (`combat_manager.gd:154`,
-`charge_system.gd:16`, `melee_resolver.gd:18-34`, `tools/combat_stress_test.gd:29`,
-`debug/combat_debug_packet.gd:176`). Add a startup assertion that no duplicate exists.
-Until this lands, "tune the engine for WW2" means editing five files and hoping.
-**Sacrificed:** a pure-refactor week with zero visible gameplay change — exactly the
-work a solo dev is right to distrust. And const→resource lookups cost a little in the
-melee inner loop; cache the rules object per battle, not per tick.
-
-**R5 — Promote suppression from a morale event to a first-class unit STATE.**
-Add `SUPPRESSED` / `PINNED` to `Regiment.State`, surface them on the unit card and
-banner (FIX_THE_GAME 3.1/3.2), and set `suppresses = true` on at least one authored
-weapon so the seam is *exercised*, even in the fantasy game (war machines, dragon
-breath). An untested seam is a broken seam.
-**Sacrificed:** `Regiment.State` is also the animation map (`regiment.gd:210`), so new
-states obligate cower/prone animation in every theme pack. Decouple sim state from
-animation state first, or accept placeholder art.
-
-**R6 — Author one non-medieval "proof pack" before adding any more medieval depth.**
-A single WW2 skirmish: 4 unit archetypes, 3 weapons, no magic, no charge, suppression
-on. Not a game — a *test that the abstractions hold*. Every claim in Parts 1-2 above
-becomes falsifiable in one afternoon of play.
-**Sacrificed:** a week not spent on the fantasy game his eye is currently judging,
-and it will produce something ugly and unshippable that he must not mistake for the
-second product.
-
-**R7 — The remaining AAA design depth, honestly named, in priority order:**
-order queues / a plan layer · ammo & resupply economy · mixed-weapon unit composition ·
-C2 hierarchy with order delay · an authored scenario/OOB file format (B9). All are
-real gaps. **None of them belongs before R1-R4** — building them onto the current
-noun-bound spine means building each one twice.
+**What the horde lacks, deliberately:** quality armor on its biggest bodies, artillery beyond one
+goblin-crewed hurler, firearms, elite cavalry, fear. Compensation: the deepest roster and the
+cheapest bodies on the board.
 
 ---
 
-## PART 5 — WHAT NOT TO BUILD (design lens)
+## 3. LIZARDMEN KINGDOMS — the fen rations its iron
 
-- **Not a generic ECS rewrite.** The two-tier movement architecture is right
-  (FIX_THE_GAME's thesis holds). The problem is the *type system*, not the runtime.
-- **Not more campaign.** Pillar 2 already says this, and the campaign layer's shapes
-  (`battalion_data.gd`, `contract_data.gd`) are the most era-neutral code in the repo.
-  It is not what is blocking reuse.
-- **Not one game that spans all three genres.** The engine spans three; each *game*
-  picks a rules pack and refuses the others' verbs. A medieval battle with an order-
-  delay toggle and relative spotting is a worse Total War, not a better one.
-- **Not `MONSTER` as the era escape hatch.** It is tempting to file tanks under
-  MONSTER because `kills_per_wound` and `mass` already do roughly the right thing.
-  That is how a 6-value enum survives three games and poisons all of them.
+### 3.1 Mechanical identity
+
+"Iron is a rank" is a balance statement and the stats must honor it: **the lizard ladder tops out
+lighter than everyone's** — Sunscale, their elite, caps `armor` BELOW the human t3 equivalent.
+What the fen gives back is **defense without armor**: quilted fibre and the reed pavise live in
+`defense` (parry/absorb), not `armor`, so the line units are hard to kill in a melee grind and
+cheap to raise, but crumple to armor-piercing quality and cavalry mass. The army is an
+ambush-and-attrition force: the widest skirmish layer of any faction (two skirmish units where
+most factions field one or none), a defensive line that wins long grinds, one fast mount, and
+**the Fen Behemoth as the entire top of their power curve** — the decreed D2 answer: no
+musket-substitute, no artillery, nothing; the behemoth IS the power pick. Fighting AS them: you
+never win a stand-up quality fight; you bleed the enemy on the approach, tarpit them on the
+quilt-line, and drop the behemoth on the decisive flank. Fighting AGAINST them: their line is
+softer than it looks IF you can reach it through the screen — and you must budget an answer to a
+fear-causing monster or your own line folds when it arrives.
+
+### 3.2 Roster (8 entries)
+
+| # | id | display | role | tier | model | notes |
+|---|---|---|---|---|---|---|
+| 1 | `misthunter` KEEP | Mistfen Hunters | skirmish ranged | t1 | mistfen_hunter + b/c (BUILT) | fix: current stats are a human-crossbow clone; re-stat as light dart/shortbow — fast, fragile, numerous |
+| 2 | `fenrunner` KEEP | Fenrunners | fast melee skirmish / flanker | t1 | mistfen-rung body, cord harness | highest foot run_speed in the faction |
+| 3 | `dreadfen_spears` KEEP | Dreadfen Line | line infantry, anti-cav | t2 | lizardman_spearman + b/c (BUILT) | quilted jacket register |
+| 4 | `scaleguard` KEEP | (pavise line) | defensive anvil | t2 | spearman body + reed pavise | HIGH defense, LOW armor — the register encoded in two numbers; the pavise is the 44px tell |
+| 5 | `sunscale` KEEP | Sunscale Vanguard | elite | t3 — the ceiling | sunscale_vanguard + b/c (BUILT) | bog-iron cap: armor tops out below the human elite. The ochre accent lets a player count the elite in a formation — a faction accent doing mechanical work |
+| 6 | `raptor_rider` KEEP id | (fen-drake riders) | light/medium cavalry | t2 | **fen-drake quadruped monitor** (decreed; horse-clone queued) | id kept under the name-agnostic law even though it is wrong twice — the display renames, and id churn costs loadout/save refs and buys nothing. Flagged for Caleb only if he objects |
+| 7 | `fen_behemoth` KEEP | Fen Behemoth | monster / power pick | — | **no model — KEEP statted** (§6; the strongest keep of all) | already the only causes_fear=true entry in the data; terror-at-close is systems' call |
+| 8 | `lizard_general` KEEP | (Sunscale sovereign) | hero | — | sunscale kit | priest-king register (the croc-cult anchor) — the writer's to name |
+
+**What the lizardmen lack, deliberately:** firearms (decreed), ALL artillery, heavy armor, heavy
+shock cavalry. The behemoth is the compensation and must be costed like a faction's whole
+artillery budget spent on one model.
 
 ---
 
-## THE TRADE I WOULD PUT TO THE ARBITER
+## 4. TEGNAR HORDES — few, huge, fast
 
-R1 through R4 are roughly a month of work that produces **no new gameplay and no
-visible improvement to the battle he is judging right now**. His eye is the arbiter on
-feel, and none of this touches feel. If the honest priority is "ship the fantasy game",
-say so, and take only **R4** (the tuning surface — it directly serves Phase 4 pacing
-work) and **R5's card/banner half** (it is already in FIX_THE_GAME Phase 3/6).
+### 4.1 Mechanical identity
 
-But the query asked what makes it an *engine a studio builds several games on*. The
-answer is R1: **stop compiling the nouns into the sim.** Everything else on this list
-is either downstream of that, or a feature the second game will need anyway.
+The Tegnar are the small-elite-fast army and every shipped number says so: **t3 is the ceiling**
+(no t4/t5 exists), **~2.93 m stature**, **move speed ×1.6256 vs human — PARAMETERIZED,
+engine-side, never hardcoded** (the decree's skating warning), heavy horse ×1.56 shipped, and
+**every regiment is mounted-capable** because there is one people and it rides. Encode small-elite
+in the economy: Tegnar regiments field at reduced headcount (order 20–24 against the human 40) at
+premium cost — the Forstchen read is a horde of giants that is somehow always outnumbered locally.
+Fighting AS them: the fastest army in the game and the hardest-hitting cavalry per model — you
+dictate every engagement and refuse every bad one, and you lose if you ever get pinned, because
+you cannot absorb casualties and you cannot reduce a wall: **no artillery, no firearms, no siege —
+deliberate.** A Tegnar player must starve or storm, never bombard. Fighting AGAINST them: fear
+management and pinning — they cause fear by stature alone, and the counterplay is anvils,
+anti-cavalry spears, and ground where speed is worthless. The foot entry exists because
+all-mounted-capable cuts both ways: dismounted Umen at ×1.6256 walk at human-cavalry pace, so
+walls and forests do not delete the faction — but on foot they are shieldless line infantry with
+a lamellar ceiling, and beatable.
+
+### 4.2 Roster (5 entries + 1 optional — ALL ids NEW; Tegnar has zero game-side regiments today)
+
+| # | id (NEW) | display | role | tier | model | notes |
+|---|---|---|---|---|---|---|
+| 1 | `tg_outrider` | Outriders | skirmish horse archers | t1 | umen t1 a/b/c + heavy horse (BUILT) | the heavy recurve bow is the language's third weapon; harass, feigned flight |
+| 2 | `tg_umen` | Umen Riders | line cavalry | t2 | umen t2 + horse | sabre; the workhorse |
+| 3 | `tg_sworn` | Standard-Sworn | shock elite cavalry | t3 (ceiling) | umen t3 + horse (t3 lamellar barding) | lance register; causes fear; the horse-tail standard pole is flagged not-built in the manifest — flag it, don't promise it |
+| 4 | `tg_footband` | (dismounted Umen) | fast line infantry | t1→t2 | umen bodies on foot | the all-mounted statement inverted; the siege answer |
+| 5 | `tegnar_general` | (the warlord) | hero | t3 kit | umen t3 set | **YES, Tegnar gets a general**: `UnitCatalog.GENERALS` maps one per faction, every battle needs a command node, and the fear economy needs its terror piece. New GENERALS row required |
+| 6 | opt `tg_footbow` | (dismounted bows) | ranged infantry | t1 | umen t1 + recurve | take only if sieges demand foot shot; otherwise dismounting Outriders is a later system, not a roster entry |
+
+Spelling: Caleb types "Tegner"; the decrees and the bible say **Tegnar** — use Tegnar everywhere
+(flagged per the briefing).
+
+**What the Tegnar lack, deliberately:** artillery, firearms (double-decreed), siege, monsters,
+cheap bodies, t4/t5. Compensation: speed, stature, fear, and per-model quality at tier parity.
+
+---
+
+## 5. THE FEAR ECONOMY — one currency, spent sparingly
+
+Fear only means something if most of the board doesn't cause it. Proposed assignment, whole game:
+
+| causes fear | causes terror | neither |
+|---|---|---|
+| undead line (skelwar, barrowward, gravearch), all Tegnar regiments (stature), fen_behemoth | graveknight, undead_general, tegnar_general (behemoth-at-close at systems' discretion) | ALL humans, ALL horde, all lizard foot, **Vespera's wing** (passive — her ideology in one flag) |
+
+The horde deliberately causes no fear — numerous, not dreadful. Humans are the baseline that
+feels all of it, which makes fighting the undead or Tegnar AS humans a different game from
+fighting the horde — exactly the per-faction contrast this council was convened for.
+
+---
+
+## 6. MONSTERS WITH `.tres` AND NO MODEL — the ruling
+
+Principle: **keep statted only what a standing decree or a queued build already depends on; park
+everything that exists only because Warhammer had one.** Tradeoff named: statted-but-unmodeled
+entries are exactly the version-drift the RECON lessons warn about — the mitigation is that
+every keep below has a named trigger, not a vague someday.
+
+| id | ruling | why |
+|---|---|---|
+| `fen_behemoth` | **KEEP statted — first monster built** | a D2 decree depends on it; the lizard faction is incomplete without its power pick |
+| `tusker` | **KEEP statted** | not a monster — boar cavalry; the boar is on the ur-donor clone list (ROSTER_PLAN §5) beside wolf and bone-horse, so the model is queued, not hypothetical |
+| `troll` | **KEEP statted** | the horde's one monster; canon hook exists (the hold's lower caves); fix `race` from "horde" |
+| `giant` | **PARK in `_unused/`** | no bible hook, duplicates the troll's role; one monster per faction is the discipline. Returns if Caleb writes it a reason |
+| `wyvern` | **PARK in `_unused/`** | flight is an unbuilt mechanics class (its weapon_class 8 / BS 16 breath fields touch systems nobody has), it is the Warhammer warboss-mount tell, and no lore hook exists |
+
+Parked ids are never deleted (fossil law) — `_unused/` with the alias table intact keeps any of
+them one move from returning.
+
+## 7. ROSTER SIZE — why the others don't need 18
+
+Humans: 18. Proposed: **Undead 8 (+1 opt) · Horde 13 · Lizardmen 8 · Tegnar 5 (+1 opt).**
+The humans are the protagonist faction of a campaign economy — their roster carries three blocs, a
+recruitment story, and the entire equipment-ladder customer base. The non-humans are opponents
+first, playable armies second; their variety budget is better spent on the a/b/c intra-regiment
+look variants (Caleb's own 2–3-variants ruling) than on roster width. **Tradeoff named:** if a
+non-human faction is later promoted to full campaign-playable, 8–13 entries will feel thin against
+18 — the answer THEN is widening that faction through its structural gimmick (a second Vespera
+wing, a dwarf-turncoat horde entry, a Sunscale priest line), not padding now. Padding now
+recreates the unmodeled-stats drift this council exists to clean up. The horde runs widest (13)
+because it is genuinely two races; Tegnar runs narrowest because small-elite IS the faction.
+
+## 8. TYPING/STAT BUGS TO FIX IN THE SAME PASS (found in the `.tres`)
+
+1. Banned purple `faction_color` on 4 undead files → verdigris Color(0.36, 0.50, 0.44).
+2. `base_morale = 100.0` as fake morale-immunity on every undead entry → real
+   `immune_to_psychology` + the crumble rule (systems-designer to spec the rate; the leash
+   multiplier is the design requirement).
+3. `gravearch` armor 6 vs `skelwar` armor 3 — the archers out-armor the line; invert.
+4. `misthunter` and `gobarch` are near-identical human-crossbow stat clones — re-stat per role.
+5. `fanatic` ≡ `cavehop` byte-identical stats — both parked anyway.
+6. `stonehurler.race` = "orc" → "goblin" (D2: goblin-crewed).
+7. `troll` / `giant` / `wyvern` carry `race = "horde"` — not a race; normalize.
+8. `ashgar_regiment.tres` is pre-schema (no armor/mass/walk_speed; legacy `speed` field) — it
+   would trip the equipment_tier -1 FAIL gate; park.
+9. No undead entry causes fear today; only `fen_behemoth` does — apply §5.
+10. `equipment_tier` is absent from every non-human file read — each ships -1 = FAIL-on-unset.
+    The re-stat pass must set it explicitly on every entry it touches.
+
+## 9. WHAT NEEDS CALEB (surfaced, not filed)
+
+1. **The crumble rule** — never rout, crumble instead, leadership death multiplies it. It is the
+   undead's entire feel and a mechanics commitment.
+2. **Goblins as the horde's anvil and elite** (`gobguard`) — the inversion in stats means the
+   horde's best armor stands on its smallest bodies. He approved the art knowingly; this is the
+   stats version of the same call.
+3. **`giant` and `wyvern` parked; `troll` kept.** And `revenant`: its own small elite regiment,
+   or a Barrow Warden champion skin.
+4. **Tegnar reduced headcount (20–24) at premium cost** — small-elite as economy, not just art.
+5. **Keep the `raptor_rider` id** under the name-agnostic law, or pay the churn for a clean id.

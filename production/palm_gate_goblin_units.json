@@ -1,0 +1,23 @@
+[
+ {
+  "weapon": "gb_spearman_spear",
+  "ok": true,
+  "angle": 0.0,
+  "palm_surf": 4.9664536491036415,
+  "bone_surf": 6.811533588916063,
+  "checks": [
+   [
+    "angle 0.000 deg",
+    true
+   ],
+   [
+    "stand-off 4.97 mm vs his 4.97",
+    true
+   ],
+   [
+    "0 verts in the body, deepest 0.0 mm vs his 0.0, was 0.0 (allowed 242.5)",
+    true
+   ]
+  ]
+ }
+]

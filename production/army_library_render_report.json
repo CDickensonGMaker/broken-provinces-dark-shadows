@@ -1,0 +1,941 @@
+{
+ "horde": {
+  "cell_width_m": 2.2675,
+  "columns": 7,
+  "elevation_deg": 30.0,
+  "figures": [
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t1a",
+    "px": [
+     185,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t1b",
+    "px": [
+     490,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t2a",
+    "px": [
+     795,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t2b",
+    "px": [
+     1100,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t2c",
+    "px": [
+     1405,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t3a",
+    "px": [
+     1710,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t3b",
+    "px": [
+     2015,
+     288
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t3c",
+    "px": [
+     185,
+     566
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman",
+    "px": [
+     490,
+     566
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t4b",
+    "px": [
+     795,
+     566
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t4c",
+    "px": [
+     1100,
+     566
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t5a",
+    "px": [
+     1405,
+     566
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t5b",
+    "px": [
+     1710,
+     566
+    ]
+   },
+   {
+    "height_px": 229,
+    "key": "goblin_spearman_t5c",
+    "px": [
+     2015,
+     566
+    ]
+   },
+   {
+    "height_px": 247,
+    "key": "goblin_cavalry_wolf",
+    "px": [
+     185,
+     843
+    ]
+   },
+   {
+    "height_px": 218,
+    "key": "orc_bruiser_t1a",
+    "px": [
+     490,
+     843
+    ]
+   },
+   {
+    "height_px": 218,
+    "key": "orc_bruiser_t1b",
+    "px": [
+     795,
+     843
+    ]
+   },
+   {
+    "height_px": 223,
+    "key": "orc_bruiser_t2a",
+    "px": [
+     1100,
+     843
+    ]
+   },
+   {
+    "height_px": 223,
+    "key": "orc_bruiser_t2b",
+    "px": [
+     1405,
+     843
+    ]
+   },
+   {
+    "height_px": 223,
+    "key": "orc_bruiser_t2c",
+    "px": [
+     1710,
+     843
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser",
+    "px": [
+     2015,
+     843
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t3b",
+    "px": [
+     185,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t3c",
+    "px": [
+     490,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t4a",
+    "px": [
+     795,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t4b",
+    "px": [
+     1100,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t4c",
+    "px": [
+     1405,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t5a",
+    "px": [
+     1710,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t5b",
+    "px": [
+     2015,
+     1121
+    ]
+   },
+   {
+    "height_px": 224,
+    "key": "orc_bruiser_t5c",
+    "px": [
+     185,
+     1399
+    ]
+   },
+   {
+    "height_px": 228,
+    "key": "horde_cavalry_boar",
+    "px": [
+     490,
+     1399
+    ]
+   }
+  ],
+  "median_figure_height_px": 229,
+  "png": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\army_library_horde.png",
+  "race": "horde",
+  "row_pitch_m": 4.1272,
+  "size": [
+   2200,
+   1452
+  ]
+ },
+ "human_empire": {
+  "cell_width_m": 3.3685,
+  "columns": 8,
+  "elevation_deg": 30.0,
+  "figures": [
+   {
+    "height_px": 129,
+    "key": "human_archer",
+    "px": [
+     152,
+     297
+    ]
+   },
+   {
+    "height_px": 129,
+    "key": "human_archer_t3",
+    "px": [
+     421,
+     297
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_crossbowman_t1",
+    "px": [
+     689,
+     297
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_crossbowman",
+    "px": [
+     957,
+     297
+    ]
+   },
+   {
+    "height_px": 129,
+    "key": "human_hired_captain",
+    "px": [
+     1226,
+     297
+    ]
+   },
+   {
+    "height_px": 153,
+    "key": "human_hooked_polearms",
+    "px": [
+     1494,
+     297
+    ]
+   },
+   {
+    "height_px": 153,
+    "key": "human_hooked_polearms_t3",
+    "px": [
+     1763,
+     297
+    ]
+   },
+   {
+    "height_px": 221,
+    "key": "human_knight",
+    "px": [
+     2031,
+     297
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_longblades",
+    "px": [
+     152,
+     549
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_longblades_t4",
+    "px": [
+     421,
+     549
+    ]
+   },
+   {
+    "height_px": 127,
+    "key": "human_lord_warden",
+    "px": [
+     689,
+     549
+    ]
+   },
+   {
+    "height_px": 131,
+    "key": "human_musketeer_t2",
+    "px": [
+     957,
+     549
+    ]
+   },
+   {
+    "height_px": 131,
+    "key": "human_musketeer",
+    "px": [
+     1226,
+     549
+    ]
+   },
+   {
+    "height_px": 190,
+    "key": "human_provincial_spears_t1",
+    "px": [
+     1494,
+     549
+    ]
+   },
+   {
+    "height_px": 190,
+    "key": "human_provincial_spears",
+    "px": [
+     1763,
+     549
+    ]
+   },
+   {
+    "height_px": 190,
+    "key": "human_provincial_spears_t3",
+    "px": [
+     2031,
+     549
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_provincial_swords_t2",
+    "px": [
+     152,
+     801
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_provincial_swords",
+    "px": [
+     421,
+     801
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_siege_crew",
+    "px": [
+     689,
+     801
+    ]
+   },
+   {
+    "height_px": 192,
+    "key": "human_spearman",
+    "px": [
+     957,
+     801
+    ]
+   },
+   {
+    "height_px": 165,
+    "key": "human_spearman_armoured",
+    "px": [
+     1226,
+     801
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_sword_shield_t3",
+    "px": [
+     1494,
+     801
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_sword_shield",
+    "px": [
+     1763,
+     801
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_swordsman",
+    "px": [
+     2031,
+     801
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_town_shieldmen",
+    "px": [
+     152,
+     1053
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_town_shieldmen_t3",
+    "px": [
+     421,
+     1053
+    ]
+   },
+   {
+    "height_px": 126,
+    "key": "human_town_shieldmen_t4",
+    "px": [
+     689,
+     1053
+    ]
+   },
+   {
+    "height_px": 176,
+    "key": "human_village_levy",
+    "px": [
+     957,
+     1053
+    ]
+   },
+   {
+    "height_px": 176,
+    "key": "human_village_levy_t2",
+    "px": [
+     1226,
+     1053
+    ]
+   },
+   {
+    "height_px": 234,
+    "key": "human_cavalry",
+    "px": [
+     1494,
+     1053
+    ]
+   },
+   {
+    "height_px": 143,
+    "key": "human_cavalry_archer",
+    "px": [
+     1763,
+     1053
+    ]
+   },
+   {
+    "height_px": 165,
+    "key": "human_cavalry_knight_arming_sword",
+    "px": [
+     2031,
+     1053
+    ]
+   },
+   {
+    "height_px": 160,
+    "key": "human_cavalry_knight_horseman_axe",
+    "px": [
+     152,
+     1305
+    ]
+   },
+   {
+    "height_px": 228,
+    "key": "human_cavalry_knight_lance",
+    "px": [
+     421,
+     1305
+    ]
+   },
+   {
+    "height_px": 144,
+    "key": "human_cavalry_knight_lance_charge",
+    "px": [
+     689,
+     1305
+    ]
+   },
+   {
+    "height_px": 196,
+    "key": "human_cavalry_knight_spear",
+    "px": [
+     957,
+     1305
+    ]
+   },
+   {
+    "height_px": 144,
+    "key": "human_cavalry_knight_spear_charge",
+    "px": [
+     1226,
+     1305
+    ]
+   },
+   {
+    "height_px": 144,
+    "key": "human_cavalry_provincial_swords",
+    "px": [
+     1494,
+     1305
+    ]
+   }
+  ],
+  "median_figure_height_px": 143,
+  "png": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\army_library_human_empire.png",
+  "race": "human_empire",
+  "row_pitch_m": 6.3244,
+  "size": [
+   2200,
+   1361
+  ]
+ },
+ "lizardmen": {
+  "cell_width_m": 2.8529,
+  "columns": 5,
+  "elevation_deg": 30.0,
+  "figures": [
+   {
+    "height_px": 362,
+    "key": "lizard_mistfen_hunter",
+    "px": [
+     243,
+     424
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizard_mistfen_hunter_b",
+    "px": [
+     671,
+     424
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizard_mistfen_hunter_c",
+    "px": [
+     1100,
+     424
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizard_sunscale_vanguard",
+    "px": [
+     1529,
+     424
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizard_sunscale_vanguard_b",
+    "px": [
+     1957,
+     424
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizard_sunscale_vanguard_c",
+    "px": [
+     243,
+     877
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizardman_spearman",
+    "px": [
+     671,
+     877
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizardman_spearman_b",
+    "px": [
+     1100,
+     877
+    ]
+   },
+   {
+    "height_px": 362,
+    "key": "lizardman_spearman_c",
+    "px": [
+     1529,
+     877
+    ]
+   },
+   {
+    "height_px": 244,
+    "key": "lizard_cavalry_drake",
+    "px": [
+     1957,
+     877
+    ]
+   },
+   {
+    "height_px": 234,
+    "key": "lizard_cavalry_drake_spearonly",
+    "px": [
+     243,
+     1331
+    ]
+   }
+  ],
+  "median_figure_height_px": 362,
+  "png": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\army_library_lizardmen.png",
+  "race": "lizardmen",
+  "row_pitch_m": 6.0389,
+  "size": [
+   2200,
+   1511
+  ]
+ },
+ "tegnar": {
+  "cell_width_m": 3.171,
+  "columns": 6,
+  "elevation_deg": 30.0,
+  "figures": [
+   {
+    "height_px": 285,
+    "key": "tegnar_umen_rider_t1a",
+    "px": [
+     214,
+     412
+    ]
+   },
+   {
+    "height_px": 285,
+    "key": "tegnar_umen_rider_t1b",
+    "px": [
+     569,
+     412
+    ]
+   },
+   {
+    "height_px": 285,
+    "key": "tegnar_umen_rider_t1c",
+    "px": [
+     923,
+     412
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_t2a",
+    "px": [
+     1277,
+     412
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_t2b",
+    "px": [
+     1631,
+     412
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_t2c",
+    "px": [
+     1986,
+     412
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_t3a",
+    "px": [
+     214,
+     812
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_t3b",
+    "px": [
+     569,
+     812
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_t3c",
+    "px": [
+     923,
+     812
+    ]
+   },
+   {
+    "height_px": 296,
+    "key": "tegnar_umen_rider_signed",
+    "px": [
+     1277,
+     812
+    ]
+   },
+   {
+    "height_px": 375,
+    "key": "tegnar_cavalry_umen_rider",
+    "px": [
+     1631,
+     812
+    ]
+   }
+  ],
+  "median_figure_height_px": 296,
+  "png": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\army_library_tegnar.png",
+  "race": "tegnar",
+  "row_pitch_m": 7.1585,
+  "size": [
+   2200,
+   875
+  ]
+ },
+ "undead": {
+  "cell_width_m": 2.1658,
+  "columns": 6,
+  "elevation_deg": 30.0,
+  "figures": [
+   {
+    "height_px": 258,
+    "key": "undead_barrowward",
+    "px": [
+     205,
+     373
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_barrowward_b",
+    "px": [
+     564,
+     373
+    ]
+   },
+   {
+    "height_px": 270,
+    "key": "undead_barrowward_c",
+    "px": [
+     923,
+     373
+    ]
+   },
+   {
+    "height_px": 259,
+    "key": "undead_gibbet_risen",
+    "px": [
+     1282,
+     373
+    ]
+   },
+   {
+    "height_px": 259,
+    "key": "undead_gibbet_risen_b",
+    "px": [
+     1641,
+     373
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_revenant_CUT",
+    "px": [
+     2000,
+     373
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_skeleton_t1",
+    "px": [
+     205,
+     761
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_skeleton_t1_b",
+    "px": [
+     564,
+     761
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_skeleton_t1_c",
+    "px": [
+     923,
+     761
+    ]
+   },
+   {
+    "height_px": 264,
+    "key": "undead_skeleton_t2",
+    "px": [
+     1282,
+     761
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_skeleton_t2_b",
+    "px": [
+     1641,
+     761
+    ]
+   },
+   {
+    "height_px": 264,
+    "key": "undead_skeleton_t2_c",
+    "px": [
+     2000,
+     761
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_skeleton",
+    "px": [
+     205,
+     1148
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_vespera_risen",
+    "px": [
+     564,
+     1148
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_vespera_risen_b",
+    "px": [
+     923,
+     1148
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_vespera_shrouded",
+    "px": [
+     1282,
+     1148
+    ]
+   },
+   {
+    "height_px": 258,
+    "key": "undead_vespera_shrouded_b",
+    "px": [
+     1641,
+     1148
+    ]
+   },
+   {
+    "height_px": 351,
+    "key": "undead_cavalry_skeleton",
+    "px": [
+     2000,
+     1149
+    ]
+   }
+  ],
+  "median_figure_height_px": 258,
+  "png": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\army_library_undead.png",
+  "race": "undead",
+  "row_pitch_m": 4.6747,
+  "size": [
+   2200,
+   1204
+  ]
+ }
+}

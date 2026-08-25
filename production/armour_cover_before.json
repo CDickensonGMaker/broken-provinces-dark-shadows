@@ -1,0 +1,94 @@
+{
+ "swordsman": {
+  "he_swordsman_mail_shirt": 0.0,
+  "he_swordsman_belt": 0.0,
+  "he_swordsman_pauldron_l": 0.0,
+  "he_swordsman_pauldron_r": 0.0,
+  "he_swordsman_bracer_l": 0.0,
+  "he_swordsman_bracer_r": 0.0
+ },
+ "sword_shield": {
+  "he_sword_shield_cuirass": 0.0,
+  "he_sword_shield_gorget": 0.0,
+  "he_sword_shield_pauldron_l": 0.0,
+  "he_sword_shield_pauldron_r": 0.0,
+  "he_sword_shield_tasset": 0.0,
+  "he_sword_shield_greave_l": 0.0,
+  "he_sword_shield_greave_r": 0.0
+ },
+ "archer": {
+  "he_archer_jerkin": 0.0,
+  "he_archer_belt": 0.0,
+  "he_archer_bracer_l": 0.0,
+  "he_archer_bracer_r": 0.0
+ },
+ "crossbowman": {
+  "he_crossbowman_jerkin": 0.0,
+  "he_crossbowman_belt": 0.0,
+  "he_crossbowman_bracer_l": 0.0,
+  "he_crossbowman_bracer_r": 0.0
+ },
+ "musketeer": {
+  "he_musketeer_cuirass": 0.0,
+  "he_musketeer_gorget": 0.0
+ },
+ "siege_crew": {
+  "he_siege_crew_belt": 0.0
+ },
+ "spearman_armoured": {
+  "he_spearman_armoured_jerkin": 0.0,
+  "he_spearman_armoured_belt": 0.0,
+  "he_spearman_armoured_bracer_l": 0.0,
+  "he_spearman_armoured_bracer_r": 0.0
+ },
+ "knight": {
+  "he_knight_cuirass": 0.0,
+  "he_knight_gorget": 0.0,
+  "he_knight_pauldron_l": 0.0,
+  "he_knight_pauldron_r": 0.0,
+  "he_knight_tasset": 0.0,
+  "he_knight_cuisse_l": 0.0,
+  "he_knight_cuisse_r": 0.0,
+  "he_knight_greave_l": 0.0,
+  "he_knight_greave_r": 0.0,
+  "he_knight_bracer_l": 0.0,
+  "he_knight_bracer_r": 0.0
+ },
+ "village_levy": {
+  "he_village_levy_belt": 0.0
+ },
+ "provincial_spears": {
+  "he_provincial_spears_jerkin": 0.0,
+  "he_provincial_spears_belt": 0.0,
+  "he_provincial_spears_bracer_l": 0.0,
+  "he_provincial_spears_bracer_r": 0.0
+ },
+ "provincial_swords": {
+  "he_provincial_swords_mail_shirt": 0.0,
+  "he_provincial_swords_belt": 0.0,
+  "he_provincial_swords_pauldron_l": 0.0,
+  "he_provincial_swords_pauldron_r": 0.0,
+  "he_provincial_swords_bracer_l": 0.0,
+  "he_provincial_swords_bracer_r": 0.0
+ },
+ "town_shieldmen": {
+  "he_town_shieldmen_jerkin": 0.0,
+  "he_town_shieldmen_belt": 0.0,
+  "he_town_shieldmen_bracer_l": 0.0,
+  "he_town_shieldmen_bracer_r": 0.0
+ },
+ "hooked_polearms": {
+  "he_hooked_polearms_jerkin": 0.0,
+  "he_hooked_polearms_belt": 0.0,
+  "he_hooked_polearms_bracer_l": 0.0,
+  "he_hooked_polearms_bracer_r": 0.0
+ },
+ "longblades": {
+  "he_longblades_mail_shirt": 0.0,
+  "he_longblades_belt": 0.0,
+  "he_longblades_pauldron_l": 0.0,
+  "he_longblades_pauldron_r": 0.0,
+  "he_longblades_bracer_l": 0.0,
+  "he_longblades_bracer_r": 0.0
+ }
+}

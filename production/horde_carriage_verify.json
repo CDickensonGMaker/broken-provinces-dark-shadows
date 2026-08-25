@@ -1,0 +1,310 @@
+{
+ "rows": [
+  {
+   "race": "orc",
+   "gate": "every pose bone QUATERNION",
+   "pass": true,
+   "value": [
+    "QUATERNION"
+   ]
+  },
+  {
+   "race": "orc",
+   "gate": "clip present: OR_sword_idle",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "fake user: OR_sword_idle",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "keys rotation on every bone: OR_sword_idle",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "keys LOCATION on every bone: OR_sword_idle",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "clip present: OR_sword_walk",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "fake user: OR_sword_walk",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "keys rotation on every bone: OR_sword_walk",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "keys LOCATION on every bone: OR_sword_walk",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "clip present: OR_sword_attack",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "fake user: OR_sword_attack",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "keys rotation on every bone: OR_sword_attack",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "keys LOCATION on every bone: OR_sword_attack",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "clip present: OR_sword_attack_warcry",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "fake user: OR_sword_attack_warcry",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "orc",
+   "gate": "keys rotation on every bone: OR_sword_attack_warcry",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "keys LOCATION on every bone: OR_sword_attack_warcry",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "orc",
+   "gate": "HIS carriage reproduced (per bone)",
+   "pass": true,
+   "value": "max 0.000000 deg at  (threshold 0.5)"
+  },
+  {
+   "race": "orc",
+   "gate": "HIS carriage reproduced (location)",
+   "pass": true,
+   "value": "max 0.000000788 rig-units at mixamorig:LeftForeArm"
+  },
+  {
+   "race": "orc",
+   "gate": "clip actually moves: OR_sword_idle",
+   "pass": true,
+   "value": "max 84.098 deg across 3 sampled frames"
+  },
+  {
+   "race": "orc",
+   "gate": "clip actually moves: OR_sword_walk",
+   "pass": true,
+   "value": "max 36.802 deg across 3 sampled frames"
+  },
+  {
+   "race": "orc",
+   "gate": "clip actually moves: OR_sword_attack",
+   "pass": true,
+   "value": "max 101.000 deg across 3 sampled frames"
+  },
+  {
+   "race": "orc",
+   "gate": "clip actually moves: OR_sword_attack_warcry",
+   "pass": true,
+   "value": "max 114.333 deg across 3 sampled frames"
+  },
+  {
+   "race": "goblin",
+   "gate": "every pose bone QUATERNION",
+   "pass": true,
+   "value": [
+    "QUATERNION"
+   ]
+  },
+  {
+   "race": "goblin",
+   "gate": "clip present: GB_spear_idle",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "fake user: GB_spear_idle",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "keys rotation on every bone: GB_spear_idle",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "keys LOCATION on every bone: GB_spear_idle",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip present: GB_spear_walk",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "fake user: GB_spear_walk",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "keys rotation on every bone: GB_spear_walk",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "keys LOCATION on every bone: GB_spear_walk",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip present: GB_spear_scurry",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "fake user: GB_spear_scurry",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "keys rotation on every bone: GB_spear_scurry",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "keys LOCATION on every bone: GB_spear_scurry",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip present: GB_spear_attack",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "fake user: GB_spear_attack",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "keys rotation on every bone: GB_spear_attack",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "keys LOCATION on every bone: GB_spear_attack",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip present: GB_spear_attack_hop",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "fake user: GB_spear_attack_hop",
+   "pass": true,
+   "value": true
+  },
+  {
+   "race": "goblin",
+   "gate": "keys rotation on every bone: GB_spear_attack_hop",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "keys LOCATION on every bone: GB_spear_attack_hop",
+   "pass": true,
+   "value": "41 of 41"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip actually moves: GB_spear_idle",
+   "pass": true,
+   "value": "max 7.902 deg across 3 sampled frames"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip actually moves: GB_spear_walk",
+   "pass": true,
+   "value": "max 40.498 deg across 3 sampled frames"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip actually moves: GB_spear_scurry",
+   "pass": true,
+   "value": "max 38.458 deg across 3 sampled frames"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip actually moves: GB_spear_attack",
+   "pass": true,
+   "value": "max 36.768 deg across 3 sampled frames"
+  },
+  {
+   "race": "goblin",
+   "gate": "clip actually moves: GB_spear_attack_hop",
+   "pass": true,
+   "value": "max 36.768 deg across 3 sampled frames"
+  },
+  {
+   "race": "library",
+   "gate": "human_empire_units.blend untouched",
+   "pass": true,
+   "value": "0da330038228485893c72c26f517e5f544386cc479a745e7a4bd898f85235f23",
+   "note": "sha256 of the file this run never opened for writing"
+  }
+ ],
+ "fails": 0
+}

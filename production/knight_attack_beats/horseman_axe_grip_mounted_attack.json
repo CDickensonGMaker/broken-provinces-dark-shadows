@@ -1,0 +1,32 @@
+{
+ "provenance": "placed by hand, Caleb 2026-08-23, mounted axe attack grip, PSXRig_knight.004, human_review_scene | AMENDED 2026-08-24 by his floating-weapon law: translation-only snap to the fist (angles his, position at hand), was 116.5/81.0 mm off",
+ "LOCKED": true,
+ "slot": "grip_mounted_attack",
+ "parent": "mixamorig:RightHand",
+ "matrix_basis": [
+  [
+   0.11639397591352463,
+   0.17826595902442932,
+   0.9770739078521729,
+   -0.002422332763671875
+  ],
+  [
+   0.9930448532104492,
+   -0.003334421431645751,
+   -0.11768823117017746,
+   -0.022115707397460938
+  ],
+  [
+   -0.01772189512848854,
+   0.9839766025543213,
+   -0.17741428315639496,
+   -0.05534934997558594
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "scene": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\human_review_scene.blend",
+ "rows": [
+  {
+   "gate": "libraries.load dragged nothing",
+   "pass": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "gate": "material lists unchanged on every mesh",
+   "pass": true,
+   "value": "0 meshes drifted",
+   "note": "[]"
+  },
+  {
+   "gate": "no mesh appeared or vanished",
+   "pass": true,
+   "value": "702 -> 702",
+   "note": ""
+  },
+  {
+   "gate": "ladder collision-free across the clip",
+   "pass": true,
+   "value": "0 overlaps over frames [1, 53, 106, 160]",
+   "note": "[]"
+  },
+  {
+   "gate": "figure depth (diagnostic)",
+   "pass": true,
+   "value": "max 1.217 m (HL_orc_t5a_rig), min 0.827 m",
+   "note": "the ledger's 2.10 m armed-orc depth is why the rows sit at y=19.0 and 21.3 rather than 18 and 20"
+  }
+ ],
+ "assigned": {
+  "HL_goblin_t1a_rig": "GB_spear_idle",
+  "HL_goblin_t1b_rig": "GB_spear_idle",
+  "HL_goblin_t2a_rig": "GB_spear_idle",
+  "HL_goblin_t2b_rig": "GB_spear_idle",
+  "HL_goblin_t2c_rig": "GB_spear_idle",
+  "HL_goblin_t3a_rig": "GB_spear_idle",
+  "HL_goblin_t3b_rig": "GB_spear_idle",
+  "HL_goblin_t3c_rig": "GB_spear_idle",
+  "HL_goblin_t4a_rig": "GB_spear_idle",
+  "HL_goblin_t4b_rig": "GB_spear_idle",
+  "HL_goblin_t4c_rig": "GB_spear_idle",
+  "HL_goblin_t5a_rig": "GB_spear_idle",
+  "HL_goblin_t5b_rig": "GB_spear_idle",
+  "HL_goblin_t5c_rig": "GB_spear_idle",
+  "HL_orc_t1a_rig": "OR_sword_idle",
+  "HL_orc_t1b_rig": "OR_sword_idle",
+  "HL_orc_t2a_rig": "OR_sword_idle",
+  "HL_orc_t2b_rig": "OR_sword_idle",
+  "HL_orc_t2c_rig": "OR_sword_idle",
+  "HL_orc_t3a_rig": "OR_sword_idle",
+  "HL_orc_t3b_rig": "OR_sword_idle",
+  "HL_orc_t3c_rig": "OR_sword_idle",
+  "HL_orc_t4a_rig": "OR_sword_idle",
+  "HL_orc_t4b_rig": "OR_sword_idle",
+  "HL_orc_t4c_rig": "OR_sword_idle",
+  "HL_orc_t5a_rig": "OR_sword_idle",
+  "HL_orc_t5b_rig": "OR_sword_idle",
+  "HL_orc_t5c_rig": "OR_sword_idle"
+ },
+ "swept": [
+  "GB_spear_attack",
+  "GB_spear_attack_hop",
+  "GB_spear_idle",
+  "GB_spear_scurry",
+  "GB_spear_walk",
+  "OR_sword_attack",
+  "OR_sword_attack_warcry",
+  "OR_sword_idle",
+  "OR_sword_walk"
+ ],
+ "dragged": []
+}

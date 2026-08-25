@@ -1,0 +1,36 @@
+[
+ {
+  "weapon": "tg_umen_rider_sabre",
+  "ok": true,
+  "angle": 0.0,
+  "palm_surf": 103.90601307153702,
+  "bone_surf": 74.71675425767899,
+  "checks": [
+   [
+    "grip channels vs his LOCKED master (tegnar_war_sabre_grip.json) max|d| 5.96e-08 (<= 1e-6)",
+    true
+   ],
+   [
+    "stand-off 103.91 mm, his own hand delivers 103.91 (<= 5.0)",
+    true
+   ],
+   [
+    "6 verts in the body, deepest 68.8 mm vs his 24.4, was 96.4 (allowed 469.7)",
+    true
+   ]
+  ],
+  "verdict": "PASS",
+  "baseline": "HIS LOCKED MASTER production/tegnar_grips/tegnar_war_sabre_grip.json",
+  "locked_master": "production/tegnar_grips/tegnar_war_sabre_grip.json",
+  "max_abs_delta_vs_his_hand": 5.960464477539063e-08
+ },
+ {
+  "_gate": "tegnar_units.blend",
+  "checked": 1,
+  "failed": 0,
+  "verdict": "PASS",
+  "baseline_note": "A weapon with a LOCKED hand-placed master is gated on a byte diff against that file, re-read every run; the derived human-x-scale target is reported beside it because his hand superseded it (re-baselined 2026-08-25).",
+  "tool": "tools/blender/units/gate_palm_grips.py",
+  "read_only": "this gate never writes a blend"
+ }
+]

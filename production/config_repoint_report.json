@@ -1,0 +1,3338 @@
+{
+ "tool": "agent pass, 2026-08-25 -- config anim re-point to the derived race clip sets",
+ "scope": "tools/blender/units/configs/*.json for undead, lizard, horde ONLY. No .blend written. tegnar and human configs untouched.",
+ "source_of_truth": {
+  "lizard": "production/lizard_tail_layer_build.json (13 HE_->LZ_ pairs)",
+  "undead": "production/undead_personality_report.json (23 UD_* clips)",
+  "horde": "production/horde_carriage_rebake_report.json (4 OR_* + 5 GB_*)",
+  "blend_inventory": "read READ-ONLY from the four foot blends; sha256 re-checked after the pass and bit-identical"
+ },
+ "blend_inventory": {
+  "undead_army_units.blend": {
+   "n_actions": 23,
+   "actions": [
+    "UD_attack_sword",
+    "UD_death_back",
+    "UD_death_front",
+    "UD_death_left",
+    "UD_death_right",
+    "UD_hit_react",
+    "UD_idle",
+    "UD_sword_attack",
+    "UD_sword_attack_b",
+    "UD_sword_attack_c",
+    "UD_sword_attack_d",
+    "UD_sword_attack_e",
+    "UD_sword_block",
+    "UD_sword_death",
+    "UD_sword_idle",
+    "UD_sword_prime",
+    "UD_sword_run",
+    "UD_sword_walk",
+    "UD_turn_left",
+    "UD_turn_right",
+    "UD_unarmed_idle",
+    "UD_unarmed_run",
+    "UD_unarmed_walk"
+   ],
+   "sha16": "a4c8aa87df8e589a"
+  },
+  "lizardmen_units.blend": {
+   "n_actions": 14,
+   "actions": [
+    "CLIP_tail_sway",
+    "LZ_death_back",
+    "LZ_death_front",
+    "LZ_death_left",
+    "LZ_death_right",
+    "LZ_hit_react",
+    "LZ_pole_idle",
+    "LZ_pole_run",
+    "LZ_pole_walk",
+    "LZ_polearm_thrust",
+    "LZ_shoulder_idle",
+    "LZ_shoulder_march",
+    "LZ_turn_left",
+    "LZ_turn_right"
+   ],
+   "sha16": "39044bcbd01d4f90"
+  },
+  "horde_units.blend": {
+   "n_actions": 7,
+   "actions": [
+    "CLIP_attack",
+    "CLIP_idle",
+    "CLIP_walk",
+    "OR_sword_attack",
+    "OR_sword_attack_warcry",
+    "OR_sword_idle",
+    "OR_sword_walk"
+   ],
+   "sha16": "24946f8b3c4bebfe"
+  },
+  "goblin_units.blend": {
+   "n_actions": 9,
+   "actions": [
+    "CLIP_attack",
+    "CLIP_idle",
+    "CLIP_scurry",
+    "CLIP_walk",
+    "GB_spear_attack",
+    "GB_spear_attack_hop",
+    "GB_spear_idle",
+    "GB_spear_scurry",
+    "GB_spear_walk"
+   ],
+   "sha16": "b51b7e887b356720"
+  }
+ },
+ "configs": {
+  "2_undead_skeleton.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 33,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 34,
+    "fails": []
+   }
+  },
+  "34_goblin_spearman.json": {
+   "race": "goblin",
+   "anim_old": {
+    "idle": "CLIP_idle",
+    "walk": "CLIP_walk",
+    "run": "CLIP_scurry",
+    "attack": "CLIP_attack"
+   },
+   "anim_new": {
+    "idle": "GB_spear_idle",
+    "walk": "GB_spear_walk",
+    "run": "GB_spear_scurry",
+    "attack": "GB_spear_attack",
+    "attack_variants": [
+     "GB_spear_attack",
+     "GB_spear_attack_hop"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "CLIP_attack",
+     "new": "GB_spear_attack"
+    },
+    "attack_variants": {
+     "old": null,
+     "new": [
+      "GB_spear_attack",
+      "GB_spear_attack_hop"
+     ]
+    },
+    "idle": {
+     "old": "CLIP_idle",
+     "new": "GB_spear_idle"
+    },
+    "run": {
+     "old": "CLIP_scurry",
+     "new": "GB_spear_scurry"
+    },
+    "walk": {
+     "old": "CLIP_walk",
+     "new": "GB_spear_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 74,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 74,
+    "fails": []
+   }
+  },
+  "34_undead_skeleton_t1.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 43,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 44,
+    "fails": []
+   }
+  },
+  "35_undead_skeleton_t2.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 68,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 69,
+    "fails": []
+   }
+  },
+  "36_undead_barrowward.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 84,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 85,
+    "fails": []
+   }
+  },
+  "37_undead_vespera_risen.json": {
+   "race": "undead",
+   "anim_old": {
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right"
+   },
+   "anim_new": {
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "death_front": "UD_death_front",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right"
+   },
+   "changed_verbs": {
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "UD_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 37,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 38,
+    "fails": []
+   }
+  },
+  "38_undead_vespera_shrouded.json": {
+   "race": "undead",
+   "anim_old": {
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right"
+   },
+   "anim_new": {
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "death_front": "UD_death_front",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right"
+   },
+   "changed_verbs": {
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "UD_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 42,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 43,
+    "fails": []
+   }
+  },
+  "39_undead_skeleton_t1_b.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 48,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 49,
+    "fails": []
+   }
+  },
+  "40_undead_skeleton_t1_c.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 48,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 49,
+    "fails": []
+   }
+  },
+  "41_undead_skeleton_t2_b.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 63,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 64,
+    "fails": []
+   }
+  },
+  "42_undead_skeleton_t2_c.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 53,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 54,
+    "fails": []
+   }
+  },
+  "43_undead_barrowward_b.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 84,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 85,
+    "fails": []
+   }
+  },
+  "44_undead_barrowward_c.json": {
+   "race": "undead",
+   "anim_old": {
+    "idle": "HE_sword_idle",
+    "prime": "HE_sword_prime",
+    "attack": "HE_sword_attack",
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "block": "HE_sword_block",
+    "death_front": "HE_sword_death",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "attack_variants": [
+     "HE_sword_attack",
+     "HE_sword_attack_b",
+     "HE_sword_attack_c",
+     "HE_sword_attack_d",
+     "HE_sword_attack_e"
+    ]
+   },
+   "anim_new": {
+    "idle": "UD_sword_idle",
+    "prime": "UD_sword_prime",
+    "attack": "UD_sword_attack",
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "block": "UD_sword_block",
+    "death_front": "UD_sword_death",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right",
+    "attack_variants": [
+     "UD_sword_attack",
+     "UD_sword_attack_b",
+     "UD_sword_attack_c",
+     "UD_sword_attack_d",
+     "UD_sword_attack_e"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_sword_attack",
+     "new": "UD_sword_attack"
+    },
+    "attack_variants": {
+     "old": [
+      "HE_sword_attack",
+      "HE_sword_attack_b",
+      "HE_sword_attack_c",
+      "HE_sword_attack_d",
+      "HE_sword_attack_e"
+     ],
+     "new": [
+      "UD_sword_attack",
+      "UD_sword_attack_b",
+      "UD_sword_attack_c",
+      "UD_sword_attack_d",
+      "UD_sword_attack_e"
+     ]
+    },
+    "block": {
+     "old": "HE_sword_block",
+     "new": "UD_sword_block"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_sword_death",
+     "new": "UD_sword_death"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "idle": {
+     "old": "HE_sword_idle",
+     "new": "UD_sword_idle"
+    },
+    "prime": {
+     "old": "HE_sword_prime",
+     "new": "UD_sword_prime"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 94,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 95,
+    "fails": []
+   }
+  },
+  "45_undead_vespera_risen_b.json": {
+   "race": "undead",
+   "anim_old": {
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right"
+   },
+   "anim_new": {
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "death_front": "UD_death_front",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right"
+   },
+   "changed_verbs": {
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "UD_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 32,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 33,
+    "fails": []
+   }
+  },
+  "46_undead_vespera_shrouded_b.json": {
+   "race": "undead",
+   "anim_old": {
+    "walk": "HE_sword_walk",
+    "run": "HE_sword_run",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right"
+   },
+   "anim_new": {
+    "walk": "UD_sword_walk",
+    "run": "UD_sword_run",
+    "death_front": "UD_death_front",
+    "death_back": "UD_death_back",
+    "death_left": "UD_death_left",
+    "death_right": "UD_death_right",
+    "hit": "UD_hit_react",
+    "turn_left": "UD_turn_left",
+    "turn_right": "UD_turn_right"
+   },
+   "changed_verbs": {
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "UD_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "UD_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "UD_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "UD_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "UD_hit_react"
+    },
+    "run": {
+     "old": "HE_sword_run",
+     "new": "UD_sword_run"
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "UD_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "UD_turn_right"
+    },
+    "walk": {
+     "old": "HE_sword_walk",
+     "new": "UD_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 42,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 43,
+    "fails": []
+   }
+  },
+  "4_orc_bruiser.json": {
+   "race": "orc",
+   "anim_old": {
+    "idle": "CLIP_idle",
+    "walk": "CLIP_walk",
+    "attack": "CLIP_attack"
+   },
+   "anim_new": {
+    "idle": "OR_sword_idle",
+    "walk": "OR_sword_walk",
+    "attack": "OR_sword_attack",
+    "attack_variants": [
+     "OR_sword_attack",
+     "OR_sword_attack_warcry"
+    ]
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "CLIP_attack",
+     "new": "OR_sword_attack"
+    },
+    "attack_variants": {
+     "old": null,
+     "new": [
+      "OR_sword_attack",
+      "OR_sword_attack_warcry"
+     ]
+    },
+    "idle": {
+     "old": "CLIP_idle",
+     "new": "OR_sword_idle"
+    },
+    "walk": {
+     "old": "CLIP_walk",
+     "new": "OR_sword_walk"
+    }
+   },
+   "dropped_keys": [],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 52,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": false,
+    "rows": 52,
+    "fails": [
+     "torso pitch persists across OR_sword_idle (drift <= 30 deg)"
+    ]
+   }
+  },
+  "5_lizardman_spearman.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 54,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 55,
+    "fails": []
+   }
+  },
+  "60_lizard_mistfen_hunter.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 33,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 34,
+    "fails": []
+   }
+  },
+  "61_lizard_mistfen_hunter_b.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 38,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 39,
+    "fails": []
+   }
+  },
+  "62_lizard_mistfen_hunter_c.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 33,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 34,
+    "fails": []
+   }
+  },
+  "63_lizardman_spearman_b.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 49,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 50,
+    "fails": []
+   }
+  },
+  "64_lizardman_spearman_c.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 54,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 55,
+    "fails": []
+   }
+  },
+  "65_lizard_sunscale_vanguard.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 59,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 60,
+    "fails": []
+   }
+  },
+  "66_lizard_sunscale_vanguard_b.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 49,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 50,
+    "fails": []
+   }
+  },
+  "67_lizard_sunscale_vanguard_c.json": {
+   "race": "lizard",
+   "anim_old": {
+    "idle": "HE_shoulder_idle",
+    "march": "HE_shoulder_march",
+    "ready": "HE_pole_idle",
+    "walk": "HE_pole_walk",
+    "run": "HE_pole_run",
+    "attack": "HE_polearm_thrust",
+    "death_front": "HE_death_front",
+    "death_back": "HE_death_back",
+    "death_left": "HE_death_left",
+    "death_right": "HE_death_right",
+    "hit": "HE_hit_react",
+    "turn_left": "HE_turn_left",
+    "turn_right": "HE_turn_right",
+    "tail": "CLIP_tail_sway"
+   },
+   "anim_new": {
+    "idle": "LZ_shoulder_idle",
+    "march": "LZ_shoulder_march",
+    "ready": "LZ_pole_idle",
+    "walk": "LZ_pole_walk",
+    "run": "LZ_pole_run",
+    "attack": "LZ_polearm_thrust",
+    "death_front": "LZ_death_front",
+    "death_back": "LZ_death_back",
+    "death_left": "LZ_death_left",
+    "death_right": "LZ_death_right",
+    "hit": "LZ_hit_react",
+    "turn_left": "LZ_turn_left",
+    "turn_right": "LZ_turn_right"
+   },
+   "changed_verbs": {
+    "attack": {
+     "old": "HE_polearm_thrust",
+     "new": "LZ_polearm_thrust"
+    },
+    "death_back": {
+     "old": "HE_death_back",
+     "new": "LZ_death_back"
+    },
+    "death_front": {
+     "old": "HE_death_front",
+     "new": "LZ_death_front"
+    },
+    "death_left": {
+     "old": "HE_death_left",
+     "new": "LZ_death_left"
+    },
+    "death_right": {
+     "old": "HE_death_right",
+     "new": "LZ_death_right"
+    },
+    "hit": {
+     "old": "HE_hit_react",
+     "new": "LZ_hit_react"
+    },
+    "idle": {
+     "old": "HE_shoulder_idle",
+     "new": "LZ_shoulder_idle"
+    },
+    "march": {
+     "old": "HE_shoulder_march",
+     "new": "LZ_shoulder_march"
+    },
+    "ready": {
+     "old": "HE_pole_idle",
+     "new": "LZ_pole_idle"
+    },
+    "run": {
+     "old": "HE_pole_run",
+     "new": "LZ_pole_run"
+    },
+    "tail": {
+     "old": "CLIP_tail_sway",
+     "new": null
+    },
+    "turn_left": {
+     "old": "HE_turn_left",
+     "new": "LZ_turn_left"
+    },
+    "turn_right": {
+     "old": "HE_turn_right",
+     "new": "LZ_turn_right"
+    },
+    "walk": {
+     "old": "HE_pole_walk",
+     "new": "LZ_pole_walk"
+    }
+   },
+   "dropped_keys": [
+    "tail"
+   ],
+   "keys_touched": [
+    "anim",
+    "anim_note"
+   ],
+   "gate_before": {
+    "ok": true,
+    "rows": 54,
+    "fails": []
+   },
+   "gate_after": {
+    "ok": true,
+    "rows": 55,
+    "fails": []
+   }
+  }
+ },
+ "counts": {
+  "configs_edited": 25,
+  "undead": 14,
+  "lizard": 9,
+  "orc": 1,
+  "goblin": 1
+ },
+ "baker_guard": {
+  "note": "bake_bone_vat.race_clip_set() called directly with a synthetic per-race spec -- the REAL guard code path (:134 missing-clip, :145 foreign-prefix), not a re-implementation.",
+  "before": {
+   "undead": "config names clips that are not in the blend: ['HE_death_back', 'HE_death_front', 'HE_death_left', 'HE_death_right', 'HE_hit_react', 'HE_sword_attack', 'HE_sword_attack_b', 'HE_sword_attack_c', 'HE_sw",
+   "lizard": "config names clips that are not in the blend: ['HE_death_back', 'HE_death_front', 'HE_death_left', 'HE_death_right', 'HE_hit_react', 'HE_pole_idle', 'HE_pole_run', 'HE_pole_walk', 'HE_polearm_thrust',",
+   "orc": "3 clip(s) named by a config do not carry this race's `OR_` prefix: ['CLIP_attack', 'CLIP_idle', 'CLIP_walk'] -- that is the stale-config case.  Fix the configs, or pass --allow-foreign-clips if the sh",
+   "goblin": "4 clip(s) named by a config do not carry this race's `GB_` prefix: ['CLIP_attack', 'CLIP_idle', 'CLIP_scurry', 'CLIP_walk'] -- that is the stale-config case.  Fix the configs, or pass --allow-foreign-"
+  },
+  "after": {
+   "undead": {
+    "ok": true,
+    "n_used": 22,
+    "orphans": [
+     "UD_idle"
+    ]
+   },
+   "lizard": {
+    "ok": true,
+    "n_used": 13,
+    "orphans": []
+   },
+   "orc": {
+    "ok": true,
+    "n_used": 4,
+    "orphans": []
+   },
+   "goblin": {
+    "ok": true,
+    "n_used": 5,
+    "orphans": []
+   }
+  },
+  "verdict": "4/4 FAIL before -> 4/4 PASS after"
+ },
+ "gates": {
+  "runner": "build_unit.cmd_verify per config (unit_lib.run_gates + grip gate)",
+  "configs_run": 27,
+  "before": {
+   "pass_": 27,
+   "fail": 0,
+   "rows": 1390
+  },
+  "after": {
+   "pass_": 26,
+   "fail": 1,
+   "rows": 1413
+  },
+  "vacuous_rows_replaced": 42,
+  "newly_measured_rows": [
+   {
+    "config": "2_undead_skeleton.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "2_undead_skeleton.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "2_undead_skeleton.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "34_goblin_spearman.json",
+    "row": "stride on GB_spear_walk (race clip, no human reference)",
+    "value": "659.8 mm / 0.7000 = 942.6 mm  -> ENGINE MOVE SPEED x0.7000",
+    "passed": true
+   },
+   {
+    "config": "34_goblin_spearman.json",
+    "row": "stride legs symmetric on GB_spear_walk (<= 12%)",
+    "value": "L 657.1 / R 659.8 mm = 0.4% apart",
+    "passed": true
+   },
+   {
+    "config": "34_goblin_spearman.json",
+    "row": "torso pitch persists across GB_spear_idle (drift <= 30 deg)",
+    "value": "rest +12.85 -> clip mean +37.15 (drift 24.30, range +36.15..+38.91)",
+    "passed": true
+   },
+   {
+    "config": "34_undead_skeleton_t1.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "34_undead_skeleton_t1.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "34_undead_skeleton_t1.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "35_undead_skeleton_t2.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "35_undead_skeleton_t2.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "35_undead_skeleton_t2.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "36_undead_barrowward.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "36_undead_barrowward.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "36_undead_barrowward.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "37_undead_vespera_risen.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "37_undead_vespera_risen.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "38_undead_vespera_shrouded.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "38_undead_vespera_shrouded.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "39_undead_skeleton_t1_b.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "39_undead_skeleton_t1_b.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "39_undead_skeleton_t1_b.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "40_undead_skeleton_t1_c.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "40_undead_skeleton_t1_c.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "40_undead_skeleton_t1_c.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "41_undead_skeleton_t2_b.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "41_undead_skeleton_t2_b.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "41_undead_skeleton_t2_b.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "42_undead_skeleton_t2_c.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "42_undead_skeleton_t2_c.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "42_undead_skeleton_t2_c.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "43_undead_barrowward_b.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "43_undead_barrowward_b.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "43_undead_barrowward_b.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "44_undead_barrowward_c.json",
+    "row": "torso pitch persists across UD_sword_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean +7.81 (drift 10.73, range +4.59..+16.24)",
+    "passed": true
+   },
+   {
+    "config": "44_undead_barrowward_c.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "44_undead_barrowward_c.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "45_undead_vespera_risen_b.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "45_undead_vespera_risen_b.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "46_undead_vespera_shrouded_b.json",
+    "row": "stride legs symmetric on UD_sword_walk (<= 12%)",
+    "value": "L 1048.2 / R 990.0 mm = 5.6% apart",
+    "passed": true
+   },
+   {
+    "config": "46_undead_vespera_shrouded_b.json",
+    "row": "stride on UD_sword_walk (race clip, no human reference)",
+    "value": "1048.2 mm / 1.0000 = 1048.2 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "4_orc_bruiser.json",
+    "row": "stride legs symmetric on OR_sword_walk (<= 12%)",
+    "value": "L 968.4 / R 1083.0 mm = 10.6% apart",
+    "passed": true
+   },
+   {
+    "config": "4_orc_bruiser.json",
+    "row": "torso pitch persists across OR_sword_idle (drift <= 30 deg)",
+    "value": "rest +10.78 -> clip mean +57.86 (drift 47.08, range +49.28..+69.35)",
+    "passed": false
+   },
+   {
+    "config": "4_orc_bruiser.json",
+    "row": "stride on OR_sword_walk (race clip, no human reference)",
+    "value": "1083.0 mm / 1.0500 = 1031.5 mm  -> ENGINE MOVE SPEED x1.0500",
+    "passed": true
+   },
+   {
+    "config": "5_lizardman_spearman.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "5_lizardman_spearman.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "5_lizardman_spearman.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "60_lizard_mistfen_hunter.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "60_lizard_mistfen_hunter.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "60_lizard_mistfen_hunter.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "61_lizard_mistfen_hunter_b.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "61_lizard_mistfen_hunter_b.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "61_lizard_mistfen_hunter_b.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "62_lizard_mistfen_hunter_c.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "62_lizard_mistfen_hunter_c.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "62_lizard_mistfen_hunter_c.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "63_lizardman_spearman_b.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "63_lizardman_spearman_b.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "63_lizardman_spearman_b.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "64_lizardman_spearman_c.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "64_lizardman_spearman_c.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "64_lizardman_spearman_c.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "65_lizard_sunscale_vanguard.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "65_lizard_sunscale_vanguard.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "65_lizard_sunscale_vanguard.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "66_lizard_sunscale_vanguard_b.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "66_lizard_sunscale_vanguard_b.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "66_lizard_sunscale_vanguard_b.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   },
+   {
+    "config": "67_lizard_sunscale_vanguard_c.json",
+    "row": "stride legs symmetric on LZ_pole_walk (<= 12%)",
+    "value": "L 978.1 / R 1065.4 mm = 8.2% apart",
+    "passed": true
+   },
+   {
+    "config": "67_lizard_sunscale_vanguard_c.json",
+    "row": "torso pitch persists across LZ_shoulder_idle (drift <= 30 deg)",
+    "value": "rest -2.92 -> clip mean -2.92 (drift 0.00, range -2.92..-2.92)",
+    "passed": true
+   },
+   {
+    "config": "67_lizard_sunscale_vanguard_c.json",
+    "row": "stride on LZ_pole_walk (race clip, no human reference)",
+    "value": "1065.4 mm / 1.0000 = 1065.4 mm  -> ENGINE MOVE SPEED x1.0000",
+    "passed": true
+   }
+  ],
+  "race_tools": {
+   "verify_undead_personality": "PASS (all 23 UD_* clips)",
+   "verify_lizard_tail_layer": "foot sections PASS; cavalry sections SKIPPED -- cross-agent boundary, lizard cavalry blends in flight (mtime 02:27)",
+   "verify_horde_units": "PASS 81/81"
+  }
+ },
+ "open_items": [
+  {
+   "id": "ORC_TORSO_PITCH",
+   "severity": "FAIL",
+   "config": "4_orc_bruiser.json",
+   "row": "torso pitch persists across OR_sword_idle (drift <= 30 deg)",
+   "measured": "rest +10.78 -> clip mean +57.86 (drift 47.08, range +49.28..+69.35)",
+   "was": "CLIP_idle: rest +10.78 -> clip mean +33.72 (drift 22.95)",
+   "note": "NOT a config error and NOT introduced by the re-point -- this is Caleb's own requested hunch ('arm and back hunched over pose') now being MEASURED for the first time. The 30 deg threshold in unit_lib.run_gates predates the carriage wave. Either the threshold is re-cut for the orc or the hunch is eased; both are HIS call. Goblin drifts 24.30 on the same instrument and passes."
+  },
+  {
+   "id": "UD_IDLE_ORPHAN",
+   "severity": "INFO",
+   "note": "UD_idle (derived from HE_idle) is named by NO config -- the only true orphan in the 23-clip undead set. It will not bake. Left unnamed rather than invented a use for."
+  },
+  {
+   "id": "UNDEAD_STRIDE_SHIFT",
+   "severity": "INFO",
+   "note": "UD_sword_walk stride 1048.2 mm vs the human HE_sword_walk it replaced at 864.2 mm -- +21.3%. That is the shamble's zombie lower body, by design, but the engine's move-speed figure for undead must come from 1048.2 or the feet skate by that ratio. Lizard/orc/goblin strides are UNCHANGED by the re-point (lizard 1065.4 = the human figure exactly; orc 1083.0 and goblin 659.8 = their CLIP_* sources)."
+  },
+  {
+   "id": "HORDE_VERB_GAP",
+   "severity": "GAP",
+   "note": "Neither horde blend holds ANY death, hit or turn clip -- measured, horde_units 4 OR_*, goblin_units 5 GB_*. The orc also has no run/scurry. Those verbs therefore have nothing to point at and remain absent from both horde configs. Not invented; flagged."
+  },
+  {
+   "id": "ATTACK_VARIANTS_ADDED",
+   "severity": "DECISION",
+   "note": "OR_sword_attack_warcry and GB_spear_attack_hop -- the two personality beats of the horde wave -- were named by no config. Unnamed they are baker ORPHANS (bake_bone_vat.py:151) and would never reach the game, discarding the wave's deliverable. Added under `attack_variants`, the schema the human sword units already use. Flagging because it changes what the engine may pick."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "note": "Angle between a shield's OUTWARD plane normal and the direction the man faces (-Y), on each figure's own settled shipping-idle frame.  0 deg = the face is toward the enemy; 90 deg = it is edge-on and reads as a tray.  His own shield on his own shipping idle is the standard, and his PRIME GUARD row shows what the placement was authored against.",
+ "rows": [
+  {
+   "unit": "human_town_shieldmen",
+   "clip": "HE_shoulder_idle",
+   "frame": 4,
+   "shield": "he_town_shieldmen_shield",
+   "normal": [
+    0.7072741389274597,
+    -0.6406986713409424,
+    -0.2987784147262573
+   ],
+   "facing_off_front_deg": 50.15606324535752,
+   "normal_pitch_deg": -17.38424665441843,
+   "thin_axis": "Y",
+   "spans": [
+    0.5417500138282776,
+    0.11255328916013241,
+    0.6927116513252258
+   ]
+  },
+  {
+   "unit": "human_sword_shield",
+   "clip": "HE_shoulder_idle",
+   "frame": 4,
+   "shield": "he_sword_shield_shield",
+   "normal": [
+    0.6235955953598022,
+    -0.722565233707428,
+    -0.29837578535079956
+   ],
+   "facing_off_front_deg": 43.733325595187296,
+   "normal_pitch_deg": -17.360075118148604,
+   "thin_axis": "Y",
+   "spans": [
+    0.5417500138282776,
+    0.11255328916013241,
+    0.6927116513252258
+   ]
+  },
+  {
+   "unit": "human_town_shieldmen_on_prime",
+   "clip": "HE_sword_prime",
+   "frame": 3,
+   "shield": "he_town_shieldmen_shield",
+   "normal": [
+    0.5165022611618042,
+    -0.8552932143211365,
+    0.04121698811650276
+   ],
+   "facing_off_front_deg": 31.207851487651112,
+   "normal_pitch_deg": 2.3622286269932466,
+   "thin_axis": "Y",
+   "spans": [
+    0.5417500138282776,
+    0.11255328916013241,
+    0.6927116513252258
+   ]
+  },
+  {
+   "unit": "orc_bruiser",
+   "clip": "CLIP_idle",
+   "frame": 78,
+   "shield": "or_bruiser_shield",
+   "normal": [
+    0.559873104095459,
+    0.738652229309082,
+    0.3754130005836487
+   ],
+   "facing_off_front_deg": 137.61672777492458,
+   "normal_pitch_deg": 22.049841089943953,
+   "thin_axis": "Y",
+   "spans": [
+    0.8229827284812927,
+    0.012900035583879088,
+    0.7134262323379517
+   ]
+  },
+  {
+   "unit": "goblin_spearman",
+   "clip": "CLIP_idle",
+   "frame": 172,
+   "shield": "gb_spearman_shield",
+   "normal": [
+    0.08972224593162537,
+    -0.760513186454773,
+    -0.6430938243865967
+   ],
+   "facing_off_front_deg": 40.49053960746741,
+   "normal_pitch_deg": -40.02290696573556,
+   "thin_axis": "Y",
+   "spans": [
+    0.5199999809265137,
+    0.007800022931768957,
+    0.5199999809265137
+   ]
+  }
+ ]
+}

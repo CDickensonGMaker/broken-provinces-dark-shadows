@@ -1,0 +1,225 @@
+[
+ {
+  "weapon": "lz_spearman_spear",
+  "ref": "M_spearman_spear",
+  "ref_unit": "human_spearman",
+  "hold": "grip_shoulder",
+  "hand_scale": 1.0000000002312948,
+  "rig_scale": 1.0,
+  "circular": false,
+  "is_shield": false,
+  "bone_mid_to_centroid_mm": 23.927033675023733,
+  "ref_bone_mid_to_centroid_mm": 23.92693089258153,
+  "dPrimary_before": 0.027976455118293345,
+  "dLongAxis_before": 0.027976455118293345,
+  "dRoll_before": 89.99988474055776,
+  "f_before": 0.17932585613288357,
+  "f_ref": 0.17932385123018593,
+  "resid_before_mm": 4.031838780152728,
+  "resid_ref_mm": 2.9529442718052668,
+  "palm_surf_before": 7.094938308000565,
+  "bone_surf_before": 9.620392695069313,
+  "pos_err_before_mm": 3.267747350037098,
+  "palm_surf_target": 10.362685658037663,
+  "ref_palm_surf": 10.362685658037663,
+  "basis_before": [
+   [
+    -0.6059626936912537,
+    -0.21926507353782654,
+    -0.764664351940155,
+    -0.009139999747276306
+   ],
+   [
+    0.7940402030944824,
+    -0.109039805829525,
+    -0.5979849100112915,
+    -0.054740000516176224
+   ],
+   [
+    0.04773852601647377,
+    -0.9695422053337097,
+    0.24018368124961853,
+    -0.018219999969005585
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "why": "",
+  "dPrimary_after": 0.027976455118293345,
+  "dLongAxis_after": 0.027976455118293345,
+  "dRoll_after": 89.99988474055776,
+  "palm_surf_after": 7.094938308000565,
+  "bone_surf_after": 9.620392695069313,
+  "f_after": 0.17932585613288357,
+  "resid_after_mm": 4.031838780152728,
+  "pos_err_after_mm": 3.267747350037098,
+  "basis_after": [
+   [
+    -0.6059626936912537,
+    -0.21926507353782654,
+    -0.764664351940155,
+    -0.009139999747276306
+   ],
+   [
+    0.7940402030944824,
+    -0.109039805829525,
+    -0.5979849100112915,
+    -0.054740000516176224
+   ],
+   [
+    0.04773852601647377,
+    -0.9695422053337097,
+    0.24018368124961853,
+    -0.018219999969005585
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "moved_mm": 0.0,
+  "moved_deg": 0.0,
+  "left_alone": true,
+  "verdict": "LEFT ALONE -- already on his palm-frame placement",
+  "loc_after": [
+   -0.00914,
+   -0.05474,
+   -0.01822
+  ],
+  "quat_after": [
+   0.362344,
+   -0.256361,
+   -0.560523,
+   0.699142
+  ],
+  "scale_after": [
+   0.999985,
+   0.999989,
+   0.999993
+  ],
+  "det_after": 0.9999672174453735,
+  "det_before": 0.9999672174453735
+ },
+ {
+  "weapon": "lz_spearman_pavise",
+  "ref": "M_sword_shield_shield",
+  "ref_unit": "human_sword_shield",
+  "hold": "grip",
+  "hand_scale": 1.0000004160992557,
+  "rig_scale": 1.0,
+  "circular": false,
+  "is_shield": true,
+  "bone_mid_to_centroid_mm": 22.038710916002675,
+  "ref_bone_mid_to_centroid_mm": 22.03830879642055,
+  "dPrimary_before": 56.525024472487694,
+  "dLongAxis_before": 56.525024472487694,
+  "dRoll_before": 5.259969320223034,
+  "f_before": 0.37196211448807803,
+  "f_ref": 0.336597273618954,
+  "resid_before_mm": 191.7844431076203,
+  "resid_ref_mm": 100.53148288647212,
+  "palm_surf_before": 143.28762888908386,
+  "bone_surf_before": 135.3777050971985,
+  "pos_err_before_mm": 198.6598415373763,
+  "palm_surf_target": 0.0,
+  "ref_palm_surf": 43.958522379398346,
+  "basis_before": [
+   [
+    0.6635304093360901,
+    -0.7426585555076599,
+    0.09047678858041763,
+    -0.033508408814668655
+   ],
+   [
+    0.021983038634061813,
+    -0.10152828693389893,
+    -0.9945898056030273,
+    -0.13665826618671417
+   ],
+   [
+    -0.7478265166282654,
+    -0.6619294285774231,
+    0.05104129761457443,
+    -0.161790668964386
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "why": "the pavise is round_shield re-cut to a tall oval IN ITS OWN LOCAL SPACE -- plane normal still local Y, outline still local Z, the same convention as his heater -- so his rotation transfers.",
+  "hold_point_inplane_before_mm": 198.6598415373763,
+  "back_face_err_before_mm": 66.32902473211288,
+  "back_face_before_mm": 110.2876104414463,
+  "back_face_ref_mm": 43.95858570933342,
+  "rotation_touched": true,
+  "back_face_slide_mm": 67.82375276088715,
+  "left_alone": false,
+  "back_face_after_mm": 43.95865648984909,
+  "back_face_err_after_mm": 7.078051567077637e-05,
+  "hold_point_inplane_after_mm": 1.666000468656264e-05,
+  "dPrimary_after": 0.0,
+  "dLongAxis_after": 0.0,
+  "dRoll_after": 0.0,
+  "f_after": 0.3921993461069187,
+  "resid_after_mm": 101.75124326119625,
+  "pos_err_after_mm": 7.078051567077637e-05,
+  "palm_surf_after": 76.95863395929337,
+  "bone_surf_after": 61.12556904554367,
+  "basis_after": [
+   [
+    0.305576890707016,
+    -0.6104822754859924,
+    -0.7307084202766418,
+    -0.13135507702827454
+   ],
+   [
+    -0.7045682668685913,
+    0.3712271749973297,
+    -0.6047930121421814,
+    -0.019222388043999672
+   ],
+   [
+    -0.6404740214347839,
+    -0.6996445059776306,
+    0.31668803095817566,
+    -0.017852557823061943
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "moved_mm": 209.96037083926362,
+  "moved_deg": 28.374566605687356,
+  "verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+  "loc_after": [
+   -0.131355,
+   -0.019222,
+   -0.017853
+  ],
+  "quat_after": [
+   0.040337,
+   0.587864,
+   0.559249,
+   0.58312
+  ],
+  "scale_after": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "det_after": -1.000001072883606,
+  "det_before": -1.0000004768371582
+ }
+]

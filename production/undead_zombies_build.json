@@ -1,0 +1,205 @@
+{
+ "blend": "assets/models/units/undead_army/undead_army_units.blend",
+ "sheet_bytes": 96842,
+ "recon_source": "C:\\Users\\caleb\\RECONgame\\assets\\zombies\\characters\\zombies.blend",
+ "figures": {
+  "undead_gibbet_risen": {
+   "fingerprint": [
+    263,
+    262,
+    958,
+    34
+   ],
+   "vhash": "49e89d82",
+   "raw_xspan": 1.6111,
+   "pose_channels_cleared": {
+    "channels": 34,
+    "nla_tracks": 1,
+    "nla_strips": 73
+   },
+   "world_z": [
+    -0.0001,
+    1.7999
+   ],
+   "uv": {
+    "body_polys": 232,
+    "head_polys": 30,
+    "face_polys": 6,
+    "skull_polys": 24,
+    "uvhash": "72ed8001"
+   },
+   "pieces": {
+    "ud_gibbet_grave_wrap": {
+     "bone": "mixamorig:Hips",
+     "tris": 17,
+     "material": "arm_rag",
+     "provenance": "library undead_t1_grave_wrap via ud_skel_t1_grave_wrap",
+     "conformed": 37,
+     "worst_in_before_mm": -45.2,
+     "inside": 0,
+     "near": 41,
+     "verts": 41,
+     "worst_out_mm": 71.97,
+     "escaped": 2,
+     "escaped_to_mm": 11.2,
+     "oversized": true
+    },
+    "ud_gibbet_grave_belt": {
+     "bone": "mixamorig:Spine",
+     "tris": 16,
+     "material": "arm_rag",
+     "provenance": "library undead_t1_grave_belt via ud_skel_t1_grave_belt",
+     "conformed": 30,
+     "worst_in_before_mm": -83.74,
+     "inside": 0,
+     "near": 32,
+     "verts": 32,
+     "worst_out_mm": 9.0,
+     "escaped": 0,
+     "escaped_to_mm": 0.0,
+     "oversized": false
+    },
+    "ud_gibbet_noose": {
+     "bone": "mixamorig:Neck",
+     "tris": 19,
+     "material": "arm_rag",
+     "provenance": "recut of ud_barrowward_grave_gorget (undead_t4_grave_gorget)",
+     "conformed": 54,
+     "worst_in_before_mm": -42.9,
+     "inside": 0,
+     "near": 55,
+     "verts": 55,
+     "worst_out_mm": 14.39,
+     "escaped": 0,
+     "escaped_to_mm": 0.0,
+     "oversized": false
+    },
+    "ud_gibbet_rag_shroud": {
+     "bone": "mixamorig:Spine1",
+     "tris": 15,
+     "material": "arm_rag",
+     "provenance": "recut of ud_bward_c_tattered_cloak (undead_t5_tattered_cloak)",
+     "conformed": 27,
+     "worst_in_before_mm": -18.11,
+     "inside": 0,
+     "near": 39,
+     "verts": 39,
+     "worst_out_mm": 147.01,
+     "escaped": 0,
+     "escaped_to_mm": 0.0,
+     "oversized": true
+    }
+   },
+   "whole_man_tris": 501,
+   "body_tris": 434
+  },
+  "undead_gibbet_risen_b": {
+   "fingerprint": [
+    263,
+    262,
+    958,
+    34
+   ],
+   "vhash": "49e89d82",
+   "raw_xspan": 1.6111,
+   "pose_channels_cleared": {
+    "channels": 34,
+    "nla_tracks": 1,
+    "nla_strips": 73
+   },
+   "world_z": [
+    -0.0001,
+    1.7999
+   ],
+   "uv": {
+    "body_polys": 232,
+    "head_polys": 30,
+    "face_polys": 6,
+    "skull_polys": 24,
+    "uvhash": "41a60d00"
+   },
+   "pieces": {
+    "ud_gibbet_b_grave_wrap": {
+     "bone": "mixamorig:Hips",
+     "tris": 17,
+     "material": "arm_rag",
+     "provenance": "library undead_t1_grave_wrap via ud_skel_t1_grave_wrap",
+     "conformed": 37,
+     "worst_in_before_mm": -45.2,
+     "inside": 0,
+     "near": 41,
+     "verts": 41,
+     "worst_out_mm": 71.97,
+     "escaped": 2,
+     "escaped_to_mm": 11.2,
+     "oversized": true
+    },
+    "ud_gibbet_b_grave_belt": {
+     "bone": "mixamorig:Spine",
+     "tris": 16,
+     "material": "arm_rag",
+     "provenance": "library undead_t1_grave_belt via ud_skel_t1_grave_belt",
+     "conformed": 30,
+     "worst_in_before_mm": -83.74,
+     "inside": 0,
+     "near": 32,
+     "verts": 32,
+     "worst_out_mm": 9.0,
+     "escaped": 0,
+     "escaped_to_mm": 0.0,
+     "oversized": false
+    },
+    "ud_gibbet_b_strap_harness": {
+     "bone": "mixamorig:Spine1",
+     "tris": 21,
+     "material": "arm_rag",
+     "provenance": "library undead_t2_strap_harness via ud_skel_t1c_strap_harness",
+     "conformed": 48,
+     "worst_in_before_mm": -81.93,
+     "inside": 0,
+     "near": 49,
+     "verts": 49,
+     "worst_out_mm": 11.29,
+     "escaped": 0,
+     "escaped_to_mm": 0.0,
+     "oversized": false
+    },
+    "ud_gibbet_b_noose": {
+     "bone": "mixamorig:Neck",
+     "tris": 19,
+     "material": "arm_rag",
+     "provenance": "recut of ud_barrowward_grave_gorget (undead_t4_grave_gorget)",
+     "conformed": 54,
+     "worst_in_before_mm": -42.9,
+     "inside": 0,
+     "near": 55,
+     "verts": 55,
+     "worst_out_mm": 14.39,
+     "escaped": 0,
+     "escaped_to_mm": 0.0,
+     "oversized": false
+    }
+   },
+   "weapon": {
+    "name": "ud_gibbet_b_sword",
+    "donor": "ud_skeleton_sword",
+    "basis_delta": 0.0,
+    "tris": 84,
+    "shares_mesh": true
+   },
+   "whole_man_tris": 591,
+   "body_tris": 434
+  }
+ },
+ "swept": {
+  "actions": 146,
+  "materials": 6,
+  "images": 6,
+  "objects": 0
+ },
+ "objects_before": 104,
+ "objects_after": 104,
+ "objects_added": [],
+ "recon_sha_unchanged": true,
+ "blend_bytes": 6050953
+}

@@ -1,0 +1,625 @@
+[
+ {
+  "weapon": "or_bruiser_choppa",
+  "blend": "assets\\models\\units\\horde\\horde_units.blend",
+  "ref": "M_swordsman_sword",
+  "scale": 1.0499999523162842,
+  "his_standoff_mm": 7.985,
+  "rows": [
+   {
+    "lift_mm": -30,
+    "palm_mm": 34.03,
+    "bone_mm": 67.1,
+    "palm_err": 26.05,
+    "resid_deg": 29.63,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -28,
+    "palm_mm": 32.25,
+    "bone_mm": 65.33,
+    "palm_err": 24.26,
+    "resid_deg": 28.83,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -26,
+    "palm_mm": 30.47,
+    "bone_mm": 63.56,
+    "palm_err": 22.48,
+    "resid_deg": 27.95,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -24,
+    "palm_mm": 28.69,
+    "bone_mm": 61.82,
+    "palm_err": 20.7,
+    "resid_deg": 26.99,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -22,
+    "palm_mm": 26.91,
+    "bone_mm": 60.08,
+    "palm_err": 18.93,
+    "resid_deg": 25.92,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -20,
+    "palm_mm": 25.14,
+    "bone_mm": 58.37,
+    "palm_err": 17.16,
+    "resid_deg": 24.75,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -18,
+    "palm_mm": 23.37,
+    "bone_mm": 56.67,
+    "palm_err": 15.39,
+    "resid_deg": 23.44,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -16,
+    "palm_mm": 21.6,
+    "bone_mm": 54.99,
+    "palm_err": 13.62,
+    "resid_deg": 21.98,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -14,
+    "palm_mm": 19.84,
+    "bone_mm": 53.34,
+    "palm_err": 11.86,
+    "resid_deg": 20.34,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -12,
+    "palm_mm": 18.09,
+    "bone_mm": 51.71,
+    "palm_err": 10.11,
+    "resid_deg": 18.49,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -10,
+    "palm_mm": 16.35,
+    "bone_mm": 50.11,
+    "palm_err": 8.36,
+    "resid_deg": 16.38,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -8,
+    "palm_mm": 14.62,
+    "bone_mm": 48.53,
+    "palm_err": 6.63,
+    "resid_deg": 13.97,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -6,
+    "palm_mm": 12.9,
+    "bone_mm": 46.99,
+    "palm_err": 4.92,
+    "resid_deg": 11.21,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -4,
+    "palm_mm": 11.22,
+    "bone_mm": 45.49,
+    "palm_err": 3.23,
+    "resid_deg": 8.02,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": -2,
+    "palm_mm": 9.57,
+    "bone_mm": 44.02,
+    "palm_err": 1.58,
+    "resid_deg": 4.31,
+    "new_gate": true,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 0,
+    "palm_mm": 7.98,
+    "bone_mm": 42.6,
+    "palm_err": 0.0,
+    "resid_deg": 0.0,
+    "new_gate": true,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 2,
+    "palm_mm": 6.51,
+    "bone_mm": 41.22,
+    "palm_err": 1.47,
+    "resid_deg": 5.02,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 4,
+    "palm_mm": 5.23,
+    "bone_mm": 39.9,
+    "palm_err": 2.75,
+    "resid_deg": 10.83,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 6,
+    "palm_mm": 4.02,
+    "bone_mm": 38.64,
+    "palm_err": 3.96,
+    "resid_deg": 17.49,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 8,
+    "palm_mm": 2.81,
+    "bone_mm": 37.44,
+    "palm_err": 5.17,
+    "resid_deg": 24.98,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 10,
+    "palm_mm": 1.61,
+    "bone_mm": 36.31,
+    "palm_err": 6.38,
+    "resid_deg": 33.18,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 12,
+    "palm_mm": 0.4,
+    "bone_mm": 35.26,
+    "palm_err": 7.59,
+    "resid_deg": 41.8,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 14,
+    "palm_mm": 0.81,
+    "bone_mm": 34.29,
+    "palm_err": 7.17,
+    "resid_deg": 50.48,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 16,
+    "palm_mm": 2.02,
+    "bone_mm": 33.36,
+    "palm_err": 5.96,
+    "resid_deg": 58.83,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 18,
+    "palm_mm": 3.23,
+    "bone_mm": 32.42,
+    "palm_err": 4.76,
+    "resid_deg": 66.56,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 20,
+    "palm_mm": 4.44,
+    "bone_mm": 31.49,
+    "palm_err": 3.55,
+    "resid_deg": 73.48,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 22,
+    "palm_mm": 5.65,
+    "bone_mm": 30.56,
+    "palm_err": 2.34,
+    "resid_deg": 79.55,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 24,
+    "palm_mm": 6.15,
+    "bone_mm": 29.63,
+    "palm_err": 1.83,
+    "resid_deg": 84.8,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 26,
+    "palm_mm": 5.61,
+    "bone_mm": 28.7,
+    "palm_err": 2.38,
+    "resid_deg": 89.31,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 28,
+    "palm_mm": 5.06,
+    "bone_mm": 27.78,
+    "palm_err": 2.92,
+    "resid_deg": 93.19,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 30,
+    "palm_mm": 4.52,
+    "bone_mm": 26.86,
+    "palm_err": 3.47,
+    "resid_deg": 96.53,
+    "new_gate": false,
+    "old_gate": false
+   }
+  ],
+  "verdict": {
+   "1_new_gate_passes_his_placement": true,
+   "1_note": "palm 7.98 mm vs his 7.98 (err 0.00, tol 5); residual direction 0.00 deg off his (tol 5)",
+   "2_new_gate_fails_a_floated_weapon": true,
+   "2_note": "every lift of 20 mm or more off the palm is refused (12 probes)",
+   "3_old_gate_passed_his_orc": false,
+   "3_note": "bone datum reads 42.60 mm against a 25 mm ceiling -- CONVICTS A GRIP CALEB APPROVED",
+   "4_blind_band_mm": [],
+   "4_note": "displacements the OLD gate calls fine and the NEW one refuses: none"
+  }
+ },
+ {
+  "weapon": "gb_spearman_spear",
+  "blend": "assets\\models\\units\\horde\\goblin_units.blend",
+  "ref": "D_lizard_spear",
+  "scale": 0.699999988079071,
+  "his_standoff_mm": 4.966,
+  "rows": [
+   {
+    "lift_mm": -30,
+    "palm_mm": 20.45,
+    "bone_mm": 5.22,
+    "palm_err": 15.48,
+    "resid_deg": 31.95,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -28,
+    "palm_mm": 18.84,
+    "bone_mm": 4.54,
+    "palm_err": 13.87,
+    "resid_deg": 31.01,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -26,
+    "palm_mm": 17.26,
+    "bone_mm": 3.93,
+    "palm_err": 12.29,
+    "resid_deg": 29.99,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -24,
+    "palm_mm": 15.72,
+    "bone_mm": 3.31,
+    "palm_err": 10.76,
+    "resid_deg": 28.88,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -22,
+    "palm_mm": 14.24,
+    "bone_mm": 2.7,
+    "palm_err": 9.28,
+    "resid_deg": 27.65,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -20,
+    "palm_mm": 12.83,
+    "bone_mm": 2.09,
+    "palm_err": 7.87,
+    "resid_deg": 26.3,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -18,
+    "palm_mm": 11.52,
+    "bone_mm": 1.48,
+    "palm_err": 6.56,
+    "resid_deg": 24.81,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -16,
+    "palm_mm": 10.35,
+    "bone_mm": 0.87,
+    "palm_err": 5.38,
+    "resid_deg": 23.16,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -14,
+    "palm_mm": 9.37,
+    "bone_mm": 0.35,
+    "palm_err": 4.4,
+    "resid_deg": 21.32,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -12,
+    "palm_mm": 8.63,
+    "bone_mm": 0.27,
+    "palm_err": 3.67,
+    "resid_deg": 19.26,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -10,
+    "palm_mm": 8.02,
+    "bone_mm": 0.58,
+    "palm_err": 3.06,
+    "resid_deg": 16.95,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -8,
+    "palm_mm": 7.41,
+    "bone_mm": 1.83,
+    "palm_err": 2.45,
+    "resid_deg": 14.35,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -6,
+    "palm_mm": 6.8,
+    "bone_mm": 3.07,
+    "palm_err": 1.83,
+    "resid_deg": 11.4,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -4,
+    "palm_mm": 6.19,
+    "bone_mm": 4.32,
+    "palm_err": 1.22,
+    "resid_deg": 8.07,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": -2,
+    "palm_mm": 5.58,
+    "bone_mm": 5.57,
+    "palm_err": 0.61,
+    "resid_deg": 4.29,
+    "new_gate": true,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 0,
+    "palm_mm": 4.97,
+    "bone_mm": 6.81,
+    "palm_err": 0.0,
+    "resid_deg": 0.0,
+    "new_gate": true,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 2,
+    "palm_mm": 4.36,
+    "bone_mm": 8.06,
+    "palm_err": 0.6,
+    "resid_deg": 4.84,
+    "new_gate": true,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 4,
+    "palm_mm": 3.9,
+    "bone_mm": 9.3,
+    "palm_err": 1.06,
+    "resid_deg": 10.26,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 6,
+    "palm_mm": 3.44,
+    "bone_mm": 10.55,
+    "palm_err": 1.53,
+    "resid_deg": 16.26,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 8,
+    "palm_mm": 3.45,
+    "bone_mm": 11.8,
+    "palm_err": 1.52,
+    "resid_deg": 22.79,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 10,
+    "palm_mm": 4.27,
+    "bone_mm": 13.04,
+    "palm_err": 0.7,
+    "resid_deg": 29.74,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 12,
+    "palm_mm": 5.49,
+    "bone_mm": 14.29,
+    "palm_err": 0.52,
+    "resid_deg": 36.91,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 14,
+    "palm_mm": 6.73,
+    "bone_mm": 15.53,
+    "palm_err": 1.77,
+    "resid_deg": 44.1,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 16,
+    "palm_mm": 7.98,
+    "bone_mm": 16.8,
+    "palm_err": 3.01,
+    "resid_deg": 51.09,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 18,
+    "palm_mm": 9.22,
+    "bone_mm": 18.14,
+    "palm_err": 4.26,
+    "resid_deg": 57.68,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 20,
+    "palm_mm": 10.47,
+    "bone_mm": 19.54,
+    "palm_err": 5.5,
+    "resid_deg": 63.77,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 22,
+    "palm_mm": 11.72,
+    "bone_mm": 21.01,
+    "palm_err": 6.75,
+    "resid_deg": 69.27,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 24,
+    "palm_mm": 12.96,
+    "bone_mm": 22.51,
+    "palm_err": 8.0,
+    "resid_deg": 74.19,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 26,
+    "palm_mm": 14.21,
+    "bone_mm": 24.05,
+    "palm_err": 9.24,
+    "resid_deg": 78.55,
+    "new_gate": false,
+    "old_gate": true
+   },
+   {
+    "lift_mm": 28,
+    "palm_mm": 15.46,
+    "bone_mm": 25.63,
+    "palm_err": 10.49,
+    "resid_deg": 82.4,
+    "new_gate": false,
+    "old_gate": false
+   },
+   {
+    "lift_mm": 30,
+    "palm_mm": 16.7,
+    "bone_mm": 27.22,
+    "palm_err": 11.73,
+    "resid_deg": 85.8,
+    "new_gate": false,
+    "old_gate": false
+   }
+  ],
+  "verdict": {
+   "1_new_gate_passes_his_placement": true,
+   "1_note": "palm 4.97 mm vs his 4.97 (err 0.00, tol 5); residual direction 0.00 deg off his (tol 5)",
+   "2_new_gate_fails_a_floated_weapon": true,
+   "2_note": "every lift of 20 mm or more off the palm is refused (12 probes)",
+   "3_old_gate_passed_his_orc": true,
+   "3_note": "bone datum reads 6.81 mm against a 25 mm ceiling -- PASSES",
+   "4_blind_band_mm": [
+    -30,
+    -28,
+    -26,
+    -24,
+    -22,
+    -20,
+    -18,
+    -16,
+    -14,
+    -12,
+    -10,
+    -8,
+    -6,
+    -4,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+   ],
+   "4_note": "displacements the OLD gate calls fine and the NEW one refuses: [-30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26]"
+  }
+ }
+]

@@ -1,0 +1,1917 @@
+{
+ "undead": {
+  "race": "undead",
+  "title": "Undead cavalry -- skeleton on the undead horse",
+  "scale": 1.0,
+  "mount_blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_tack.blend",
+  "flags": [
+   "the undead horse has a KNOWN OPEN DEFECT: rotation-channel hoof sink, ~6% of its height worst case, unfixable by any scalar on the translation channels (MOUNTS_README 8/20).  Ridden as-is.",
+   "the undead horse owns NO Charge clip -- rig4 carries undead_Idle / Walk / WalkSlow / Run / Death only."
+  ],
+  "seat_derivation": {
+   "method": "no SEAT marker exists for the undead horse -- no undead cavalry has ever existed.  Derived by the rigid transform between the two SADDLE objects (the same 47-vertex mesh on two animals), which is the rule build_tack.py used for REIN_GRIP_undead, cross-checked against it.",
+   "living_saddle_bbctr": [
+    0.0,
+    -0.00628,
+    1.17275
+   ],
+   "undead_saddle_bbctr": [
+    0.0,
+    -0.23628,
+    1.32375
+   ],
+   "delta": [
+    0.0,
+    -0.23,
+    0.151
+   ],
+   "rein_grip_delta_published": [
+    0.0,
+    -0.21,
+    0.146
+   ],
+   "delta_vs_rein_grip_mm": 20.62,
+   "living_SEAT_world": [
+    0.05993,
+    -0.00378,
+    1.36794
+   ],
+   "undead_SEAT_world": [
+    0.05993,
+    -0.23378,
+    1.51894
+   ],
+   "living_seat_above_back_mm": 126.67,
+   "undead_seat_above_back_mm": 145.0
+  },
+  "clips_present": [
+   "Death",
+   "Idle",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "clips_missing": [],
+  "seat_world": [
+   0.05993,
+   -0.23378,
+   1.51894
+  ],
+  "mount_rig_object_scale": 1.0,
+  "rider_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/undead_army/undead_army_units.blend",
+  "rider_objects": [
+   "ud_skeleton_body",
+   "ud_skeleton_sword"
+  ],
+  "rider_world_scale": 1.0,
+  "thigh_aim": [
+   0.4,
+   -0.42,
+   -0.81
+  ],
+  "thigh_resolved": false,
+  "knee_before_splay": {
+   "Left": -24.1,
+   "Right": 66.4
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.2253,
+    "half": 0.2494,
+    "clear_mm": -24.1135,
+    "n": 28,
+    "y": -0.215,
+    "z": 1.2099,
+    "window": 0.16
+   },
+   "Right": {
+    "knee": 0.3159,
+    "half": 0.2494,
+    "clear_mm": 66.4478,
+    "n": 28,
+    "y": -0.2148,
+    "z": 1.2099,
+    "window": 0.16
+   }
+  },
+  "inside_probe": [
+   0.0,
+   -0.2338,
+   1.0587
+  ],
+  "inside_mount": {
+   "LeftUpLeg": 0.0,
+   "LeftLeg": 0.0,
+   "LeftFoot": 0.0,
+   "LeftToeBase": 0.0,
+   "RightUpLeg": 0.0,
+   "RightLeg": 0.0,
+   "RightFoot": 0.0,
+   "RightToeBase": 0.0
+  },
+  "seat_err_mm": 0.00021,
+  "butt_in_seat_frame_m": [
+   -0.078167,
+   -0.172923,
+   -0.171381
+  ],
+  "butt_target_m": [
+   -0.078167,
+   -0.172923,
+   -0.171381
+  ],
+  "hips_world": [
+   -0.01768,
+   -0.01819,
+   1.63244
+  ],
+  "hips_world_expected": [
+   -0.0296,
+   -0.02387,
+   1.6343
+  ],
+  "hips_world_err_mm": 13.332,
+  "rein_elbow_deg": 125.2853,
+  "rein_hand_world": [
+   0.11447,
+   -0.44047,
+   1.69725
+  ],
+  "rein_hand_in_seat_frame_m": [
+   0.05553,
+   0.24944,
+   -0.11038
+  ],
+  "rein_hand_vs_his_mm": 30.44,
+  "rein_grip_marker": [
+   0.14021,
+   -0.66149,
+   1.832
+  ],
+  "rein_hand_to_grip_mm": 260.1,
+  "carry": {
+   "weapon_arm": {
+    "raised": true,
+    "hand_z_before": 1.5579,
+    "hand_z_after": 2.074,
+    "shoulder_z": 1.9569
+   },
+   "toe_z": 0.7085,
+   "stirrups": {
+    "tack_stirrup_l_undead": {
+     "tread_z": [
+      0.4,
+      1.31
+     ],
+     "toe_above_tread_mm": 308.5
+    },
+    "tack_stirrup_r_undead": {
+     "tread_z": [
+      0.4,
+      1.31
+     ],
+     "toe_above_tread_mm": 308.5
+    }
+   },
+   "ud_skeleton_sword": {
+    "kind": "hand",
+    "len_m": 0.958,
+    "bone": "mixamorig:RightHand",
+    "action": "hand-placed grip -- NOT rotated; the raised arm is the whole derivation",
+    "shaft_z": 0.1318,
+    "deg_above_horizontal": 7.6,
+    "would_have_rotated_deg": 47.62
+   }
+  },
+  "shin": {},
+  "ride": {
+   "Idle": {
+    "seat_err_max_mm": 0.00021,
+    "gap_min": 0.2769,
+    "gap_max": 0.2769,
+    "flex_mm": 0.0
+   },
+   "Walk": {
+    "seat_err_max_mm": 0.00021,
+    "gap_min": 0.2773,
+    "gap_max": 0.2854,
+    "flex_mm": 8.1
+   },
+   "WalkSlow": {
+    "seat_err_max_mm": 0.00024,
+    "gap_min": 0.2725,
+    "gap_max": 0.2886,
+    "flex_mm": 16.0
+   },
+   "Run": {
+    "seat_err_max_mm": 0.00033,
+    "gap_min": 0.2631,
+    "gap_max": 0.2759,
+    "flex_mm": 12.8
+   },
+   "Death": {
+    "seat_err_max_mm": 0.00037,
+    "gap_min": -0.5105,
+    "gap_max": 0.2713,
+    "flex_mm": 781.8
+   }
+  },
+  "beat": "CAV_BEAT_knight_horseman_axe_rider",
+  "beat_action": "CAV_BEAT_undead_skeleton_rider",
+  "beat_frames": [
+   1,
+   48
+  ],
+  "anatomy_bad_frames": [],
+  "beat_seat_err_max_mm": 0.00021,
+  "beat_rein_elbow": [
+   125.2853,
+   125.2853
+  ],
+  "tris_total": 1446,
+  "objects": [
+   "PSXRig_skeleton",
+   "REIN_GRIP_undead",
+   "SEAT",
+   "tack_blanket_undead",
+   "tack_bridle_undead",
+   "tack_girth_undead",
+   "tack_reins_undead",
+   "tack_saddle_undead",
+   "tack_stirrup_l_undead",
+   "tack_stirrup_r_undead",
+   "ud_skeleton_body",
+   "ud_skeleton_sword",
+   "undead_horse",
+   "undead_horse_rig"
+  ],
+  "out": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\undead_army\\undead_cavalry_skeleton.blend",
+  "saved_bytes": 484292,
+  "palm": {
+   "ud_skeleton_sword": {
+    "palm_centroid": [
+     0.854637,
+     0.023593,
+     1.138333
+    ],
+    "f": 0.177614,
+    "resid_mm": 21.463,
+    "palm_to_surface_mm": 7.604,
+    "bonemid_to_surface_mm": 9.021,
+    "bone_mid_to_centroid_mm": 23.927,
+    "frame_vs_bone_deg": [
+     57.69,
+     72.307,
+     55.368
+    ],
+    "n_palm_verts": 6,
+    "parent_bone": "mixamorig:RightHand",
+    "palm_bone": "mixamorig:RightHand",
+    "verts_in_body": 22,
+    "deepest_in_body_mm": 14.99,
+    "haft_axis": false,
+    "measured": "clean-room: undead_army_units.blend appended into an empty file, REST pose, WITH the depsgraph update the old code was missing and with the palm taken on mixamorig:RightHand (cavalry_lib.palm_bone_for).  This is the datum the grip is defined in.  Source blend opened READ-ONLY; nothing was saved."
+   }
+  },
+  "palm_superseded_2026-08-25": {
+   "why": "TWO instrument defects, both fixed 2026-08-25, both REPRODUCED bit-for-bit before anything was changed.  (1) build_race_cavalry.palm_at_rest() measured with NO view_layer.update() after the append, so the palm centroid came out of body.matrix_world in ARMATURE-LOCAL space while the bone landmarks came out in world space -- the tell is that undead, lizard and tegnar all published the IDENTICAL centroid [-0.645363, 0.020879, 1.138333] and the identical 1600.163 mm bone-mid-to-centroid, which three different figures cannot share.  (2) it passed the weapon's PARENT BONE to palm_frame(), and lz_spearman_pavise is bone-parented to mixamorig:LeftForeArm -- a forearm vertex cloud is not a palm, which is why that block read 90.4 mm bone-mid-to-centroid and a 166.97 mm stand-off where his own re-match and the clean-room gate both read 22.04 mm and 76.96 mm.  Nothing had moved; two numbers were taken from two different bones.  NO GRIP WAS RE-SOLVED.",
+   "values": {
+    "ud_skeleton_sword": {
+     "palm_centroid": [
+      -0.645363,
+      0.020879,
+      1.138333
+     ],
+     "f": 0.220124,
+     "resid_mm": 1308.547,
+     "palm_to_surface_mm": 1395.999,
+     "bonemid_to_surface_mm": 2131.218,
+     "bone_mid_to_centroid_mm": 1600.163,
+     "frame_vs_bone_deg": [
+      38.937,
+      75.26,
+      75.701
+     ],
+     "n_palm_verts": 6,
+     "verts_in_body": 22,
+     "deepest_in_body_mm": 14.99,
+     "haft_axis": false
+    }
+   }
+  },
+  "palm_instrument": {
+   "tool": "tools/blender/units/remeasure_cavalry_palms.py",
+   "broken_reproduced_before_changing_anything": {
+    "ud_skeleton_sword": "BIT-EXACT"
+   },
+   "bone_mid_to_centroid_mm_broken": 1600.163,
+   "bone_mid_to_centroid_mm_fixed": 23.927,
+   "bone_mid_to_centroid_ceiling_mm": 191.44,
+   "fixes": [
+    "tools/blender/units/build_race_cavalry.py:palm_at_rest (view_layer.update + the 8x hand-bone assert)",
+    "tools/blender/units/cavalry_lib.py:palm_bone_for (a forearm-mounted shield's palm is the HAND)"
+   ]
+  },
+  "grip_master_check": {
+   "law": "GRIPS ARE MASTER DATA.  Measured, never re-solved.  The record on disk is the standard, so the diff needs no Blender session.",
+   "weapons": {
+    "ud_skeleton_sword": {
+     "master_record": "production\\palm_rematch_undead_army_units.json",
+     "master_verdict": "LEFT ALONE -- already on his palm-frame placement",
+     "left_alone": true,
+     "max_abs_delta_vs_master": 0.0,
+     "palm_to_surface_recorded_mm": 7.604487240314484,
+     "palm_to_surface_target_mm": 7.604316808283329,
+     "palm_to_surface_remeasured_mm": 7.604,
+     "result": "BIT-EXACT on the recorded placement (max|d| 0).  Stand-off re-measured 7.604 mm against the 7.6045 mm the record itself published -- the two instruments agree, so the published palm block was the only thing wrong."
+    }
+   }
+  },
+  "palm_mounted": {
+   "measured": "the SHIPPING blend, opened from disk by render_race_cavalry_check.py, palm centroid taken off the EVALUATED (deformed) hand mesh.",
+   "weapons": {
+    "ud_skeleton_sword": {
+     "bone": "mixamorig:RightHand",
+     "f": 0.177614,
+     "resid_mm": 21.463,
+     "palm_to_surface_mm": 7.604,
+     "nearest_hand_vert_mm": 3.436,
+     "palm_centroid": [
+      -0.46101,
+      0.0643,
+      2.07681
+     ],
+     "world_len_m": 0.958,
+     "matches_at_rest": true,
+     "pose_invariance": "a bone-parented grip is pose-invariant, so these must equal the at-rest block to the digit -- and they do"
+    }
+   }
+  },
+  "verdict": "PASS",
+  "gates": [
+   [
+    "seat error 0.00021 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance -24.1 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 66.4 mm >= -37.7 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "ud_skeleton_sword bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "ud_skeleton_sword in QUATERNION mode",
+    true
+   ]
+  ],
+  "verdict_source": "render_race_cavalry_check.py, opening undead_cavalry_skeleton from disk AFTER the 2026-08-25 pose repair",
+  "riding_pose_in_file": {
+   "mixamorig:Spine": 0.0,
+   "mixamorig:LeftArm": 0.0,
+   "mixamorig:LeftForeArm": 0.0
+  },
+  "rider_action_in_file": null,
+  "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_undead_cavalry_skeleton_asopened.png",
+  "render_pose_note": "cav_undead_cavalry_skeleton_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+  "verdict_cause": "*** THE RIDER'S SEATED POSE IS GONE FROM THIS BLEND ON DISK, and it was there when this entry was built. ***  Opened cold from disk today the rider carries NO action and EVERY riding-pose bone is at IDENTITY (rotation_quaternion [1,0,0,0]): rein elbow reads 179.0840 deg -- the foot unit's hanging idle -- against his 125.2854, and both knees sit INSIDE the animal.  Writing production/mounted_riding_pose.json's propagated bones back in-session restores 125.2853 exactly, so his master is intact and the FILE lost it.  tegnar_cavalry_umen_rider.blend, untouched since 8/24 22:00, still carries it bit-exact (max|d| 0.0), so this is not the instrument.  The wipe arrived with the personality-layer re-saves that own these two files (undead_cavalry_skeleton.blend 01:29, lizard_cavalry_drake*.blend 01:40, both after this entry was written at 01:11-01:14, and both files now carry the new UD_/LZ_ CAV_BEAT actions).  NOT REPAIRED HERE -- this job saves no blend and does not own those builders.",
+  "verdict_at_build_time": {
+   "rein_elbow_deg": 125.2853,
+   "knee_clear_mm": {
+    "Left": -24.1135,
+    "Right": 66.4478
+   },
+   "note": "what THIS entry measured when the blend was built (01:11-01:14).  The file on disk no longer reads this."
+  },
+  "knee_after_repair_mm": {
+   "Left": -24.113,
+   "Right": 66.4484
+  },
+  "rein_elbow_after_repair_deg": 125.2853,
+  "seat_err_after_repair_mm": 0.00021,
+  "bytes_after_repair": 543564,
+  "repaired_2026-08-25": "REPAIRED 2026-08-25.  His seated pose is back IN this blend and the file now opens as it ships.  METHOD, and it is not an invention: build_race_cavalry.build() lines 581-601 replayed on the rider -- play the beat this entry authored (CAV_BEAT_undead_skeleton_rider) to its last frame, clear the action, then write production/mounted_riding_pose.json's three propagated bones back.  PROVED FIRST ON THE CONTROL: replayed from a ZEROED pose on tegnar_cavalry_umen_rider.blend (the one file the personality wave never touched) it reproduces that file's stored pose on all 41 bones with ZERO bones differing by more than 1e-6.  The obvious alternative -- re-run aim_legs + write_riding_pose + the carry arm-raise -- lands on the same GEOMETRY (knee clearance agrees to 0.001 mm) but a different quaternion REPRESENTATION on 9 bones, so it would have rewritten channels that did not need rewriting.  The beat authors every channel except his three.  NOTHING ELSE WAS TOUCHED, and that is measured, not asserted: every action fingerprint (curve set, every keyframe co/handles/interpolation, fake-user flag) is BIT-IDENTICAL before and after, including the personality wave's new UD_CAV_BEAT_undead_skeleton_rider action; every mesh fingerprint (verts, faces, material indices, UVs, vertex-group weights) identical; materials, images, collections identical; every object's parenting, parent_bone, matrix_parent_inverse, matrix_basis, modifiers, vertex groups and visibility identical.  The rider OBJECT did not move (max |d| on its 4x4 = 0.0), so the seat error is unchanged to the digit.  Only bone-parented children of the re-posed rider changed world position, which is what a pose IS.",
+  "verdict_cause_status": "RESOLVED by the 2026-08-25 repair above.  The paragraph in `verdict_cause` is kept as the diagnosis of record -- it is the only account of what the personality-layer re-saves did, and the class of bug (zeroing matrix_basis before a save, on a figure whose shipping pose is an UNKEYED pose) will recur if it is deleted."
+ },
+ "lizard": {
+  "pavise_back": {
+   "race": "lizard:pavise_back",
+   "title": "Lizard drake rider -- Dreadfen Line on the fen-drake [pavise_back]",
+   "scale": 1.0,
+   "mount_blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_drake.blend",
+   "flags": [
+    "the drake's `Death` clip clears its gate only because its TRUNK rotation is scaled to 0 -- a long low animal collapses differently from a horse and needs its own Death (MOUNTS_README 8/24).",
+    "research 3.5: NO BARDING on the drake at any tier."
+   ],
+   "clips_present": [
+    "Charge",
+    "Death",
+    "Idle",
+    "Run",
+    "Walk",
+    "WalkSlow"
+   ],
+   "clips_missing": [],
+   "seat_world": [
+    0.05662,
+    0.44878,
+    0.98389
+   ],
+   "mount_rig_object_scale": 0.235811,
+   "rider_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/lizardmen/lizardmen_units.blend",
+   "rider_objects": [
+    "lz_spearman_body",
+    "lz_spearman_snout",
+    "lz_spearman_tail",
+    "lz_spearman_spear",
+    "lz_spearman_pavise",
+    "lz_spearman_scale_vest",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet"
+   ],
+   "rider_world_scale": 1.0,
+   "thigh_aim": [
+    0.4,
+    -0.42,
+    -0.81
+   ],
+   "thigh_resolved": false,
+   "knee_before_splay": {
+    "Left": 52.9,
+    "Right": 96.0
+   },
+   "knee": {
+    "Left": {
+     "knee": 0.249,
+     "half": 0.1961,
+     "clear_mm": 52.8964,
+     "n": 5,
+     "y": 0.4623,
+     "z": 0.6839,
+     "window": 0.24
+    },
+    "Right": {
+     "knee": 0.2922,
+     "half": 0.1961,
+     "clear_mm": 96.046,
+     "n": 5,
+     "y": 0.4625,
+     "z": 0.6839,
+     "window": 0.24
+    }
+   },
+   "inside_probe": [
+    0.0,
+    0.4488,
+    0.6363
+   ],
+   "inside_mount": {
+    "LeftUpLeg": 0.0,
+    "LeftLeg": 0.0,
+    "LeftFoot": 0.0,
+    "LeftToeBase": 0.0,
+    "RightUpLeg": 0.0,
+    "RightLeg": 0.0,
+    "RightFoot": 0.0,
+    "RightToeBase": 0.0
+   },
+   "seat_err_mm": 0.00026,
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "butt_target_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "hips_world": [
+    -0.02154,
+    0.65913,
+    1.10649
+   ],
+   "hips_world_expected": [
+    -0.0329,
+    0.65869,
+    1.09925
+   ],
+   "hips_world_err_mm": 13.475,
+   "rein_elbow_deg": 125.2853,
+   "rein_hand_world": [
+    0.1106,
+    0.23684,
+    1.1713
+   ],
+   "rein_hand_in_seat_frame_m": [
+    0.05398,
+    0.25213,
+    -0.12834
+   ],
+   "rein_hand_vs_his_mm": 34.08,
+   "carry": {
+    "toe_z": 0.1826,
+    "lz_spearman_pavise": {
+     "kind": "back",
+     "len_m": 1.05,
+     "bone": "mixamorig:Spine1",
+     "action": "slung on the back (derived carry -- the rein hand is his)",
+     "plane_normal_local": "y",
+     "long_axis_local": "z",
+     "centre": [
+      -0.0552,
+      0.787,
+      1.3496
+     ],
+     "back_surface_y": 0.7175,
+     "standoff_mm": 12.0,
+     "verts_in_body": 0,
+     "deepest_in_body_mm": 0.0,
+     "world_z": [
+      0.8246,
+      1.8746
+     ]
+    },
+    "lz_spearman_spear": {
+     "kind": "pole",
+     "len_m": 2.25,
+     "bone": "mixamorig:RightHand",
+     "butt_z": 0.2226,
+     "tip_z": 2.4726,
+     "action": "stood vertical, butt slid to the stirrup",
+     "shaft_miss_mm": 6.6,
+     "basis_before": [
+      [
+       -0.6059626936912537,
+       -0.21926507353782654,
+       -0.764664351940155,
+       -0.009139999747276306
+      ],
+      [
+       0.7940402030944824,
+       -0.109039805829525,
+       -0.5979849100112915,
+       -0.054740000516176224
+      ],
+      [
+       0.04773852601647377,
+       -0.9695422053337097,
+       0.24018368124961853,
+       -0.018219999969005585
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "basis_after": [
+      [
+       -0.7208353281021118,
+       -0.5771268606185913,
+       -0.3837922513484955,
+       0.21161675453186035
+      ],
+      [
+       0.6763968467712402,
+       -0.706561803817749,
+       -0.20792557299137115,
+       0.21310342848300934
+      ],
+      [
+       -0.15117384493350983,
+       -0.40948086977005005,
+       0.8996978402137756,
+       0.1507883071899414
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "basis_moved": true
+    }
+   },
+   "shin": {},
+   "ride": {
+    "Idle": {
+     "seat_err_max_mm": 0.00026,
+     "gap_min": 0.2311,
+     "gap_max": 0.2311,
+     "flex_mm": 0.0
+    },
+    "Walk": {
+     "seat_err_max_mm": 0.00024,
+     "gap_min": 0.2329,
+     "gap_max": 0.2672,
+     "flex_mm": 34.3
+    },
+    "WalkSlow": {
+     "seat_err_max_mm": 0.00023,
+     "gap_min": 0.2309,
+     "gap_max": 0.2736,
+     "flex_mm": 42.6
+    },
+    "Run": {
+     "seat_err_max_mm": 0.00028,
+     "gap_min": 0.2366,
+     "gap_max": 0.2783,
+     "flex_mm": 41.7
+    },
+    "Charge": {
+     "seat_err_max_mm": 0.00033,
+     "gap_min": 0.2351,
+     "gap_max": 0.2764,
+     "flex_mm": 41.3
+    },
+    "Death": {
+     "seat_err_max_mm": 0.00015,
+     "gap_min": 0.2214,
+     "gap_max": 0.2214,
+     "flex_mm": 0.0
+    }
+   },
+   "beat": "CAV_BEAT_knight_spear_rider",
+   "beat_action": "CAV_BEAT_lizardman_spearman_rider",
+   "beat_frames": [
+    1,
+    48
+   ],
+   "anatomy_bad_frames": [],
+   "beat_seat_err_max_mm": 0.00026,
+   "beat_rein_elbow": [
+    125.2853,
+    125.2853
+   ],
+   "tris_total": 1475,
+   "objects": [
+    "PSXRig_lizard",
+    "SEAT",
+    "drake_rig",
+    "fen_drake",
+    "lz_spearman_body",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_pavise",
+    "lz_spearman_scale_vest",
+    "lz_spearman_snout",
+    "lz_spearman_spear",
+    "lz_spearman_tail"
+   ],
+   "out": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\lizardmen\\lizard_cavalry_drake.blend",
+   "saved_bytes": 511148,
+   "palm": {
+    "lz_spearman_spear": {
+     "palm_centroid": [
+      0.854637,
+      0.023593,
+      1.138333
+     ],
+     "f": 0.179326,
+     "resid_mm": 4.032,
+     "palm_to_surface_mm": 7.095,
+     "bonemid_to_surface_mm": 9.62,
+     "bone_mid_to_centroid_mm": 23.927,
+     "frame_vs_bone_deg": [
+      57.69,
+      72.307,
+      55.368
+     ],
+     "n_palm_verts": 6,
+     "parent_bone": "mixamorig:RightHand",
+     "palm_bone": "mixamorig:RightHand",
+     "verts_in_body": 0,
+     "deepest_in_body_mm": 0.0,
+     "haft_axis": false,
+     "measured": "clean-room: lizardmen_units.blend appended into an empty file, REST pose, WITH the depsgraph update the old code was missing and with the palm taken on mixamorig:RightHand (cavalry_lib.palm_bone_for).  This is the datum the grip is defined in.  Source blend opened READ-ONLY; nothing was saved."
+    },
+    "lz_spearman_pavise": {
+     "palm_centroid": [
+      2.145363,
+      0.023593,
+      1.138333
+     ],
+     "f": 0.392199,
+     "resid_mm": 101.751,
+     "palm_to_surface_mm": 76.959,
+     "bonemid_to_surface_mm": 61.126,
+     "bone_mid_to_centroid_mm": 22.039,
+     "frame_vs_bone_deg": [
+      63.215,
+      76.207,
+      56.302
+     ],
+     "n_palm_verts": 6,
+     "parent_bone": "mixamorig:LeftForeArm",
+     "palm_bone": "mixamorig:LeftHand",
+     "verts_in_body": 11,
+     "deepest_in_body_mm": 226.05,
+     "haft_axis": false,
+     "shield_datum": {
+      "origin_off_palm": [
+       0.01183248683810234,
+       -0.14181838929653168,
+       -0.023081962019205093
+      ],
+      "back_face_mm": 43.9587,
+      "front_face_mm": 158.9588,
+      "N_palm": [
+       0.3226780593395233,
+       -0.4662896394729614,
+       -0.8236825466156006
+      ],
+      "circular": false
+     },
+     "shield_hold_point_inplane_mm": 0.0,
+     "shield_back_face_err_mm": 0.0001,
+     "shield_ref": "M_sword_shield_shield",
+     "measured": "clean-room: lizardmen_units.blend appended into an empty file, REST pose, WITH the depsgraph update the old code was missing and with the palm taken on mixamorig:LeftHand (cavalry_lib.palm_bone_for).  This is the datum the grip is defined in.  Source blend opened READ-ONLY; nothing was saved."
+    }
+   },
+   "palm_superseded_2026-08-25": {
+    "why": "TWO instrument defects, both fixed 2026-08-25, both REPRODUCED bit-for-bit before anything was changed.  (1) build_race_cavalry.palm_at_rest() measured with NO view_layer.update() after the append, so the palm centroid came out of body.matrix_world in ARMATURE-LOCAL space while the bone landmarks came out in world space -- the tell is that undead, lizard and tegnar all published the IDENTICAL centroid [-0.645363, 0.020879, 1.138333] and the identical 1600.163 mm bone-mid-to-centroid, which three different figures cannot share.  (2) it passed the weapon's PARENT BONE to palm_frame(), and lz_spearman_pavise is bone-parented to mixamorig:LeftForeArm -- a forearm vertex cloud is not a palm, which is why that block read 90.4 mm bone-mid-to-centroid and a 166.97 mm stand-off where his own re-match and the clean-room gate both read 22.04 mm and 76.96 mm.  Nothing had moved; two numbers were taken from two different bones.  NO GRIP WAS RE-SOLVED.",
+    "values": {
+     "lz_spearman_spear": {
+      "palm_centroid": [
+       -0.645363,
+       0.020879,
+       1.138333
+      ],
+      "f": 0.20004,
+      "resid_mm": 1308.547,
+      "palm_to_surface_mm": 1351.514,
+      "bonemid_to_surface_mm": 2119.659,
+      "bone_mid_to_centroid_mm": 1600.163,
+      "frame_vs_bone_deg": [
+       38.937,
+       75.26,
+       75.701
+      ],
+      "n_palm_verts": 6,
+      "verts_in_body": 0,
+      "deepest_in_body_mm": 0.0,
+      "haft_axis": false
+     },
+     "lz_spearman_pavise": {
+      "palm_centroid": [
+       1.947268,
+       0.024097,
+       1.256209
+      ],
+      "f": 0.525937,
+      "resid_mm": 253.946,
+      "palm_to_surface_mm": 166.967,
+      "bonemid_to_surface_mm": 117.001,
+      "bone_mid_to_centroid_mm": 90.4,
+      "frame_vs_bone_deg": [
+       21.589,
+       17.301,
+       23.88
+      ],
+      "n_palm_verts": 7,
+      "verts_in_body": 11,
+      "deepest_in_body_mm": 226.05,
+      "haft_axis": false
+     }
+    }
+   },
+   "palm_instrument": {
+    "tool": "tools/blender/units/remeasure_cavalry_palms.py",
+    "broken_reproduced_before_changing_anything": {
+     "lz_spearman_spear": "BIT-EXACT",
+     "lz_spearman_pavise": "BIT-EXACT"
+    },
+    "bone_mid_to_centroid_mm_broken": 1600.163,
+    "bone_mid_to_centroid_mm_fixed": 23.927,
+    "bone_mid_to_centroid_ceiling_mm": 191.44,
+    "fixes": [
+     "tools/blender/units/build_race_cavalry.py:palm_at_rest (view_layer.update + the 8x hand-bone assert)",
+     "tools/blender/units/cavalry_lib.py:palm_bone_for (a forearm-mounted shield's palm is the HAND)"
+    ]
+   },
+   "grip_master_check": {
+    "law": "GRIPS ARE MASTER DATA.  Measured, never re-solved.  The record on disk is the standard, so the diff needs no Blender session.",
+    "weapons": {
+     "lz_spearman_spear": {
+      "master_record": "production\\palm_rematch_lizardmen_units.json",
+      "master_verdict": "LEFT ALONE -- already on his palm-frame placement",
+      "left_alone": true,
+      "max_abs_delta_vs_master": 0.0,
+      "palm_to_surface_recorded_mm": 7.094938308000565,
+      "palm_to_surface_target_mm": 10.362685658037663,
+      "palm_to_surface_remeasured_mm": 7.095,
+      "result": "BIT-EXACT on the recorded placement (max|d| 0).  Stand-off re-measured 7.095 mm against the 7.0949 mm the record itself published -- the two instruments agree, so the published palm block was the only thing wrong."
+     },
+     "lz_spearman_pavise": {
+      "master_record": "production\\palm_rematch_lizardmen_units.json",
+      "master_verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+      "left_alone": false,
+      "max_abs_delta_vs_master": 0.0,
+      "palm_to_surface_recorded_mm": 76.95863395929337,
+      "palm_to_surface_target_mm": 0.0,
+      "palm_to_surface_remeasured_mm": 76.959,
+      "hold_point_inplane_recorded_mm": 1.666000468656264e-05,
+      "hold_point_inplane_remeasured_mm": 0.0,
+      "back_face_err_recorded_mm": 7.078051567077637e-05,
+      "back_face_err_remeasured_mm": 0.0001,
+      "result": "BIT-EXACT on the recorded placement (max|d| 0).  Stand-off re-measured 76.959 mm against the 76.9586 mm the record itself published -- the two instruments agree, so the published palm block was the only thing wrong.  Shield landmarks vs his human master: hold point in-plane 0.0000 mm, back face +0.0001 mm."
+     }
+    }
+   },
+   "palm_mounted": {
+    "measured": "the SHIPPING blend, opened from disk by render_race_cavalry_check.py, palm centroid taken off the EVALUATED (deformed) hand mesh.",
+    "weapons": {
+     "lz_spearman_spear": {
+      "bone": "mixamorig:RightHand",
+      "f": 0.356693,
+      "resid_mm": 10.746,
+      "palm_to_surface_mm": 0.967,
+      "nearest_hand_vert_mm": 0.086,
+      "palm_centroid": [
+       -0.41243,
+       0.53373,
+       1.22482
+      ],
+      "world_len_m": 2.24998,
+      "pose_invariance": "NOT APPLICABLE -- the mounted carry deliberately MOVED this grip (stood vertical, butt slid to the stirrup).  His foot placement is the at-rest block; this is build output."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "gates": [
+    [
+     "seat error 0.00026 mm < 1.0",
+     true
+    ],
+    [
+     "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+     true
+    ],
+    [
+     "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+     true
+    ],
+    [
+     "anatomy bad frames []",
+     true
+    ],
+    [
+     "Left knee clearance 52.9 mm >= -37.7 (his floor x scale)",
+     true
+    ],
+    [
+     "Right knee clearance 96.0 mm >= -37.7 (his floor x scale)",
+     true
+    ],
+    [
+     "no packed image over 1 MB: none",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_l bone-parented to mixamorig:LeftForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_l in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_r in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_bone_circlet bone-parented to mixamorig:Head, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_bone_circlet in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_fiber_belt bone-parented to mixamorig:Spine, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_fiber_belt in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_pavise bone-parented to mixamorig:Spine1, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_pavise in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_scale_vest bone-parented to mixamorig:Spine1, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_scale_vest in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_spear bone-parented to mixamorig:RightHand, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_spear in QUATERNION mode",
+     true
+    ]
+   ],
+   "verdict_source": "render_race_cavalry_check.py, opening lizard_cavalry_drake from disk AFTER the 2026-08-25 pose repair",
+   "riding_pose_in_file": {
+    "mixamorig:Spine": 0.0,
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0
+   },
+   "rider_action_in_file": null,
+   "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_asopened.png",
+   "render_pose_note": "cav_lizard_cavalry_drake_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+   "verdict_cause": "*** THE RIDER'S SEATED POSE IS GONE FROM THIS BLEND ON DISK, and it was there when this entry was built. ***  Opened cold from disk today the rider carries NO action and EVERY riding-pose bone is at IDENTITY (rotation_quaternion [1,0,0,0]): rein elbow reads 179.0840 deg -- the foot unit's hanging idle -- against his 125.2854, and both knees sit INSIDE the animal.  Writing production/mounted_riding_pose.json's propagated bones back in-session restores 125.2853 exactly, so his master is intact and the FILE lost it.  tegnar_cavalry_umen_rider.blend, untouched since 8/24 22:00, still carries it bit-exact (max|d| 0.0), so this is not the instrument.  The wipe arrived with the personality-layer re-saves that own these two files (undead_cavalry_skeleton.blend 01:29, lizard_cavalry_drake*.blend 01:40, both after this entry was written at 01:11-01:14, and both files now carry the new UD_/LZ_ CAV_BEAT actions).  NOT REPAIRED HERE -- this job saves no blend and does not own those builders.",
+   "verdict_at_build_time": {
+    "rein_elbow_deg": 125.2853,
+    "knee_clear_mm": {
+     "Left": 52.8964,
+     "Right": 96.046
+    },
+    "note": "what THIS entry measured when the blend was built (01:11-01:14).  The file on disk no longer reads this."
+   },
+   "knee_after_repair_mm": {
+    "Left": 52.897,
+    "Right": 96.0466
+   },
+   "rein_elbow_after_repair_deg": 125.2853,
+   "seat_err_after_repair_mm": 0.00026,
+   "bytes_after_repair": 569432,
+   "repaired_2026-08-25": "REPAIRED 2026-08-25.  His seated pose is back IN this blend and the file now opens as it ships.  METHOD, and it is not an invention: build_race_cavalry.build() lines 581-601 replayed on the rider -- play the beat this entry authored (CAV_BEAT_lizardman_spearman_rider) to its last frame, clear the action, then write production/mounted_riding_pose.json's three propagated bones back.  PROVED FIRST ON THE CONTROL: replayed from a ZEROED pose on tegnar_cavalry_umen_rider.blend (the one file the personality wave never touched) it reproduces that file's stored pose on all 41 bones with ZERO bones differing by more than 1e-6.  The obvious alternative -- re-run aim_legs + write_riding_pose + the carry arm-raise -- lands on the same GEOMETRY (knee clearance agrees to 0.001 mm) but a different quaternion REPRESENTATION on 9 bones, so it would have rewritten channels that did not need rewriting.  The beat authors every channel except his three.  NOTHING ELSE WAS TOUCHED, and that is measured, not asserted: every action fingerprint (curve set, every keyframe co/handles/interpolation, fake-user flag) is BIT-IDENTICAL before and after, including the personality wave's new LZ_CAV_BEAT_lizardman_spearman_rider action; every mesh fingerprint (verts, faces, material indices, UVs, vertex-group weights) identical; materials, images, collections identical; every object's parenting, parent_bone, matrix_parent_inverse, matrix_basis, modifiers, vertex groups and visibility identical.  The rider OBJECT did not move (max |d| on its 4x4 = 0.0), so the seat error is unchanged to the digit.  Only bone-parented children of the re-posed rider changed world position, which is what a pose IS.",
+   "verdict_cause_status": "RESOLVED by the 2026-08-25 repair above.  The paragraph in `verdict_cause` is kept as the diagnosis of record -- it is the only account of what the personality-layer re-saves did, and the class of bug (zeroing matrix_basis before a save, on a figure whose shipping pose is an UNKEYED pose) will recur if it is deleted."
+  },
+  "spear_only": {
+   "race": "lizard:spear_only",
+   "title": "Lizard drake rider -- Dreadfen Line on the fen-drake [spear_only]",
+   "scale": 1.0,
+   "mount_blend": "D:\\Projects\\Asset COllector\\mounts\\bp_mounts_drake.blend",
+   "flags": [
+    "the drake's `Death` clip clears its gate only because its TRUNK rotation is scaled to 0 -- a long low animal collapses differently from a horse and needs its own Death (MOUNTS_README 8/24).",
+    "research 3.5: NO BARDING on the drake at any tier."
+   ],
+   "clips_present": [
+    "Charge",
+    "Death",
+    "Idle",
+    "Run",
+    "Walk",
+    "WalkSlow"
+   ],
+   "clips_missing": [],
+   "seat_world": [
+    0.05662,
+    0.44878,
+    0.98389
+   ],
+   "mount_rig_object_scale": 0.235811,
+   "rider_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/lizardmen/lizardmen_units.blend",
+   "rider_objects": [
+    "lz_spearman_body",
+    "lz_spearman_snout",
+    "lz_spearman_tail",
+    "lz_spearman_spear",
+    "lz_spearman_scale_vest",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet"
+   ],
+   "rider_world_scale": 1.0,
+   "thigh_aim": [
+    0.4,
+    -0.42,
+    -0.81
+   ],
+   "thigh_resolved": false,
+   "knee_before_splay": {
+    "Left": 52.9,
+    "Right": 96.0
+   },
+   "knee": {
+    "Left": {
+     "knee": 0.249,
+     "half": 0.1961,
+     "clear_mm": 52.8964,
+     "n": 5,
+     "y": 0.4623,
+     "z": 0.6839,
+     "window": 0.24
+    },
+    "Right": {
+     "knee": 0.2922,
+     "half": 0.1961,
+     "clear_mm": 96.046,
+     "n": 5,
+     "y": 0.4625,
+     "z": 0.6839,
+     "window": 0.24
+    }
+   },
+   "inside_probe": [
+    0.0,
+    0.4488,
+    0.6363
+   ],
+   "inside_mount": {
+    "LeftUpLeg": 0.0,
+    "LeftLeg": 0.0,
+    "LeftFoot": 0.0,
+    "LeftToeBase": 0.0,
+    "RightUpLeg": 0.0,
+    "RightLeg": 0.0,
+    "RightFoot": 0.0,
+    "RightToeBase": 0.0
+   },
+   "seat_err_mm": 0.00026,
+   "butt_in_seat_frame_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "butt_target_m": [
+    -0.078167,
+    -0.172923,
+    -0.171381
+   ],
+   "hips_world": [
+    -0.02154,
+    0.65913,
+    1.10649
+   ],
+   "hips_world_expected": [
+    -0.0329,
+    0.65869,
+    1.09925
+   ],
+   "hips_world_err_mm": 13.475,
+   "rein_elbow_deg": 125.2853,
+   "rein_hand_world": [
+    0.1106,
+    0.23684,
+    1.1713
+   ],
+   "rein_hand_in_seat_frame_m": [
+    0.05398,
+    0.25213,
+    -0.12834
+   ],
+   "rein_hand_vs_his_mm": 34.08,
+   "carry": {
+    "toe_z": 0.1826,
+    "lz_spearman_spear": {
+     "kind": "pole",
+     "len_m": 2.25,
+     "bone": "mixamorig:RightHand",
+     "butt_z": 0.2226,
+     "tip_z": 2.4726,
+     "action": "stood vertical, butt slid to the stirrup",
+     "shaft_miss_mm": 6.6,
+     "basis_before": [
+      [
+       -0.6059626936912537,
+       -0.21926507353782654,
+       -0.764664351940155,
+       -0.009139999747276306
+      ],
+      [
+       0.7940402030944824,
+       -0.109039805829525,
+       -0.5979849100112915,
+       -0.054740000516176224
+      ],
+      [
+       0.04773852601647377,
+       -0.9695422053337097,
+       0.24018368124961853,
+       -0.018219999969005585
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "basis_after": [
+      [
+       -0.7208353281021118,
+       -0.5771268606185913,
+       -0.3837922513484955,
+       0.21161675453186035
+      ],
+      [
+       0.6763968467712402,
+       -0.706561803817749,
+       -0.20792557299137115,
+       0.21310342848300934
+      ],
+      [
+       -0.15117384493350983,
+       -0.40948086977005005,
+       0.8996978402137756,
+       0.1507883071899414
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "basis_moved": true
+    }
+   },
+   "shin": {},
+   "ride": {
+    "Idle": {
+     "seat_err_max_mm": 0.00026,
+     "gap_min": 0.2311,
+     "gap_max": 0.2311,
+     "flex_mm": 0.0
+    },
+    "Walk": {
+     "seat_err_max_mm": 0.00024,
+     "gap_min": 0.2329,
+     "gap_max": 0.2672,
+     "flex_mm": 34.3
+    },
+    "WalkSlow": {
+     "seat_err_max_mm": 0.00023,
+     "gap_min": 0.2309,
+     "gap_max": 0.2736,
+     "flex_mm": 42.6
+    },
+    "Run": {
+     "seat_err_max_mm": 0.00028,
+     "gap_min": 0.2366,
+     "gap_max": 0.2783,
+     "flex_mm": 41.7
+    },
+    "Charge": {
+     "seat_err_max_mm": 0.00033,
+     "gap_min": 0.2351,
+     "gap_max": 0.2764,
+     "flex_mm": 41.3
+    },
+    "Death": {
+     "seat_err_max_mm": 0.00015,
+     "gap_min": 0.2214,
+     "gap_max": 0.2214,
+     "flex_mm": 0.0
+    }
+   },
+   "beat": "CAV_BEAT_knight_spear_rider",
+   "beat_action": "CAV_BEAT_lizardman_spearman_rider",
+   "beat_frames": [
+    1,
+    48
+   ],
+   "anatomy_bad_frames": [],
+   "beat_seat_err_max_mm": 0.00026,
+   "beat_rein_elbow": [
+    125.2853,
+    125.2853
+   ],
+   "tris_total": 1375,
+   "objects": [
+    "PSXRig_lizard",
+    "SEAT",
+    "drake_rig",
+    "fen_drake",
+    "lz_spearman_body",
+    "lz_spearman_bone_bracer_l",
+    "lz_spearman_bone_bracer_r",
+    "lz_spearman_bone_circlet",
+    "lz_spearman_fiber_belt",
+    "lz_spearman_scale_vest",
+    "lz_spearman_snout",
+    "lz_spearman_spear",
+    "lz_spearman_tail"
+   ],
+   "out": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\lizardmen\\lizard_cavalry_drake_spearonly.blend",
+   "saved_bytes": 506237,
+   "palm": {
+    "lz_spearman_spear": {
+     "palm_centroid": [
+      0.854637,
+      0.023593,
+      1.138333
+     ],
+     "f": 0.179326,
+     "resid_mm": 4.032,
+     "palm_to_surface_mm": 7.095,
+     "bonemid_to_surface_mm": 9.62,
+     "bone_mid_to_centroid_mm": 23.927,
+     "frame_vs_bone_deg": [
+      57.69,
+      72.307,
+      55.368
+     ],
+     "n_palm_verts": 6,
+     "parent_bone": "mixamorig:RightHand",
+     "palm_bone": "mixamorig:RightHand",
+     "verts_in_body": 0,
+     "deepest_in_body_mm": 0.0,
+     "haft_axis": false,
+     "measured": "clean-room: lizardmen_units.blend appended into an empty file, REST pose, WITH the depsgraph update the old code was missing and with the palm taken on mixamorig:RightHand (cavalry_lib.palm_bone_for).  This is the datum the grip is defined in.  Source blend opened READ-ONLY; nothing was saved."
+    },
+    "lz_spearman_pavise": {
+     "palm_centroid": [
+      2.145363,
+      0.023593,
+      1.138333
+     ],
+     "f": 0.392199,
+     "resid_mm": 101.751,
+     "palm_to_surface_mm": 76.959,
+     "bonemid_to_surface_mm": 61.126,
+     "bone_mid_to_centroid_mm": 22.039,
+     "frame_vs_bone_deg": [
+      63.215,
+      76.207,
+      56.302
+     ],
+     "n_palm_verts": 6,
+     "parent_bone": "mixamorig:LeftForeArm",
+     "palm_bone": "mixamorig:LeftHand",
+     "verts_in_body": 11,
+     "deepest_in_body_mm": 226.05,
+     "haft_axis": false,
+     "shield_datum": {
+      "origin_off_palm": [
+       0.01183248683810234,
+       -0.14181838929653168,
+       -0.023081962019205093
+      ],
+      "back_face_mm": 43.9587,
+      "front_face_mm": 158.9588,
+      "N_palm": [
+       0.3226780593395233,
+       -0.4662896394729614,
+       -0.8236825466156006
+      ],
+      "circular": false
+     },
+     "shield_hold_point_inplane_mm": 0.0,
+     "shield_back_face_err_mm": 0.0001,
+     "shield_ref": "M_sword_shield_shield",
+     "measured": "clean-room: lizardmen_units.blend appended into an empty file, REST pose, WITH the depsgraph update the old code was missing and with the palm taken on mixamorig:LeftHand (cavalry_lib.palm_bone_for).  This is the datum the grip is defined in.  Source blend opened READ-ONLY; nothing was saved."
+    }
+   },
+   "palm_superseded_2026-08-25": {
+    "why": "TWO instrument defects, both fixed 2026-08-25, both REPRODUCED bit-for-bit before anything was changed.  (1) build_race_cavalry.palm_at_rest() measured with NO view_layer.update() after the append, so the palm centroid came out of body.matrix_world in ARMATURE-LOCAL space while the bone landmarks came out in world space -- the tell is that undead, lizard and tegnar all published the IDENTICAL centroid [-0.645363, 0.020879, 1.138333] and the identical 1600.163 mm bone-mid-to-centroid, which three different figures cannot share.  (2) it passed the weapon's PARENT BONE to palm_frame(), and lz_spearman_pavise is bone-parented to mixamorig:LeftForeArm -- a forearm vertex cloud is not a palm, which is why that block read 90.4 mm bone-mid-to-centroid and a 166.97 mm stand-off where his own re-match and the clean-room gate both read 22.04 mm and 76.96 mm.  Nothing had moved; two numbers were taken from two different bones.  NO GRIP WAS RE-SOLVED.",
+    "values": {
+     "lz_spearman_spear": {
+      "palm_centroid": [
+       -0.645363,
+       0.020879,
+       1.138333
+      ],
+      "f": 0.20004,
+      "resid_mm": 1308.547,
+      "palm_to_surface_mm": 1351.514,
+      "bonemid_to_surface_mm": 2119.659,
+      "bone_mid_to_centroid_mm": 1600.163,
+      "frame_vs_bone_deg": [
+       38.937,
+       75.26,
+       75.701
+      ],
+      "n_palm_verts": 6,
+      "verts_in_body": 0,
+      "deepest_in_body_mm": 0.0,
+      "haft_axis": false
+     },
+     "lz_spearman_pavise": {
+      "palm_centroid": [
+       1.947268,
+       0.024097,
+       1.256209
+      ],
+      "f": 0.525937,
+      "resid_mm": 253.946,
+      "palm_to_surface_mm": 166.967,
+      "bonemid_to_surface_mm": 117.001,
+      "bone_mid_to_centroid_mm": 90.4,
+      "frame_vs_bone_deg": [
+       21.589,
+       17.301,
+       23.88
+      ],
+      "n_palm_verts": 7,
+      "verts_in_body": 11,
+      "deepest_in_body_mm": 226.05,
+      "haft_axis": false
+     }
+    }
+   },
+   "palm_instrument": {
+    "tool": "tools/blender/units/remeasure_cavalry_palms.py",
+    "broken_reproduced_before_changing_anything": {
+     "lz_spearman_spear": "BIT-EXACT",
+     "lz_spearman_pavise": "BIT-EXACT"
+    },
+    "bone_mid_to_centroid_mm_broken": 1600.163,
+    "bone_mid_to_centroid_mm_fixed": 23.927,
+    "bone_mid_to_centroid_ceiling_mm": 191.44,
+    "fixes": [
+     "tools/blender/units/build_race_cavalry.py:palm_at_rest (view_layer.update + the 8x hand-bone assert)",
+     "tools/blender/units/cavalry_lib.py:palm_bone_for (a forearm-mounted shield's palm is the HAND)"
+    ]
+   },
+   "grip_master_check": {
+    "law": "GRIPS ARE MASTER DATA.  Measured, never re-solved.  The record on disk is the standard, so the diff needs no Blender session.",
+    "weapons": {
+     "lz_spearman_spear": {
+      "master_record": "production\\palm_rematch_lizardmen_units.json",
+      "master_verdict": "LEFT ALONE -- already on his palm-frame placement",
+      "left_alone": true,
+      "max_abs_delta_vs_master": 0.0,
+      "palm_to_surface_recorded_mm": 7.094938308000565,
+      "palm_to_surface_target_mm": 10.362685658037663,
+      "palm_to_surface_remeasured_mm": 7.095,
+      "result": "BIT-EXACT on the recorded placement (max|d| 0).  Stand-off re-measured 7.095 mm against the 7.0949 mm the record itself published -- the two instruments agree, so the published palm block was the only thing wrong."
+     },
+     "lz_spearman_pavise": {
+      "master_record": "production\\palm_rematch_lizardmen_units.json",
+      "master_verdict": "RE-MATCHED (re-matched to his palm-frame placement, his ruling 8/24)",
+      "left_alone": false,
+      "max_abs_delta_vs_master": 0.0,
+      "palm_to_surface_recorded_mm": 76.95863395929337,
+      "palm_to_surface_target_mm": 0.0,
+      "palm_to_surface_remeasured_mm": 76.959,
+      "hold_point_inplane_recorded_mm": 1.666000468656264e-05,
+      "hold_point_inplane_remeasured_mm": 0.0,
+      "back_face_err_recorded_mm": 7.078051567077637e-05,
+      "back_face_err_remeasured_mm": 0.0001,
+      "result": "BIT-EXACT on the recorded placement (max|d| 0).  Stand-off re-measured 76.959 mm against the 76.9586 mm the record itself published -- the two instruments agree, so the published palm block was the only thing wrong.  Shield landmarks vs his human master: hold point in-plane 0.0000 mm, back face +0.0001 mm."
+     }
+    }
+   },
+   "palm_mounted": {
+    "measured": "the SHIPPING blend, opened from disk by render_race_cavalry_check.py, palm centroid taken off the EVALUATED (deformed) hand mesh.",
+    "weapons": {
+     "lz_spearman_spear": {
+      "bone": "mixamorig:RightHand",
+      "f": 0.356693,
+      "resid_mm": 10.746,
+      "palm_to_surface_mm": 0.967,
+      "nearest_hand_vert_mm": 0.086,
+      "palm_centroid": [
+       -0.41243,
+       0.53373,
+       1.22482
+      ],
+      "world_len_m": 2.24998,
+      "pose_invariance": "NOT APPLICABLE -- the mounted carry deliberately MOVED this grip (stood vertical, butt slid to the stirrup).  His foot placement is the at-rest block; this is build output."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "gates": [
+    [
+     "seat error 0.00026 mm < 1.0",
+     true
+    ],
+    [
+     "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+     true
+    ],
+    [
+     "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+     true
+    ],
+    [
+     "anatomy bad frames []",
+     true
+    ],
+    [
+     "Left knee clearance 52.9 mm >= -37.7 (his floor x scale)",
+     true
+    ],
+    [
+     "Right knee clearance 96.0 mm >= -37.7 (his floor x scale)",
+     true
+    ],
+    [
+     "no packed image over 1 MB: none",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_l bone-parented to mixamorig:LeftForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_l in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_r bone-parented to mixamorig:RightForeArm, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_bone_bracer_r in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_bone_circlet bone-parented to mixamorig:Head, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_bone_circlet in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_fiber_belt bone-parented to mixamorig:Spine, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_fiber_belt in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_scale_vest bone-parented to mixamorig:Spine1, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_scale_vest in QUATERNION mode",
+     true
+    ],
+    [
+     "lz_spearman_spear bone-parented to mixamorig:RightHand, parent inverse identity",
+     true
+    ],
+    [
+     "lz_spearman_spear in QUATERNION mode",
+     true
+    ]
+   ],
+   "verdict_source": "render_race_cavalry_check.py, opening lizard_cavalry_drake_spearonly from disk AFTER the 2026-08-25 pose repair",
+   "riding_pose_in_file": {
+    "mixamorig:Spine": 0.0,
+    "mixamorig:LeftArm": 0.0,
+    "mixamorig:LeftForeArm": 0.0
+   },
+   "rider_action_in_file": null,
+   "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_lizard_cavalry_drake_spearonly_asopened.png",
+   "render_pose_note": "cav_lizard_cavalry_drake_spearonly_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored.",
+   "verdict_cause": "*** THE RIDER'S SEATED POSE IS GONE FROM THIS BLEND ON DISK, and it was there when this entry was built. ***  Opened cold from disk today the rider carries NO action and EVERY riding-pose bone is at IDENTITY (rotation_quaternion [1,0,0,0]): rein elbow reads 179.0840 deg -- the foot unit's hanging idle -- against his 125.2854, and both knees sit INSIDE the animal.  Writing production/mounted_riding_pose.json's propagated bones back in-session restores 125.2853 exactly, so his master is intact and the FILE lost it.  tegnar_cavalry_umen_rider.blend, untouched since 8/24 22:00, still carries it bit-exact (max|d| 0.0), so this is not the instrument.  The wipe arrived with the personality-layer re-saves that own these two files (undead_cavalry_skeleton.blend 01:29, lizard_cavalry_drake*.blend 01:40, both after this entry was written at 01:11-01:14, and both files now carry the new UD_/LZ_ CAV_BEAT actions).  NOT REPAIRED HERE -- this job saves no blend and does not own those builders.",
+   "verdict_at_build_time": {
+    "rein_elbow_deg": 125.2853,
+    "knee_clear_mm": {
+     "Left": 52.8964,
+     "Right": 96.046
+    },
+    "note": "what THIS entry measured when the blend was built (01:11-01:14).  The file on disk no longer reads this."
+   },
+   "knee_after_repair_mm": {
+    "Left": 52.897,
+    "Right": 96.0466
+   },
+   "rein_elbow_after_repair_deg": 125.2853,
+   "seat_err_after_repair_mm": 0.00026,
+   "bytes_after_repair": 563109,
+   "repaired_2026-08-25": "REPAIRED 2026-08-25.  His seated pose is back IN this blend and the file now opens as it ships.  METHOD, and it is not an invention: build_race_cavalry.build() lines 581-601 replayed on the rider -- play the beat this entry authored (CAV_BEAT_lizardman_spearman_rider) to its last frame, clear the action, then write production/mounted_riding_pose.json's three propagated bones back.  PROVED FIRST ON THE CONTROL: replayed from a ZEROED pose on tegnar_cavalry_umen_rider.blend (the one file the personality wave never touched) it reproduces that file's stored pose on all 41 bones with ZERO bones differing by more than 1e-6.  The obvious alternative -- re-run aim_legs + write_riding_pose + the carry arm-raise -- lands on the same GEOMETRY (knee clearance agrees to 0.001 mm) but a different quaternion REPRESENTATION on 9 bones, so it would have rewritten channels that did not need rewriting.  The beat authors every channel except his three.  NOTHING ELSE WAS TOUCHED, and that is measured, not asserted: every action fingerprint (curve set, every keyframe co/handles/interpolation, fake-user flag) is BIT-IDENTICAL before and after, including the personality wave's new LZ_CAV_BEAT_lizardman_spearman_rider action; every mesh fingerprint (verts, faces, material indices, UVs, vertex-group weights) identical; materials, images, collections identical; every object's parenting, parent_bone, matrix_parent_inverse, matrix_basis, modifiers, vertex groups and visibility identical.  The rider OBJECT did not move (max |d| on its 4x4 = 0.0), so the seat error is unchanged to the digit.  Only bone-parented children of the re-posed rider changed world position, which is what a pose IS.",
+   "verdict_cause_status": "RESOLVED by the 2026-08-25 repair above.  The paragraph in `verdict_cause` is kept as the diagnosis of record -- it is the only account of what the personality-layer re-saves did, and the class of bug (zeroing matrix_basis before a save, on a figure whose shipping pose is an UNKEYED pose) will recur if it is deleted."
+  }
+ },
+ "tegnar": {
+  "race": "tegnar",
+  "title": "Tegnar Umen Rider on the heavy horse",
+  "scale": 1.6256,
+  "mount_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\tegnar\\tegnar_heavy_horse.blend",
+  "flags": [
+   "tegnar_heavy_horse.blend on disk carries 4 of its 6 clips (Run and Charge were dropped for want of a fake user at save time in build_tegnar_horse.py).  Re-appended here from bp_mounts_rig4.blend."
+  ],
+  "clips_present": [
+   "Charge",
+   "Death",
+   "Idle",
+   "Run",
+   "Walk",
+   "WalkSlow"
+  ],
+  "clips_missing": [],
+  "seat_world": [
+   0.09395,
+   -0.07672,
+   2.13654
+  ],
+  "mount_rig_object_scale": 0.397187,
+  "rider_blend": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets/models/units/tegnar/tegnar_units.blend",
+  "rider_objects": [
+   "tg_umen_rider_body",
+   "tg_umen_rider_muzzle",
+   "tg_umen_rider_ears",
+   "tg_umen_rider_tusks",
+   "tg_umen_rider_helm",
+   "tg_umen_rider_yoke",
+   "tg_umen_rider_cloak",
+   "tg_umen_rider_apron",
+   "tg_umen_rider_belt",
+   "tg_umen_rider_sabre"
+  ],
+  "rider_world_scale": 1.6256,
+  "thigh_aim": [
+   0.4,
+   -0.42,
+   -0.81
+  ],
+  "thigh_resolved": false,
+  "knee_before_splay": {
+   "Left": 76.3,
+   "Right": 141.1
+  },
+  "knee": {
+   "Left": {
+    "knee": 0.4075,
+    "half": 0.3312,
+    "clear_mm": 76.2874,
+    "n": 5,
+    "y": -0.0466,
+    "z": 1.6343,
+    "window": 0.325
+   },
+   "Right": {
+    "knee": 0.4723,
+    "half": 0.3312,
+    "clear_mm": 141.1066,
+    "n": 5,
+    "y": -0.0463,
+    "z": 1.6343,
+    "window": 0.325
+   }
+  },
+  "inside_probe": [
+   0.0,
+   -0.0767,
+   1.3829
+  ],
+  "inside_mount": {
+   "LeftUpLeg": 0.0,
+   "LeftLeg": 0.0,
+   "LeftFoot": 0.0,
+   "LeftToeBase": 0.0,
+   "RightUpLeg": 0.0,
+   "RightLeg": 0.0,
+   "RightFoot": 0.0,
+   "RightToeBase": 0.0
+  },
+  "seat_err_mm": 0.00015,
+  "butt_in_seat_frame_m": [
+   -0.127069,
+   -0.281104,
+   -0.278597
+  ],
+  "butt_target_m": [
+   -0.127069,
+   -0.281104,
+   -0.278597
+  ],
+  "hips_world": [
+   -0.03312,
+   0.27331,
+   2.32124
+  ],
+  "hips_world_expected": [
+   -0.05158,
+   0.26451,
+   2.32406
+  ],
+  "hips_world_err_mm": 20.645,
+  "rein_elbow_deg": 125.2853,
+  "rein_hand_world": [
+   0.1817,
+   -0.41315,
+   2.42659
+  ],
+  "rein_hand_in_seat_frame_m": [
+   0.08775,
+   0.4063,
+   -0.17955
+  ],
+  "rein_hand_vs_his_mm": 52.04,
+  "carry": {
+   "weapon_arm": {
+    "raised": true,
+    "hand_z_before": 2.2,
+    "hand_z_after": 3.039,
+    "shoulder_z": 2.8486
+   },
+   "toe_z": 0.8194,
+   "tg_umen_rider_sabre": {
+    "kind": "hand",
+    "len_m": 2.4899,
+    "bone": "mixamorig:RightHand",
+    "action": "hand-placed grip -- NOT rotated; the raised arm is the whole derivation",
+    "shaft_z": 0.1318,
+    "deg_above_horizontal": 7.6,
+    "would_have_rotated_deg": 47.62
+   }
+  },
+  "shin": {},
+  "ride": {
+   "Idle": {
+    "seat_err_max_mm": 0.00023,
+    "gap_min": 0.4142,
+    "gap_max": 0.4142,
+    "flex_mm": 0.0
+   },
+   "Walk": {
+    "seat_err_max_mm": 0.00026,
+    "gap_min": 0.4173,
+    "gap_max": 0.4751,
+    "flex_mm": 57.8
+   },
+   "WalkSlow": {
+    "seat_err_max_mm": 0.00021,
+    "gap_min": 0.4111,
+    "gap_max": 0.483,
+    "flex_mm": 71.9
+   },
+   "Run": {
+    "seat_err_max_mm": 0.0003,
+    "gap_min": 0.4259,
+    "gap_max": 0.4962,
+    "flex_mm": 70.3
+   },
+   "Charge": {
+    "seat_err_max_mm": 0.00033,
+    "gap_min": 0.4238,
+    "gap_max": 0.4934,
+    "flex_mm": 69.6
+   },
+   "Death": {
+    "seat_err_max_mm": 0.0003,
+    "gap_min": -0.4998,
+    "gap_max": 0.4007,
+    "flex_mm": 900.5
+   }
+  },
+  "beat": "CAV_BEAT_knight_horseman_axe_rider",
+  "beat_action": "CAV_BEAT_tegnar_umen_rider_rider",
+  "beat_frames": [
+   1,
+   48
+  ],
+  "anatomy_bad_frames": [],
+  "beat_seat_err_max_mm": 0.00015,
+  "beat_rein_elbow": [
+   125.2853,
+   125.2853
+  ],
+  "tris_total": 1443,
+  "objects": [
+   "PSXRig_tegnar",
+   "SEAT",
+   "tg_heavy_horse",
+   "tg_heavy_horse_rig",
+   "tg_umen_rider_apron",
+   "tg_umen_rider_belt",
+   "tg_umen_rider_body",
+   "tg_umen_rider_cloak",
+   "tg_umen_rider_ears",
+   "tg_umen_rider_helm",
+   "tg_umen_rider_muzzle",
+   "tg_umen_rider_sabre",
+   "tg_umen_rider_tusks",
+   "tg_umen_rider_yoke"
+  ],
+  "out": "D:\\Projects\\BP_RTS_Dark_Shadows\\assets\\models\\units\\tegnar\\tegnar_cavalry_umen_rider.blend",
+  "saved_bytes": 428850,
+  "palm": {
+   "tg_umen_rider_sabre": {
+    "measured": "clean-room: tegnar_units.blend appended into an empty file, REST pose, with the depsgraph update the old code was missing.  This is the datum the grip is defined in.",
+    "palm_centroid": [
+     -1.049103,
+     0.038353,
+     1.850473
+    ],
+    "f": 0.161079,
+    "resid_mm": 126.492,
+    "palm_to_surface_mm": 103.906,
+    "bonemid_to_surface_mm": 74.717,
+    "bone_mid_to_centroid_mm": 38.896,
+    "bone_mid_to_centroid_expected_mm": 38.896,
+    "frame_vs_bone_deg": [
+     57.69,
+     72.307,
+     55.368
+    ],
+    "n_palm_verts": 6,
+    "verts_in_body": 6,
+    "deepest_in_body_mm": 68.84,
+    "haft_axis": true
+   }
+  },
+  "palm_superseded_2026-08-25": {
+   "why": "these numbers were produced by build_race_cavalry.palm_at_rest() BEFORE a depsgraph update, so the palm centroid was read in ARMATURE LOCAL space (missing the 1.6256 race scale) while the bone landmarks were read in world space.  The recorded centroid is exactly the true one divided by 1.6256.  Nothing was wrong with the grip.",
+   "values": {
+    "tg_umen_rider_sabre": {
+     "palm_centroid": [
+      -0.645363,
+      0.020879,
+      1.138333
+     ],
+     "f": 0.256427,
+     "resid_mm": 1308.547,
+     "palm_to_surface_mm": 769.582,
+     "bonemid_to_surface_mm": 1946.924,
+     "bone_mid_to_centroid_mm": 1600.163,
+     "frame_vs_bone_deg": [
+      38.937,
+      75.26,
+      75.701
+     ],
+     "n_palm_verts": 6,
+     "verts_in_body": 6,
+     "deepest_in_body_mm": 68.84,
+     "haft_axis": true
+    }
+   }
+  },
+  "palm_mounted": {
+   "measured": "the SHIPPING blend, opened from disk, in the seated pose, with the palm centroid taken off the EVALUATED (deformed) hand mesh. A bone-parented grip is pose-invariant, so these must equal the at-rest block to the digit -- and they do.",
+   "tg_umen_rider_sabre": {
+    "bone": "mixamorig:RightHand",
+    "haft_axis": true,
+    "f": 0.161079,
+    "resid_mm": 126.492,
+    "palm_to_surface_mm": 103.906,
+    "nearest_hand_vert_mm": 50.845,
+    "palm_centroid": [
+     -0.75379,
+     0.40741,
+     3.04361
+    ],
+    "world_len_m": 2.48994
+   },
+   "matches_at_rest": {
+    "f": true,
+    "resid_mm": true,
+    "palm_to_surface_mm": true
+   }
+  },
+  "grip_master_check": {
+   "master": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\tegnar_grips\\tegnar_war_sabre_grip.json",
+   "master_locked": true,
+   "master_provenance": "placed by Caleb's own hand on the live figure, 2026-08-24 - THE Tegnar sabre master, supersedes all derived placements",
+   "channels_in_shipping_blend": {
+    "rotation_mode": "QUATERNION",
+    "location": [
+     0.09829854220151901,
+     0.0523599311709404,
+     -0.03029680624604225
+    ],
+    "rotation_quaternion": [
+     0.7861576080322266,
+     -0.2537701427936554,
+     0.027490202337503433,
+     -0.5628509521484375
+    ],
+    "scale": [
+     0.6151576638221741,
+     0.6151578426361084,
+     0.6151577234268188
+    ]
+   },
+   "max_abs_delta_vs_his_hand": 0.0,
+   "result": "BIT-EXACT on his 2026-08-24 hand placement.  The mounted rider inherited it verbatim; nothing was re-solved and nothing needed to be."
+  },
+  "body_burial_note": "palm_frame.body_overlap()'s sign test ((p-loc).dot(normal) < 0 on the nearest surface point) is a FALSE-POSITIVE MACHINE on a raised-arm pose.  Measured on the shipping tegnar blend it calls 85 of the sabre's 148 verts 'inside the body' at 362.9 mm deep -- and 57 of those 85 lie OUTSIDE the body's own bounding box, the worst at y +0.825 where the body ends at y +0.539, i.e. 286 mm behind the rider.  The already-accepted undead mounted skeleton reads the same way (93 of 148, 69 of them outside the bbox).  The real burial is the at-rest 6 verts / 68.84 mm, and the renders show the blade clearing the head and the torso at all four angles.",
+  "verdict": "PASS",
+  "gates": [
+   [
+    "seat error 0.00015 mm < 1.0",
+    true
+   ],
+   [
+    "rein elbow 125.2853 deg vs his 125.2854 (<= 0.5)",
+    true
+   ],
+   [
+    "his seated pose is IN THE FILE: worst bone quat |d| 0.000000 (<= 1e-4) [('mixamorig:LeftArm', 0.0), ('mixamorig:LeftForeArm', 0.0), ('mixamorig:Spine', 0.0)]",
+    true
+   ],
+   [
+    "anatomy bad frames []",
+    true
+   ],
+   [
+    "Left knee clearance 76.3 mm >= -61.3 (his floor x scale)",
+    true
+   ],
+   [
+    "Right knee clearance 141.1 mm >= -61.3 (his floor x scale)",
+    true
+   ],
+   [
+    "no packed image over 1 MB: none",
+    true
+   ],
+   [
+    "tg_umen_rider_apron bone-parented to mixamorig:Hips, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_apron in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_belt bone-parented to mixamorig:Spine, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_belt in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_cloak bone-parented to mixamorig:Spine2, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_cloak in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_sabre bone-parented to mixamorig:RightHand, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_sabre in QUATERNION mode",
+    true
+   ],
+   [
+    "tg_umen_rider_yoke bone-parented to mixamorig:Neck, parent inverse identity",
+    true
+   ],
+   [
+    "tg_umen_rider_yoke in QUATERNION mode",
+    true
+   ],
+   [
+    "sabre grip channels bit-exact on his locked master (delta 0.0e+00)",
+    true
+   ],
+   [
+    "mounted palm datum equals the at-rest datum (pose-invariance): f/resid/palm-to-surface all identical",
+    true
+   ],
+   [
+    "rein elbow untouched at his 125.2853 deg",
+    true
+   ]
+  ],
+  "verdict_source": "render_race_cavalry_check.py, opening tegnar_cavalry_umen_rider.blend from disk, 2026-08-25 (re-run with the seated-pose-in-file gate)",
+  "open_for_calebs_eye": "NOT A DEFECT AND NOT TOUCHED -- his placement is master data.  On the same instrument the nearest HAND VERTEX sits 50.85 mm from the sabre surface, where his lizard spear reads 0.09 mm and his skeleton sword 3.44 mm (which scales to 5.59 mm at 1.6256).  His own 8/24 hand placement holds this 2.49 m sabre about 45 mm further out of the fist than his other holds do.  Invisible at the 44 px read; his call whether to re-place it.",
+  "riding_pose_in_file": {
+   "mixamorig:Spine": 0.0,
+   "mixamorig:LeftArm": 0.0,
+   "mixamorig:LeftForeArm": 0.0
+  },
+  "rider_action_in_file": null,
+  "render_asopened": "D:\\Projects\\BP_RTS_Dark_Shadows\\production\\cav_tegnar_cavalry_umen_rider_asopened.png",
+  "render_pose_note": "cav_tegnar_cavalry_umen_rider_asopened.png is the file's OWN pose. The four AZ_EL panels are rendered after this tool plays the beat and writes production/mounted_riding_pose.json back, so they show the figure as it will be posed, not as it is stored."
+ },
+ "_palm_instrument_defect_2026-08-25": "RESOLVED for all four mounted entries.  TWO instrument defects, both fixed 2026-08-25, both REPRODUCED bit-for-bit before anything was changed.  (1) build_race_cavalry.palm_at_rest() measured with NO view_layer.update() after the append, so the palm centroid came out of body.matrix_world in ARMATURE-LOCAL space while the bone landmarks came out in world space -- the tell is that undead, lizard and tegnar all published the IDENTICAL centroid [-0.645363, 0.020879, 1.138333] and the identical 1600.163 mm bone-mid-to-centroid, which three different figures cannot share.  (2) it passed the weapon's PARENT BONE to palm_frame(), and lz_spearman_pavise is bone-parented to mixamorig:LeftForeArm -- a forearm vertex cloud is not a palm, which is why that block read 90.4 mm bone-mid-to-centroid and a 166.97 mm stand-off where his own re-match and the clean-room gate both read 22.04 mm and 76.96 mm.  Nothing had moved; two numbers were taken from two different bones.  NO GRIP WAS RE-SOLVED.  Re-measured by tools/blender/units/remeasure_cavalry_palms.py -> production/race_cavalry_palm_remeasure.json; the old numbers are kept under each entry's `palm_superseded_2026-08-25`.  The shipping blends are re-measured from disk by render_race_cavalry_check.py -> production/race_cavalry_verify.json."
+}

@@ -297,6 +297,13 @@ func _update_tabs() -> void:
 			else:
 				tab_container.set_tab_title(refit_index, "Refit Units")
 
+		# Feed the panel its data — it was created but never set up before, so
+		# the tab always listed nothing. No settlement context exists on the
+		# pre-battle screen yet, so building gates show honestly as out of
+		# reach; the tier/cap listing and the FAIL-on-unset gate still run.
+		if refit_panel.has_method("setup"):
+			refit_panel.setup(null, player_battalion)
+
 	# Update mercenary shop
 	if mercenary_shop and mercenary_shop.has_method("refresh_available"):
 		mercenary_shop.refresh_available()
@@ -376,21 +383,40 @@ func hire_mercenary(regiment: Resource, cost: int) -> bool:
 # =============================================================================
 
 func refit_unit(regiment: Resource, upgrade_type: String, cost: int) -> bool:
+	## Refit v2 (§B, 2026-08-24 decree): the only upgrade is "tier" — one
+	## purchase = +1 equipment tier, effect = armor +2 / defense +1 and
+	## NOTHING else. The old "armor"/"attack" meta branches are gone: the
+	## attack branch violated the 8/19 law (equipment raises armor+defense
+	## ONLY), and neither ever touched equipment_tier.
 	if not is_in_friendly_territory:
+		return false
+
+	if upgrade_type != "tier":
+		push_error("PreBattleScreen.refit_unit: unknown upgrade_type '%s' — only 'tier' exists (8/24 refit decree)" % upgrade_type)
 		return false
 
 	if CampaignManager.current_gold < cost:
 		return false
 
+	if not (regiment is RegimentData):
+		return false  # Paid mercenaries (bare Resource) are fixed at hire
+
+	if regiment.bloc == "paid":
+		return false  # Fixed at hire
+
+	if regiment.equipment_tier == -1 or regiment.equipment_tier_cap == -1:
+		push_error("PreBattleScreen.refit_unit: regiment '%s' has unset equipment_tier/cap (-1) — the FAIL-on-unset gate (8/19 law)" % regiment.regiment_name)
+		return false
+
+	if regiment.equipment_tier >= regiment.equipment_tier_cap:
+		return false  # Cap enforced
+
 	CampaignManager.current_gold -= cost
 
-	match upgrade_type:
-		"armor":
-			var current: int = regiment.get_meta("armor_bonus", 0)
-			regiment.set_meta("armor_bonus", current + 1)
-		"attack":
-			var current: int = regiment.get_meta("attack_bonus", 0)
-			regiment.set_meta("attack_bonus", current + 1)
+	regiment.equipment_tier += 1
+	regiment.armor += RefitPanel.ARMOR_PER_TIER
+	regiment.defense += RefitPanel.DEFENSE_PER_TIER
+	regiment.set_meta("equipment_tier", regiment.equipment_tier)
 
 	unit_refitted.emit(regiment, upgrade_type)
 	CampaignSignals.unit_refitted.emit(regiment, upgrade_type, cost)

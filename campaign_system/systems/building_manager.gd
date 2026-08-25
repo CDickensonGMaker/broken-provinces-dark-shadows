@@ -224,8 +224,10 @@ func get_available_buildings(settlement: Resource) -> Array:
 		dir.list_dir_begin()
 		var file_name := dir.get_next()
 		while file_name != "":
-			if file_name.ends_with(".tres"):
-				var building := load(building_dir + file_name) as Resource
+			# Exported builds surface .tres as .tres.remap in some configs
+			var base := file_name.trim_suffix(".remap")
+			if base.ends_with(".tres"):
+				var building := load(building_dir + base) as Resource
 				if building:
 					var check: Dictionary = building.can_build_in(settlement)
 					if check.can_build:

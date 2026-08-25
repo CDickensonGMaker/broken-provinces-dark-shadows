@@ -14,13 +14,18 @@ var regions: Array[RegionData] = []
 @export var border_width: float = 3.0
 @export var hover_highlight: bool = true
 
-## Faction colors (faction_id -> Color)
+## Faction colors (faction_id -> Color). Race fills match RegimentData.faction_color
+## (the authoritative per-.tres values) at map-fill alpha.
 var faction_colors: Dictionary = {
-	"player": Color(0.2, 0.5, 0.8, 0.3),      # Blue
-	"enemy": Color(0.8, 0.2, 0.2, 0.3),       # Red
-	"neutral": Color(0.5, 0.5, 0.5, 0.2),     # Gray
-	"orc": Color(0.2, 0.6, 0.2, 0.3),         # Green
-	"undead": Color(0.4, 0.2, 0.5, 0.3),      # Purple
+	"player": Color(0.2, 0.5, 0.8, 0.3),
+	"enemy": Color(0.8, 0.2, 0.2, 0.3),
+	"neutral": Color(0.5, 0.5, 0.5, 0.2),
+	"human": Color(0.2, 0.4, 0.8, 0.3),
+	"horde": Color(0.55, 0.34, 0.14, 0.3),
+	"orc": Color(0.55, 0.34, 0.14, 0.3),      # legacy key, same fill as horde
+	"undead": Color(0.72, 0.69, 0.60, 0.3),   # Bone (§A2 — purple is banned)
+	"lizardman": Color(0.15, 0.55, 0.45, 0.3),
+	"tegnar": Color(0.45, 0.11, 0.09, 0.3),
 }
 
 ## Internal state

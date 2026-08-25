@@ -415,11 +415,13 @@ func _load_settlement_data() -> Array:
 	var file_name := dir.get_next()
 
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var settlement := load(dir_path + file_name)
+		# Exported builds surface .tres as .tres.remap in some configs
+		var base := file_name.trim_suffix(".remap")
+		if base.ends_with(".tres"):
+			var settlement := load(dir_path + base)
 			if settlement:
 				settlements.append({
-					"name": settlement.settlement_name if "settlement_name" in settlement else file_name,
+					"name": settlement.settlement_name if "settlement_name" in settlement else base,
 					"position": settlement.map_position if "map_position" in settlement else Vector2(500, 500),
 					"type": settlement.settlement_type if "settlement_type" in settlement else 0
 				})

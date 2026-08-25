@@ -368,8 +368,10 @@ func _get_settlement_data_for_marker(marker: Node3D) -> Resource:
 	var file_name := dir.get_next()
 
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var settlement := load(dir_path + file_name)
+		# Exported builds surface .tres as .tres.remap in some configs
+		var base := file_name.trim_suffix(".remap")
+		if base.ends_with(".tres"):
+			var settlement := load(dir_path + base)
 			if settlement and "map_position" in settlement:
 				var settlement_pos: Vector2 = settlement.map_position
 				if settlement_pos.distance_to(pixel_pos) < 50:  # Within 50 pixels
@@ -696,6 +698,9 @@ func _start_test_battle() -> void:
 	enemy_swords.attack = 8
 	enemy_swords.defense = 8
 	enemy_swords.faction_color = Color.RED
+	enemy_swords.equipment_tier = 1
+	enemy_swords.equipment_tier_cap = 1
+	enemy_swords.bloc = "paid"
 	enemy_regiments.append(enemy_swords)
 
 	BattleTransition.start_battle_from_campaign(

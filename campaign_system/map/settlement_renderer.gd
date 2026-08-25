@@ -43,8 +43,10 @@ func load_settlements() -> void:
 	var file_name := dir.get_next()
 
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var settlement := load(dir_path + file_name)
+		# Exported builds surface .tres as .tres.remap in some configs
+		var base := file_name.trim_suffix(".remap")
+		if base.ends_with(".tres"):
+			var settlement := load(dir_path + base)
 			if settlement is SettlementData:
 				settlements.append(settlement)
 		file_name = dir.get_next()
@@ -193,7 +195,7 @@ func _add_minor_visuals(icon: Node2D, settlement: SettlementData) -> void:
 func _get_faction_color(faction: String, default: Color) -> Color:
 	match faction:
 		"player": return Color(0.3, 0.5, 0.85, 1.0)  # Blue
-		"undead": return Color(0.5, 0.3, 0.6, 1.0)  # Purple
+		"undead": return Color(0.72, 0.69, 0.60, 1.0)  # Bone (§A2 — purple is banned)
 		"orcs": return Color(0.3, 0.55, 0.25, 1.0)  # Green
 		"empire": return Color(0.8, 0.25, 0.2, 1.0)  # Red
 		_: return default

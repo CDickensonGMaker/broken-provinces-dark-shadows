@@ -54,8 +54,10 @@ func _load_contract_templates() -> void:
 	var file_name := dir.get_next()
 
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var template := load(dir_path + file_name)
+		# Exported builds surface .tres as .tres.remap in some configs
+		var base := file_name.trim_suffix(".remap")
+		if base.ends_with(".tres"):
+			var template := load(dir_path + base)
 			if template is ContractData:
 				contract_templates.append(template)
 				print("[ContractManager] Loaded contract template: %s" % template.contract_name)

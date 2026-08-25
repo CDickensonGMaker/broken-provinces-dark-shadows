@@ -9,7 +9,7 @@
 script = ExtResource("1")
 contract_id = "capture_blackwood_001"
 contract_name = "Conquer the Blackwood Territory"
-description = "The Blackwood region has fallen to greenskin occupation. Three settlements - Woodshade, Thornhollow, and Darkfen - must be liberated. The orcs have fortified each location with Ironback elites and goblin night runners. This is a multi-battle campaign requiring significant force."
+description = "The Blackwood region has fallen to orc occupation. Three settlements - Woodshade, Thornhollow, and Darkfen - must be liberated. The orcs have fortified each location with Forge-Hold veterans and Gloamwood goblins. This is a multi-battle campaign requiring significant force."
 region_name = "Dreadfen"
 objective_type = 3
 target_settlement_id = ""

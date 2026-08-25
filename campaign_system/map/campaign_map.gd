@@ -51,6 +51,12 @@ var is_right_click_held: bool = false
 
 
 func _ready() -> void:
+	# CampaignHUD is a CanvasLayer (no theme property of its own) — the theme is
+	# set on the root Window so it cascades to every Control it and its scene
+	# siblings build. main_menu.gd sets its own theme locally, so this does not
+	# disturb it.
+	get_tree().root.theme = DarkShadowsTheme.create_theme()
+
 	# Set up camera bounds
 	if camera:
 		camera.map_bounds = map_bounds
@@ -135,8 +141,10 @@ func _load_regions() -> void:
 	var file_name := dir.get_next()
 
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var region := load(dir_path + file_name)
+		# Exported builds surface .tres as .tres.remap in some configs
+		var base := file_name.trim_suffix(".remap")
+		if base.ends_with(".tres"):
+			var region := load(dir_path + base)
 			if region is RegionData:
 				regions.append(region)
 				print("[CampaignMap] Loaded region: %s" % region.region_name)
@@ -359,6 +367,12 @@ func _start_test_battle() -> void:
 	enemy_spears.defense = 10
 	enemy_spears.faction_color = Color.RED
 	enemy_regiments.append(enemy_spears)
+
+	# 8/24 decree: bandits are paid swords — fixed at hire tier, never upgrade.
+	for r: RegimentData in enemy_regiments:
+		r.equipment_tier = 1
+		r.equipment_tier_cap = 1
+		r.bloc = "paid"
 
 	# Start battle through transition system
 	BattleTransition.start_battle_from_campaign(

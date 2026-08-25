@@ -38,8 +38,10 @@ func _load_all_traits() -> void:
 	var file_name := dir.get_next()
 
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var trait_path := TRAITS_PATH + file_name
+		# Exported builds surface .tres as .tres.remap in some configs
+		var base := file_name.trim_suffix(".remap")
+		if base.ends_with(".tres"):
+			var trait_path := TRAITS_PATH + base
 			var t = load(trait_path)
 			if t and t.trait_id != "":
 				all_traits[t.trait_id] = t

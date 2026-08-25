@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 trait_id = "greenskin_bane"
-trait_name = "Greenskin Bane"
+trait_name = "Horde Bane"
 description = "He has buried too many friends under orc axes to feel anything but purpose now."
 category = 2
 conflicts_with = Array[String]([])

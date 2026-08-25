@@ -118,6 +118,11 @@ func _create_starting_battalion():
 	archers.set_meta("upkeep_cost", 18)
 
 	battalion.regiments = [swordsmen, spearmen, archers]
+	# 8/24 decree: code-built armies ship explicit tiers or the refit
+	# FAIL-on-unset gate names them the moment the tab opens.
+	for r: RegimentData in battalion.regiments:
+		r.equipment_tier = 2
+		r.equipment_tier_cap = 4
 	return battalion
 
 
@@ -429,7 +434,24 @@ func _serialize_regiment(regiment: RegimentData) -> Dictionary:
 			spell_paths.append(spell.resource_path)
 	if spell_paths.size() > 0:
 		out["granted_spell_paths"] = spell_paths
+	# Renderer identity key (D1 migration, d1_renderer_decree_2026-08-24.md
+	# §V.4) — id-keyed replacement for sprite_atlas_path. model_unit_id is
+	# already in the reflective sweep above (out[field] = regiment.get(field)),
+	# so this only fills the gap for a regiment nobody ever tagged.
+	if regiment.model_unit_id == "":
+		out["model_unit_id"] = _derive_unit_id(regiment)
 	return out
+
+
+## Mirrors RefitPanel.get_tier_atlas_key's id derivation (campaign_system/ui/
+## refit_panel.gd:210-221) so the two id schemes never diverge: resource_path
+## survives only on regiments loaded straight from UnitCatalog — duplicate()
+## (used at every recruit/spawn site) drops it — so the fallback is a slug of
+## regiment_name, which every save has always carried.
+func _derive_unit_id(regiment: RegimentData) -> String:
+	if regiment.resource_path != "":
+		return regiment.resource_path.get_file().get_basename().trim_suffix("_regiment")
+	return regiment.regiment_name.to_lower().replace(" ", "_")
 
 
 func _deserialize_regiment(reg_data: Dictionary) -> RegimentData:
@@ -446,6 +468,13 @@ func _deserialize_regiment(reg_data: Dictionary) -> RegimentData:
 	var metas: Dictionary = reg_data.get("metas", {})
 	for meta_key in metas:
 		regiment.set_meta(meta_key, metas[meta_key])
+	# Save migration (d1_renderer_decree_2026-08-24.md §V.4): a pre-8/25 save
+	# only ever wrote sprite_atlas_path and has no "model_unit_id" key, so the
+	# reflective load above leaves the default "". Without this the regiment
+	# has no renderer identity at all and UnitModelResolver can never find its
+	# GLB — backfill it the same way a fresh serialize would.
+	if regiment.model_unit_id == "":
+		regiment.model_unit_id = _derive_unit_id(regiment)
 	var atlas_path: String = reg_data.get("sprite_atlas_path", "")
 	if atlas_path != "" and ResourceLoader.exists(atlas_path):
 		regiment.sprite_atlas = load(atlas_path)
@@ -465,6 +494,8 @@ func _create_default_regiments() -> Array:
 	swordsmen.current_soldiers = 40
 	swordsmen.attack = 12
 	swordsmen.defense = 12
+	swordsmen.equipment_tier = 2
+	swordsmen.equipment_tier_cap = 4
 	regiments.append(swordsmen)
 
 	return regiments

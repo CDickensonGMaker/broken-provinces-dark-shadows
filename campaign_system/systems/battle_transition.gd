@@ -56,6 +56,21 @@ const TERRAIN_MAP_POOLS: Dictionary = {
 
 const BATTLE_MAP_DIR: String = "res://scenes/battle_maps/"
 
+# =============================================================================
+# AI TIER PROGRESSION (§B6, 2026-08-24 refit decree)
+# =============================================================================
+## AI armies spawn at equipment tier by campaign turn, so the player meets
+## upgraded enemies too: turn < AI_TIER_TURN_MID → t1–t2, up to AI_TIER_TURN_LATE
+## → up to t3, later → the regiment's own equipment_tier_cap (faction cap).
+## Effect mirrors the player refit exactly: +2 armor / +1 defense per tier
+## above the unit's authored tier — never attack (8/19 law).
+const AI_TIER_TURN_MID: int = 10
+const AI_TIER_TURN_LATE: int = 25
+const AI_TIER_EARLY_CEILING: int = 2
+const AI_TIER_MID_CEILING: int = 3
+const AI_TIER_ARMOR_PER_TIER: int = 2
+const AI_TIER_DEFENSE_PER_TIER: int = 1
+
 # Track if we came from campaign
 var from_campaign: bool = false
 
@@ -276,7 +291,57 @@ func _pick_battle_map(terrain_type: String) -> String:
 	return available.pick_random()
 
 
+func _apply_ai_tier_progression(enemy_regiments: Array) -> Array:
+	## §B6: return tier-progressed copies of the enemy roster for this battle.
+	## Contract templates hand us SHARED .tres RegimentData — every regiment is
+	## duplicated before the tier lands, so the templates are never mutated.
+	## Regiments with unset tier/cap (-1) are named by push_error and passed
+	## through unchanged (the FAIL-on-unset gate — never a quiet default).
+	var turn: int = CampaignManager.turn_number if CampaignManager else 1
+
+	var tier_ceiling: int
+	if turn < AI_TIER_TURN_MID:
+		tier_ceiling = AI_TIER_EARLY_CEILING
+	elif turn <= AI_TIER_TURN_LATE:
+		tier_ceiling = AI_TIER_MID_CEILING
+	else:
+		tier_ceiling = 5  # Late game: only the regiment's own cap binds
+
+	var out: Array = []
+	for reg in enemy_regiments:
+		if not (reg is RegimentData):
+			out.append(reg)
+			continue
+
+		var tiered: RegimentData = reg.duplicate()
+		var authored: int = tiered.equipment_tier
+		var cap: int = tiered.equipment_tier_cap
+
+		if authored == -1 or cap == -1:
+			push_error("BattleTransition: enemy regiment '%s' has unset equipment_tier/cap (-1) — the FAIL-on-unset gate (8/19 law); spawning at authored stats" % tiered.regiment_name)
+			out.append(tiered)
+			continue
+
+		# Progression never strips a unit below its authored tier; the faction
+		# cap (equipment_tier_cap) always binds.
+		var target: int = clampi(mini(tier_ceiling, cap), authored, cap)
+		var delta: int = target - authored
+		if delta > 0:
+			tiered.equipment_tier = target
+			tiered.armor += AI_TIER_ARMOR_PER_TIER * delta
+			tiered.defense += AI_TIER_DEFENSE_PER_TIER * delta
+		out.append(tiered)
+
+	return out
+
+
 func _transition_to_battle() -> void:
+	# AI TIER PROGRESSION (§B6): every campaign battle funnels through here —
+	# contract battles, pre-battle flow, and ContractManager's open battles —
+	# so this is the one choke point where enemy armies get their era tier.
+	battle_data["enemy_regiments"] = _apply_ai_tier_progression(
+		battle_data.get("enemy_regiments", []))
+
 	# Select battle scene based on terrain
 	var battle_scene := default_battle_scene
 	var terrain_type: String = battle_data.get("terrain_type", "plains")

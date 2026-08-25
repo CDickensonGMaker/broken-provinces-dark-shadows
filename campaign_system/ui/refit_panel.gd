@@ -1,11 +1,37 @@
-# Refit panel for upgrading unit equipment in controlled territory.
-# Requires Armory for armor upgrades, Blacksmith for weapon upgrades.
+# Refit panel — the equipment-tier upgrade loop (§B, 2026-08-24 decree).
+# Lists the battalion's regiments with their equipment tier/cap; one purchase
+# buys +1 tier, gated by the settlement's forge chain. Effect is armor and
+# defense ONLY (8/19 law) — the tiered models get their reason to appear.
 class_name RefitPanel
 extends Control
 
 
 signal unit_upgraded(regiment: Resource, upgrade_type: String, cost: int)
 
+
+# =============================================================================
+# LAW (8/19 equipment decree + 8/24 roster decree §B)
+# =============================================================================
+
+## Stat effect per tier bought: equipment raises armor + defense ONLY — never
+## attack, never WS. Veterancy owns everything else (no compounding).
+const ARMOR_PER_TIER: int = 2
+const DEFENSE_PER_TIER: int = 1
+
+## Cost scales with the tier being bought (gold = COST_PER_TIER × target tier).
+const COST_PER_TIER: int = 150
+
+## t5 is NEVER purchasable (Lord-General-only, 8/19 law).
+const MAX_PURCHASABLE_TIER: int = 4
+
+# Building gates — a ladder, mapped honestly to the buildings that exist
+# (building_data.gd categories + campaign_system/data/buildings/*.tres):
+#   t2 ← BLACKSMITH present            (blacksmith_t1 "Blacksmith")
+#   t3 ← ARMORY present                (armory_t1 "Armory")
+#   t4 ← ARMORY at building tier ≥ 2   (armory_t2 "Advanced Armory")
+# The decree names a "Plate Forge" for the t4 gate; no such building exists in
+# the data — Advanced Armory is the honest stand-in until one is authored.
+const T4_ARMORY_BUILDING_TIER: int = 2
 
 # UI styling
 const BG_COLOR := Color(0.08, 0.06, 0.05, 0.92)
@@ -14,21 +40,20 @@ const TEXT_COLOR := Color(0.95, 0.92, 0.85, 1.0)
 const GOLD_COLOR := Color(0.85, 0.7, 0.4, 1.0)
 const BONUS_COLOR := Color(0.4, 0.8, 0.4, 1.0)
 const DISABLED_COLOR := Color(0.5, 0.5, 0.5, 0.7)
+const ERROR_COLOR := Color(0.9, 0.35, 0.3, 1.0)
 
 # Current settlement and battalion
 var current_settlement: Resource = null
 var current_battalion: Resource = null
 var selected_regiment: Resource = null
 
-# Available upgrade tiers from buildings
-var available_armor_tier: int = 0
-var available_weapon_tier: int = 0
+## Forge chain read from the settlement's buildings (0 = absent).
+var _blacksmith_tier: int = 0
+var _armory_tier: int = 0
 
 # UI elements
 var unit_list: ItemList = null
 var upgrade_panel: VBoxContainer = null
-var armor_button: Button = null
-var weapon_button: Button = null
 var gold_label: Label = null
 var no_upgrades_label: Label = null
 
@@ -53,7 +78,7 @@ func _setup_ui() -> void:
 	list_panel.add_child(list_vbox)
 
 	var list_header := Label.new()
-	list_header.text = "Select Unit to Upgrade"
+	list_header.text = "Select Unit to Refit"
 	list_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	list_vbox.add_child(list_header)
 
@@ -74,7 +99,7 @@ func _setup_ui() -> void:
 
 	# Placeholder
 	no_upgrades_label = Label.new()
-	no_upgrades_label.text = "Select a unit to view available upgrades"
+	no_upgrades_label.text = "Select a unit to view its equipment tier"
 	no_upgrades_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	no_upgrades_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	no_upgrades_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -87,32 +112,118 @@ func _setup_ui() -> void:
 
 
 func setup(settlement: Resource, battalion: Resource) -> void:
+	## Bind the panel to a settlement (for the forge-chain gates) and the
+	## battalion whose regiments can be refitted. settlement may be null —
+	## no forge in reach means tiers show but nothing is purchasable.
 	current_settlement = settlement
 	current_battalion = battalion
+	selected_regiment = null
 
-	# Determine available upgrade tiers from settlement buildings
-	_calculate_available_upgrades()
-
-	# Populate unit list
+	_read_forge_chain()
 	_populate_unit_list()
-
 	_update_gold_display()
 
 
-func _calculate_available_upgrades() -> void:
-	available_armor_tier = 0
-	available_weapon_tier = 0
+# =============================================================================
+# BUILDING GATES
+# =============================================================================
+
+func _read_forge_chain() -> void:
+	## Read the settlement's blacksmith/armory chain (highest building tier
+	## of each category present).
+	_blacksmith_tier = 0
+	_armory_tier = 0
 
 	if not current_settlement:
 		return
 
-	# Check for armory buildings
 	for building in current_settlement.buildings:
-		if building.category == 3:  # ARMORY
-			available_armor_tier = maxi(available_armor_tier, building.tier)
-		elif building.category == 4:  # BLACKSMITH
-			available_weapon_tier = maxi(available_weapon_tier, building.tier)
+		if building.category == BuildingData.BuildingCategory.ARMORY:
+			_armory_tier = maxi(_armory_tier, building.tier)
+		elif building.category == BuildingData.BuildingCategory.BLACKSMITH:
+			_blacksmith_tier = maxi(_blacksmith_tier, building.tier)
 
+
+func get_purchasable_ceiling() -> int:
+	## Highest equipment tier the local forge chain can produce. The ladder is
+	## progressive: each rung requires the ones below it.
+	var ceiling: int = 1
+	if _blacksmith_tier >= 1:
+		ceiling = 2
+	if ceiling == 2 and _armory_tier >= 1:
+		ceiling = 3
+	if ceiling == 3 and _armory_tier >= T4_ARMORY_BUILDING_TIER:
+		ceiling = 4
+	return mini(ceiling, MAX_PURCHASABLE_TIER)
+
+
+func _gate_building_name(target_tier: int) -> String:
+	## Player-facing name of the building that unlocks purchasing target_tier.
+	match target_tier:
+		2: return "Blacksmith"
+		3: return "Armory"
+		4: return "Advanced Armory"
+	return "?"
+
+
+# =============================================================================
+# REGIMENT TIER ACCESS (typed field first, the FAIL-on-unset gate)
+# =============================================================================
+
+func _get_tier(regiment: Resource) -> int:
+	## Current equipment tier. -1 = unset (fails the gate downstream).
+	if regiment is RegimentData:
+		return regiment.equipment_tier
+	return int(regiment.get_meta("equipment_tier", -1))
+
+
+func _get_tier_cap(regiment: Resource) -> int:
+	## Faction/unit ceiling — how far this regiment may EVER be upgraded
+	## (Vespera 2, lizard 3, Tegnar 3, horde 5 — one mechanism, five identities).
+	if regiment is RegimentData:
+		return regiment.equipment_tier_cap
+	return int(regiment.get_meta("equipment_tier_cap", -1))
+
+
+func _is_tier_unset(regiment: Resource) -> bool:
+	## The FAIL-on-unset gate (8/19 law, finally live): -1 anywhere is a data
+	## error, never a quiet default. Only RegimentData carries the contract;
+	## bare mercenary Resources are paid-bloc and never upgrade anyway.
+	if not (regiment is RegimentData):
+		return false
+	return regiment.equipment_tier == -1 or regiment.equipment_tier_cap == -1
+
+
+func _is_paid(regiment: Resource) -> bool:
+	## Paid-bloc swords arrive pre-equipped and never upgrade ("fixed at hire").
+	if regiment is RegimentData and regiment.bloc == "paid":
+		return true
+	return bool(regiment.get_meta("is_mercenary", false))
+
+
+func _regiment_display_name(regiment: Resource) -> String:
+	if regiment is RegimentData:
+		return regiment.regiment_name
+	return str(regiment.get_meta("regiment_name", "Unknown"))
+
+
+static func get_tier_atlas_key(regiment: Resource, tier: int) -> String:
+	## VISUAL HOOK (§B5): the turntable bridge renders one sprite atlas per tier
+	## rung and consumes this key — "<unit_id>_t<tier>" — to pick it at spawn.
+	## unit_id is the catalog id (the .tres basename minus "_regiment"); runtime
+	## regiments with no resource path fall back to a slug of regiment_name.
+	## Until the bridge lands, the tier is shown on the panel rows instead.
+	var unit_id: String = ""
+	if regiment and regiment.resource_path != "":
+		unit_id = regiment.resource_path.get_file().get_basename().trim_suffix("_regiment")
+	elif regiment and "regiment_name" in regiment:
+		unit_id = str(regiment.regiment_name).to_lower().replace(" ", "_")
+	return "%s_t%d" % [unit_id, tier]
+
+
+# =============================================================================
+# UNIT LIST
+# =============================================================================
 
 func _populate_unit_list() -> void:
 	unit_list.clear()
@@ -121,31 +232,30 @@ func _populate_unit_list() -> void:
 		return
 
 	for regiment in current_battalion.regiments:
-		var name: String = regiment.regiment_name if regiment.get("regiment_name") else regiment.get_meta("regiment_name", "Unknown")
-		var current_armor: int = regiment.get_meta("armor_bonus", 0)
-		var current_weapon: int = regiment.get_meta("attack_bonus", 0)
-
-		var display := name
-		if current_armor > 0 or current_weapon > 0:
-			display += " [+"
-			if current_armor > 0:
-				display += "A%d" % current_armor
-			if current_weapon > 0:
-				if current_armor > 0:
-					display += "/"
-				display += "W%d" % current_weapon
-			display += "]"
-
+		var display: String = _regiment_display_name(regiment)
+		if _is_tier_unset(regiment):
+			push_error("RefitPanel: regiment '%s' has unset equipment_tier/cap (-1) — the FAIL-on-unset gate (8/19 law). Author explicit tiers on its data." % display)
+			display += "  [TIER UNSET]"
+		elif _is_paid(regiment):
+			display += "  [T%d — fixed at hire]" % maxi(_get_tier(regiment), 0)
+		else:
+			display += "  [T%d/%d]" % [_get_tier(regiment), _get_tier_cap(regiment)]
 		unit_list.add_item(display)
 
 
 func _on_unit_selected(index: int) -> void:
+	if not current_battalion:
+		return
 	if index < 0 or index >= current_battalion.regiments.size():
 		return
 
 	selected_regiment = current_battalion.regiments[index]
 	_display_upgrade_options()
 
+
+# =============================================================================
+# UPGRADE DISPLAY
+# =============================================================================
 
 func _display_upgrade_options() -> void:
 	# Clear existing
@@ -155,110 +265,102 @@ func _display_upgrade_options() -> void:
 	if not selected_regiment:
 		return
 
-	var name: String = selected_regiment.regiment_name if selected_regiment.get("regiment_name") else selected_regiment.get_meta("regiment_name", "Unknown")
+	var reg_name: String = _regiment_display_name(selected_regiment)
 
 	# Unit header
 	var header := Label.new()
-	header.text = "Upgrades for %s" % name
+	header.text = "Refit: %s" % reg_name
 	header.add_theme_font_size_override("font_size", 18)
 	header.add_theme_color_override("font_color", TEXT_COLOR)
 	upgrade_panel.add_child(header)
 
 	upgrade_panel.add_child(HSeparator.new())
 
-	# Current equipment status
-	var current_armor: int = selected_regiment.get_meta("armor_bonus", 0)
-	var current_weapon: int = selected_regiment.get_meta("attack_bonus", 0)
+	# The FAIL-on-unset gate: -1 is a data error, not a purchase.
+	if _is_tier_unset(selected_regiment):
+		var err := Label.new()
+		err.text = "Equipment tier UNSET on this regiment's data.\nRefit refuses to guess (8/19 law) — fix the unit data."
+		err.autowrap_mode = TextServer.AUTOWRAP_WORD
+		err.add_theme_color_override("font_color", ERROR_COLOR)
+		upgrade_panel.add_child(err)
+		_add_footer()
+		return
 
+	var tier: int = _get_tier(selected_regiment)
+	var cap: int = _get_tier_cap(selected_regiment)
+
+	# Current tier status
 	var status := Label.new()
-	status.text = "Current Equipment:"
-	status.add_theme_color_override("font_color", TEXT_COLOR)
+	status.text = "Equipment Tier: %d / %d" % [tier, cap]
+	status.add_theme_color_override("font_color", BONUS_COLOR if tier > 1 else TEXT_COLOR)
 	upgrade_panel.add_child(status)
-
-	var armor_status := Label.new()
-	armor_status.text = "  Armor Tier: %d / %d" % [current_armor, available_armor_tier]
-	armor_status.add_theme_color_override("font_color", BONUS_COLOR if current_armor > 0 else TEXT_COLOR)
-	upgrade_panel.add_child(armor_status)
-
-	var weapon_status := Label.new()
-	weapon_status.text = "  Weapon Tier: %d / %d" % [current_weapon, available_weapon_tier]
-	weapon_status.add_theme_color_override("font_color", BONUS_COLOR if current_weapon > 0 else TEXT_COLOR)
-	upgrade_panel.add_child(weapon_status)
 
 	upgrade_panel.add_child(HSeparator.new())
 
-	# Available upgrades section
-	var upgrades_header := Label.new()
-	upgrades_header.text = "Available Upgrades:"
-	upgrades_header.add_theme_color_override("font_color", TEXT_COLOR)
-	upgrade_panel.add_child(upgrades_header)
+	# Paid bloc: fixed at hire, no upgrades ever.
+	if _is_paid(selected_regiment):
+		var paid := Label.new()
+		paid.text = "Paid swords arrive pre-equipped — fixed at hire.\nNo upgrades."
+		paid.autowrap_mode = TextServer.AUTOWRAP_WORD
+		paid.add_theme_color_override("font_color", DISABLED_COLOR)
+		upgrade_panel.add_child(paid)
+		_add_footer()
+		return
 
-	var has_upgrades := false
+	var target_tier: int = tier + 1
+	var ceiling: int = get_purchasable_ceiling()
 
-	# Armor upgrade
-	if current_armor < available_armor_tier:
-		has_upgrades = true
-		var armor_cost := _get_upgrade_cost("armor", current_armor + 1)
-
-		var armor_box := HBoxContainer.new()
-		upgrade_panel.add_child(armor_box)
-
-		var armor_desc := Label.new()
-		armor_desc.text = "Reinforced Armor (+1 Armor)"
-		armor_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		armor_box.add_child(armor_desc)
-
-		armor_button = Button.new()
-		armor_button.text = "%d Gold" % armor_cost
-		armor_button.disabled = CampaignManager.current_gold < armor_cost
-		armor_button.pressed.connect(_on_armor_upgrade_pressed.bind(armor_cost))
-		armor_box.add_child(armor_button)
-	else:
-		var no_armor := Label.new()
-		if available_armor_tier == 0:
-			no_armor.text = "  No Armory available (build one)"
+	if tier >= cap:
+		var capped := Label.new()
+		capped.text = "At its ceiling — tier %d is as far as this unit may ever be equipped." % cap
+		capped.autowrap_mode = TextServer.AUTOWRAP_WORD
+		capped.add_theme_color_override("font_color", DISABLED_COLOR)
+		upgrade_panel.add_child(capped)
+	elif target_tier > MAX_PURCHASABLE_TIER:
+		var never := Label.new()
+		never.text = "Tier 5 is never for sale — Lord-General issue only."
+		never.add_theme_color_override("font_color", DISABLED_COLOR)
+		upgrade_panel.add_child(never)
+	elif target_tier > ceiling:
+		var gated := Label.new()
+		if not current_settlement:
+			gated.text = "No forge in reach — refit requires a settlement with the right buildings."
 		else:
-			no_armor.text = "  Armor at maximum tier"
-		no_armor.add_theme_color_override("font_color", DISABLED_COLOR)
-		upgrade_panel.add_child(no_armor)
-
-	# Weapon upgrade
-	if current_weapon < available_weapon_tier:
-		has_upgrades = true
-		var weapon_cost := _get_upgrade_cost("weapon", current_weapon + 1)
-
-		var weapon_box := HBoxContainer.new()
-		upgrade_panel.add_child(weapon_box)
-
-		var weapon_desc := Label.new()
-		weapon_desc.text = "Improved Weapons (+1 Attack)"
-		weapon_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		weapon_box.add_child(weapon_desc)
-
-		weapon_button = Button.new()
-		weapon_button.text = "%d Gold" % weapon_cost
-		weapon_button.disabled = CampaignManager.current_gold < weapon_cost
-		weapon_button.pressed.connect(_on_weapon_upgrade_pressed.bind(weapon_cost))
-		weapon_box.add_child(weapon_button)
+			gated.text = "Requires a %s to reach tier %d." % [_gate_building_name(target_tier), target_tier]
+		gated.autowrap_mode = TextServer.AUTOWRAP_WORD
+		gated.add_theme_color_override("font_color", DISABLED_COLOR)
+		upgrade_panel.add_child(gated)
 	else:
-		var no_weapon := Label.new()
-		if available_weapon_tier == 0:
-			no_weapon.text = "  No Blacksmith available (build one)"
-		else:
-			no_weapon.text = "  Weapons at maximum tier"
-		no_weapon.add_theme_color_override("font_color", DISABLED_COLOR)
-		upgrade_panel.add_child(no_weapon)
+		var cost: int = _get_upgrade_cost(target_tier)
 
+		var buy_box := HBoxContainer.new()
+		upgrade_panel.add_child(buy_box)
+
+		var buy_desc := Label.new()
+		buy_desc.text = "Refit to Tier %d  (+%d Armor, +%d Defense)" % [
+			target_tier, ARMOR_PER_TIER, DEFENSE_PER_TIER]
+		buy_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		buy_box.add_child(buy_desc)
+
+		var buy_button := Button.new()
+		buy_button.text = "%d Gold" % cost
+		buy_button.disabled = CampaignManager.current_gold < cost
+		buy_button.pressed.connect(_on_tier_purchase_pressed.bind(cost))
+		buy_box.add_child(buy_button)
+
+	_add_footer()
+
+
+func _add_footer() -> void:
 	# Spacer
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	upgrade_panel.add_child(spacer)
 
-	# Info about upgrades
 	upgrade_panel.add_child(HSeparator.new())
 
 	var info := Label.new()
-	info.text = "Upgrades are permanent and affect unit stats in all future battles."
+	info.text = "Refit raises Armor and Defense only. One purchase = one tier."
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	info.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	upgrade_panel.add_child(info)
@@ -270,44 +372,46 @@ func _display_upgrade_options() -> void:
 	_update_gold_display()
 
 
-func _get_upgrade_cost(upgrade_type: String, tier: int) -> int:
-	# Cost increases with tier
-	var base_cost := 50 if upgrade_type == "armor" else 60
-	return base_cost * tier
+func _get_upgrade_cost(target_tier: int) -> int:
+	## Cost scales with the tier being bought.
+	return COST_PER_TIER * target_tier
 
 
-func _on_armor_upgrade_pressed(cost: int) -> void:
+# =============================================================================
+# PURCHASE
+# =============================================================================
+
+func _on_tier_purchase_pressed(cost: int) -> void:
 	if not selected_regiment:
 		return
-
+	if _is_tier_unset(selected_regiment) or _is_paid(selected_regiment):
+		return
 	if CampaignManager.current_gold < cost:
+		return
+
+	var tier: int = _get_tier(selected_regiment)
+	var cap: int = _get_tier_cap(selected_regiment)
+	var target_tier: int = tier + 1
+
+	# Re-validate every gate at purchase time — the display may be stale.
+	if target_tier > cap or target_tier > MAX_PURCHASABLE_TIER \
+			or target_tier > get_purchasable_ceiling():
 		return
 
 	CampaignManager.current_gold -= cost
 
-	var current: int = selected_regiment.get_meta("armor_bonus", 0)
-	selected_regiment.set_meta("armor_bonus", current + 1)
+	# Effect: armor +2, defense +1 per tier — and NOTHING else (8/19 law).
+	# The battalion holds runtime RegimentData copies (never shared .tres), so
+	# the stat lands on the campaign copy and serializes by value with the save.
+	if selected_regiment is RegimentData:
+		selected_regiment.equipment_tier = target_tier
+		selected_regiment.armor += ARMOR_PER_TIER
+		selected_regiment.defense += DEFENSE_PER_TIER
+	# Meta mirrors the typed field — the panel's historical persistence surface,
+	# kept so meta-only readers (roster cards, save metas) see the same truth.
+	selected_regiment.set_meta("equipment_tier", target_tier)
 
-	unit_upgraded.emit(selected_regiment, "armor", cost)
-
-	# Refresh displays
-	_populate_unit_list()
-	_display_upgrade_options()
-
-
-func _on_weapon_upgrade_pressed(cost: int) -> void:
-	if not selected_regiment:
-		return
-
-	if CampaignManager.current_gold < cost:
-		return
-
-	CampaignManager.current_gold -= cost
-
-	var current: int = selected_regiment.get_meta("attack_bonus", 0)
-	selected_regiment.set_meta("attack_bonus", current + 1)
-
-	unit_upgraded.emit(selected_regiment, "weapon", cost)
+	unit_upgraded.emit(selected_regiment, "tier", cost)
 
 	# Refresh displays
 	_populate_unit_list()
@@ -319,9 +423,13 @@ func _update_gold_display() -> void:
 		gold_label.text = "Your Gold: %d" % CampaignManager.current_gold
 
 
+# =============================================================================
+# AVAILABILITY (settlement panel / tab wiring)
+# =============================================================================
+
 func is_available() -> bool:
-	# Refit is only available with armory or blacksmith
-	return available_armor_tier > 0 or available_weapon_tier > 0
+	## Refit needs at least a Blacksmith in the settlement's forge chain.
+	return get_purchasable_ceiling() >= 2
 
 
 func get_status_text() -> String:
@@ -329,12 +437,6 @@ func get_status_text() -> String:
 		return "Not in controlled territory"
 
 	if not is_available():
-		return "No Armory or Blacksmith available"
+		return "No Blacksmith available"
 
-	var parts := []
-	if available_armor_tier > 0:
-		parts.append("Armor T%d" % available_armor_tier)
-	if available_weapon_tier > 0:
-		parts.append("Weapons T%d" % available_weapon_tier)
-
-	return "Available: %s" % ", ".join(parts)
+	return "Refit up to Tier %d" % get_purchasable_ceiling()

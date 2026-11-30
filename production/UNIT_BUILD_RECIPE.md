@@ -7,7 +7,7 @@ Tracker: `CHARACTER_PIPELINE_TODO.md`.
 ## 0. Sources of truth (never save over)
 | What | Where |
 |---|---|
-| Rig + body donor | `C:\Users\caleb\RECONgame\assets\us\characters\us_base_v3.blend` (READ ONLY) |
+| Rig + body donor | `..\RECONgame\assets\us\characters\us_base_v3.blend` (READ ONLY) |
 | Proven human unit | `assets\models\units\human_empire\human_empire_units.blend` |
 | Human sheet | `D:\Projects\Asset COllector\unit skin sheets humans.png` |
 | Lizard + horde sheet | `D:\Projects\Asset COllector\other armies textures.png` |

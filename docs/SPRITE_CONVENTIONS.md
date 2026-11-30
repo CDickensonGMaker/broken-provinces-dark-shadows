@@ -217,7 +217,7 @@ Use lowercase with underscores for pose names and enum-like values:
 
 ### SotHR File Types
 
-Shadow of the Horned Rat uses a different format than Dark Omen:
+The source sprites use this format:
 
 | Extension | Purpose                              |
 |-----------|--------------------------------------|
@@ -225,7 +225,7 @@ Shadow of the Horned Rat uses a different format than Dark Omen:
 | `.BOP`    | Bitmap pixel data                    |
 | `.PAL`    | Palette lookup tables                |
 
-**Not `.SPR`** - Dark Omen uses SPR, SotHR uses FOL/BOP/PAL triplets.
+The sprites come as FOL/BOP/PAL triplets, not `.SPR` files.
 
 ### Extractor Output Convention
 

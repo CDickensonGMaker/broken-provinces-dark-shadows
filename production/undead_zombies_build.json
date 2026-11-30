@@ -1,7 +1,7 @@
 {
  "blend": "assets/models/units/undead_army/undead_army_units.blend",
  "sheet_bytes": 96842,
- "recon_source": "C:\\Users\\caleb\\RECONgame\\assets\\zombies\\characters\\zombies.blend",
+ "recon_source": "..\\RECONgame\\assets\\zombies\\characters\\zombies.blend",
  "figures": {
   "undead_gibbet_risen": {
    "fingerprint": [

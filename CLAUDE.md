@@ -1,24 +1,19 @@
 # BP RTS Dark Shadows (Broken Provinces: Dark Shadows)
 
-Total War-style RTS battle engine in **Godot 4.7** (binary:
-`C:\Users\caleb\_tools\godot47\Godot_v4.7-stable_win64.exe` — never open with
-any other version).
-
-**Project Location:** `D:\Projects\BP_RTS_Dark_Shadows` (the "onn Disk" flash
-drive must be plugged in)
+Total War-style RTS battle engine in **Godot 4.7** (never open with any other
+version).
 
 **Factions (2026-08-17 four-race ruling):** human / undead / horde / lizardman.
-Old GW-derived rosters are parked in `battle_system/data/regiments/_unused/`.
+Older rosters are not part of this repository.
 
-**Standing docs:** `production/OVERNIGHT_PLAN_2026-08-17.md` (state of the
-engine push), `production/COMBAT_LEDGER.md` (combat integrity measurements),
-`production/ENGINE_100_BACKLOG.md`, `production/war_room/` (audit + decrees).
+**Standing docs:** `production/COMBAT_LEDGER.md` (combat integrity measurements),
+`production/ENGINE_100_BACKLOG.md`.
 
 ## Agent Guidelines
 
 When working on this project:
 - **Be conservative** - Don't make changes without explicit instruction
-- **Reference the game bible** at `WIP/dark_shadows_bible.md` for design decisions
+- **Reference the game bible** at `docs/dark_shadows_bible.md` for design decisions
 - **Use signal-based architecture** - No direct node references between systems
 - **Follow battalion-based patterns** - Units are regiments, not individual soldiers
 
@@ -245,9 +240,7 @@ hit_chance = clamp(35 + (attack - defense), 8, 90)
 
 ## Key Documentation
 
-- `WIP/dark_shadows_bible.md` - Complete game design (1000+ lines)
-- `WIP/implementation_status.md` - Progress tracking
-- `WIP/grand_campaign_map_plan.md` - Campaign roadmap
+- `docs/dark_shadows_bible.md` - Complete game design (1000+ lines)
 
 ## Research References
 

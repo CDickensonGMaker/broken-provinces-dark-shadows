@@ -140,7 +140,7 @@ pipeline). Read the README before touching any of it; the conventions below are 
 the wolf, boar and fen drake, which are meant to derive from the horse.
 
 * **Donor:** Quaternius *Ultimate Animated Animals* cow (CC0), already in
-  `C:\Users\caleb\RECONgame\assets\world\animals\cow.glb`. Mesh + 28-bone quadruped rig +
+  `..\RECONgame\assets\world\animals\cow.glb`. Mesh + 28-bone quadruped rig +
   5 kept clips (Idle/Walk/WalkSlow/Run/Death). No geometry generated - a measured
   deformation field is applied to verts, to the rest bones AND to the baked location
   channels through the field's local Jacobian, which is what lets the CC0 clips survive

@@ -25,7 +25,7 @@ const WorldCompassScript = preload("res://battle_system/data/world_compass.gd")
 @export var animation_speed: float = 8.0
 
 ## Direction offset for legacy assets
-## Set to 0 since WorldCompass now uses N=0 (clockwise from North), matching SotHR/Dark Omen extractors
+## Set to 0 since WorldCompass now uses N=0 (clockwise from North), matching the sprite extractor convention
 @export var direction_offset: int = 0
 
 ## Optional custom direction-to-row mapping

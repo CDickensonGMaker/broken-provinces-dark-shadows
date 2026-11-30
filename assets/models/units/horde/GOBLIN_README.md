@@ -386,7 +386,7 @@ light shins.
 1. **Spear size.** 1.53× his height vs the human's 1.25×. On-genre oversized, but it is a taste
    call — `TARGET_LEN` in the spear stage is one number.
 2. **Ear sweep.** They currently rise above the crown and read half ear, half horn at three
-   quarters. Flatter/floppier is a one-line change if he wants less Warhammer, more Tolkien.
+   quarters. Flatter/floppier is a one-line change if he wants a less exaggerated look.
 3. **Hue.** Goblin at hue 48° is a warm yellow-green. If the orc's final row lands warmer than
    the dark row it is on now, the 32° separation shrinks and this should be re-measured.
 4. **No helmet.** Correct for chaff, but the HELMETS row of the ORC & GOBLIN column has crude

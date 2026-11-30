@@ -44,7 +44,7 @@ enum WeaponClass {
 @export var faction: String = "neutral"  # empire, dwarf, greenskin, undead, skaven, woodelf, neutral
 
 # Taxonomy the engine reads INSTEAD of sniffing regiment names (2026-08-17
-# de-Warhammer pass — name matching now lives only in tools/migrate_taxonomy.gd):
+# rename pass; the one-time name-matching migration has been run and removed):
 ## LOYALTY BLOC (2026-08-19 scrub decree). The Human Empire has had no king for
 ## twenty years, so it has no single army -- it has three, and they behave
 ## differently. "crown" regiments are FINITE and cannot be recruited; every man
@@ -182,7 +182,7 @@ enum WeaponClass {
 # Hero trait (for GENERAL units - defines weakness)
 @export var hero_trait: HeroTrait = HeroTrait.NONE
 
-# Psychology rules (Warhammer-style)
+# Psychology rules (tabletop-style)
 @export_group("Psychology")
 @export var causes_fear: bool = false       ## Enemies take -8 morale on engagement
 @export var causes_terror: bool = false     ## Enemies take -20 morale, may instant-rout

@@ -48,3 +48,11 @@ sothr_sprites_labeled/
 # Python
 __pycache__/
 *.pyc
+
+# Blender backup saves and merge leftovers
+*.blend1
+*.orig
+*.tmp
+
+# README images
+!docs/images/*.png

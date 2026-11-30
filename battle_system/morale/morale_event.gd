@@ -22,7 +22,7 @@ enum Source {
 	FLANK_ATTACK,
 	REAR_ATTACK,
 
-	# Psychology (Warhammer-style)
+	# Psychology (tabletop-style)
 	FEAR,           # Caused by Fear-causing units on engagement
 	TERROR,         # Caused by Terror-causing units on engagement
 	FRIENDLY_ROUTED,  # Nearby friendly unit routed (panic cascade)

@@ -633,7 +633,7 @@ func begin_melee(attacker: Regiment, defender: Regiment) -> bool:
 		"defender_damage_acc": 0.0
 	})
 
-	# Apply Fear/Terror psychology effects on engagement (Warhammer-style)
+	# Apply Fear/Terror psychology effects on engagement (tabletop-style)
 	_apply_psychology_on_engagement(attacker, defender)
 	_apply_psychology_on_engagement(defender, attacker)
 
@@ -2260,7 +2260,7 @@ func _apply_flank_morale_events(flanked: Regiment, flanker: Regiment, is_rear: b
 	BattleSignals.unit_flanked.emit(flanked, flanker, is_rear)
 
 
-## Apply Fear/Terror psychology effects when units engage (Warhammer-style)
+## Apply Fear/Terror psychology effects when units engage (tabletop-style)
 func _apply_psychology_on_engagement(source: Regiment, target: Regiment) -> void:
 	if not is_instance_valid(source) or not is_instance_valid(target):
 		return

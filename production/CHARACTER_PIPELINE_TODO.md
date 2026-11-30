@@ -1696,8 +1696,8 @@ in a labelled row, each action assigned and playable, ground plane under them, c
 `production/knight_mocap_review.mp4` (1920x620, 9.3 s, nearest filtering). **Nothing has been
 adopted into a unit. No unit blend and no armoury file was opened for writing.**
 
-Takes, previews and the tooling: `C:\Users\caleb\mocap-toolkit\takes\knights\`,
-footage and its NOTES.md at `C:\Users\caleb\mocap-toolkit\footage\knights\`.
+Takes, previews and the tooling: `..\mocap-toolkit\takes\knights\`,
+footage and its NOTES.md at `..\mocap-toolkit\footage\knights\`.
 
 #### Sources — real fighters, real footage, all MediaPipe (`commercial_use: true`)
 

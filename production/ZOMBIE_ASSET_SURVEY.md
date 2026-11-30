@@ -4,7 +4,7 @@ Read-only headless survey. `blender.exe --background <file> --python <script>`, 
 Nothing was written to, saved over, or opened in the live session. Source file untouched.
 
 Files surveyed:
-- `C:\Users\caleb\RECONgame\assets\zombies\characters\zombies.blend` (28 MB, 2026-08-06)
+- `..\RECONgame\assets\zombies\characters\zombies.blend` (28 MB, 2026-08-06)
 - `D:\Projects\BP_RTS_Dark_Shadows\assets\models\units\human_empire\human_empire_units.blend`
 - `D:\Projects\BP_RTS_Dark_Shadows\assets\models\units\undead_army\undead_army_units.blend`
 - RECON tooling: `tools/make_zombies.py`, `tools/export_zombies.py`, `tools/make_zombie_atlas.py`,
@@ -33,7 +33,7 @@ I assembled all 8 `zed_cult_body_*` pieces into world space and compared the poi
 - Both rigs: `PSXRig` family, **41 bones, `mixamorig:` COLON naming**, 34 deform vertex groups,
   7 leaf bones carrying no group (`HeadTop_End`, `Left/RightHandThumb4`, `Left/RightHandIndex4`,
   `Left/RightToe_End`). Object scale 1.0.
-- Both descend from the same source: `C:\Users\caleb\RECONgame\assets\us\characters\us_base_v3.blend`.
+- Both descend from the same source: `..\RECONgame\assets\us\characters\us_base_v3.blend`.
   BP's own `UNIT_BUILD_RECIPE.md` names it as the donor; RECON's `make_zombies.py` clones it too.
 
 ### What is shareable, and what must fork
@@ -300,7 +300,7 @@ bloat — a meaningful slice of the 28 MB.
 
 ### Cross-reference against RECON's shared clip folder — the useful clips are NOT in the blend
 
-`C:\Users\caleb\RECONgame\assets\shared\mixamo_clips\` holds **62 `.fbx` clips, of which 19 are named
+`..\RECONgame\assets\shared\mixamo_clips\` holds **62 `.fbx` clips, of which 19 are named
 `zombie_*`** (counted, with byte sizes):
 
 | clip | bytes | clip | bytes |

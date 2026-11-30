@@ -40,7 +40,7 @@ static var EVENT_FLANK_ATTACK: float = -5.0             # Hit from flank (was -8
 static var EVENT_REAR_ATTACK: float = -10.0             # Hit from behind (was -15)
 static var EVENT_SUPPRESSION: float = -2.0              # Per sustained-fire burst received (era seam)
 
-# Psychology events (Warhammer-style Fear/Terror)
+# Psychology events (tabletop-style Fear/Terror)
 static var EVENT_FEAR: float = -8.0                     # Fear-causing unit engages
 static var EVENT_TERROR: float = -20.0                  # Terror-causing unit engages (may instant-rout)
 static var EVENT_FRIENDLY_ROUTED: float = -10.0         # Nearby friendly unit routs (panic cascade)

@@ -1,88 +1,49 @@
 # Broken Provinces: Dark Shadows
 
-A 2.5D isometric regiment battle ENGINE and game, in the spirit of classic
-late-90s regiment battlers, built with Godot 4.7 (open with 4.7 ONLY).
+A 3D fantasy real-time tactics game built in Godot 4.7, in the spirit of late-90s regiment battle games. You lead a mercenary company through a campaign of contracts, and each contract plays out as a real-time battle between regiments of dozens of soldiers.
 
-First game target: medieval fantasy with four original races — Humans, Skeleton
-Undead, Orc & Goblin Horde, Lizardmen. The battle_system/ engine core is
-era-agnostic (data-driven weapons incl. volley/sustained fire and suppression)
-so later games can go turn-of-century, WW1/WW2, and modern.
+![Human Empire army library: 38 low-poly figures across 21 unit types](docs/images/army_library_human_empire.jpg)
 
-## Features
+## Key systems
 
-- Total War-style regiment-based combat
-- 2.5D isometric camera with free pan/zoom/rotate
-- Morale system with routing and rallying
-- Control group management
-- Battle speed controls with pause
-- Modular, reusable battle_system folder
+- **Regiment battles.** Melee, ranged and artillery resolution with charges, flanking and rear attacks, fatigue, formations (line, column, wedge, square, shield wall and others) and per-soldier morale with routing and rallying.
+- **Battle AI.** Generals on both sides with commanders, a threat heatmap, a spatial hash for neighbour queries and flocking for soldiers inside a regiment. AI-vs-AI battles run unattended for testing.
+- **Crowd rendering.** Soldiers are drawn in batches: a MultiMesh billboard path for sprites and a 3D path that plays baked vertex animation textures (VAT) on low-poly figures, so a full regiment costs far less than one node per soldier.
+- **Campaign layer.** A strategic map with contracts, a calendar, weather, buildings, traits and fog of war. Contract, march, battle, payment, next contract is a closed loop.
+- **Four races.** Humans, Undead, the Orc and Goblin Horde, and Lizardmen, plus mercenary and Tegnar regiments: 69 regiment definitions in data.
+- **Spells.** Projectile, area, self-aura, cone and beam spells with fire, ice, lightning, holy and dark damage types.
+- **Signal bus.** Battle systems talk through a central `BattleSignals` autoload rather than direct node references.
 
-## Quick Start
+![A regiment in formation under its banner](docs/images/title_keyart.jpg)
 
-1. Open `project.godot` in Godot 4.5+
-2. Run `battle_scene.tscn` to test
-3. Use WASD or arrow keys to pan camera
-4. Mouse wheel to zoom
-5. Left-click to select, drag to select multiple
+## Art pipeline
 
-## Project Structure
+Every unit is built by Python scripts in Blender (`tools/blender/units/`): base body, armour, weapons, race scale, regiment variants and animation clips, then exported as GLB and baked to VAT. Each army is checked by a render sheet and a manifest (figure count, actions, materials, file size) before export. The five current army libraries hold 108 figures in total.
 
-```
-battle_system/    # Reusable battle system (drop into any project)
-  data/           # Resources (RegimentData, UnitType, OrderType)
-  nodes/          # Node scripts (Regiment, General, Projectile)
-  systems/        # Autoloads (SelectionManager, MoraleSystem, etc.)
-  signals/        # BattleSignals autoload
-ui/              # User interface
-camera/          # RTS camera
-scenes/          # Game scenes
-assets/          # Game assets (sprites, textures, models, audio)
-tools/           # External tools (darkomen Rust library)
-addons/          # Godot plugins
-```
+![Race lineup: human, horse, skeleton, orc, goblin and lizardman base figures](docs/images/race_lineup.jpg)
 
-## Controls
+## Testing
 
-| Action | Key |
-|--------|-----|
-| Pan Camera | WASD / Arrow Keys / Edge Scroll |
-| Zoom | Mouse Wheel |
-| Rotate | Middle Mouse + Drag |
-| Select | Left Click |
-| Drag Select | Left Click + Drag |
-| Move Order | Right Click (terrain) |
-| Attack Order | Right Click (enemy) |
-| Save Group | Ctrl + 0-9 |
-| Recall Group | 0-9 |
-| Pause | Spacebar |
-| Speed Up | + |
-| Speed Down | - |
+Headless probes in `tools/` check that every battle map boots, that regiments actually engage in combat, and that the campaign loop closes, alongside a balance matrix that fights every matchup.
 
-## Battle System Architecture
+## Tech
 
-All systems communicate via `BattleSignals` autoload. No direct node references.
+- Godot 4.7 (Forward+), GDScript: about 95,000 lines
+- Blender 5 with Python build scripts: about 64,000 lines
 
-### Core Concepts
+## How to run
 
-- **Regiment**: A group of soldiers (infantry, cavalry, ranged)
-- **General**: Hero unit with morale aura
-- **Order**: Command given to a regiment (Move, Attack, Hold, etc.)
-- **Morale**: Affects routing and combat effectiveness
+1. Open `project.godot` in Godot 4.7. Older versions will not open it.
+2. Press F5. The main menu leads to a quick battle (with an army builder) or the campaign.
 
-### Data Flow
+Controls: WASD or edge scroll to pan, mouse wheel to zoom, middle mouse to rotate, left click or drag to select, right click to move or attack, Ctrl+number to save a group, Space to pause, +/- for battle speed, F1-F4 for formations.
 
-```
-SelectionManager -> Regiment (via signals)
-MoraleSystem -> Regiment (via signals)  
-CombatManager -> Regiment (via signals)
-BattleManager -> All (via signals)
-```
+Some third-party assets (sound effects, raw animation source files and older rosters) are not included in this repository, so a few test scenes and sounds will be missing.
 
-## Requirements
+## Status
 
-- Godot 4.5+
-- Optional: Rust + darkomen library for Dark Omen asset import
+In development, roughly 30% of the way to a first playable release. The battle engine and campaign loop work end to end. Artillery AI, difficulty selection and large-battle performance still need work. Unit art is mid-pipeline: models are built, animation and texturing passes continue.
 
 ## License
 
-MIT License - Feel free to use this in your own projects.
+All rights reserved. The code is shared so people can read it. Third-party addons in `addons/` keep their own licences.

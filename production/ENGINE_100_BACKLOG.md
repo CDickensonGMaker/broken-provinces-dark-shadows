@@ -2,7 +2,7 @@
 
 ## Standing rulings (do not re-litigate)
 
-- **Godot 4.7.** Binary: `C:\Users\caleb\_tools\godot47\Godot_v4.7-stable_win64.exe`. Never open with any other version.
+- **Godot 4.7.** Never open with any other version.
 - **Engine before campaign.** Finish the battle/combat engine (65% → 100%) BEFORE the grand-campaign loop phase. This supersedes the audit's loop-first recommendation and the 8/1 "Empty Throne first" sequencing.
 - **First game: medieval fantasy, 4 races** — Lizardmen, Skeleton Undead, Human armies, Orc & Goblin horde. Imperial (turn-of-century) later; engine must stay expandable to WW1 / WW2 / modern.
 - **Merc-contract campaign model kept** (easy to change later).
@@ -22,7 +22,7 @@
 - [ ] Headless boot verification at wave end (battle_map_boot_probe across 33 maps + battle_scene) — suite at wave END only, per standing rule
 - [ ] README/CLAUDE.md: 4.7, D:\ location
 
-### WAVE 2 — Engine/content split + de-Warhammer the CODE
+### WAVE 2 — Engine/content split + rename pass on the CODE
 - engine/ vs content/ folder split; UnitCatalog out of the engine (manifest injected per game)
 - Kill the 6 name-sniffing sites (hatred_calculator, weapon-from-name, spear-from-name, large-target keywords, color-literal spell dispatch, emblem/banner string maps)
 - ThemePack resource for ~45 hard-coded asset paths; sever BattleTransition via BattleContext

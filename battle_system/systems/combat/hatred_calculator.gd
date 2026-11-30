@@ -4,10 +4,10 @@ extends RefCounted
 ## Calculates hatred attack bonuses based on general traits and target race/faction.
 ## Extracted from CombatManager for single responsibility.
 ##
-## 2026-08-17 de-Warhammer pass: race comes from RegimentData.race (with a
+## 2026-08-17 roster rename pass: race comes from RegimentData.race (with a
 ## faction fallback), NOT from sniffing regiment-name substrings. The old
 ## 39-keyword table ("gob"->orc, "reik"->human, "dw"->dwarf...) ran in the
-## combat hot path and hard-wired the Warhammer roster into the engine.
+## combat hot path and hard-wired the old roster into the engine.
 ## Name matching now happens exactly once, offline, in tools/migrate_taxonomy.gd.
 
 ## Faction ids -> race ids, used only when RegimentData.race is empty
@@ -44,7 +44,7 @@ func get_hatred_bonus(is_player: bool, target: Node) -> float:
 ## Extra morale pressure a hated foe suffers when this army lands a blow on it.
 ## hatred_morale_bonus was a dead export — human_hatred advertised it and
 ## nothing ever read the value — so a grudge cost the enemy blood but never
-## nerve, which is backwards for a Warhammer-style hatred rule.
+## nerve, which is backwards for a tabletop-style hatred rule.
 func get_hatred_morale_bonus(is_player: bool, target: Node) -> float:
 	if not BattleModifiers or not BattleModifiers.is_active():
 		return 0.0

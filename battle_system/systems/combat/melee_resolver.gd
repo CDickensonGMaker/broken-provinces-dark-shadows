@@ -1,7 +1,7 @@
 class_name MeleeResolver
 extends RefCounted
 
-## Handles melee damage calculations - Warhammer Tabletop Style.
+## Handles melee damage calculations - Tabletop Wargame Style.
 ## 1. To Hit: Weapon Skill vs Weapon Skill
 ## 2. To Wound: Strength vs Defense (Toughness)
 ## 3. Armor Save: Roll to block wound
@@ -67,7 +67,7 @@ func _init() -> void:
 	_load_battle_rules()
 
 
-## Hoist Warhammer-table combat feel numbers from BattleRules once per
+## Hoist tabletop-style combat feel numbers from BattleRules once per
 ## resolver instance — never re-fetched inside calculate_to_hit/to_wound.
 func _load_battle_rules() -> void:
 	TO_HIT_EQUAL = BattleRules.rule_or(&"melee_resolver.to_hit_equal", TO_HIT_EQUAL)
@@ -218,7 +218,7 @@ func get_slope_ws_bonus(defender: Node, attacker: Node) -> int:
 	return 0
 
 
-## Resolve a single melee attack - Warhammer style.
+## Resolve a single melee attack - tabletop style.
 ## Returns Dictionary with hit/wound/blocked/casualties info.
 func resolve_melee_attack(attacker: Node, defender: Node, charge_time: float = 0.0, charge_negated: bool = false) -> Dictionary:
 	var result: Dictionary = {
@@ -308,7 +308,7 @@ func resolve_melee_attack(attacker: Node, defender: Node, charge_time: float = 0
 
 
 ## Resolve bidirectional melee combat (attacker AND defender counter-attack).
-## Warhammer style with multiple attack rolls based on unit size.
+## tabletop style with multiple attack rolls based on unit size.
 ## Includes terrain modifiers for defense, cover, and charge blocking.
 func resolve_bidirectional_melee(
 	attacker: Node,
@@ -348,7 +348,7 @@ func resolve_bidirectional_melee(
 	var att_attacks: int = calculate_effective_attacks(attacker)
 	var def_attacks: int = calculate_effective_attacks(defender)
 
-	# Frenzy grants +50% attacks (simulates +1 attack per model in Warhammer)
+	# Frenzy grants +50% attacks (simulates +1 attack per model in tabletop rules)
 	var attacker_is_frenzied: bool = attacker.data and attacker.data.is_frenzied
 	var defender_is_frenzied: bool = defender.data and defender.data.is_frenzied
 	if attacker_is_frenzied:
@@ -433,7 +433,7 @@ func resolve_bidirectional_melee(
 	# gave EVERYONE chunk kills.
 	var att_damage_per_wound: int = maxi(1, attacker.data.kills_per_wound if attacker.data else 1)
 
-	# Check for Hatred (Warhammer-style re-roll failed hits)
+	# Check for Hatred (tabletop-style re-roll failed hits)
 	var attacker_has_hatred: bool = _check_hatred(attacker, defender)
 
 	for i in att_attacks:
@@ -533,7 +533,7 @@ func resolve_bidirectional_melee(
 	# ONE WOUND = ONE MAN unless the defender is a special unit (see attacker side)
 	var def_damage_per_wound: int = maxi(1, defender.data.kills_per_wound if defender.data else 1)
 
-	# Check for Hatred (Warhammer-style re-roll failed hits)
+	# Check for Hatred (tabletop-style re-roll failed hits)
 	var defender_has_hatred: bool = _check_hatred(defender, attacker)
 
 	for i in def_attacks:
@@ -600,7 +600,7 @@ func _empty_combat_result() -> Dictionary:
 	}
 
 
-## Check if attacker has Hatred against defender (Warhammer-style re-roll).
+## Check if attacker has Hatred against defender (tabletop-style re-roll).
 ## Hatred is faction-based: e.g., Dwarfs hate "greenskin", Elves hate "chaos".
 func _check_hatred(attacker: Regiment, defender: Regiment) -> bool:
 	if not attacker.data or not defender.data:

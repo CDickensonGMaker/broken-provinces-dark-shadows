@@ -194,7 +194,7 @@ pip install anthropic
 
 ### "Godot executable not found"
 The watchdog defaults to:
-`C:\Users\caleb\Downloads\Godot_v4.6.2-stable_win64.exe\Godot_v4.6.2-stable_win64_console.exe`
+the Godot console executable
 
 Update `GODOT_EXECUTABLE` in `combat_watchdog.py` if your Godot is elsewhere.
 

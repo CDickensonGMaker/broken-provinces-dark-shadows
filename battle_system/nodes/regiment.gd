@@ -460,7 +460,7 @@ func _setup_firing():
 func _assign_general_spells():
 	## Assign the spells this regiment's DATA grants (generals/heroes).
 	## The old version dispatched by comparing faction_color to four hard-coded
-	## RGB literals and load()ing Warhammer spell paths — faction identity as a
+	## RGB literals and load()ing old roster spell paths — faction identity as a
 	## float comparison inside the core Regiment node (removed 2026-08-17).
 	## granted_spells is authored per .tres; tools/migrate_taxonomy.gd filled it
 	## for the existing roster.

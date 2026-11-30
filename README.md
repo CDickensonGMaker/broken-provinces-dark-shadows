@@ -42,7 +42,7 @@ Some third-party assets (sound effects, raw animation source files and older ros
 
 ## Status
 
-In development, roughly 30% of the way to a first playable release. The battle engine and campaign loop work end to end. Artillery AI, difficulty selection and large-battle performance still need work. Unit art is mid-pipeline: models are built, animation and texturing passes continue.
+In production, playable build. The battle engine and campaign loop work end to end. Artillery AI, difficulty selection and large-battle performance still need work. Unit art is mid-pipeline: models are built, animation and texturing passes continue.
 
 ## License
 

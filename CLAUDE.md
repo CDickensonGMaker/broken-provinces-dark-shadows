@@ -103,7 +103,7 @@ Sprite sheets use 8 rows for directions, ordered **clockwise starting from North
 | 6 | West | (-1, 0, 0) | Row 6 |
 | 7 | Northwest | (-0.7, 0, -0.7) | Row 7 |
 
-This matches the SotHR (Shadow of the Horned Rat) extractor output: N, NE, E, SE, S, SW, W, NW
+This matches the legacy sprite atlas order: N, NE, E, SE, S, SW, W, NW
 
 ### Usage
 ```gdscript

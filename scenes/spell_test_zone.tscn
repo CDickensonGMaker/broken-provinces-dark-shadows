@@ -74,7 +74,7 @@ material = SubResource("firing_line_mat")
 
 [node name="Label_AmberWizard" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 5, 5)
-text = "1: Amber Wizard
+text = "1: Amber Mage
 Range: 40"
 font_size = 32
 outline_size = 4
@@ -90,7 +90,7 @@ material = SubResource("firing_line_mat")
 
 [node name="Label_BrightWizard" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 5, 5)
-text = "2: Bright Wizard
+text = "2: Fire Mage
 Range: 40"
 font_size = 32
 outline_size = 4
@@ -106,7 +106,7 @@ material = SubResource("firing_line_mat")
 
 [node name="Label_CelestialWizard" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 5, 5)
-text = "3: Celestial Wizard
+text = "3: Star Mage
 Range: 40"
 font_size = 32
 outline_size = 4

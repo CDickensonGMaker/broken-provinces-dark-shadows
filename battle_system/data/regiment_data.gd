@@ -151,7 +151,7 @@ enum WeaponClass {
 
 # Sprite direction mapping - which sprite row (0-7) represents the unit's "front"
 # When unit faces formation front, this sprite direction will be displayed
-# Default 4 = South sprite row is the front (standard SotHR convention).
+# Default 4 = South sprite row is the front (the legacy sprite atlas convention).
 @export var sprite_front_direction: int = 4
 
 # Batched sprite soldiers (for use_sprite_soldiers mode)

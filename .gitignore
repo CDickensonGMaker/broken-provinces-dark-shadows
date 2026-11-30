@@ -41,7 +41,6 @@ tools/agent/.env
 
 # Sprites and textures (kept locally, not shared)
 assets/sprites/
-sothr_sprites_labeled/
 *.png
 *.png.import
 

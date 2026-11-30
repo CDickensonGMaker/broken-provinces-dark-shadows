@@ -50,7 +50,7 @@ Row 7 SE│ f056  │ f057  │ f058  │ ... │ f063  │  ← Pose N, all dir
 
 ### Direction Order (Rows 0-7)
 
-**Clockwise from North** - matches SotHR extractor output and engine (WorldCompass):
+**Clockwise from North** - matches the legacy sprite atlas order and the engine (WorldCompass):
 
 | Row | Direction | Abbrev | World Vector        | Notes              |
 |-----|-----------|--------|---------------------|--------------------|
@@ -210,30 +210,6 @@ Use lowercase with underscores for pose names and enum-like values:
 - `"idle"` not `"Idle"`
 - `"bottom_center"` not `"BottomCenter"`
 - `"infantry"` not `"Infantry"`
-
----
-
-## Source Format Notes
-
-### SotHR File Types
-
-The source sprites use this format:
-
-| Extension | Purpose                              |
-|-----------|--------------------------------------|
-| `.FOL`    | Frame offset list (16 bytes/frame)   |
-| `.BOP`    | Bitmap pixel data                    |
-| `.PAL`    | Palette lookup tables                |
-
-The sprites come as FOL/BOP/PAL triplets, not `.SPR` files.
-
-### Extractor Output Convention
-
-The existing `sothr_extract.py` outputs:
-- Direction order: N, NE, E, SE, S, SW, W, NW (clockwise from **North**)
-- Folder structure: `UNIT/AnimType/UNIT_DIR_NN.png`
-
-**No conversion needed** - the engine now uses the same North-first order as the extractor.
 
 ---
 

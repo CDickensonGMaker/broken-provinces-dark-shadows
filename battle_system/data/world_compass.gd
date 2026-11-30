@@ -28,7 +28,7 @@ extends RefCounted
 ## Row 0 of sprite sheets = North-facing (unit facing away from camera in top-down)
 ## Row 4 of sprite sheets = South-facing (unit facing toward camera in top-down)
 ##
-## This matches the SotHR extractor output order: N, NE, E, SE, S, SW, W, NW
+## This matches the legacy sprite atlas order: N, NE, E, SE, S, SW, W, NW
 
 
 # === CARDINAL DIRECTIONS (World Space) ===
@@ -56,7 +56,7 @@ const SOUTHWEST := Vector3(-0.7071, 0, 0.7071)
 
 # === DIRECTION INDICES ===
 ## These match sprite sheet row order (clockwise from North)
-## Matches SotHR extractor output: N, NE, E, SE, S, SW, W, NW
+## Matches the legacy sprite atlas order: N, NE, E, SE, S, SW, W, NW
 
 const DIR_NORTH := 0
 const DIR_NORTHEAST := 1

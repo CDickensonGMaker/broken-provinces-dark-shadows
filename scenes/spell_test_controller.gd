@@ -66,9 +66,9 @@ var regiment_scene: PackedScene
 # Ranges: Wizards=40, Dragon=25, Wyvern=18, Generals=0
 # NOTE: arc_height = 0.0 for straight-line spell trajectories (not arrows)
 var CASTER_FIRE_CONFIG: Dictionary = {
-	"AmberWizard": [1, Projectile.ProjectileType.MAGIC, 50.0, 0.0, 40, "Amber Wizard"],
-	"BrightWizard": [2, Projectile.ProjectileType.FLAME, 55.0, 0.0, 40, "Bright Wizard"],
-	"CelestialWizard": [3, Projectile.ProjectileType.MAGIC, 60.0, 0.0, 40, "Celestial Wizard"],
+	"AmberWizard": [1, Projectile.ProjectileType.MAGIC, 50.0, 0.0, 40, "Amber Mage"],
+	"BrightWizard": [2, Projectile.ProjectileType.FLAME, 55.0, 0.0, 40, "Fire Mage"],
+	"CelestialWizard": [3, Projectile.ProjectileType.MAGIC, 60.0, 0.0, 40, "Star Mage"],
 	"Dragon": [4, Projectile.ProjectileType.FLAME, 45.0, 0.0, 25, "Dragon"],
 	"Wyvern": [5, Projectile.ProjectileType.FLAME, 40.0, 0.0, 18, "Wyvern"],
 	"EmpireGeneral": [6, Projectile.ProjectileType.MAGIC, 0.0, 0.0, 0, "Empire General (Melee)"],

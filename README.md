@@ -28,7 +28,7 @@ Headless probes in `tools/` check that every battle map boots, that regiments ac
 
 ## Tech
 
-- Godot 4.7 (Forward+), GDScript: about 95,000 lines
+- Godot 4.7 (Forward+), GDScript: about 89,000 lines, not counting addons
 - Blender 5 with Python build scripts: about 64,000 lines
 
 ## How to run
